@@ -1,0 +1,50 @@
+{
+  "name": "@qiwihui/jellytools-mcp",
+  "version": "1.0.0",
+  "description": "Standard MCP (Model Context Protocol) server for Jelly Tools exposing 24 local developer, data, security, text, design, and utility tools plus full 546-tool catalog search.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Qiwihui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiwihui/jellytools"
+  },
+  "homepage": "https://jellytools.qiwihui.com",
+  "main": "./dist/index.js",
+  "bin": {
+    "jellytools-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build:catalog": "node scripts/sync-catalog.mjs",
+    "build": "npm run build:catalog && tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/data',{recursive:true});fs.copyFileSync('src/data/catalog.json','dist/data/catalog.json');fs.chmodSync('dist/index.js',0o755);\"",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
+    "test:mcp": "node scripts/test-mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "diff": "^8.0.2",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.12",
+    "papaparse": "^5.5.2",
+    "qrcode": "^1.5.4",
+    "sql-formatter": "^15.6.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^8.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.15.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

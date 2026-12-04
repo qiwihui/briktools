@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2f5fa;
+  --paper-2: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.90);
+  --surface-2: #e9eff8;
+  --field: #f8fafd;
+
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #64748b;
+  --ink-4: #94a3b8;
+  --shadow-color: rgba(30, 64, 175, 0.08);
+  --line-soft: rgba(203, 213, 225, 0.55);
+  --line-mid: rgba(203, 213, 225, 0.78);
+  --bw: 1px;
+
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --success: #10b981;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  --blue: #3b82f6;
+  --coral: #f97316;
+  --acid: #84cc16;
+  --yellow: #eab308;
+  --lavender: #8b5cf6;
+  --pink: #ec4899;
+  --mint: #10b981;
+  --orange: #f59e0b;
+  --cyan: #06b6d4;
+  --magenta: #d946ef;
+  --tan: #a16207;
+  --rose: #f43f5e;
+
+  --cat: var(--blue);
+  --cat-soft: color-mix(in srgb, var(--cat) 14%, transparent);
+  --cat-tint: color-mix(in srgb, var(--cat) 9%, var(--surface));
+
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 18px;
+
+  --sh-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(30, 64, 175, 0.06);
+  --sh: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(30, 64, 175, 0.08);
+  --sh-lg: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 34px -10px rgba(37, 99, 235, 0.14);
+  --sh-xl: 0 8px 20px rgba(15, 23, 42, 0.08), 0 24px 44px -12px rgba(37, 99, 235, 0.18);
+
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 64px;
+  --header-height: 58px;
+
+  --dur-fast: 120ms;
+  --dur: 160ms;
+  --dur-slow: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --paper: #0b1120;
+  --paper-2: rgba(15, 23, 42, 0.80);
+  --surface: rgba(30, 41, 59, 0.86);
+  --surface-2: #1e293b;
+  --field: #0f172a;
+
+  --ink: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+  --ink-4: #64748b;
+  --shadow-color: rgba(2, 6, 23, 0.45);
+  --line-soft: rgba(148, 163, 184, 0.16);
+  --line-mid: rgba(148, 163, 184, 0.28);
+
+  --accent: #60a5fa;
+  --accent-fg: #0f172a;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  --blue: #60a5fa;
+  --coral: #fb923c;
+  --acid: #a3e635;
+  --yellow: #facc15;
+  --lavender: #a78bfa;
+  --pink: #f472b6;
+  --mint: #34d399;
+  --orange: #fbbf24;
+  --cyan: #22d3ee;
+  --magenta: #e879f9;
+  --tan: #d97706;
+  --rose: #fb7185;
+
+  --sh-sm: 0 1px 3px rgba(2, 6, 23, 0.25), 0 4px 12px -4px rgba(15, 23, 42, 0.35);
+  --sh: 0 2px 8px rgba(2, 6, 23, 0.35), 0 12px 28px -8px rgba(15, 23, 42, 0.45);
+  --sh-lg: 0 6px 16px rgba(2, 6, 23, 0.45), 0 18px 34px -10px rgba(59, 130, 246, 0.20);
+  --sh-xl: 0 10px 24px rgba(2, 6, 23, 0.55), 0 24px 44px -12px rgba(59, 130, 246, 0.26);
+}
+
+[data-cat="images"] { --cat: var(--blue); }
+[data-cat="pdf"] { --cat: var(--coral); }
+[data-cat="data"] { --cat: var(--acid); }
+[data-cat="developer"] { --cat: var(--lavender); }
+[data-cat="text"] { --cat: var(--yellow); }
+[data-cat="design"] { --cat: var(--pink); }
+[data-cat="files"] { --cat: var(--mint); }
+[data-cat="utilities"] { --cat: var(--orange); }
+[data-cat="business"] { --cat: var(--tan); }
+[data-cat="social"] { --cat: var(--rose); }
+[data-cat="security"] { --cat: var(--cyan); }
+[data-cat="media"] { --cat: var(--magenta); }
