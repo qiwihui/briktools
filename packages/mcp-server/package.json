@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/qiwihui/jellytools"
   },
-  "homepage": "https://jellytools.qiwihui.com",
+  "homepage": "https://jellytools.app",
   "mcpName": "io.github.qiwihui/jellytools",
   "main": "./dist/index.js",
   "bin": {

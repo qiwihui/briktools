@@ -32,7 +32,7 @@ const REGEX_LIBRARY: RegexPreset[] = [
     name: 'HTTP / HTTPS URL',
     pattern: 'https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)',
     flags: 'g',
-    sample: 'Docs: https://jellytools.qiwihui.com/tools/regex-tester?tab=library and http://localhost:3000/api',
+    sample: 'Docs: https://jellytools.app/tools/regex-tester?tab=library and http://localhost:3000/api',
     notes: 'Matches HTTP/HTTPS URLs with paths and query parameters.',
   },
   {

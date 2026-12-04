@@ -6,7 +6,7 @@ primary_region = "sin"
 
 [env]
   PORT = "3333"
-  SITE_URL = "https://jellytools.qiwihui.com"
+  SITE_URL = "https://jellytools.app"
   BRAND_NAME = "Jelly Tools"
 
 [http_service]

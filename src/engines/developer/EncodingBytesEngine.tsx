@@ -185,7 +185,7 @@ function resolveInitialCodec(mode: string): { codec: CodecId; dir: 'encode' | 'd
 
 const SAMPLE_BY_CODEC: Record<CodecId, { encode: string; decode: string }> = {
   base64: { encode: 'Hello Jelly Tools! 🚀 Local UTF-8 encoding.', decode: 'SGVsbG8gSmVsbHkgVG9vbHMhIPCfmoAgTG9jYWwgVVRGLTggZW5jb2Rpbmcu' },
-  url: { encode: 'https://jellytools.qiwihui.com/search?q=json & csv&lang=zh', decode: 'https%3A%2F%2Fjellytools.qiwihui.com%2Fsearch%3Fq%3Djson%20%26%20csv' },
+  url: { encode: 'https://jellytools.app/search?q=json & csv&lang=zh', decode: 'https%3A%2F%2Fjellytools.app%2Fsearch%3Fq%3Djson%20%26%20csv' },
   html: { encode: '<div class="card">5 > 3 & "OK" ©</div>', decode: '&lt;div class=&quot;card&quot;&gt;5 &gt; 3 &amp; &quot;OK&quot; &#169;&lt;/div&gt;' },
   hex: { encode: 'JellyTools', decode: '4a 65 6c 6c 79 54 6f 6f 6c 73' },
   binary: { encode: 'ABC', decode: '01000001 01000010 01000011' },

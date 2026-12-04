@@ -1,6 +1,6 @@
 # Jelly Tools SEO、GEO 与 AEO 完整策略及运营手册
 
-适用站点：[https://jellytools.qiwihui.com](https://jellytools.qiwihui.com)  
+适用站点：[https://jellytools.app](https://jellytools.app)  
 源码仓库：[https://github.com/qiwihui/jellytools](https://github.com/qiwihui/jellytools)  
 MCP 包：`@qiwihui/jellytools-mcp`（位于 [`packages/mcp-server/`](../packages/mcp-server/README.md)）  
 参考策略：Nevo David（`@wickedguro`）于 `https://x.com/wickedguro/status/2128458618349760786` 分享的 Agent Distribution / AEO 路线  
@@ -34,7 +34,7 @@ Jelly Tools 的核心优势是 **546 个 100% 浏览器本地工具（零上传�
 - **结构化数据**：首页输出 `WebSite + Organization + SoftwareSourceCode`，分类页输出 `CollectionPage + ItemList + FAQPage + BreadcrumbList`，工具页输出 `SoftwareApplication + HowTo + FAQPage + BreadcrumbList`。
 
 ### 3. Search Console 与 IndexNow 上线动作
-1. DNS 配置完 `jellytools` -> `qiwihui.github.io` CNAME 并在 GitHub Pages 开启 Enforce HTTPS 后，登录 Google Search Console 添加资源 `https://jellytools.qiwihui.com/` 并提交 `https://jellytools.qiwihui.com/sitemap-index.xml`（同时兼容 `/sitemap.xml`）。
+1. DNS 配置完 Apex 域名 `jellytools.app`（Cloudflare A 记录指向 GitHub Pages IP `185.199.108.153`~`111.153` 或 CNAME Flattening -> `qiwihui.github.io`）并在 GitHub Pages 开启 Enforce HTTPS 后，登录 Google Search Console 添加资源 `https://jellytools.app/` 并提交 `https://jellytools.app/sitemap-index.xml`（同时兼容 `/sitemap.xml`）。
 2. 在 Bing Webmaster Tools 导入 GSC 属性并提交相同站点地图。
 3. 执行 IndexNow 快速推送（Key 验证文件已放在 `public/jellytools-indexnow-9f4e2a7c1b8d3e60.txt`）：
    ```bash
@@ -81,8 +81,8 @@ AI 搜索引擎（Perplexity、ChatGPT Search、Claude Search、Google AI Overvi
    ```
    发布完成后，全网 Cursor / Claude Desktop / Codex / Cline 用户即可一条命令免配置使用：`npx -y @qiwihui/jellytools-mcp`。
 2. **可选托管远程 Streamable HTTP 端点**（用于 ChatGPT Connectors、Manus、Claude Web Connectors、Composio 等仅支持远程 URL 的平台）：
-   - 用 [`packages/mcp-server/Dockerfile`](../packages/mcp-server/Dockerfile) 部署到 Cloud Run / Fly.io / Railway / 自有 VPS，建议域名如 `https://mcp.jellytools.qiwihui.com`（暴露 `POST /mcp`、`GET /health`、`GET /.well-known/mcp.json`）。
-   - 若部署了托管端点，在 GitHub 仓库 Settings -> Variables 新增 `VITE_MCP_HTTP_URL=https://mcp.jellytools.qiwihui.com` 与 `MCP_HTTP_URL=https://mcp.jellytools.qiwihui.com`，`.github/workflows/deploy-pages.yml` 构建时即可自动把 `/mcp/`、`/.well-known/mcp.json` 与 `/openapi.json` 切换为在线地址。
+   - 用 Cloudflare Workers（[`packages/mcp-server/src/worker.ts`](../packages/mcp-server/src/worker.ts)）或 [`packages/mcp-server/Dockerfile`](../packages/mcp-server/Dockerfile) 部署无状态 MCP 端点 `https://mcp.jellytools.app`（暴露 `POST /mcp`、`GET /health`、`GET /.well-known/mcp.json`）。
+   - 在 GitHub 仓库 Settings -> Variables 配置 `VITE_MCP_HTTP_URL=https://mcp.jellytools.app` 与 `MCP_HTTP_URL=https://mcp.jellytools.app`，`.github/workflows/deploy-pages.yml` 构建时即可自动把 `/mcp/`、`/.well-known/mcp.json` 与 `/openapi.json` 切换为在线地址。
 
 ### Step 2：Get Listed Everywhere & Submit First（全渠道目录抢占）
 
@@ -92,15 +92,15 @@ AI 搜索引擎（Perplexity、ChatGPT Search、Claude Search、Google AI Overvi
 | **Official MCP Registry** | [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) | 通过 `mcp-publisher` 提交 `io.github.qiwihui/jellytools` |
 | **Smithery** | [`packages/mcp-server/smithery.yaml`](../packages/mcp-server/smithery.yaml) | 连接 `github.com/qiwihui/jellytools` 提交目录索引 |
 | **Glama** | [`packages/mcp-server/glama.json`](../packages/mcp-server/glama.json) | 在 `glama.ai/mcp/servers` 提交仓库并认领 maintainer `qiwihui` |
-| **mcptop.com & 导航站** | `https://jellytools.qiwihui.com/.well-known/mcp.json` + GitHub README | 提交到 `mcptop.com`、`mcp.so`、`pulsemcp.com`、`awesome-mcp-servers` PR |
+| **mcptop.com & 导航站** | `https://jellytools.app/.well-known/mcp.json` + GitHub README | 提交到 `mcptop.com`、`mcp.so`、`pulsemcp.com`、`awesome-mcp-servers` PR |
 | **Claude Desktop / Cursor** | `npx -y @qiwihui/jellytools-mcp`（stdio） | npm 发布后即可零托管开箱使用；准备官方 Anthropic Verified Connector 申请 |
-| **ChatGPT Custom MCP / GPT Actions** | 远程托管 `/mcp` 或 `https://jellytools.qiwihui.com/openapi.json` | 部署远程 HTTP 容器后在 ChatGPT Connectors / Actions 绑定 |
+| **ChatGPT Custom MCP / GPT Actions** | 远程托管 `https://mcp.jellytools.app/mcp` 或 `https://jellytools.app/openapi.json` | 在 ChatGPT Connectors / Actions 绑定线上 HTTPS MCP 端点 |
 | **Manus / Composio / A2A** | `/.well-known/agent-card.json`、`/.well-known/mcp.json` | 远程端点上线后向 Manus / Composio / Vercel Agent Integrations 申请上架 |
 
 ### Step 3：Show Up Inside Other Tools（跨 Agent 工具互相导流）
 - `@qiwihui/jellytools-mcp` 全量 24 个工具均声明只读 `ToolAnnotations`（`readOnlyHint: true`、`destructiveHint: false`、`openWorldHint: false`），在强调权限安全的宿主（Claude Desktop、Cursor、OpenAI Agents）中更容易拿到自动免批或高信任评级。
 - 新增 3 个 MCP `Resources`（`jellytools://catalog`、`jellytools://categories`、`jellytools://tool/{slug}`）与 4 个 `Prompts`（`find_tool`、`transform_data`、`security_toolkit`、`format_and_diff`），让 Agent 无需网页爬虫即可直接索引 546 个工具。
-- `catalog_search` 对需要图形界面的 500+ 浏览器工具（图片、PDF、音视频、设计工具）返回规范 `https://jellytools.qiwihui.com/tools/<slug>/` 链接，形成 **Agent 调用 -> 反哺 Web 流量** 闭环。
+- `catalog_search` 对需要图形界面的 500+ 浏览器工具（图片、PDF、音视频、设计工具）返回规范 `https://jellytools.app/tools/<slug>/` 链接，形成 **Agent 调用 -> 反哺 Web 流量** 闭环。
 - 同时分发 [`packages/mcp-server/SKILL.md`](../packages/mcp-server/SKILL.md)，使 Codex / Antigravity / OpenClaw 类兼容 `SKILL.md` 的 Agent 直接读取并调用 Jelly Tools MCP。
 
 ### Step 4：The Self-Hosting Trick（自托管生态扩散）
@@ -113,7 +113,7 @@ AI 搜索引擎（Perplexity、ChatGPT Search、Claude Search、Google AI Overvi
 
 | 周期 | 动作清单 | 验证与指标 |
 | --- | --- | --- |
-| **第 1 周** | 完成 `jellytools.qiwihui.com` CNAME 与 HTTPS；绑定 GSC & Bing；执行 `npm run seo:indexnow -- --all-locales`；执行 `npm publish --access public` | GSC 站点地图状态成功；`curl -I https://jellytools.qiwihui.com/.well-known/mcp.json` 与 `/openapi.json` 返回 200 |
+| **第 1 周** | 完成 `jellytools.app` DNS 与 HTTPS；绑定 GSC & Bing；执行 `npm run seo:indexnow -- --all-locales`；执行 `npm publish --access public` | GSC 站点地图状态成功；`curl -I https://jellytools.app/.well-known/mcp.json` 与 `/openapi.json` 返回 200 |
 | **第 2 周** | 提交 Official MCP Registry、Smithery、Glama、mcptop、mcp.so、awesome-mcp-servers PR | `npx -y @qiwihui/jellytools-mcp` 有外部安装与下载量；目录页可搜到 `@qiwihui/jellytools-mcp` |
 | **第 3 周** | 如需接入 ChatGPT/Manus，上线远程 HTTP `/mcp` 容器并在仓库注入 `VITE_MCP_HTTP_URL` 重建 Pages；在 X `@qiwihuix` 发布功能与 MCP 使用示例 | `https://mcp.../health` 正常返回 200；Web `/mcp/` 页面显示在线 HTTPS 接入地址 |
 | **第 4 周** | 复盘 GSC 曝光/点击最多的 10 个工具与 GEO 10 词审计表，迭代高潜力分类 FAQ 与示例文案 | 记录索引覆盖页数（目标接近 4,496 可索引 URL）、自然搜索点击、npm 周下载量与 AI 搜索引用次数 |

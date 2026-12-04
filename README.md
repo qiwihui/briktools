@@ -2,7 +2,7 @@
 
 **546 free, zero-upload client-side utilities** across 12 categories, paired with a standard **Model Context Protocol (MCP)** server (`@qiwihui/jellytools-mcp`).
 
-Live site: [https://jellytools.qiwihui.com](https://jellytools.qiwihui.com)
+Live site: [https://jellytools.app](https://jellytools.app)
 
 ## Highlights
 

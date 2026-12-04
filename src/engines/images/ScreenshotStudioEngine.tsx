@@ -307,7 +307,7 @@ function drawFramedScreenshot(
         cCtx.font = `600 ${Math.max(11, Math.round(pillH * 0.48))}px ui-monospace, monospace`;
         cCtx.textAlign = 'center';
         cCtx.textBaseline = 'middle';
-        cCtx.fillText(state.frameTitle || 'https://jellytools.qiwihui.com', cardW / 2, chromeTop / 2, pillW - 24);
+        cCtx.fillText(state.frameTitle || 'https://jellytools.app', cardW / 2, chromeTop / 2, pillW - 24);
         cCtx.globalAlpha = 1;
       } else if (state.frameTitle) {
         cCtx.fillStyle = barFg;
@@ -462,7 +462,7 @@ const ScreenshotStudioEngine: React.FC<ToolEngineProps> = ({
       bgSolid: '#e4ddd0',
       frame,
       frameTheme: 'dark',
-      frameTitle: frame === 'browser' ? 'https://jellytools.qiwihui.com' : 'Screenshot',
+      frameTitle: frame === 'browser' ? 'https://jellytools.app' : 'Screenshot',
       cornerRadius: 16,
       paddingPct: 12,
       shadow: 42,

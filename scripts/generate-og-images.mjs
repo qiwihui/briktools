@@ -116,7 +116,7 @@ function buildOgSvg({
   <rect x="108" y="494" width="330" height="42" rx="12" fill="${accentSoft}" stroke="${accentHex}" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="128" y="521" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="${accentHex}">${escXml(pillLeft)}</text>
 
-  <text x="1092" y="521" text-anchor="end" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#475569">jellytools.qiwihui.com · @qiwihuix</text>
+  <text x="1092" y="521" text-anchor="end" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#475569">jellytools.app · @qiwihuix</text>
 </svg>
 `;
 }

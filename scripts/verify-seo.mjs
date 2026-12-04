@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.qiwihui.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.app').replace(/\/+$/, '');
 
 const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar'];
 const CATEGORIES = [

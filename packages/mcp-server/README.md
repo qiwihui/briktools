@@ -29,7 +29,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
       "args": ["/absolute/path/to/jellytools/packages/mcp-server/dist/index.js"],
       "env": {
         "BRAND_NAME": "Jelly Tools",
-        "SITE_URL": "https://jellytools.qiwihui.com"
+        "SITE_URL": "https://jellytools.app"
       }
     }
   }
@@ -70,7 +70,7 @@ Or connect Cursor to a running Streamable HTTP instance:
 Start the HTTP server via CLI flags or npm script:
 
 ```bash
-PORT=3333 SITE_URL=https://jellytools.qiwihui.com BRAND_NAME="Jelly Tools" node dist/index.js --http --port 3333
+PORT=3333 SITE_URL=https://jellytools.app BRAND_NAME="Jelly Tools" node dist/index.js --http --port 3333
 # or: npm run start:http
 ```
 
@@ -85,7 +85,7 @@ Endpoints exposed:
 - `GET /health` — liveness & tool/catalog counts
 - `GET /.well-known/mcp.json` — MCP discovery manifest (`capabilities`, `tools`, `resources`, `prompts`)
 
-Expose over HTTPS (e.g., Cloudflare Workers via `npm run deploy:cf`, Cloudflare Tunnel, Caddy, or Nginx) and register the live Streamable HTTP endpoint (`https://jellytools-mcp.qiwihui.com/mcp`) in ChatGPT Connectors / Developer Mode or any remote MCP client.
+Expose over HTTPS (e.g., Cloudflare Workers via `npm run deploy:cf`, Cloudflare Tunnel, Caddy, or Nginx) and register the live Streamable HTTP endpoint (`https://mcp.jellytools.app/mcp`) in ChatGPT Connectors / Developer Mode or any remote MCP client.
 
 ## Cloudflare Workers Deployment
 
@@ -95,7 +95,7 @@ This package includes a zero-FS stateless Cloudflare Worker entrypoint (`src/wor
 cd packages/mcp-server
 npm run deploy:cf
 # Verifies /health and Streamable HTTP POST /mcp at:
-# - https://jellytools-mcp.qiwihui.com/mcp
+# - https://mcp.jellytools.app/mcp
 # - https://jellytools-mcp.qiwihui.workers.dev/mcp
 ```
 
@@ -112,7 +112,7 @@ Or build and run directly with Docker:
 ```bash
 docker build -t jellytools-mcp .
 docker run -d --name jellytools-mcp -p 3333:3333 \
-  -e SITE_URL=https://jellytools.qiwihui.com \
+  -e SITE_URL=https://jellytools.app \
   -e BRAND_NAME="Jelly Tools" \
   jellytools-mcp
 ```
@@ -129,7 +129,7 @@ curl http://localhost:3333/.well-known/mcp.json
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3333` | HTTP server port (`--port <n>` overrides) |
-| `SITE_URL` | `https://jellytools.qiwihui.com` | Base URL used by `catalog_search` and discovery metadata |
+| `SITE_URL` | `https://jellytools.app` | Base URL used by `catalog_search` and discovery metadata |
 | `BRAND_NAME` | `Jelly Tools` | Brand label returned in discovery & catalog outputs |
 | `MCP_SERVER_NAME` | `@qiwihui/jellytools-mcp` | Reported MCP `serverInfo.name` |
 

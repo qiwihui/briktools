@@ -282,7 +282,7 @@ export const HttpUrlNetworkEngine: React.FC<ToolEngineProps> = ({
   // URL & UTM tab
   const [rawUrl, setRawUrl] = useState<string>(
     initialText ||
-      'https://jellytools.qiwihui.com/tools/url-parser?q=developer+tools&utm_source=newsletter&utm_medium=email&utm_campaign=launch&fbclid=IwAR123'
+      'https://jellytools.app/tools/url-parser?q=developer+tools&utm_source=newsletter&utm_medium=email&utm_campaign=launch&fbclid=IwAR123'
   );
   const [utmSource, setUtmSource] = useState('newsletter');
   const [utmMedium, setUtmMedium] = useState('email');

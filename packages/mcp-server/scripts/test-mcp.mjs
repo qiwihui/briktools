@@ -31,7 +31,7 @@ async function main() {
     cwd: PKG_ROOT,
     env: {
       ...process.env,
-      SITE_URL: 'https://jellytools.qiwihui.com',
+      SITE_URL: 'https://jellytools.app',
       BRAND_NAME: 'Jelly Tools',
     },
   });
@@ -77,7 +77,7 @@ async function main() {
     assert.equal(toolDetailJson.found, true);
     assert.equal(toolDetailJson.slug, 'json-studio');
     assert.equal(toolDetailJson.mcpTool, 'json_transform');
-    assert.equal(toolDetailJson.url, 'https://jellytools.qiwihui.com/tools/json-studio/');
+    assert.equal(toolDetailJson.url, 'https://jellytools.app/tools/json-studio/');
 
     const catalogRead = await client.readResource({ uri: 'jellytools://catalog' });
     const catalogJson = JSON.parse(catalogRead.contents[0].text);
@@ -105,7 +105,7 @@ async function main() {
     );
     assert.equal(cat.totalCatalogTools, 546);
     assert.ok(cat.results.some((r) => r.slug === 'subnet-calculator' && r.mcpTool === 'subnet_calculate'));
-    assert.ok(cat.results[0].url.startsWith('https://jellytools.qiwihui.com/tools/'));
+    assert.ok(cat.results[0].url.startsWith('https://jellytools.app/tools/'));
     console.log('PASS catalog_search');
 
     // 2. json_transform (to_yaml + jsonpath + to_typescript)
@@ -144,7 +144,7 @@ async function main() {
     const textRes = parseToolJson(
       await client.callTool({
         name: 'text_clean_extract',
-        arguments: { text: 'Contact ops@qiwihui.com or visit https://jellytools.qiwihui.com #mcp', operation: 'extract_emails' },
+        arguments: { text: 'Contact ops@qiwihui.com or visit https://jellytools.app #mcp', operation: 'extract_emails' },
       })
     );
     assert.deepEqual(textRes.matches, ['ops@qiwihui.com']);
@@ -340,7 +340,7 @@ async function main() {
     const qrRes = parseToolJson(
       await client.callTool({
         name: 'qr_generate',
-        arguments: { content: 'https://jellytools.qiwihui.com', format: 'svg' },
+        arguments: { content: 'https://jellytools.app', format: 'svg' },
       })
     );
     assert.ok(qrRes.svg.includes('<svg'));
@@ -350,11 +350,11 @@ async function main() {
     const mdRes = parseToolJson(
       await client.callTool({
         name: 'markdown_convert',
-        arguments: { markdown: '# Title\n\n[Jelly Tools](https://jellytools.qiwihui.com)', operation: 'extract_links' },
+        arguments: { markdown: '# Title\n\n[Jelly Tools](https://jellytools.app)', operation: 'extract_links' },
       })
     );
     assert.equal(mdRes.count, 1);
-    assert.equal(mdRes.links[0].href, 'https://jellytools.qiwihui.com');
+    assert.equal(mdRes.links[0].href, 'https://jellytools.app');
     console.log('PASS markdown_convert');
 
     // 23. text_diff
@@ -392,7 +392,7 @@ async function startHttpChild() {
     cwd: PKG_ROOT,
     env: {
       ...process.env,
-      SITE_URL: 'https://jellytools.qiwihui.com',
+      SITE_URL: 'https://jellytools.app',
       BRAND_NAME: 'Jelly Tools',
     },
     stdio: ['ignore', 'pipe', 'pipe'],

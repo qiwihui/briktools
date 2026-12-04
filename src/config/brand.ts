@@ -7,7 +7,7 @@ const envMcpHttpUrl = env?.VITE_MCP_HTTP_URL;
 export const BRAND = {
   name: 'Jelly Tools',
   shortName: 'JELLY TOOLS',
-  siteUrl: (envSiteUrl || 'https://jellytools.qiwihui.com').replace(/\/+$/, ''),
+  siteUrl: (envSiteUrl || 'https://jellytools.app').replace(/\/+$/, ''),
   tagline: '546 Free Online Tools, No Upload',
   description:
     'Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.',

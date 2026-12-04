@@ -9,7 +9,7 @@
     "source": "github",
     "subfolder": "packages/mcp-server"
   },
-  "websiteUrl": "https://jellytools.qiwihui.com",
+  "websiteUrl": "https://jellytools.app",
   "packages": [
     {
       "registryType": "npm",
@@ -24,7 +24,7 @@
           "name": "SITE_URL",
           "description": "Base URL used by catalog_search and discovery metadata.",
           "isRequired": false,
-          "default": "https://jellytools.qiwihui.com"
+          "default": "https://jellytools.app"
         },
         {
           "name": "BRAND_NAME",

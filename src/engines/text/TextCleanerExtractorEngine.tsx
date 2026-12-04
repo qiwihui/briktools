@@ -23,7 +23,7 @@ type LineOp = 'dedupe' | 'sort' | 'reverse' | 'shuffle' | 'numbers' | 'empty';
 
 const SAMPLE_DIRTY_TEXT = `  Hello   "world" — from   Jelly Tools!  
 Contact ada@northstar.dev or support@acme.io for details.
-Visit https://jellytools.qiwihui.com/tools and http://example.org/docs?v=2.
+Visit https://jellytools.app/tools and http://example.org/docs?v=2.
   <p>HTML <strong>tags</strong> should be stripped cleanly.</p>  
 Call +1 (415) 555-0199 or 800-555-0142. Tags: #devtools #localfirst #devtools
   Duplicate line example

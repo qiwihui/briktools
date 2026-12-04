@@ -29,9 +29,9 @@ mcp-publisher publish
 | --- | --- | --- |
 | **Glama** | `https://glama.ai/mcp/servers`（Add Server） | Repo `https://github.com/qiwihui/jellytools`，仓库根目录已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`） |
 | **Smithery** | `https://smithery.ai/new` | Repo `https://github.com/qiwihui/jellytools`，根目录已备 [`smithery.yaml`](../smithery.yaml)（Base Directory 留空即可） |
-| **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | Package `@qiwihui/jellytools-mcp`，Homepage `https://jellytools.qiwihui.com/mcp/` |
+| **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | Package `@qiwihui/jellytools-mcp`，Homepage `https://jellytools.app/mcp/` |
 | **mcp.so** | `https://mcp.so/submit` | GitHub `https://github.com/qiwihui/jellytools`，npm `@qiwihui/jellytools-mcp` |
-| **mcptop.com** | `https://mcptop.com` | Manifest URL `https://jellytools.qiwihui.com/.well-known/mcp.json` |
+| **mcptop.com** | `https://mcptop.com` | Manifest URL `https://jellytools.app/.well-known/mcp.json` |
 
 ### 目录通用介绍文案（English）
 
@@ -75,7 +75,7 @@ mcp-publisher publish
   Adds **Jelly Tools MCP** (`@qiwihui/jellytools-mcp`) under **Developer Tools**.
 
   - **npm:** `https://www.npmjs.com/package/@qiwihui/jellytools-mcp` (`npx -y @qiwihui/jellytools-mcp`)
-  - **Discovery & Docs:** `https://jellytools.qiwihui.com/mcp/` & `/.well-known/mcp.json`
+  - **Discovery & Docs:** `https://jellytools.app/mcp/` & `/.well-known/mcp.json`
   - **Capabilities:** 24 deterministic read-only tools (`ToolAnnotations` verified), 3 Resources (`jellytools://catalog`, `jellytools://categories`, `jellytools://tool/{slug}`), 4 Prompts, and dual `stdio` + self-hostable Streamable HTTP (`--http --port 3333`) transports.
   ```
 
@@ -84,7 +84,7 @@ mcp-publisher publish
 ## 四、远程 Streamable HTTP `/mcp` 部署与 Cloudflare Workers 托管（ChatGPT / Manus / Composio）
 
 已实现无状态 Cloudflare Worker 入口 [`packages/mcp-server/src/worker.ts`](../packages/mcp-server/src/worker.ts) 与 [`packages/mcp-server/wrangler.jsonc`](../packages/mcp-server/wrangler.jsonc)，并已部署上线：
-- 生产 Custom Domain：`https://jellytools-mcp.qiwihui.com/mcp`（健康检查 `/health`、发现清单 `/.well-known/mcp.json`）
+- 生产 Custom Domain：`https://mcp.jellytools.app/mcp`（健康检查 `/health`、发现清单 `/.well-known/mcp.json`）
 - Workers 默认域名：`https://jellytools-mcp.qiwihui.workers.dev/mcp`
 
 ### 方案 A：Cloudflare Workers（当前生产使用）
@@ -111,13 +111,13 @@ gcloud run deploy jellytools-mcp \
   --region asia-east1 \
   --port 3333 \
   --allow-unauthenticated \
-  --set-env-vars SITE_URL=https://jellytools.qiwihui.com,BRAND_NAME="Jelly Tools"
+  --set-env-vars SITE_URL=https://jellytools.app,BRAND_NAME="Jelly Tools"
 ```
 
 ### 如需更换托管端点后回写站点变量
 ```bash
-gh variable set MCP_HTTP_URL --repo qiwihui/jellytools --body "https://jellytools-mcp.qiwihui.com"
-gh variable set VITE_MCP_HTTP_URL --repo qiwihui/jellytools --body "https://jellytools-mcp.qiwihui.com"
+gh variable set MCP_HTTP_URL --repo qiwihui/jellytools --body "https://mcp.jellytools.app"
+gh variable set VITE_MCP_HTTP_URL --repo qiwihui/jellytools --body "https://mcp.jellytools.app"
 gh workflow run deploy-pages.yml --repo qiwihui/jellytools
 ```
 工作流重跑完成后，`/mcp/`、`/.well-known/mcp.json`、`/.well-known/agent-card.json` 与 `/openapi.json` 会自动切换到最新公网 HTTPS `/mcp` 端点，随后即可直接提交 ChatGPT Connectors / Manus / Composio。
@@ -132,14 +132,14 @@ gh workflow run deploy-pages.yml --repo qiwihui/jellytools
 > Also ships with an open-source MCP server for Claude, Cursor & Codex:
 > `npx -y @qiwihui/jellytools-mcp`
 >
-> Live: https://jellytools.qiwihui.com
-> MCP docs: https://jellytools.qiwihui.com/mcp/
+> Live: https://jellytools.app
+> MCP docs: https://jellytools.app/mcp/
 > Repo: https://github.com/qiwihui/jellytools
 
 ### 2. Show HN
 - **Title**: `Show HN: Jelly Tools – 546 zero-upload browser tools + local MCP server`
 - **Text**:
-  > Hey HN, I built Jelly Tools (https://jellytools.qiwihui.com), a collection of 546 client-side tools across 12 categories (PDF, images, CSV/JSON, dev encoders, Web Crypto, audio/video) where files never leave the browser tab.
+  > Hey HN, I built Jelly Tools (https://jellytools.app), a collection of 546 client-side tools across 12 categories (PDF, images, CSV/JSON, dev encoders, Web Crypto, audio/video) where files never leave the browser tab.
   >
   > You can verify zero uploads directly in DevTools → Network: processing runs via Canvas 2D, pdf-lib, locally bundled pdfjs-dist, Web Audio, Web Crypto (AES-256-GCM), and IndexedDB.
   >
@@ -153,11 +153,11 @@ gh workflow run deploy-pages.yml --repo qiwihui/jellytools
   - 所有 PDF 合并/脱敏/签章、图片批处理、CSV/JSON、加解密与音视频剪辑 100% 跑在本地浏览器（Canvas 2D / pdf-lib / 本地 pdf.js Worker / Web Crypto / Web Audio），DevTools Network 可自证零上传。
   - 支持包含简繁中、日、阿（RTL）在内的 8 种语言与浅/深色切换，已生成 4,520 个静态页面。
   - 提供独立 MCP Server：`npx -y @qiwihui/jellytools-mcp`，24 个确定性只读工具 + 546 工具目录检索，适合接 Claude Desktop / Cursor / Codex，也可 `--http` Docker 自托管。
-  - 在线地址：`https://jellytools.qiwihui.com` | GitHub：`https://github.com/qiwihui/jellytools`
+  - 在线地址：`https://jellytools.app` | GitHub：`https://github.com/qiwihui/jellytools`
 
 ### 4. GitHub Profile README (`qiwihui/qiwihui`) 实体外链片段
 ```markdown
-- **[Jelly Tools](https://jellytools.qiwihui.com)** ([GitHub](https://github.com/qiwihui/jellytools) · [npm](https://www.npmjs.com/package/@qiwihui/jellytools-mcp)) — 546 free zero-upload client-side browser utilities in 8 languages + 24-tool MCP server (`npx -y @qiwihui/jellytools-mcp`).
+- **[Jelly Tools](https://jellytools.app)** ([GitHub](https://github.com/qiwihui/jellytools) · [npm](https://www.npmjs.com/package/@qiwihui/jellytools-mcp)) — 546 free zero-upload client-side browser utilities in 8 languages + 24-tool MCP server (`npx -y @qiwihui/jellytools-mcp`).
 ```
 
 ---

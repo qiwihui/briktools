@@ -9,6 +9,6 @@ services:
       - key: PORT
         value: "3333"
       - key: SITE_URL
-        value: https://jellytools.qiwihui.com
+        value: https://jellytools.app
       - key: BRAND_NAME
         value: Jelly Tools

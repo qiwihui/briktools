@@ -242,7 +242,7 @@ const QrGeneratorPanel: React.FC<{ initialText?: string | null; onStatus?: (s: s
   initialText,
   onStatus,
 }) => {
-  const [text, setText] = useState(() => initialText || 'https://jellytools.qiwihui.com');
+  const [text, setText] = useState(() => initialText || 'https://jellytools.app');
 
   return (
     <div className="space-y-4">

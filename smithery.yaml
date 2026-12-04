@@ -7,7 +7,7 @@ startCommand:
       SITE_URL:
         type: string
         description: Base URL used by catalog_search and discovery metadata.
-        default: https://jellytools.qiwihui.com
+        default: https://jellytools.app
       BRAND_NAME:
         type: string
         description: Brand label returned in discovery and catalog outputs.
@@ -22,5 +22,5 @@ startCommand:
       },
     })
   exampleConfig:
-    SITE_URL: https://jellytools.qiwihui.com
+    SITE_URL: https://jellytools.app
     BRAND_NAME: Jelly Tools

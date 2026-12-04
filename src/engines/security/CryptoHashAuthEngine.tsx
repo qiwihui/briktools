@@ -1019,7 +1019,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
   /* ---- 9. SSH Key Generator ---- */
   type SshAlg = 'Ed25519' | 'RSA-2048' | 'RSA-4096';
   const [sshAlg, setSshAlg] = useState<SshAlg>('RSA-2048');
-  const [sshComment, setSshComment] = useState('user@jellytools.qiwihui.com');
+  const [sshComment, setSshComment] = useState('user@jellytools.app');
   const [sshPrivFormat, setSshPrivFormat] = useState<'openssh' | 'pkcs8'>('openssh');
   const [sshBusy, setSshBusy] = useState(false);
   const [sshError, setSshError] = useState<string | null>(null);
