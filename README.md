@@ -31,6 +31,12 @@ cd packages/mcp-server
 npm run build && npm run test:mcp
 ```
 
+## Glama MCP Server Listing
+
+[![qiwihui/jellytools MCP server](https://glama.ai/mcp/servers/qiwihui/jellytools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/jellytools)
+
+Browse `@qiwihui/jellytools-mcp` on the [Glama MCP directory](https://glama.ai/mcp/servers/qiwihui/jellytools) to inspect all 24 tools, check its quality score, or test the server interactively in [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## Links
 
 - Author: Qiwihui

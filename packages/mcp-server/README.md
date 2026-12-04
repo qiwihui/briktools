@@ -174,3 +174,9 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries
 - **Verification**: run `npm run build && npm run test:mcp` before tagging a release to confirm all 24 tools, 3 resources, 4 prompts, tool annotations, and Streamable HTTP endpoints pass end-to-end.
+
+## Glama MCP Server Listing
+
+[![qiwihui/jellytools MCP server](https://glama.ai/mcp/servers/qiwihui/jellytools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/jellytools)
+
+Visit the [Glama MCP server listing](https://glama.ai/mcp/servers/qiwihui/jellytools) to browse tools, inspect its score, or test it directly online with [MCP Inspector](https://glama.ai/mcp/inspector).
