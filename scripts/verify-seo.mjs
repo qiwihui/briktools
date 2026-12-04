@@ -151,6 +151,9 @@ function verifyHtmlSample(
   if (!html.includes('<meta name="twitter:card" content="summary_large_image" />')) {
     fail(`${relPath}: missing twitter:card="summary_large_image"`);
   }
+  if (!html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KBDXRHR6')) {
+    fail(`${relPath}: missing Google tag GTM-KBDXRHR6`);
+  }
   if (!html.includes('<meta name="twitter:site" content="@qiwihuix" />')) {
     fail(`${relPath}: missing twitter:site="@qiwihuix"`);
   }
