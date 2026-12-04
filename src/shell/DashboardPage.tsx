@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Coffee, Star } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import seoContent from '../config/seo-content.json';
 import { localePath, t } from '../i18n/translations';
 import {
   CATEGORIES,
@@ -35,12 +36,14 @@ export const DashboardPage: React.FC = () => {
   const { settings, favorites, isFavorite, toggleFavorite, recentTools, recentFiles, setPendingFile } = useApp();
   const locale = settings.locale;
   const mostUsed = getMostUsedTools();
+  const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
 
   useDocumentMeta({
-    title: `${BRAND.name} — ${BRAND.tagline}`,
-    description: BRAND.description,
+    title: `${BRAND.name} — ${localeSeo.tagline}`,
+    description: localeSeo.siteDescription,
     pathWithoutLocale: '/',
     locale,
+    ogImage: '/og/default.png',
   });
 
   return (

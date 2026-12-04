@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BrutalTabs, CodeOutput, CopyButton } from '../components/ui';
 import { BRAND } from '../config/brand';
+import seoContent from '../config/seo-content.json';
 import { localePath } from '../i18n/translations';
 import { TOOLS } from '../registry';
 import { useApp } from '../store/AppContext';
@@ -204,15 +205,21 @@ export const McpPage: React.FC = () => {
   const locale = settings.locale;
   const [activeClient, setActiveClient] = useState<ClientConfigId>('claude');
   const [query, setQuery] = useState('');
+  const pageMeta = seoContent.locales[locale]?.staticPages?.mcp ?? seoContent.locales.en.staticPages.mcp;
 
   useDocumentMeta({
-    title: `MCP Server & AI Agent Integration — ${BRAND.name}`,
-    description: `Connect Claude Desktop, Cursor, ChatGPT, and Manus to ${BRAND.name}'s 24 zero-upload MCP tools via local stdio (${BRAND.mcpNpmPackage}) or remote HTTP ${BRAND.mcpEndpointPath}.`,
+    title: pageMeta.title,
+    description: pageMeta.description,
     pathWithoutLocale: '/mcp/',
     locale,
+    ogImage: '/og/mcp.png',
   });
 
-  const remoteEndpoint = `${BRAND.siteUrl}${BRAND.mcpEndpointPath}`;
+  const hasHostedMcp = Boolean(BRAND.mcpHttpUrl);
+  const remoteEndpoint = BRAND.mcpHttpUrl
+    ? `${BRAND.mcpHttpUrl}${BRAND.mcpEndpointPath}`
+    : `http://localhost:3333${BRAND.mcpEndpointPath}`;
+  const httpModeBadge = hasHostedMcp ? 'Hosted HTTP' : 'Self-Hosted / Local HTTP';
 
   const clientConfigs = useMemo<Record<ClientConfigId, { title: string; filename: string; note: string; code: string }>>(
     () => ({
@@ -236,7 +243,9 @@ export const McpPage: React.FC = () => {
       cursor: {
         title: '.cursor/mcp.json (Project or Global)',
         filename: 'mcp.json',
-        note: 'Drop into .cursor/mcp.json in any repository or ~/.cursor/mcp.json globally.',
+        note: hasHostedMcp
+          ? 'Drop into .cursor/mcp.json in any repository or ~/.cursor/mcp.json globally.'
+          : `Use stdio directly or start local HTTP via \`npx -y ${BRAND.mcpNpmPackage} --http --port 3333\`.`,
         code: JSON.stringify(
           {
             mcpServers: {
@@ -244,7 +253,7 @@ export const McpPage: React.FC = () => {
                 command: 'npx',
                 args: ['-y', BRAND.mcpNpmPackage],
               },
-              'jellytools-remote': {
+              'jellytools-http': {
                 url: remoteEndpoint,
               },
             },
@@ -254,15 +263,18 @@ export const McpPage: React.FC = () => {
         ),
       },
       chatgpt: {
-        title: 'ChatGPT Custom MCP Connector (Remote Streamable HTTP)',
+        title: `ChatGPT Custom MCP Connector (${httpModeBadge})`,
         filename: 'chatgpt-mcp-connector.json',
-        note: `In ChatGPT Settings → Connectors → Developer Mode, point the MCP Server URL to ${remoteEndpoint}.`,
+        note: hasHostedMcp
+          ? `In ChatGPT Settings → Connectors → Developer Mode, point the MCP Server URL to ${remoteEndpoint}.`
+          : `Static docs do not host POST JSON-RPC directly. Run \`npx -y ${BRAND.mcpNpmPackage} --http --port 3333\` (or Docker Compose) behind HTTPS and point ChatGPT to your URL.`,
         code: JSON.stringify(
           {
             name: BRAND.name,
             description: `${BRAND.name} 24 deterministic developer, data, security, and text utilities`,
             mcp_url: remoteEndpoint,
             transport: 'streamable-http',
+            mode: httpModeBadge,
             authentication: 'none',
             discovery_manifest: `${BRAND.siteUrl}/.well-known/mcp.json`,
           },
@@ -273,7 +285,7 @@ export const McpPage: React.FC = () => {
       manus: {
         title: 'Manus / Composio MCP Integration Config',
         filename: 'manus-mcp-config.json',
-        note: 'Supports both hosted Streamable HTTP and self-hosted Docker/stdio environments.',
+        note: 'Supports self-hosted Streamable HTTP (--http --port 3333), Docker Compose, or local stdio.',
         code: JSON.stringify(
           {
             mcpServers: {
@@ -292,12 +304,24 @@ export const McpPage: React.FC = () => {
         ),
       },
     }),
-    [remoteEndpoint]
+    [remoteEndpoint, hasHostedMcp, httpModeBadge]
   );
 
   const dockerSnippet = `docker run -d --name jellytools-mcp -p 3000:3000 \\
   -e PORT=3000 \\
   node:22-alpine sh -c "npx -y ${BRAND.mcpNpmPackage} --http --port 3000"`;
+
+  const dockerComposeSnippet = `# docker-compose.yml
+services:
+  jellytools-mcp:
+    image: node:22-alpine
+    command: sh -c "npx -y ${BRAND.mcpNpmPackage} --http --port 3333"
+    ports:
+      - "3333:3333"
+    restart: unless-stopped
+
+# Start in background:
+# docker compose up -d`;
 
   const sluggableByMcp = useMemo(() => {
     const map = new Map<string, { slug: string; title: string }[]>();
@@ -341,8 +365,20 @@ export const McpPage: React.FC = () => {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--ink-2)]">
           Connect Claude Desktop, Cursor, ChatGPT, or Manus to {BRAND.name}’s deterministic transformation,
           validation, crypto, network, and calculation tools. Run locally over stdio via{' '}
-          <code className="font-mono font-bold">npx {BRAND.mcpNpmPackage}</code> or connect over Streamable HTTP at{' '}
-          <code className="font-mono font-bold">{remoteEndpoint}</code>.
+          <code className="font-mono font-bold">npx -y {BRAND.mcpNpmPackage}</code> or start Streamable HTTP{' '}
+          <span className="inline-flex items-center rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)]">
+            {httpModeBadge}
+          </span>{' '}
+          {hasHostedMcp ? (
+            <>
+              at <code className="font-mono font-bold">{remoteEndpoint}</code>.
+            </>
+          ) : (
+            <>
+              via <code className="font-mono font-bold">npx -y {BRAND.mcpNpmPackage} --http --port 3333</code> (
+              <code className="font-mono font-bold">{remoteEndpoint}</code>; static docs pages do not accept POST JSON-RPC).
+            </>
+          )}
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -351,7 +387,10 @@ export const McpPage: React.FC = () => {
             label={`Copy npx ${BRAND.mcpNpmPackage}`}
             variant="primary"
           />
-          <CopyButton text={remoteEndpoint} label={`Copy ${BRAND.mcpEndpointPath} URL`} />
+          <CopyButton
+            text={remoteEndpoint}
+            label={`Copy ${hasHostedMcp ? 'Hosted' : 'Local HTTP'} URL`}
+          />
           <a
             href="/.well-known/mcp.json"
             target="_blank"
@@ -360,6 +399,19 @@ export const McpPage: React.FC = () => {
           >
             <FileCode2 className="h-3.5 w-3.5" />
             <span>/.well-known/mcp.json</span>
+          </a>
+          <a
+            href="/.well-known/agent-card.json"
+            target="_blank"
+            rel="noreferrer"
+            className="brutal-btn px-3 py-1.5 text-xs"
+          >
+            <FileCode2 className="h-3.5 w-3.5" />
+            <span>/.well-known/agent-card.json</span>
+          </a>
+          <a href="/openapi.json" target="_blank" rel="noreferrer" className="brutal-btn px-3 py-1.5 text-xs">
+            <FileCode2 className="h-3.5 w-3.5" />
+            <span>/openapi.json</span>
           </a>
           <a href="/llms.txt" target="_blank" rel="noreferrer" className="brutal-btn px-3 py-1.5 text-xs">
             <ExternalLink className="h-3.5 w-3.5" />
@@ -392,15 +444,30 @@ export const McpPage: React.FC = () => {
         </div>
 
         <div className="brutal-card p-5 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-black uppercase">
-            <Globe className="h-4 w-4" />
-            <span>2. Remote HTTP {BRAND.mcpEndpointPath}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-black uppercase">
+              <Globe className="h-4 w-4" />
+              <span>2. Streamable HTTP</span>
+            </div>
+            <span
+              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${
+                hasHostedMcp
+                  ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-700 [[data-theme=dark]_&]:text-emerald-300'
+                  : 'border-amber-500/35 bg-amber-500/12 text-amber-800 [[data-theme=dark]_&]:text-amber-300'
+              }`}
+            >
+              {httpModeBadge}
+            </span>
           </div>
           <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-            Stateless Streamable HTTP MCP endpoint for web agents like ChatGPT Connectors, Manus, and Composio.
+            {hasHostedMcp
+              ? 'Stateless Streamable HTTP MCP endpoint for web agents like ChatGPT Connectors, Manus, and Composio.'
+              : 'Static GitHub Pages docs do not run POST JSON-RPC. Start your own HTTP server via --http or Docker Compose:'}
           </p>
           <pre className="overflow-x-auto rounded border border-[var(--line-mid)] bg-[var(--field)] p-2.5 font-mono text-xs">
-            {remoteEndpoint}
+            {hasHostedMcp
+              ? remoteEndpoint
+              : `npx -y ${BRAND.mcpNpmPackage} --http --port 3333\n# -> ${remoteEndpoint}`}
           </pre>
         </div>
 
@@ -416,12 +483,73 @@ export const McpPage: React.FC = () => {
             <a href="/.well-known/mcp.json" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
               .well-known/mcp.json
             </a>
+            <a href="/.well-known/agent-card.json" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              .well-known/agent-card.json
+            </a>
+            <a href="/openapi.json" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              openapi.json
+            </a>
             <a href="/llms.txt" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
               llms.txt
             </a>
             <a href="/llms-full.txt" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
               llms-full.txt
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* MCP Capabilities Summary: 3 Resources, 4 Prompts, Tool Annotations */}
+      <section className="brutal-card space-y-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="mono-label text-[var(--ink-3)]">MCP SERVER PRIMITIVES</div>
+            <h2 className="mt-0.5 text-base font-bold text-[var(--ink)]">
+              Resources, Prompts & Safety Annotations
+            </h2>
+          </div>
+          <span className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-2)]">
+            3 Resources · 4 Prompts · Read-Only Hints
+          </span>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
+            <div className="font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
+              3 Resources
+            </div>
+            <div className="flex flex-col gap-1 font-mono text-xs text-[var(--ink)]">
+              <code>jellytools://catalog</code>
+              <code>jellytools://categories</code>
+              <code>jellytools://tool/{'{slug}'}</code>
+            </div>
+          </div>
+          <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
+            <div className="font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
+              4 Prompts
+            </div>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              {['find_tool', 'transform_data', 'security_toolkit', 'format_and_diff'].map((promptName) => (
+                <span
+                  key={promptName}
+                  className="rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-2 py-0.5 font-semibold text-[var(--ink)]"
+                >
+                  {promptName}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
+            <div className="font-mono text-[11px] font-bold uppercase text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
+              Tool Annotations
+            </div>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
+                readOnlyHint: true
+              </span>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
+                openWorldHint: false
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -453,19 +581,30 @@ export const McpPage: React.FC = () => {
 
       {/* Self-Hosting Docker Guide */}
       <section className="brutal-card p-5 space-y-3">
-        <div className="flex items-center gap-2">
-          <Container className="h-4 w-4" />
-          <h2 className="display-heading text-lg">Self-Hosting via Docker</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Container className="h-4 w-4" />
+            <h2 className="display-heading text-lg">Self-Hosting via Docker &amp; Compose</h2>
+          </div>
+          <CopyButton text="docker compose up -d" label="Copy docker compose up -d" />
         </div>
         <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-          Keep remote HTTP tool execution inside your own VPC or homelab. Expose port 3000 behind TLS and point any MCP client to{' '}
+          Keep remote HTTP tool execution inside your own VPC or homelab. Run via Docker or{' '}
+          <code className="font-mono font-bold">docker compose up -d</code>, expose behind TLS, and point any MCP client to{' '}
           <code className="font-mono font-bold">https://your-host{BRAND.mcpEndpointPath}</code>.
         </p>
-        <CodeOutput
-          title="Docker HTTP Server Command"
-          filename="start-jellytools-mcp.sh"
-          code={dockerSnippet}
-        />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <CodeOutput
+            title="Docker HTTP Server Command"
+            filename="start-jellytools-mcp.sh"
+            code={dockerSnippet}
+          />
+          <CodeOutput
+            title="Docker Compose (docker compose up -d)"
+            filename="docker-compose.yml"
+            code={dockerComposeSnippet}
+          />
+        </div>
       </section>
 
       {/* Searchable Table of All 24 MCP Tools */}

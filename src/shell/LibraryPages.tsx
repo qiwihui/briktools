@@ -3,15 +3,26 @@ import { Link } from 'react-router-dom';
 import { Clock, Coffee, ExternalLink, HardDrive, ShieldCheck, Star, Trash2 } from 'lucide-react';
 import { BrutalButton, BrutalToggle } from '../components/ui';
 import { BRAND } from '../config/brand';
+import seoContent from '../config/seo-content.json';
 import { localePath } from '../i18n/translations';
 import { TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { estimateLocalStorageUsage } from '../store/db';
 import { formatBytes } from '../store/fileDetector';
+import { useDocumentMeta } from './useDocumentMeta';
 
 export const RecentPage: React.FC = () => {
   const { settings, recentTools, recentFiles, clearRecentTools, clearRecentFiles, setPendingFile } = useApp();
   const locale = settings.locale;
+  const pageMeta = seoContent.locales[locale]?.staticPages?.recent ?? seoContent.locales.en.staticPages.recent;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/recent/',
+    locale,
+    robots: 'noindex, follow',
+  });
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
@@ -108,6 +119,16 @@ export const RecentPage: React.FC = () => {
 export const FavoritesPage: React.FC = () => {
   const { settings, favorites, toggleFavorite } = useApp();
   const locale = settings.locale;
+  const pageMeta =
+    seoContent.locales[locale]?.staticPages?.favorites ?? seoContent.locales.en.staticPages.favorites;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/favorites/',
+    locale,
+    robots: 'noindex, follow',
+  });
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
@@ -165,6 +186,17 @@ export const SettingsPage: React.FC = () => {
     clearRecentTools,
     eraseAllData,
   } = useApp();
+  const locale = settings.locale;
+  const pageMeta =
+    seoContent.locales[locale]?.staticPages?.settings ?? seoContent.locales.en.staticPages.settings;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/settings/',
+    locale,
+    robots: 'noindex, follow',
+  });
   const [usage, setUsage] = useState<{
     totalBytes: number;
     favoritesCount: number;
@@ -286,7 +318,19 @@ export const SettingsPage: React.FC = () => {
 };
 
 export const PrivacyPage: React.FC = () => {
-  const { eraseAllData } = useApp();
+  const { settings, eraseAllData } = useApp();
+  const locale = settings.locale;
+  const pageMeta =
+    seoContent.locales[locale]?.staticPages?.privacy ?? seoContent.locales.en.staticPages.privacy;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/privacy/',
+    locale,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+  });
+
   const [usageText, setUsageText] = useState('Checking…');
 
   useEffect(() => {
@@ -324,6 +368,50 @@ export const PrivacyPage: React.FC = () => {
         </div>
       </div>
 
+      <div className="brutal-card space-y-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="mono-label text-[var(--ink-3)]">OPEN-SOURCE E-E-A-T & VERIFICATION</div>
+            <h2 className="mt-1 text-base font-bold text-[var(--ink)]">
+              Independently Verifiable Architecture
+            </h2>
+          </div>
+          <a
+            href={BRAND.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brutal-btn px-3 py-1.5 text-xs"
+          >
+            <span>Inspect Source on GitHub</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p className="text-xs leading-relaxed text-[var(--ink-2)]">
+          Maintained in the open by <strong className="text-[var(--ink)]">{BRAND.authorName}</strong>{' '}
+          (<span className="font-mono">{BRAND.authorHandle}</span>). Every tool engine runs strictly in static client-side code with no file upload endpoints.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5">
+            <div className="font-mono text-[11px] font-bold text-[var(--accent)]">
+              STEP 1 · OPEN DEVTOOLS NETWORK
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">
+              Open browser DevTools (<code className="font-mono">F12</code> → Network tab) and filter by{' '}
+              <code className="font-mono">Fetch/XHR</code> with Preserve log enabled.
+            </p>
+          </div>
+          <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5">
+            <div className="font-mono text-[11px] font-bold text-[var(--accent)]">
+              STEP 2 · PROCESS ANY FILE
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">
+              Drop a PDF, image, or secret into any tool. You will observe{' '}
+              <strong className="text-[var(--ink)]">0 outbound file uploads</strong>—only local Blob, Canvas, and Web Crypto execution.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="brutal-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <div className="text-sm font-bold text-[var(--ink)]">Browser storage inventory</div>
@@ -340,8 +428,22 @@ export const PrivacyPage: React.FC = () => {
   );
 };
 
-export const ContactPage: React.FC = () => (
-  <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+export const ContactPage: React.FC = () => {
+  const { settings } = useApp();
+  const locale = settings.locale;
+  const pageMeta =
+    seoContent.locales[locale]?.staticPages?.contact ?? seoContent.locales.en.staticPages.contact;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/contact/',
+    locale,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+  });
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
     <div>
       <div className="mono-label text-[var(--ink-3)]">{BRAND.shortName}</div>
       <h1 className="display-heading mt-1 text-3xl">Contact & Support</h1>
@@ -414,4 +516,5 @@ export const ContactPage: React.FC = () => (
       </a>
     </div>
   </div>
-);
+  );
+};

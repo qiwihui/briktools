@@ -13,6 +13,56 @@ const CATEGORIES = [
   'files', 'utilities', 'business', 'social', 'security', 'media',
 ];
 const STATIC_PAGES = ['mcp', 'privacy', 'contact', 'settings', 'recent', 'favorites'];
+const NOINDEX_SLUGS = new Set(['recent', 'favorites', 'settings']);
+const OG_IMAGE_NAMES = ['default', 'mcp', ...CATEGORIES];
+
+const BOT_USER_AGENTS = [
+  'Googlebot',
+  'Bingbot',
+  'Applebot',
+  'Applebot-Extended',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'ClaudeBot',
+  'Claude-Web',
+  'Claude-SearchBot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'DuckAssistBot',
+  'Meta-ExternalAgent',
+  'cohere-ai',
+  'YouBot',
+];
+
+const MCP_TOOL_NAMES = [
+  'json_transform',
+  'csv_transform',
+  'text_clean_extract',
+  'case_convert',
+  'encoding_convert',
+  'regex_test',
+  'hash_compute',
+  'crypto_aes_gcm',
+  'password_generate',
+  'jwt_inspect_sign',
+  'totp_generate',
+  'uuid_nanoid_generate',
+  'unit_convert',
+  'finance_calculate',
+  'subnet_calculate',
+  'chmod_calculate',
+  'cron_explain',
+  'semver_compare',
+  'color_convert_contrast',
+  'qr_generate',
+  'markdown_convert',
+  'text_diff',
+  'sql_format',
+  'catalog_search',
+];
 
 function fail(msg) {
   console.error(`FAIL: ${msg}`);
@@ -34,7 +84,34 @@ function loadRegistryTools() {
   return JSON.parse(match[1]);
 }
 
-function verifyHtmlSample(relPath, { expectedLang, expectedDir, expectedCanonical, requireToolSchema = false }) {
+function verifyPng(relPath) {
+  const full = assertExists(relPath);
+  const stat = fs.statSync(full);
+  if (stat.size <= 0) {
+    fail(`dist/${relPath} is empty (0 bytes)`);
+  }
+  const fd = fs.openSync(full, 'r');
+  const buf = Buffer.alloc(4);
+  fs.readSync(fd, buf, 0, 4, 0);
+  fs.closeSync(fd);
+  if (buf[0] !== 0x89 || buf[1] !== 0x50 || buf[2] !== 0x4e || buf[3] !== 0x47) {
+    fail(`dist/${relPath} does not start with PNG signature 89 50 4E 47`);
+  }
+}
+
+function verifyHtmlSample(
+  relPath,
+  {
+    expectedLang,
+    expectedDir,
+    expectedCanonical,
+    expectedRobots = 'index, follow, max-image-preview:large, max-snippet:-1',
+    expectedOgImage,
+    requiredHref,
+    requireToolSchema = false,
+    requireCategorySchema = false,
+  }
+) {
   const full = assertExists(relPath);
   const html = fs.readFileSync(full, 'utf8');
 
@@ -51,10 +128,34 @@ function verifyHtmlSample(relPath, { expectedLang, expectedDir, expectedCanonica
   if (!html.includes(`<link rel="canonical" href="${expectedCanonical}" />`)) {
     fail(`${relPath}: missing canonical link ${expectedCanonical}`);
   }
+  if (!html.includes(`<meta name="robots" content="${expectedRobots}" />`)) {
+    fail(`${relPath}: missing <meta name="robots" content="${expectedRobots}" />`);
+  }
   for (const code of [...LOCALES, 'x-default']) {
     if (!new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${code}"\\s+href="${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(html)) {
       fail(`${relPath}: missing hreflang="${code}"`);
     }
+  }
+  if (!html.includes('type="text/markdown"') || !html.includes('/llms.txt')) {
+    fail(`${relPath}: missing type="text/markdown" llms.txt alternate link`);
+  }
+  if (!/<meta\s+property="og:locale"\s+content="[^"]+"/i.test(html)) {
+    fail(`${relPath}: missing og:locale`);
+  }
+  if (!/<meta\s+property="og:image"\s+content="[^"]+"/i.test(html)) {
+    fail(`${relPath}: missing og:image`);
+  }
+  if (expectedOgImage && !html.includes(`<meta property="og:image" content="${SITE_URL}${expectedOgImage}" />`)) {
+    fail(`${relPath}: expected og:image ${SITE_URL}${expectedOgImage}`);
+  }
+  if (!html.includes('<meta name="twitter:card" content="summary_large_image" />')) {
+    fail(`${relPath}: missing twitter:card="summary_large_image"`);
+  }
+  if (!html.includes('<meta name="twitter:site" content="@qiwihuix" />')) {
+    fail(`${relPath}: missing twitter:site="@qiwihuix"`);
+  }
+  if (requiredHref && !html.includes(`href="${requiredHref}"`)) {
+    fail(`${relPath}: missing expected localized href="${requiredHref}"`);
   }
   if (!/<script\s+type="module"[^>]+src="\/assets\/[^"]+\.js"/.test(html)) {
     fail(`${relPath}: missing Vite module script /assets/*.js`);
@@ -77,15 +178,32 @@ function verifyHtmlSample(relPath, { expectedLang, expectedDir, expectedCanonica
       fail(`${relPath}: invalid JSON-LD (${err.message})`);
     }
   });
+  const graphNodes = parsedSchemas.flatMap((s) => (Array.isArray(s['@graph']) ? s['@graph'] : [s]));
+  const graphTypes = new Set(graphNodes.map((n) => n['@type']));
+
+  if (requireCategorySchema) {
+    for (const needed of ['CollectionPage', 'ItemList', 'FAQPage', 'BreadcrumbList']) {
+      if (!graphTypes.has(needed)) {
+        fail(`${relPath}: missing category JSON-LD @type ${needed}`);
+      }
+    }
+    if (!html.includes('<table>') || !html.includes('<dl>')) {
+      fail(`${relPath}: category fallback HTML missing comparison <table> or <dl> FAQ`);
+    }
+  }
 
   if (requireToolSchema) {
-    const graphTypes = new Set(
-      parsedSchemas.flatMap((s) => (Array.isArray(s['@graph']) ? s['@graph'].map((n) => n['@type']) : [s['@type']]))
-    );
     for (const needed of ['SoftwareApplication', 'HowTo', 'FAQPage', 'BreadcrumbList']) {
       if (!graphTypes.has(needed)) {
-        fail(`${relPath}: missing JSON-LD @type ${needed}`);
+        fail(`${relPath}: missing tool JSON-LD @type ${needed}`);
       }
+    }
+    const appNode = graphNodes.find((n) => n['@type'] === 'SoftwareApplication');
+    if (!appNode || appNode.isAccessibleForFree !== true) {
+      fail(`${relPath}: SoftwareApplication JSON-LD missing isAccessibleForFree: true`);
+    }
+    if (!html.includes('<dl>')) {
+      fail(`${relPath}: tool fallback HTML missing <dl> specs/FAQ`);
     }
   }
 
@@ -95,19 +213,62 @@ function verifyHtmlSample(relPath, { expectedLang, expectedDir, expectedCanonica
 const tools = loadRegistryTools();
 if (tools.length !== 546) fail(`Expected 546 tools, found ${tools.length}`);
 
-// 1. Top-level manifests & bot files
-const robots = fs.readFileSync(assertExists('robots.txt'), 'utf8');
-for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', `Sitemap: ${SITE_URL}/sitemap-index.xml`]) {
-  if (!robots.includes(bot)) fail(`robots.txt missing ${bot}`);
+// 1. Verify all 14 OG PNG images
+for (const name of OG_IMAGE_NAMES) {
+  verifyPng(`og/${name}.png`);
 }
 
-assertExists('sitemap-index.xml');
-assertExists('llms.txt');
+// 2. Top-level manifests, IndexNow key, robots, llms, MCP, A2A, OpenAPI
+const robots = fs.readFileSync(assertExists('robots.txt'), 'utf8');
+for (const bot of BOT_USER_AGENTS) {
+  if (!robots.includes(`User-agent: ${bot}`)) {
+    fail(`robots.txt missing User-agent: ${bot}`);
+  }
+}
+for (const smLine of [`Sitemap: ${SITE_URL}/sitemap-index.xml`, `Sitemap: ${SITE_URL}/sitemap.xml`]) {
+  if (!robots.includes(smLine)) {
+    fail(`robots.txt missing ${smLine}`);
+  }
+}
+
+const sitemapIndexXml = fs.readFileSync(assertExists('sitemap-index.xml'), 'utf8');
+const sitemapXml = fs.readFileSync(assertExists('sitemap.xml'), 'utf8');
+if (sitemapIndexXml !== sitemapXml) {
+  fail('sitemap.xml and sitemap-index.xml contents differ');
+}
+
+const indexNowKeyFile = fs.readFileSync(assertExists('jellytools-indexnow-9f4e2a7c1b8d3e60.txt'), 'utf8').trim();
+if (indexNowKeyFile !== 'jellytools-indexnow-9f4e2a7c1b8d3e60') {
+  fail(`IndexNow key file content mismatch: "${indexNowKeyFile}"`);
+}
+
+const llmsTxt = fs.readFileSync(assertExists('llms.txt'), 'utf8');
+for (const toolName of MCP_TOOL_NAMES) {
+  if (!llmsTxt.includes(toolName)) {
+    fail(`llms.txt missing MCP tool "${toolName}"`);
+  }
+}
+
 const llmsFull = fs.readFileSync(assertExists('llms-full.txt'), 'utf8');
+
 const mcpJson = JSON.parse(fs.readFileSync(assertExists('.well-known/mcp.json'), 'utf8'));
 if (!Array.isArray(mcpJson.tools) || mcpJson.tools.length !== 24) {
   fail(`.well-known/mcp.json expected 24 tools, got ${mcpJson.tools?.length}`);
 }
+if (!mcpJson.capabilities?.tools || !mcpJson.capabilities?.resources || !mcpJson.capabilities?.prompts) {
+  fail('.well-known/mcp.json missing full capabilities (tools, resources, prompts)');
+}
+
+const agentCard = JSON.parse(fs.readFileSync(assertExists('.well-known/agent-card.json'), 'utf8'));
+if (!agentCard.name || !Array.isArray(agentCard.skills) || agentCard.skills.length < 36) {
+  fail('.well-known/agent-card.json missing expected skills (12 categories + 24 MCP tools)');
+}
+
+const openApi = JSON.parse(fs.readFileSync(assertExists('openapi.json'), 'utf8'));
+if (openApi.openapi !== '3.1.0' || !openApi.paths?.['/mcp'] || !openApi.paths?.['/health']) {
+  fail('openapi.json missing OpenAPI 3.1.0 version or required paths (/mcp, /health)');
+}
+
 JSON.parse(fs.readFileSync(assertExists('manifest.webmanifest'), 'utf8'));
 assertExists('.nojekyll');
 assertExists('404.html');
@@ -117,7 +278,7 @@ if (cname !== expectedHost) {
   fail(`CNAME expected "${expectedHost}", got "${cname}"`);
 }
 
-// 2. Verify all expected HTML files exist (8 locales × (home + 12 cats + 6 static + 546 tools) = 4,520)
+// 3. Verify all expected HTML files exist (8 locales × (home + 12 cats + 6 static + 546 tools) = 4,520)
 let checkedHtmlCount = 0;
 for (const loc of LOCALES) {
   const prefix = loc === 'en' ? '' : `${loc}/`;
@@ -140,15 +301,23 @@ if (checkedHtmlCount !== 4520) {
   fail(`Expected 4520 prerendered HTML files, got ${checkedHtmlCount}`);
 }
 
-// 3. Verify sitemaps point to actual generated files and sitemap-en.xml + llms-full.txt contain all 546 slugs
+// 4. Verify sitemaps (562 URLs per locale, xhtml:link alternates, no noindex routes)
 for (const loc of LOCALES) {
   const smXml = fs.readFileSync(assertExists(`sitemap-${loc}.xml`), 'utf8');
+  if (!smXml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !smXml.includes('<xhtml:link ')) {
+    fail(`sitemap-${loc}.xml missing xhtml:link alternate annotations`);
+  }
   const locs = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 565) {
-    fail(`sitemap-${loc}.xml expected 565 URLs, got ${locs.length}`);
+  if (locs.length !== 562) {
+    fail(`sitemap-${loc}.xml expected 562 URLs, got ${locs.length}`);
   }
   for (const url of locs) {
     if (!url.startsWith(SITE_URL)) fail(`sitemap-${loc}.xml URL ${url} does not start with ${SITE_URL}`);
+    for (const noindexSlug of NOINDEX_SLUGS) {
+      if (url.endsWith(`/${noindexSlug}/`)) {
+        fail(`sitemap-${loc}.xml must exclude noindex route ${url}`);
+      }
+    }
     const rel = url.slice(SITE_URL.length).replace(/^\/+/, '');
     assertExists(rel ? `${rel}index.html` : 'index.html');
   }
@@ -164,22 +333,27 @@ for (const tool of tools) {
   }
 }
 
-// 4. Deep HTML, meta, canonical, hreflang, RTL, and JSON-LD validation across sampled pages
+// 5. Deep HTML, meta, canonical, hreflang, OG/Twitter, robots, RTL, and JSON-LD validation across sampled pages
 const sampledTitles = new Set();
 const samples = [
-  ['index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/` }],
-  ['zh/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/` }],
-  ['ar/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/` }],
-  ['mcp/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/mcp/` }],
-  ['ar/mcp/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/mcp/` }],
-  ['images/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/images/` }],
-  ['developer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/developer/` }],
-  ['tools/photo-editor/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/photo-editor/`, requireToolSchema: true }],
-  ['tools/json-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-studio/`, requireToolSchema: true }],
-  ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, requireToolSchema: true }],
-  ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, requireToolSchema: true }],
-  ['ar/tools/json-studio/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/json-studio/`, requireToolSchema: true }],
-  ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, requireToolSchema: true }],
+  ['index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/`, expectedOgImage: '/og/default.png', requiredHref: '/images/' }],
+  ['zh/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/`, expectedOgImage: '/og/default.png', requiredHref: '/zh/images/' }],
+  ['ar/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/`, expectedOgImage: '/og/default.png', requiredHref: '/ar/images/' }],
+  ['mcp/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/mcp/`, expectedOgImage: '/og/mcp.png' }],
+  ['ar/mcp/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/mcp/`, expectedOgImage: '/og/mcp.png' }],
+  ['recent/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/recent/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
+  ['favorites/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/favorites/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
+  ['settings/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/settings/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
+  ['images/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/images/`, expectedOgImage: '/og/images.png', requireCategorySchema: true }],
+  ['pdf/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pdf/`, expectedOgImage: '/og/pdf.png', requireCategorySchema: true }],
+  ['de/pdf/index.html', { expectedLang: 'de', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/de/pdf/`, expectedOgImage: '/og/pdf.png', requireCategorySchema: true }],
+  ['developer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/developer/`, expectedOgImage: '/og/developer.png', requireCategorySchema: true }],
+  ['tools/photo-editor/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/photo-editor/`, expectedOgImage: '/og/images.png', requireToolSchema: true }],
+  ['tools/json-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
+  ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, expectedOgImage: '/og/security.png', requireToolSchema: true }],
+  ['ar/tools/json-studio/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true }],
 ];
 
 for (const [relPath, opts] of samples) {
@@ -191,5 +365,5 @@ for (const [relPath, opts] of samples) {
 }
 
 console.log(
-  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 8 locale sitemaps (565 URLs each), robots.txt, llms.txt, llms-full.txt (546 slugs), .well-known/mcp.json (24 tools), manifest.webmanifest, RTL ar pages, and JSON-LD schemas.`
+  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, 8 locale sitemaps (562 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar pages, and JSON-LD schemas.`
 );

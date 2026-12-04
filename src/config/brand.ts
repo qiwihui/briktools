@@ -1,5 +1,8 @@
-const envSiteUrl =
-  (import.meta as { env?: { VITE_SITE_URL?: string } })?.env?.VITE_SITE_URL;
+const env = (
+  import.meta as { env?: { VITE_SITE_URL?: string; VITE_MCP_HTTP_URL?: string } }
+)?.env;
+const envSiteUrl = env?.VITE_SITE_URL;
+const envMcpHttpUrl = env?.VITE_MCP_HTTP_URL;
 
 export const BRAND = {
   name: 'Jelly Tools',
@@ -16,6 +19,8 @@ export const BRAND = {
   buyMeACoffeeUrl: 'https://buymeacoffee.com/qiwihui',
   mcpNpmPackage: '@qiwihui/jellytools-mcp',
   mcpEndpointPath: '/mcp',
+  mcpHttpUrl: (envMcpHttpUrl || '').replace(/\/+$/, ''),
+  ogImageDefault: '/og/default.png',
   storagePrefix: 'jellytools',
   dbName: 'jellytools-local-v1',
   exportPrefix: 'jellytools-',

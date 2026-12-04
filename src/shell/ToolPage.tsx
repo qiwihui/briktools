@@ -74,6 +74,7 @@ export const ToolPage: React.FC = () => {
     description: tool ? tool.description : BRAND.description,
     pathWithoutLocale: tool ? `/tools/${tool.slug}/` : '/',
     locale,
+    ogImage: tool ? `/og/${tool.primaryCategory}.png` : BRAND.ogImageDefault,
   });
 
   useEffect(() => {
@@ -318,6 +319,39 @@ export const ToolPage: React.FC = () => {
                 ))}
               </div>
             )}
+            <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
+              <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+                  Execution
+                </div>
+                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">100% Client-Side</div>
+              </div>
+              <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+                  Privacy
+                </div>
+                <div className="mt-0.5 text-xs font-bold text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
+                  Zero Upload
+                </div>
+              </div>
+              <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+                  Access
+                </div>
+                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">Free · No Account</div>
+              </div>
+              <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
+                  MCP Tool
+                </div>
+                <Link
+                  to={localePath(locale, '/mcp/')}
+                  className="mt-0.5 block truncate font-mono text-xs font-bold text-[var(--accent)] hover:underline"
+                >
+                  {tool.mcpTool ?? 'catalog_search'}
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">

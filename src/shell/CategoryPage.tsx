@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Search, Star } from 'lucide-react';
+import { Search, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import seoContent from '../config/seo-content.json';
 import { localePath, t } from '../i18n/translations';
 import { CATEGORY_MAP, getToolsForCategory } from '../registry';
 import { useApp } from '../store/AppContext';
@@ -10,6 +11,21 @@ import { CategoryIcon } from './CategoryIcon';
 import { useDocumentMeta } from './useDocumentMeta';
 
 type SortMode = 'recommended' | 'popular' | 'recent' | 'az';
+
+interface CategoryGeoRow {
+  task: string;
+  toolSlug: string;
+  toolTitle: string;
+  formats: string;
+  mcpTool?: string;
+}
+
+interface CategoryGeoEntry {
+  summary: string;
+  runtimeStack: string;
+  comparisonRows: CategoryGeoRow[];
+  faqs: { q: string; a: string }[];
+}
 
 export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forcedCategory }) => {
   const params = useParams<{ category?: string }>();
@@ -24,12 +40,18 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
   const [inputFilter, setInputFilter] = useState<string>('all');
 
   const allTools = useMemo(() => getToolsForCategory(cat.id), [cat.id]);
+  const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
+  const localizedCat = localeSeo.categories?.[cat.id];
+  const catName = localizedCat?.name ?? cat.name;
+  const catDesc = localizedCat?.description ?? cat.description;
+  const categoryGeo = (seoContent.categoryGeo as Record<string, CategoryGeoEntry | undefined>)[cat.id];
 
   useDocumentMeta({
-    title: `${cat.name} Tools (${allTools.length}) — ${BRAND.name}`,
-    description: `${cat.description} ${allTools.length} free browser-based tools with zero file uploads.`,
+    title: `${catName} (${allTools.length} ${localeSeo.categoryToolsLabel}) — ${BRAND.name}`,
+    description: `${catDesc} ${localeSeo.zeroUploadNote}`,
     pathWithoutLocale: `/${cat.id}/`,
     locale,
+    ogImage: `/og/${cat.id}.png`,
   });
 
   const availableInputs = useMemo(() => {
@@ -186,6 +208,102 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
           </div>
         ))}
       </div>
+
+      {/* GEO Comparison & FAQ Hub */}
+      {categoryGeo && (
+        <section className="space-y-5 pt-2">
+          <div className="brutal-card space-y-4 p-5 sm:p-6">
+            <div className="space-y-1.5">
+              <div className="mono-label text-[var(--ink-3)]">
+                {catName} · {localeSeo.zeroUploadNote}
+              </div>
+              <h2 className="display-heading text-xl text-[var(--ink)] sm:text-2xl">
+                {localeSeo.comparisonHeading ?? 'Popular tools & format comparison'}
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--ink-2)]">{categoryGeo.summary}</p>
+              <p className="font-mono text-xs text-[var(--ink-3)]">
+                Runtime: {categoryGeo.runtimeStack}
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)]">
+              <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--line-mid)] bg-[var(--surface-2)] font-mono text-[11px] uppercase text-[var(--ink-2)]">
+                    <th className="px-3.5 py-2.5">Task</th>
+                    <th className="px-3.5 py-2.5">Recommended Tool</th>
+                    <th className="px-3.5 py-2.5">Formats</th>
+                    <th className="px-3.5 py-2.5">MCP</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--line-soft)]">
+                  {categoryGeo.comparisonRows.map((row) => {
+                    const formats = row.formats
+                      .split(',')
+                      .map((f) => f.trim())
+                      .filter(Boolean);
+                    return (
+                      <tr key={row.toolSlug} className="align-middle hover:bg-[var(--surface)]">
+                        <td className="px-3.5 py-3 text-[var(--ink)]">{row.task}</td>
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <Link
+                            to={localePath(locale, `/tools/${row.toolSlug}/`)}
+                            className="font-bold text-[var(--accent)] hover:underline"
+                          >
+                            {row.toolTitle}
+                          </Link>
+                        </td>
+                        <td className="px-3.5 py-3">
+                          <div className="flex flex-wrap gap-1">
+                            {formats.map((fmt) => (
+                              <span
+                                key={fmt}
+                                className="rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-2)]"
+                              >
+                                {fmt}
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          {row.mcpTool ? (
+                            <Link
+                              to={localePath(locale, '/mcp/')}
+                              className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)] hover:underline [[data-theme=dark]_&]:text-[var(--accent)]"
+                            >
+                              <Terminal className="h-3 w-3" />
+                              <span>{row.mcpTool}</span>
+                            </Link>
+                          ) : (
+                            <span className="font-mono text-[10px] text-[var(--ink-3)]">Browser UI</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-lg font-bold tracking-tight text-[var(--ink)]">
+              {localeSeo.faqHeading ?? 'Frequently asked questions'}
+            </h3>
+            <div className="grid gap-3 md:grid-cols-3">
+              {categoryGeo.faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className="brutal-card flex flex-col justify-between space-y-2 bg-[var(--field)] p-4"
+                >
+                  <div className="text-sm font-bold leading-snug text-[var(--ink)]">{faq.q}</div>
+                  <p className="text-xs leading-relaxed text-[var(--ink-2)]">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

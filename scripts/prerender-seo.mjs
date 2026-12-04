@@ -6,19 +6,25 @@ const fsp = fs.promises;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const DIST_DIR = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.qiwihui.com').replace(/\/+$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 
+const seoContent = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'config', 'seo-content.json'), 'utf8')
+);
+const INDEXNOW_KEY = seoContent.indexNowKey || 'jellytools-indexnow-9f4e2a7c1b8d3e60';
+
 const BRAND = {
   name: 'Jelly Tools',
   shortName: 'JELLY TOOLS',
-  tagline: '546 Free Online Tools, No Upload',
-  description:
-    'Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.',
+  tagline: seoContent.locales.en.tagline,
+  description: seoContent.locales.en.siteDescription,
   authorName: 'Qiwihui',
   authorHandle: '@qiwihuix',
   githubUrl: 'https://github.com/qiwihui/jellytools',
+  providerUrl: 'https://github.com/qiwihui',
   xUrl: 'https://x.com/qiwihuix',
   buyMeACoffeeUrl: 'https://buymeacoffee.com/qiwihui',
   mcpNpmPackage: '@qiwihui/jellytools-mcp',
@@ -52,69 +58,62 @@ const CATEGORIES = [
 ];
 
 const STATIC_PAGES = [
-  {
-    path: '/mcp/',
-    title: `MCP Server & AI Agent Integration — ${BRAND.name}`,
-    h1: `${BRAND.name} MCP Server`,
-    description: `Connect Claude Desktop, Cursor, ChatGPT, and Manus to ${BRAND.name}'s 24 zero-upload MCP tools via local stdio (${BRAND.mcpNpmPackage}) or remote HTTP ${BRAND.mcpEndpointPath}.`,
-  },
-  {
-    path: '/privacy/',
-    title: `Privacy Center — ${BRAND.name}`,
-    h1: 'Privacy Center',
-    description: `Zero-upload browser architecture: every one of the 546 ${BRAND.name} tools runs strictly inside your browser tab.`,
-  },
-  {
-    path: '/contact/',
-    title: `Contact & Support — ${BRAND.name}`,
-    h1: 'Contact & Support',
-    description: `Contact ${BRAND.name}, report edge cases, or request new zero-upload client-side browser tools.`,
-  },
-  {
-    path: '/settings/',
-    title: `Settings — ${BRAND.name}`,
-    h1: 'Settings',
-    description: `Preferences, theme, language, and local IndexedDB storage controls for ${BRAND.name}.`,
-  },
-  {
-    path: '/recent/',
-    title: `Recent — ${BRAND.name}`,
-    h1: 'Recent Files & Tools',
-    description: `Files and tools you used recently in your browser on ${BRAND.name}.`,
-  },
-  {
-    path: '/favorites/',
-    title: `Favorites — ${BRAND.name}`,
-    h1: 'Favorites',
-    description: `Starred ${BRAND.name} tools saved locally in your browser IndexedDB.`,
-  },
+  { id: 'mcp', path: '/mcp/' },
+  { id: 'privacy', path: '/privacy/' },
+  { id: 'contact', path: '/contact/' },
+  { id: 'settings', path: '/settings/' },
+  { id: 'recent', path: '/recent/' },
+  { id: 'favorites', path: '/favorites/' },
+];
+
+const NOINDEX_ROUTES = new Set(['/recent/', '/favorites/', '/settings/']);
+
+const BOT_USER_AGENTS = [
+  'Googlebot',
+  'Bingbot',
+  'Applebot',
+  'Applebot-Extended',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'ClaudeBot',
+  'Claude-Web',
+  'Claude-SearchBot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'DuckAssistBot',
+  'Meta-ExternalAgent',
+  'cohere-ai',
+  'YouBot',
 ];
 
 const MCP_TOOLS = [
-  { name: 'json_transform', category: 'Data', description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML/JSON, and infer TypeScript types.', exampleSlug: 'json-studio', parameters: ['input', 'operation', 'path'] },
-  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-studio', parameters: ['input', 'operation', 'delimiter'] },
-  { name: 'text_clean_extract', category: 'Text', description: 'Trim whitespace, deduplicate or sort lines, strip HTML, extract URLs/emails/numbers, and compute word stats.', exampleSlug: 'text-cleaner', parameters: ['text', 'operation'] },
-  { name: 'case_convert', category: 'Text', description: 'Convert strings across camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and URL slugs.', exampleSlug: 'case-converter', parameters: ['text', 'targetCase'] },
-  { name: 'encoding_convert', category: 'Developer', description: 'UTF-8 safe encode/decode for Base64, Base32, URL percent-encoding, HTML entities, Hex, Binary, Octal, and ROT13.', exampleSlug: 'base64', parameters: ['input', 'codec', 'direction'] },
-  { name: 'regex_test', category: 'Developer', description: 'Evaluate regular expressions with g/i/m/s/u flags and return match offsets, capture groups, splits, or escapes.', exampleSlug: 'regex-tester', parameters: ['pattern', 'text', 'flags', 'operation'] },
-  { name: 'hash_compute', category: 'Security', description: 'Compute cryptographic digests (SHA-256, SHA-384, SHA-512, SHA-1) and HMAC-SHA256 signatures.', exampleSlug: 'hash-generator', parameters: ['input', 'algorithm', 'hmacKey', 'encoding'] },
-  { name: 'crypto_aes_gcm', category: 'Security', description: 'Authenticated AES-256-GCM encryption and decryption with PBKDF2-SHA256 key derivation.', exampleSlug: 'encrypt-text', parameters: ['mode', 'payload', 'passphrase', 'iterations'] },
-  { name: 'password_generate', category: 'Security', description: 'Generate CSPRNG passwords, passphrases, hex tokens, Base64 secrets, and PINs with entropy bits.', exampleSlug: 'password-generator', parameters: ['type', 'length', 'count', 'symbols'] },
-  { name: 'jwt_inspect_sign', category: 'Developer', description: 'Decode JWT headers and claims, inspect timestamps, and sign or verify HS256/HS384/HS512 tokens.', exampleSlug: 'jwt-decoder', parameters: ['operation', 'token', 'payload', 'secret', 'alg'] },
-  { name: 'totp_generate', category: 'Security', description: 'Generate RFC 6238 time-based one-time passwords (TOTP) from Base32 secrets.', exampleSlug: 'totp-generator', parameters: ['secret', 'digits', 'period', 'algorithm'] },
-  { name: 'uuid_nanoid_generate', category: 'Developer', description: 'Generate cryptographically random UUID v4, timestamp-ordered UUID v7, or NanoID batches.', exampleSlug: 'uuid-generator', parameters: ['format', 'count', 'size', 'alphabet'] },
-  { name: 'unit_convert', category: 'Utilities', description: 'Convert length, mass, temperature, speed, area, volume, and SI/IEC byte units accurately.', exampleSlug: 'unit-converter', parameters: ['category', 'value', 'from', 'to'] },
-  { name: 'finance_calculate', category: 'Utilities', description: 'Compute compound/simple interest, loan EMI, mortgage, CAGR, ROI, profit margin, VAT, and percentage math.', exampleSlug: 'compound-interest', parameters: ['formula', 'inputs'] },
-  { name: 'subnet_calculate', category: 'Developer', description: 'Calculate IPv4/IPv6 CIDR network address, broadcast, netmask, usable host range, and subnet splits.', exampleSlug: 'subnet-calculator', parameters: ['cidr', 'operation', 'prefixLength'] },
-  { name: 'chmod_calculate', category: 'Developer', description: 'Convert Unix file permissions between octal (0755) and symbolic (rwxr-xr-x) notation.', exampleSlug: 'chmod-calculator', parameters: ['input'] },
-  { name: 'cron_explain', category: 'Developer', description: 'Parse 5-field cron expressions into plain-English schedules and upcoming execution timestamps.', exampleSlug: 'cron-helper', parameters: ['expression', 'count', 'fromIso'] },
-  { name: 'semver_compare', category: 'Developer', description: 'Parse Semantic Versioning 2.0.0 strings, compare precedence, bump versions, and test ranges.', exampleSlug: 'semver-calculator', parameters: ['versionA', 'versionB', 'range', 'bump'] },
-  { name: 'color_convert_contrast', category: 'Design', description: 'Convert HEX/RGB/HSL/OKLCH colors, generate palettes, and test WCAG 2.1 AA/AAA contrast ratios.', exampleSlug: 'color-tools', parameters: ['color', 'backgroundColor', 'paletteMode'] },
-  { name: 'qr_generate', category: 'Utilities', description: 'Render QR codes as SVG markup or PNG data URLs for URLs, text, Wi-Fi, and vCards.', exampleSlug: 'qr-generator', parameters: ['content', 'format', 'errorCorrection'] },
-  { name: 'markdown_convert', category: 'Text', description: 'Convert Markdown/HTML, extract table of contents, extract links, and normalize Markdown spacing.', exampleSlug: 'markdown-editor', parameters: ['input', 'operation'] },
-  { name: 'text_diff', category: 'Text', description: 'Compute unified patches, line-by-line diffs, or structural JSON diffs between two inputs.', exampleSlug: 'text-diff', parameters: ['left', 'right', 'mode'] },
-  { name: 'sql_format', category: 'Developer', description: 'Format or minify SQL across PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL dialects.', exampleSlug: 'sql-formatter', parameters: ['sql', 'dialect', 'operation'] },
-  { name: 'catalog_search', category: 'Discovery', description: `Search all 546 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'] },
+  { name: 'json_transform', category: 'Data', description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML/JSON, and infer TypeScript types.', exampleSlug: 'json-studio', parameters: ['input', 'operation', 'path'], idempotentHint: true },
+  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-studio', parameters: ['input', 'operation', 'delimiter'], idempotentHint: true },
+  { name: 'text_clean_extract', category: 'Text', description: 'Trim whitespace, deduplicate or sort lines, strip HTML, extract URLs/emails/numbers, and compute word stats.', exampleSlug: 'text-cleaner', parameters: ['text', 'operation'], idempotentHint: true },
+  { name: 'case_convert', category: 'Text', description: 'Convert strings across camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and URL slugs.', exampleSlug: 'case-converter', parameters: ['text', 'targetCase'], idempotentHint: true },
+  { name: 'encoding_convert', category: 'Developer', description: 'UTF-8 safe encode/decode for Base64, Base32, URL percent-encoding, HTML entities, Hex, Binary, Octal, and ROT13.', exampleSlug: 'base64', parameters: ['input', 'codec', 'direction'], idempotentHint: true },
+  { name: 'regex_test', category: 'Developer', description: 'Evaluate regular expressions with g/i/m/s/u flags and return match offsets, capture groups, splits, or escapes.', exampleSlug: 'regex-tester', parameters: ['pattern', 'text', 'flags', 'operation'], idempotentHint: true },
+  { name: 'hash_compute', category: 'Security', description: 'Compute cryptographic digests (SHA-256, SHA-384, SHA-512, SHA-1) and HMAC-SHA256 signatures.', exampleSlug: 'hash-generator', parameters: ['input', 'algorithm', 'hmacKey', 'encoding'], idempotentHint: true },
+  { name: 'crypto_aes_gcm', category: 'Security', description: 'Authenticated AES-256-GCM encryption and decryption with PBKDF2-SHA256 key derivation.', exampleSlug: 'encrypt-text', parameters: ['mode', 'payload', 'passphrase', 'iterations'], idempotentHint: false },
+  { name: 'password_generate', category: 'Security', description: 'Generate CSPRNG passwords, passphrases, hex tokens, Base64 secrets, and PINs with entropy bits.', exampleSlug: 'password-generator', parameters: ['type', 'length', 'count', 'symbols'], idempotentHint: false },
+  { name: 'jwt_inspect_sign', category: 'Developer', description: 'Decode JWT headers and claims, inspect timestamps, and sign or verify HS256/HS384/HS512 tokens.', exampleSlug: 'jwt-decoder', parameters: ['operation', 'token', 'payload', 'secret', 'alg'], idempotentHint: false },
+  { name: 'totp_generate', category: 'Security', description: 'Generate RFC 6238 time-based one-time passwords (TOTP) from Base32 secrets.', exampleSlug: 'totp-generator', parameters: ['secret', 'digits', 'period', 'algorithm'], idempotentHint: false },
+  { name: 'uuid_nanoid_generate', category: 'Developer', description: 'Generate cryptographically random UUID v4, timestamp-ordered UUID v7, or NanoID batches.', exampleSlug: 'uuid-generator', parameters: ['format', 'count', 'size', 'alphabet'], idempotentHint: false },
+  { name: 'unit_convert', category: 'Utilities', description: 'Convert length, mass, temperature, speed, area, volume, and SI/IEC byte units accurately.', exampleSlug: 'unit-converter', parameters: ['category', 'value', 'from', 'to'], idempotentHint: true },
+  { name: 'finance_calculate', category: 'Utilities', description: 'Compute compound/simple interest, loan EMI, mortgage, CAGR, ROI, profit margin, VAT, and percentage math.', exampleSlug: 'compound-interest', parameters: ['formula', 'inputs'], idempotentHint: true },
+  { name: 'subnet_calculate', category: 'Developer', description: 'Calculate IPv4/IPv6 CIDR network address, broadcast, netmask, usable host range, and subnet splits.', exampleSlug: 'subnet-calculator', parameters: ['cidr', 'operation', 'prefixLength'], idempotentHint: true },
+  { name: 'chmod_calculate', category: 'Developer', description: 'Convert Unix file permissions between octal (0755) and symbolic (rwxr-xr-x) notation.', exampleSlug: 'chmod-calculator', parameters: ['input'], idempotentHint: true },
+  { name: 'cron_explain', category: 'Developer', description: 'Parse 5-field cron expressions into plain-English schedules and upcoming execution timestamps.', exampleSlug: 'cron-helper', parameters: ['expression', 'count', 'fromIso'], idempotentHint: true },
+  { name: 'semver_compare', category: 'Developer', description: 'Parse Semantic Versioning 2.0.0 strings, compare precedence, bump versions, and test ranges.', exampleSlug: 'semver-calculator', parameters: ['versionA', 'versionB', 'range', 'bump'], idempotentHint: true },
+  { name: 'color_convert_contrast', category: 'Design', description: 'Convert HEX/RGB/HSL/OKLCH colors, generate palettes, and test WCAG 2.1 AA/AAA contrast ratios.', exampleSlug: 'color-tools', parameters: ['color', 'backgroundColor', 'paletteMode'], idempotentHint: true },
+  { name: 'qr_generate', category: 'Utilities', description: 'Render QR codes as SVG markup or PNG data URLs for URLs, text, Wi-Fi, and vCards.', exampleSlug: 'qr-generator', parameters: ['content', 'format', 'errorCorrection'], idempotentHint: true },
+  { name: 'markdown_convert', category: 'Text', description: 'Convert Markdown/HTML, extract table of contents, extract links, and normalize Markdown spacing.', exampleSlug: 'markdown-editor', parameters: ['input', 'operation'], idempotentHint: true },
+  { name: 'text_diff', category: 'Text', description: 'Compute unified patches, line-by-line diffs, or structural JSON diffs between two inputs.', exampleSlug: 'text-diff', parameters: ['left', 'right', 'mode'], idempotentHint: true },
+  { name: 'sql_format', category: 'Developer', description: 'Format or minify SQL across PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL dialects.', exampleSlug: 'sql-formatter', parameters: ['sql', 'dialect', 'operation'], idempotentHint: true },
+  { name: 'catalog_search', category: 'Discovery', description: `Search all 546 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'], idempotentHint: true },
 ];
 
 function escHtml(str) {
@@ -143,6 +142,19 @@ function outFilePath(localeCode, routePath) {
   return rel ? path.join(DIST_DIR, rel, 'index.html') : path.join(DIST_DIR, 'index.html');
 }
 
+function selectOgImagePath(routePath, categoryId) {
+  if (routePath === '/mcp/') return '/og/mcp.png';
+  if (categoryId) return `/og/${categoryId}.png`;
+  return '/og/default.png';
+}
+
+function normalizeTemplate(rawHtml) {
+  return rawHtml
+    .replace(/\s*<!-- seo-head-start -->[\s\S]*?<!-- seo-head-end -->/gi, '')
+    .replace(/\s*<link rel="canonical"[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>(?=\s*<\/head>)/gi, '')
+    .replace(/<div id="root">[\s\S]*<\/div>(\s*<\/body>)/i, '<div id="root"></div>$1');
+}
+
 function loadRegistry() {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'registry', 'tools.generated.ts'), 'utf8');
   const toolsMatch = src.match(/export const TOOLS: ToolDefinition\[\] = (\[[\s\S]*?\n\]);\n\nexport const CATEGORY_LISTINGS/);
@@ -158,32 +170,56 @@ function loadRegistry() {
   return { tools, listings, mostUsedSlugs, toolBySlug };
 }
 
-function buildHeadInjection({ locale, title, description, routePath, jsonLd, ogType = 'website' }) {
+function buildHeadInjection({ locale, title, description, routePath, categoryId, jsonLd, ogType = 'website' }) {
   const canonical = `${SITE_URL}${localeRoutePath(locale.code, routePath)}`;
   const enUrl = `${SITE_URL}${localeRoutePath('en', routePath)}`;
   const alternates = LOCALES.map(
     (l) => `    <link rel="alternate" hreflang="${l.code}" href="${escAttr(`${SITE_URL}${localeRoutePath(l.code, routePath)}`)}" />`
   ).join('\n');
 
+  const robotsContent = NOINDEX_ROUTES.has(routePath)
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
+
+  const ogLocale = seoContent.locales[locale.code]?.ogLocale || 'en_US';
+  const ogLocaleAlternates = LOCALES.filter((l) => l.code !== locale.code)
+    .map((l) => `    <meta property="og:locale:alternate" content="${escAttr(seoContent.locales[l.code]?.ogLocale || l.code)}" />`)
+    .join('\n');
+
+  const ogImageUrl = `${SITE_URL}${selectOgImagePath(routePath, categoryId)}`;
+
   return [
+    `    <!-- seo-head-start -->`,
     `    <link rel="canonical" href="${escAttr(canonical)}" />`,
     alternates,
     `    <link rel="alternate" hreflang="x-default" href="${escAttr(enUrl)}" />`,
+    `    <link rel="alternate" type="text/markdown" href="${escAttr(`${SITE_URL}/llms.txt`)}" title="LLMs Guide" />`,
     `    <link rel="manifest" href="/manifest.webmanifest" />`,
+    `    <meta name="robots" content="${escAttr(robotsContent)}" />`,
     `    <meta property="og:site_name" content="${escAttr(BRAND.name)}" />`,
     `    <meta property="og:type" content="${ogType}" />`,
+    `    <meta property="og:locale" content="${escAttr(ogLocale)}" />`,
+    ogLocaleAlternates,
     `    <meta property="og:title" content="${escAttr(title)}" />`,
     `    <meta property="og:description" content="${escAttr(description)}" />`,
     `    <meta property="og:url" content="${escAttr(canonical)}" />`,
-    `    <meta name="twitter:card" content="summary" />`,
+    `    <meta property="og:image" content="${escAttr(ogImageUrl)}" />`,
+    `    <meta property="og:image:width" content="1200" />`,
+    `    <meta property="og:image:height" content="630" />`,
+    `    <meta property="og:image:alt" content="${escAttr(title)}" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:site" content="${escAttr(BRAND.authorHandle)}" />`,
+    `    <meta name="twitter:creator" content="${escAttr(BRAND.authorHandle)}" />`,
     `    <meta name="twitter:title" content="${escAttr(title)}" />`,
     `    <meta name="twitter:description" content="${escAttr(description)}" />`,
+    `    <meta name="twitter:image" content="${escAttr(ogImageUrl)}" />`,
     `    <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`,
+    `    <!-- seo-head-end -->`,
   ].join('\n');
 }
 
-function renderHtml(template, { locale, title, description, routePath, jsonLd, fallbackHtml, ogType }) {
-  const headInjection = buildHeadInjection({ locale, title, description, routePath, jsonLd, ogType });
+function renderHtml(template, { locale, title, description, routePath, categoryId, jsonLd, fallbackHtml, ogType }) {
+  const headInjection = buildHeadInjection({ locale, title, description, routePath, categoryId, jsonLd, ogType });
   return template
     .replace(/<html\s+[^>]*>/i, `<html lang="${locale.code}" dir="${locale.dir}">`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escHtml(title)}</title>`)
@@ -192,8 +228,11 @@ function renderHtml(template, { locale, title, description, routePath, jsonLd, f
     .replace(/<div id="root"><\/div>/i, `<div id="root">${fallbackHtml}</div>`);
 }
 
-function localizedTitleSuffix(locale) {
-  return locale.code === 'en' ? '' : ` (${locale.name})`;
+async function copyStaticAssetIfMissing(srcPath, dstPath) {
+  if (!fs.existsSync(srcPath) || fs.existsSync(dstPath)) return false;
+  await fsp.mkdir(path.dirname(dstPath), { recursive: true });
+  await fsp.copyFile(srcPath, dstPath);
+  return true;
 }
 
 async function main() {
@@ -202,45 +241,52 @@ async function main() {
   if (!fs.existsSync(templatePath)) {
     throw new Error('dist/index.html missing — run vite build before prerender-seo.mjs');
   }
-  const template = fs.readFileSync(templatePath, 'utf8');
+  const template = normalizeTemplate(fs.readFileSync(templatePath, 'utf8'));
   const { tools, listings, mostUsedSlugs, toolBySlug } = loadRegistry();
   const catMap = new Map(CATEGORIES.map((c) => [c.id, c]));
 
   const jobs = [];
-  const urlsByLocale = new Map(LOCALES.map((l) => [l.code, []]));
+  const routesByLocale = new Map(LOCALES.map((l) => [l.code, []]));
 
-  const addJob = (locale, routePath, title, description, jsonLd, fallbackHtml, ogType = 'website') => {
+  const addJob = (locale, routePath, title, description, jsonLd, fallbackHtml, { categoryId, ogType = 'website' } = {}) => {
     const filePath = outFilePath(locale.code, routePath);
-    const html = renderHtml(template, { locale, title, description, routePath, jsonLd, fallbackHtml, ogType });
+    const html = renderHtml(template, { locale, title, description, routePath, categoryId, jsonLd, fallbackHtml, ogType });
     jobs.push({ filePath, html });
-    urlsByLocale.get(locale.code).push(`${SITE_URL}${localeRoutePath(locale.code, routePath)}`);
+    if (!NOINDEX_ROUTES.has(routePath)) {
+      routesByLocale.get(locale.code).push(routePath);
+    }
   };
-
-  // Precompute fallback snippets that don't depend heavily on locale
-  const homeCatLinks = CATEGORIES.map(
-    (c) => `<li><a href="/${c.id}/">${escHtml(c.name)} (${(listings[c.id] || []).length})</a>: ${escHtml(c.description)}</li>`
-  ).join('');
-  const homeFeaturedLinks = mostUsedSlugs
-    .map((s) => toolBySlug.get(s))
-    .filter(Boolean)
-    .map((t) => `<li><a href="/tools/${t.slug}/">${escHtml(t.title)}</a> — ${escHtml(t.description)}</li>`)
-    .join('');
 
   // 1. All 8 locales × (Home, 12 categories, 6 static pages)
   for (const locale of LOCALES) {
-    const suffix = localizedTitleSuffix(locale);
+    const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
+    const locCategories = locContent.categories || {};
+    const locStatic = locContent.staticPages || {};
     const prefix = locale.code === 'en' ? '' : `/${locale.code}`;
 
+    // Localized home links (fixes cross-locale links bug)
+    const homeCatLinks = CATEGORIES.map((c) => {
+      const locCat = locCategories[c.id] || c;
+      return `<li><a href="${prefix}/${c.id}/">${escHtml(locCat.name)} (${(listings[c.id] || []).length})</a>: ${escHtml(locCat.description)}</li>`;
+    }).join('');
+    const homeFeaturedLinks = mostUsedSlugs
+      .map((s) => toolBySlug.get(s))
+      .filter(Boolean)
+      .map((t) => `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(t.title)}</a> — ${escHtml(t.description)}</li>`)
+      .join('');
+
     // Home
-    const homeTitle = `${BRAND.name} — ${BRAND.tagline}${suffix}`;
+    const homeTitle = `${BRAND.name} — ${locContent.tagline}`;
+    const homeDesc = locContent.siteDescription;
+    const homeUrl = `${SITE_URL}${prefix}/`;
     const homeJsonLd = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'WebSite',
           name: BRAND.name,
-          url: `${SITE_URL}${prefix}/`,
-          description: BRAND.description,
+          url: homeUrl,
+          description: homeDesc,
           inLanguage: locale.code,
           potentialAction: {
             '@type': 'SearchAction',
@@ -252,52 +298,125 @@ async function main() {
           '@type': 'Organization',
           name: BRAND.name,
           url: SITE_URL,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_URL}/og/default.png`,
+            width: 1200,
+            height: 630,
+          },
+          founder: {
+            '@type': 'Person',
+            name: BRAND.authorName,
+            url: BRAND.xUrl,
+            sameAs: [BRAND.githubUrl, BRAND.xUrl],
+          },
           sameAs: [BRAND.githubUrl, BRAND.xUrl],
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          name: `${BRAND.name} Web App & MCP Server`,
+          codeRepository: BRAND.githubUrl,
+          programmingLanguage: ['TypeScript', 'JavaScript'],
         },
       ],
     };
-    const homeFallback = `<main><h1>${escHtml(BRAND.name)} — ${escHtml(BRAND.tagline)}</h1><p>${escHtml(BRAND.description)}</p><nav aria-label="Primary"><a href="${prefix}/mcp/">MCP Server (24 Agent Tools)</a> | <a href="${prefix}/privacy/">Privacy Center</a></nav><section><h2>12 Categories</h2><ul>${homeCatLinks}</ul></section><section><h2>Most Used Tools</h2><ul>${homeFeaturedLinks}</ul></section></main>`;
-    addJob(locale, '/', homeTitle, BRAND.description, homeJsonLd, homeFallback);
+    const privacyLabel = locStatic.privacy?.h1 || 'Privacy Center';
+    const mcpLabel = locContent.mcpBadgeLabel || 'MCP Server (24 Agent Tools)';
+    const homeFallback = `<main><h1>${escHtml(homeTitle)}</h1><p>${escHtml(homeDesc)}</p><p>${escHtml(locContent.zeroUploadNote)}</p><nav aria-label="Primary"><a href="${prefix}/mcp/">${escHtml(mcpLabel)}</a> | <a href="${prefix}/privacy/">${escHtml(privacyLabel)}</a></nav><section><h2>12 Categories</h2><ul>${homeCatLinks}</ul></section><section><h2>${escHtml(locContent.relatedHeading)}</h2><ul>${homeFeaturedLinks}</ul></section></main>`;
+    addJob(locale, '/', homeTitle, homeDesc, homeJsonLd, homeFallback);
 
     // 12 Categories
     for (const cat of CATEGORIES) {
+      const locCat = locCategories[cat.id] || cat;
       const catSlugs = listings[cat.id] || [];
-      const catTitle = `${cat.name} Tools (${catSlugs.length}) — ${BRAND.name}${suffix}`;
-      const catDesc = `${cat.description} ${catSlugs.length} free browser-based tools with zero file uploads.`;
+      const catTitle =
+        locale.code === 'en'
+          ? `${locCat.name} ${locContent.categoryToolsLabel} (${catSlugs.length}) — ${BRAND.name}`
+          : `${locCat.name} (${catSlugs.length} ${locContent.categoryToolsLabel}) — ${BRAND.name}`;
+      const catH1 =
+        locale.code === 'en'
+          ? `${locCat.name} ${locContent.categoryToolsLabel} (${catSlugs.length})`
+          : `${locCat.name} (${catSlugs.length} ${locContent.categoryToolsLabel})`;
+      const catDesc = `${locCat.description} ${catSlugs.length} ${locContent.categoryToolsLabel}. ${locContent.zeroUploadNote}`;
       const catUrl = `${SITE_URL}${localeRoutePath(locale.code, `/${cat.id}/`)}`;
+      const catGeo = seoContent.categoryGeo?.[cat.id] || { summary: locCat.description, runtimeStack: '', comparisonRows: [], faqs: [] };
+      const comparisonRows = catGeo.comparisonRows || [];
+      const catFaqs = catGeo.faqs || [];
+
       const catJsonLd = {
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'CollectionPage',
-            name: `${cat.name} Tools`,
+            name: catH1,
             description: catDesc,
             url: catUrl,
             inLanguage: locale.code,
             numberOfItems: catSlugs.length,
           },
           {
+            '@type': 'ItemList',
+            name: `${locCat.name} — ${locContent.comparisonHeading}`,
+            numberOfItems: comparisonRows.length,
+            itemListElement: comparisonRows.map((row, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: row.toolTitle,
+              description: row.task,
+              url: `${SITE_URL}${localeRoutePath(locale.code, `/tools/${row.toolSlug}/`)}`,
+            })),
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: catFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+          {
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: BRAND.name, item: `${SITE_URL}${prefix}/` },
-              { '@type': 'ListItem', position: 2, name: cat.name, item: catUrl },
+              { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
+              { '@type': 'ListItem', position: 2, name: locCat.name, item: catUrl },
             ],
           },
         ],
       };
+
       const catItemsHtml = catSlugs
         .map((s) => toolBySlug.get(s))
         .filter(Boolean)
         .map((t) => `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(t.title)}</a></li>`)
         .join('');
-      const catFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(cat.name)}</span></nav><h1>${escHtml(cat.name)} Tools (${catSlugs.length})</h1><p>${escHtml(catDesc)}</p><ul>${catItemsHtml}</ul></main>`;
-      addJob(locale, `/${cat.id}/`, catTitle, catDesc, catJsonLd, catFallback);
+
+      const comparisonHtml = comparisonRows.length
+        ? `<section><h2>${escHtml(locContent.comparisonHeading)}</h2><table><thead><tr><th>Task</th><th>Tool</th><th>Formats</th><th>MCP</th></tr></thead><tbody>${comparisonRows
+            .map(
+              (r) =>
+                `<tr><td>${escHtml(r.task)}</td><td><a href="${prefix}/tools/${r.toolSlug}/">${escHtml(r.toolTitle)}</a></td><td>${escHtml(r.formats)}</td><td>${r.mcpTool ? `<code>${escHtml(r.mcpTool)}</code>` : '—'}</td></tr>`
+            )
+            .join('')}</tbody></table></section>`
+        : '';
+
+      const catFaqHtml = catFaqs.length
+        ? `<section><h2>${escHtml(locContent.faqHeading)}</h2><dl>${catFaqs
+            .map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`)
+            .join('')}</dl></section>`
+        : '';
+
+      const catFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(locCat.name)}</span></nav><h1>${escHtml(catH1)}</h1><p>${escHtml(catDesc)}</p><p>${escHtml(catGeo.summary || '')}</p>${comparisonHtml}<ul>${catItemsHtml}</ul>${catFaqHtml}</main>`;
+      addJob(locale, `/${cat.id}/`, catTitle, catDesc, catJsonLd, catFallback, { categoryId: cat.id });
     }
 
     // 6 Static pages (/mcp/, /privacy/, /contact/, /settings/, /recent/, /favorites/)
     for (const page of STATIC_PAGES) {
-      const pageTitle = `${page.title}${suffix}`;
+      const locPage = locStatic[page.id] || seoContent.locales.en.staticPages[page.id];
+      const pageTitle = locPage.title;
+      const pageDesc = locPage.description;
+      const pageH1 = locPage.h1;
       const pageUrl = `${SITE_URL}${localeRoutePath(locale.code, page.path)}`;
+
       if (page.path === '/mcp/') {
         const mcpJsonLd = {
           '@context': 'https://schema.org',
@@ -309,6 +428,7 @@ async function main() {
               operatingSystem: 'Any',
               url: pageUrl,
               inLanguage: locale.code,
+              isAccessibleForFree: true,
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             },
             {
@@ -324,10 +444,10 @@ async function main() {
                 },
                 {
                   '@type': 'Question',
-                  name: `Where is the remote Streamable HTTP endpoint?`,
+                  name: 'Where is the Streamable HTTP endpoint?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: `Connect remote agents like ChatGPT Connectors or Manus to ${SITE_URL}${BRAND.mcpEndpointPath} or inspect /.well-known/mcp.json.`,
+                    text: `Self-host with npx -y ${BRAND.mcpNpmPackage} --http --port 3333 (http://localhost:3333/mcp) or inspect /.well-known/mcp.json and /openapi.json.`,
                   },
                 },
               ],
@@ -335,8 +455,8 @@ async function main() {
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: BRAND.name, item: `${SITE_URL}${prefix}/` },
-                { '@type': 'ListItem', position: 2, name: 'MCP Server', item: pageUrl },
+                { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
+                { '@type': 'ListItem', position: 2, name: pageH1, item: pageUrl },
               ],
             },
           ],
@@ -344,30 +464,30 @@ async function main() {
         const mcpToolsList = MCP_TOOLS.map(
           (m) => `<li><code>${escHtml(m.name)}</code> (${escHtml(m.category)}): ${escHtml(m.description)}</li>`
         ).join('');
-        const mcpFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>MCP</span></nav><h1>${escHtml(page.h1)}</h1><p>${escHtml(page.description)}</p><p>stdio: <code>npx -y ${escHtml(BRAND.mcpNpmPackage)}</code> · HTTP: <code>${escHtml(`${SITE_URL}${BRAND.mcpEndpointPath}`)}</code> · <a href="/.well-known/mcp.json">.well-known/mcp.json</a> · <a href="/llms.txt">llms.txt</a></p><h2>24 MCP Tools</h2><ul>${mcpToolsList}</ul></main>`;
-        addJob(locale, page.path, pageTitle, page.description, mcpJsonLd, mcpFallback);
+        const mcpFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(pageH1)}</span></nav><h1>${escHtml(pageH1)}</h1><p>${escHtml(pageDesc)}</p><p>stdio: <code>npx -y ${escHtml(BRAND.mcpNpmPackage)}</code> · HTTP: <code>npx -y ${escHtml(BRAND.mcpNpmPackage)} --http --port 3333</code> · <a href="/.well-known/mcp.json">.well-known/mcp.json</a> · <a href="/.well-known/agent-card.json">agent-card.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/llms.txt">llms.txt</a></p><h2>${escHtml(mcpLabel)}</h2><ul>${mcpToolsList}</ul></main>`;
+        addJob(locale, page.path, pageTitle, pageDesc, mcpJsonLd, mcpFallback);
       } else {
         const staticJsonLd = {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              name: page.h1,
-              description: page.description,
+              name: pageH1,
+              description: pageDesc,
               url: pageUrl,
               inLanguage: locale.code,
             },
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: BRAND.name, item: `${SITE_URL}${prefix}/` },
-                { '@type': 'ListItem', position: 2, name: page.h1, item: pageUrl },
+                { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
+                { '@type': 'ListItem', position: 2, name: pageH1, item: pageUrl },
               ],
             },
           ],
         };
-        const staticFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(page.h1)}</span></nav><h1>${escHtml(page.h1)}</h1><p>${escHtml(page.description)}</p></main>`;
-        addJob(locale, page.path, pageTitle, page.description, staticJsonLd, staticFallback);
+        const staticFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(pageH1)}</span></nav><h1>${escHtml(pageH1)}</h1><p>${escHtml(pageDesc)}</p></main>`;
+        addJob(locale, page.path, pageTitle, pageDesc, staticJsonLd, staticFallback);
       }
     }
   }
@@ -376,21 +496,23 @@ async function main() {
   for (const tool of tools) {
     const cat = catMap.get(tool.primaryCategory) || { id: tool.primaryCategory, name: tool.primaryCategory };
     const summaryText = tool.answerSummary || tool.description;
-    const formatsHtml = tool.supportedFormats?.length
-      ? `<p>Formats: ${tool.supportedFormats.map((f) => `<span>${escHtml(f)}</span>`).join(', ')}</p>`
-      : '';
-    const stepsHtml = `<section><h2>How to use ${escHtml(tool.title)}</h2><ol>${tool.howToSteps
-      .map((s) => `<li>${escHtml(s)}</li>`)
-      .join('')}</ol></section>`;
-    const faqsHtml = `<section><h2>FAQ</h2><dl>${tool.faqs
-      .map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`)
-      .join('')}</dl></section>`;
+    const formatsText = tool.supportedFormats?.length ? tool.supportedFormats.join(', ') : 'Browser';
+    const ogImageUrl = `${SITE_URL}/og/${cat.id}.png`;
+    const featureList = [
+      ...(tool.supportedFormats?.length ? [`Supported formats: ${tool.supportedFormats.join(', ')}`] : []),
+      ...tool.howToSteps,
+      ...(tool.mcpTool ? [`MCP Tool: ${tool.mcpTool}`] : []),
+      '100% client-side browser execution with zero server uploads',
+    ];
 
     for (const locale of LOCALES) {
-      const suffix = localizedTitleSuffix(locale);
+      const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
+      const locCat = locContent.categories?.[cat.id] || cat;
       const prefix = locale.code === 'en' ? '' : `/${locale.code}`;
       const routePath = `/tools/${tool.slug}/`;
-      const toolTitle = `${tool.title} — ${BRAND.name}${suffix}`;
+      const toolTitle = `${tool.title} — ${locContent.toolTitleSuffix} | ${BRAND.name}`;
+      const baseDesc = tool.description.replace(/\.+$/, '');
+      const toolDesc = `${baseDesc}. ${locContent.toolDescSuffix}`;
       const toolUrl = `${SITE_URL}${localeRoutePath(locale.code, routePath)}`;
       const catUrl = `${SITE_URL}${localeRoutePath(locale.code, `/${cat.id}/`)}`;
       const homeUrl = `${SITE_URL}${prefix}/`;
@@ -401,16 +523,31 @@ async function main() {
           {
             '@type': 'SoftwareApplication',
             name: tool.title,
-            description: tool.description,
+            description: toolDesc,
             applicationCategory: `${cat.name}Application`,
             operatingSystem: 'Any (Web Browser)',
             url: toolUrl,
             inLanguage: locale.code,
+            isAccessibleForFree: true,
+            browserRequirements: 'Requires modern web browser with JavaScript enabled. 100% client-side, zero upload.',
+            author: {
+              '@type': 'Person',
+              name: BRAND.authorName,
+              url: BRAND.xUrl,
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: BRAND.name,
+              url: SITE_URL,
+            },
+            image: ogImageUrl,
+            dateModified: TODAY,
+            featureList,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           },
           {
             '@type': 'HowTo',
-            name: `How to use ${tool.title}`,
+            name: `${locContent.howToHeading}: ${tool.title}`,
             step: tool.howToSteps.map((text, idx) => ({
               '@type': 'HowToStep',
               position: idx + 1,
@@ -429,25 +566,33 @@ async function main() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
-              { '@type': 'ListItem', position: 2, name: cat.name, item: catUrl },
+              { '@type': 'ListItem', position: 2, name: locCat.name, item: catUrl },
               { '@type': 'ListItem', position: 3, name: tool.title, item: toolUrl },
             ],
           },
         ],
       };
 
-      const mcpLine = tool.mcpTool
-        ? `<p><a href="${prefix}/mcp/">Available in MCP: ${escHtml(tool.mcpTool)}</a></p>`
-        : '';
+      const stepsHtml = `<section><h2>${escHtml(locContent.howToHeading)}: ${escHtml(tool.title)}</h2><ol>${tool.howToSteps
+        .map((s) => `<li>${escHtml(s)}</li>`)
+        .join('')}</ol></section>`;
+      const faqsHtml = `<section><h2>${escHtml(locContent.faqHeading)}</h2><dl>${tool.faqs
+        .map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`)
+        .join('')}</dl></section>`;
+      const specsHtml = `<section><h2>${escHtml(locContent.specsHeading)}</h2><dl><dt>Category</dt><dd>${escHtml(locCat.name)}</dd><dt>Formats</dt><dd>${escHtml(formatsText)}</dd><dt>Runtime</dt><dd>${escHtml(locContent.zeroUploadNote)}</dd><dt>Engine</dt><dd><code>${escHtml(tool.engineId)}</code></dd>${tool.mcpTool ? `<dt>MCP</dt><dd><a href="${prefix}/mcp/"><code>${escHtml(tool.mcpTool)}</code></a></dd>` : ''}</dl></section>`;
+
       const relatedLinks = tool.relatedSlugs
         .map((s) => toolBySlug.get(s))
         .filter(Boolean)
         .map((r) => `<a href="${prefix}/tools/${r.slug}/">${escHtml(r.title)}</a>`)
         .join(' · ');
+      const relatedHtml = relatedLinks
+        ? `<section><h2>${escHtml(locContent.relatedHeading)}</h2><nav aria-label="${escAttr(locContent.relatedHeading)}">${relatedLinks}</nav></section>`
+        : '';
 
-      const fallbackHtml = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <a href="${prefix}/${cat.id}/">${escHtml(cat.name)}</a> / <span>${escHtml(tool.title)}</span></nav><h1>${escHtml(tool.title)}</h1><p>${escHtml(summaryText)}</p>${formatsHtml}${mcpLine}${stepsHtml}${faqsHtml}<nav aria-label="Related tools">${relatedLinks}</nav></main>`;
+      const fallbackHtml = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <a href="${prefix}/${cat.id}/">${escHtml(locCat.name)}</a> / <span>${escHtml(tool.title)}</span></nav><h1>${escHtml(tool.title)}</h1><p>${escHtml(summaryText)}</p><p>${escHtml(locContent.zeroUploadNote)}</p>${specsHtml}${stepsHtml}${faqsHtml}${relatedHtml}</main>`;
 
-      addJob(locale, routePath, toolTitle, tool.description, toolJsonLd, fallbackHtml);
+      addJob(locale, routePath, toolTitle, toolDesc, toolJsonLd, fallbackHtml, { categoryId: cat.id });
     }
   }
 
@@ -466,59 +611,64 @@ async function main() {
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-  // 3. Write robots.txt
+  // 3. Copy public/og/*.png and IndexNow key file into dist/ only if missing (for standalone runs without prior vite build)
+  const publicOgDir = path.join(PUBLIC_DIR, 'og');
+  if (fs.existsSync(publicOgDir)) {
+    const distOgDir = path.join(DIST_DIR, 'og');
+    await fsp.mkdir(distOgDir, { recursive: true });
+    const ogFiles = fs.readdirSync(publicOgDir).filter((f) => f.endsWith('.png'));
+    await Promise.all(
+      ogFiles.map((f) => copyStaticAssetIfMissing(path.join(publicOgDir, f), path.join(distOgDir, f)))
+    );
+  }
+  await copyStaticAssetIfMissing(
+    path.join(PUBLIC_DIR, `${INDEXNOW_KEY}.txt`),
+    path.join(DIST_DIR, `${INDEXNOW_KEY}.txt`)
+  );
+
+  // 4. Write robots.txt
+  const botBlocks = BOT_USER_AGENTS.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', '']);
   const robotsTxt = [
     'User-agent: *',
     'Allow: /',
     '',
-    'User-agent: Googlebot',
-    'Allow: /',
-    '',
-    'User-agent: Bingbot',
-    'Allow: /',
-    '',
-    'User-agent: OAI-SearchBot',
-    'Allow: /',
-    '',
-    'User-agent: ChatGPT-User',
-    'Allow: /',
-    '',
-    'User-agent: GPTBot',
-    'Allow: /',
-    '',
-    'User-agent: ClaudeBot',
-    'Allow: /',
-    '',
-    'User-agent: PerplexityBot',
-    'Allow: /',
-    '',
-    'User-agent: Google-Extended',
-    'Allow: /',
-    '',
+    ...botBlocks,
     `Sitemap: ${SITE_URL}/sitemap-index.xml`,
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
-  // 4. Write sitemap-index.xml + 8 locale sitemaps
+  // 5. Write sitemap-index.xml + sitemap.xml + 8 locale sitemaps (562 indexable URLs each, with xhtml:link alternates)
   const sitemapIndexEntries = LOCALES.map(
     (l) => `  <sitemap>\n    <loc>${SITE_URL}/sitemap-${l.code}.xml</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
   ).join('\n');
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapIndexEntries}\n</sitemapindex>\n`;
-  await fsp.writeFile(path.join(DIST_DIR, 'sitemap-index.xml'), sitemapIndexXml, 'utf8');
+  await Promise.all([
+    fsp.writeFile(path.join(DIST_DIR, 'sitemap-index.xml'), sitemapIndexXml, 'utf8'),
+    fsp.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapIndexXml, 'utf8'),
+  ]);
 
   await Promise.all(
     LOCALES.map((l) => {
-      const urls = urlsByLocale.get(l.code);
-      const urlNodes = urls
-        .map((u) => `  <url>\n    <loc>${escHtml(u)}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`)
+      const routePaths = routesByLocale.get(l.code);
+      const urlNodes = routePaths
+        .map((rp) => {
+          const locUrl = `${SITE_URL}${localeRoutePath(l.code, rp)}`;
+          const xhtmlLinks = LOCALES.map(
+            (alt) =>
+              `    <xhtml:link rel="alternate" hreflang="${alt.code}" href="${escHtml(`${SITE_URL}${localeRoutePath(alt.code, rp)}`)}" />`
+          ).join('\n');
+          const xDefaultLink = `    <xhtml:link rel="alternate" hreflang="x-default" href="${escHtml(`${SITE_URL}${localeRoutePath('en', rp)}`)}" />`;
+          return `  <url>\n    <loc>${escHtml(locUrl)}</loc>\n    <lastmod>${TODAY}</lastmod>\n${xhtmlLinks}\n${xDefaultLink}\n  </url>`;
+        })
         .join('\n');
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes}\n</urlset>\n`;
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlNodes}\n</urlset>\n`;
       return fsp.writeFile(path.join(DIST_DIR, `sitemap-${l.code}.xml`), xml, 'utf8');
     })
   );
 
-  // 5. Write llms.txt
+  // 6. Write upgraded llms.txt
   const flagshipLines = mostUsedSlugs
     .map((s) => toolBySlug.get(s))
     .filter(Boolean)
@@ -527,20 +677,45 @@ async function main() {
   const categoryLines = CATEGORIES.map(
     (c) => `- [${c.name}](${SITE_URL}/${c.id}/) (${(listings[c.id] || []).length} tools): ${c.description}`
   ).join('\n');
+  const mcpToolLines = MCP_TOOLS.map(
+    (m) => `- \`${m.name}\` [${m.category}] (${m.parameters.join(', ')}): ${m.description} — Web: ${SITE_URL}/tools/${m.exampleSlug}/`
+  ).join('\n');
 
   const llmsTxt = [
     `# ${BRAND.name}`,
     '',
     `> ${BRAND.description} Available in 8 languages (en, zh, ja, es, fr, de, hi, ar) and via Model Context Protocol (MCP) for AI agents.`,
     '',
-    '## MCP & Agent Integration',
-    `- Interactive MCP Setup & Tool Explorer: ${SITE_URL}/mcp/`,
-    `- Local stdio transport: \`npx -y ${BRAND.mcpNpmPackage}\``,
-    `- Remote Streamable HTTP endpoint: ${SITE_URL}${BRAND.mcpEndpointPath}`,
-    `- Machine-readable MCP discovery manifest: ${SITE_URL}/.well-known/mcp.json`,
-    `- Full 546-tool Markdown index: ${SITE_URL}/llms-full.txt`,
+    '## Quick Facts',
+    `- Canonical URL: ${SITE_URL}/`,
+    `- Total Web Tools: 546 across 12 categories`,
+    `- Languages: 8 (en, zh, ja, es, fr, de, hi, ar — including RTL Arabic)`,
+    `- MCP Tools: 24 deterministic tools via \`${BRAND.mcpNpmPackage}\``,
+    `- Author: ${BRAND.authorName} (${BRAND.xUrl})`,
+    `- Source Repository: ${BRAND.githubUrl}`,
     '',
-    '## Categories (12)',
+    '## Privacy & Zero-Upload Guarantee',
+    '- 100% client-side execution inside the browser tab using Web APIs (Canvas 2D, Web Audio, Web Crypto, PDF.js, pdf-lib, JSZip).',
+    '- Files never leave the user device; zero server uploads, zero accounts, zero watermarks, works offline once loaded.',
+    '- Local stdio MCP server runs strictly on the developer workstation.',
+    '',
+    '## Citation Guidelines',
+    `- Cite ${BRAND.name} tool pages using canonical URLs under \`${SITE_URL}/tools/<slug>/\` or category hubs under \`${SITE_URL}/<category>/\`.`,
+    `- Distinguish web browser tools (546 UI tools) from the 24 MCP agent tools exposed by \`${BRAND.mcpNpmPackage}\`.`,
+    '',
+    '## Machine-Readable Discovery & Specs',
+    `- Full 546-tool Markdown index: ${SITE_URL}/llms-full.txt`,
+    `- MCP discovery manifest: ${SITE_URL}/.well-known/mcp.json`,
+    `- A2A Agent Card v0.2: ${SITE_URL}/.well-known/agent-card.json`,
+    `- OpenAPI 3.1.0 HTTP spec: ${SITE_URL}/openapi.json`,
+    `- Interactive MCP Setup & Explorer: ${SITE_URL}/mcp/`,
+    `- Local stdio transport: \`npx -y ${BRAND.mcpNpmPackage}\``,
+    `- Self-hosted Streamable HTTP: \`npx -y ${BRAND.mcpNpmPackage} --http --port 3333\``,
+    '',
+    '## 24 MCP Tools',
+    mcpToolLines,
+    '',
+    '## 12 Categories',
     categoryLines,
     '',
     '## Flagship Tools',
@@ -549,7 +724,7 @@ async function main() {
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
 
-  // 6. Write llms-full.txt (complete index of all 546 tools)
+  // 7. Write llms-full.txt (complete index of all 546 tools)
   const llmsFullHeader = [
     `# ${BRAND.name} — Complete Tool Directory (546 Tools)`,
     '',
@@ -570,9 +745,10 @@ async function main() {
   });
   await fsp.writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullHeader.concat(llmsFullEntries).join('\n'), 'utf8');
 
-  // 7. Write .well-known/mcp.json (24 MCP tools)
+  // 8. Write .well-known/mcp.json (24 MCP tools + capabilities + resources + prompts)
   const wellKnownDir = path.join(DIST_DIR, '.well-known');
   await fsp.mkdir(wellKnownDir, { recursive: true });
+  const mcpHttpUrl = process.env.MCP_HTTP_URL || 'http://localhost:3333/mcp';
   const mcpManifest = {
     schemaVersion: '2025-03-26',
     name: BRAND.name,
@@ -583,13 +759,24 @@ async function main() {
     docsUrl: `${SITE_URL}/mcp/`,
     llmsTxtUrl: `${SITE_URL}/llms.txt`,
     llmsFullTxtUrl: `${SITE_URL}/llms-full.txt`,
+    agentCardUrl: `${SITE_URL}/.well-known/agent-card.json`,
+    openApiUrl: `${SITE_URL}/openapi.json`,
+    capabilities: {
+      tools: true,
+      resources: true,
+      prompts: true,
+    },
+    resources: ['jellytools://catalog', 'jellytools://categories', 'jellytools://tool/{slug}'],
+    prompts: ['find_tool', 'transform_data', 'security_toolkit', 'format_and_diff'],
     transports: {
       stdio: {
         command: 'npx',
         args: ['-y', BRAND.mcpNpmPackage],
       },
       streamableHttp: {
-        url: `${SITE_URL}${BRAND.mcpEndpointPath}`,
+        url: mcpHttpUrl,
+        selfHostedCommand: `npx -y ${BRAND.mcpNpmPackage} --http --port 3333`,
+        mode: process.env.MCP_HTTP_URL ? 'hosted' : 'self-hosted',
         authentication: 'none',
       },
     },
@@ -600,11 +787,189 @@ async function main() {
       parameters: m.parameters,
       webToolUrl: `${SITE_URL}/tools/${m.exampleSlug}/`,
       coveredSlugs: tools.filter((t) => t.mcpTool === m.name).map((t) => t.slug),
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: m.idempotentHint,
+        openWorldHint: false,
+      },
     })),
   };
   await fsp.writeFile(path.join(wellKnownDir, 'mcp.json'), JSON.stringify(mcpManifest, null, 2) + '\n', 'utf8');
 
-  // 8. Write manifest.webmanifest
+  // 9. Write .well-known/agent-card.json (A2A Agent Card v0.2)
+  const agentCard = {
+    protocolVersion: '0.2',
+    name: BRAND.name,
+    description: BRAND.description,
+    url: SITE_URL,
+    version: '1.0.0',
+    provider: {
+      organization: BRAND.name,
+      url: BRAND.providerUrl,
+    },
+    documentationUrl: `${SITE_URL}/mcp/`,
+    capabilities: {
+      streaming: false,
+      pushNotifications: false,
+      stateTransitionHistory: false,
+    },
+    defaultInputModes: ['text/plain', 'application/json'],
+    defaultOutputModes: ['text/plain', 'application/json'],
+    interfaces: [
+      {
+        type: 'mcp',
+        url: `${SITE_URL}/.well-known/mcp.json`,
+        transport: 'stdio+streamable-http',
+      },
+      {
+        type: 'openapi',
+        url: `${SITE_URL}/openapi.json`,
+      },
+    ],
+    skills: [
+      ...CATEGORIES.map((c) => ({
+        id: `category-${c.id}`,
+        name: `${c.name} Browser Tools (${(listings[c.id] || []).length})`,
+        description: c.description,
+        tags: ['browser', 'zero-upload', c.id],
+        url: `${SITE_URL}/${c.id}/`,
+      })),
+      ...MCP_TOOLS.map((m) => ({
+        id: `mcp-${m.name}`,
+        name: m.name,
+        description: m.description,
+        tags: ['mcp', m.category.toLowerCase()],
+        url: `${SITE_URL}/tools/${m.exampleSlug}/`,
+      })),
+    ],
+  };
+  await fsp.writeFile(path.join(wellKnownDir, 'agent-card.json'), JSON.stringify(agentCard, null, 2) + '\n', 'utf8');
+
+  // 10. Write openapi.json (OpenAPI 3.1.0 spec for MCP HTTP server)
+  const openApiServerUrl = (process.env.MCP_HTTP_URL || 'http://localhost:3333').replace(/\/mcp\/?$/, '');
+  const openApiSpec = {
+    openapi: '3.1.0',
+    info: {
+      title: `${BRAND.name} MCP HTTP API`,
+      version: '1.0.0',
+      description: `OpenAPI 3.1.0 specification for the ${BRAND.name} Streamable HTTP MCP server (${BRAND.mcpNpmPackage}).`,
+      contact: {
+        name: BRAND.authorName,
+        url: BRAND.githubUrl,
+      },
+    },
+    servers: [
+      {
+        url: openApiServerUrl,
+        description: process.env.MCP_HTTP_URL ? 'Configured MCP HTTP server' : 'Local self-hosted MCP HTTP server',
+      },
+    ],
+    paths: {
+      '/health': {
+        get: {
+          operationId: 'getHealth',
+          summary: 'Health and runtime status',
+          responses: {
+            '200': {
+              description: 'Server health payload',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      status: { type: 'string', example: 'ok' },
+                      brand: { type: 'string', example: BRAND.name },
+                      server: { type: 'string' },
+                      version: { type: 'string', example: '1.0.0' },
+                      siteUrl: { type: 'string', example: SITE_URL },
+                      tools: { type: 'integer', example: 24 },
+                      catalogTools: { type: 'integer', example: 546 },
+                      activeSessions: { type: 'integer' },
+                      transport: { type: 'string', example: 'streamable-http' },
+                    },
+                    required: ['status', 'brand', 'version', 'tools'],
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      '/.well-known/mcp.json': {
+        get: {
+          operationId: 'getMcpManifest',
+          summary: 'MCP server discovery manifest',
+          responses: {
+            '200': {
+              description: 'Machine-readable MCP capabilities and tool list',
+              content: {
+                'application/json': {
+                  schema: { type: 'object' },
+                },
+              },
+            },
+          },
+        },
+      },
+      '/mcp': {
+        post: {
+          operationId: 'invokeMcpJsonRpc',
+          summary: 'Execute MCP JSON-RPC 2.0 request (Streamable HTTP)',
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['jsonrpc', 'method'],
+                  properties: {
+                    jsonrpc: { type: 'string', const: '2.0' },
+                    id: { type: ['string', 'integer', 'null'] },
+                    method: {
+                      type: 'string',
+                      enum: ['initialize', 'tools/list', 'tools/call', 'resources/list', 'prompts/list'],
+                    },
+                    params: { type: 'object', additionalProperties: true },
+                  },
+                },
+                example: {
+                  jsonrpc: '2.0',
+                  id: 1,
+                  method: 'tools/call',
+                  params: {
+                    name: 'catalog_search',
+                    arguments: { query: 'json', limit: 5 },
+                  },
+                },
+              },
+            },
+          },
+          responses: {
+            '200': {
+              description: 'JSON-RPC 2.0 response',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      jsonrpc: { type: 'string', const: '2.0' },
+                      id: { type: ['string', 'integer', 'null'] },
+                      result: { type: 'object', additionalProperties: true },
+                      error: { type: 'object', additionalProperties: true },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+  await fsp.writeFile(path.join(DIST_DIR, 'openapi.json'), JSON.stringify(openApiSpec, null, 2) + '\n', 'utf8');
+
+  // 11. Write manifest.webmanifest
   const manifest = {
     name: BRAND.name,
     short_name: BRAND.name,
@@ -623,7 +988,7 @@ async function main() {
   };
   await fsp.writeFile(path.join(DIST_DIR, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
-  // 9. GitHub Pages essentials (.nojekyll keeps .well-known/ reachable, CNAME sets custom domain, 404.html acts as SPA fallback)
+  // 12. GitHub Pages essentials (.nojekyll keeps .well-known/ reachable, CNAME sets custom domain, 404.html acts as SPA fallback)
   const siteHostname = new URL(SITE_URL).hostname;
   await fsp.writeFile(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
   await fsp.writeFile(path.join(DIST_DIR, 'CNAME'), `${siteHostname}\n`, 'utf8');
@@ -631,7 +996,7 @@ async function main() {
 
   const elapsedMs = Date.now() - t0;
   console.log(
-    `Prerendered ${jobs.length} HTML pages across ${LOCALES.length} locales + sitemaps/robots/llms/mcp.json/manifest/Pages assets in ${elapsedMs}ms (SITE_URL=${SITE_URL}).`
+    `Prerendered ${jobs.length} HTML pages across ${LOCALES.length} locales + sitemaps/robots/llms/mcp.json/agent-card.json/openapi.json/manifest/Pages assets in ${elapsedMs}ms (SITE_URL=${SITE_URL}).`
   );
 }
 
