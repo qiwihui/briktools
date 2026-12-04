@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "build:registry": "node scripts/build-registry.mjs",
     "verify": "node scripts/verify-registry.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "og:generate": "node scripts/generate-og-images.mjs",
+    "seo:indexnow": "node scripts/indexnow-ping.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.5",

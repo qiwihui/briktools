@@ -1,0 +1,687 @@
+{
+  "indexNowKey": "jellytools-indexnow-9f4e2a7c1b8d3e60",
+  "locales": {
+    "en": {
+      "ogLocale": "en_US",
+      "tagline": "546 Free Online Tools, No Upload",
+      "siteDescription": "Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.",
+      "toolTitleSuffix": "Free Online Tool, No Upload",
+      "toolDescSuffix": "Runs 100% locally in your browser with zero file uploads.",
+      "categoryToolsLabel": "Tools",
+      "howToHeading": "How to use",
+      "faqHeading": "Frequently asked questions",
+      "relatedHeading": "Related tools",
+      "specsHeading": "Technical specs",
+      "comparisonHeading": "Popular tools & format comparison",
+      "zeroUploadNote": "100% client-side execution with zero uploads or accounts.",
+      "mcpBadgeLabel": "MCP Server (24 Agent Tools)",
+      "categories": {
+        "images": { "name": "Images", "description": "Edit, convert, optimize and transform images locally." },
+        "pdf": { "name": "PDF", "description": "Work with PDFs privately. Merge, split, organize, sign and convert." },
+        "data": { "name": "Data", "description": "Explore, clean, chart and convert CSV and JSON." },
+        "developer": { "name": "Developer", "description": "Formatters, encoders, decoders, generators and references." },
+        "text": { "name": "Text", "description": "Write, clean, count and transform text." },
+        "design": { "name": "Design", "description": "Color, gradients, CSS, SVG and typography." },
+        "files": { "name": "Files", "description": "Inspect, archive, rename, compare and analyze files." },
+        "utilities": { "name": "Utilities", "description": "Converters, calculators, clocks, QR codes and generators." },
+        "business": { "name": "Business", "description": "Invoices, quotes, receipts and business calculators." },
+        "social": { "name": "Social", "description": "Platform image makers, caption formatters and thread splitters." },
+        "security": { "name": "Security", "description": "Passwords, keys, hashes, TOTP and local file encryption." },
+        "media": { "name": "Media", "description": "Audio processors, video tools, recorders and Web Audio synths." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP Server & AI Agent Integration — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Connect Claude Desktop, Cursor, ChatGPT, and Manus to Jelly Tools' 24 zero-upload MCP tools via local stdio (@qiwihui/jellytools-mcp) or self-hosted Streamable HTTP."
+        },
+        "privacy": {
+          "title": "Privacy Center — Jelly Tools",
+          "h1": "Privacy Center",
+          "description": "Zero-upload browser architecture: every one of the 546 Jelly Tools utilities runs strictly inside your browser tab."
+        },
+        "contact": {
+          "title": "Contact & Support — Jelly Tools",
+          "h1": "Contact & Support",
+          "description": "Contact Qiwihui, report edge cases, or request new zero-upload client-side browser tools for Jelly Tools."
+        },
+        "settings": {
+          "title": "Settings — Jelly Tools",
+          "h1": "Settings",
+          "description": "Preferences, theme, language, and local IndexedDB storage controls for Jelly Tools."
+        },
+        "recent": {
+          "title": "Recent — Jelly Tools",
+          "h1": "Recent Files & Tools",
+          "description": "Files and tools you used recently in your browser on Jelly Tools."
+        },
+        "favorites": {
+          "title": "Favorites — Jelly Tools",
+          "h1": "Favorites",
+          "description": "Starred Jelly Tools utilities saved locally in your browser IndexedDB."
+        }
+      }
+    },
+    "zh": {
+      "ogLocale": "zh_CN",
+      "tagline": "546 款免费纯本地浏览器工具，无需上传",
+      "siteDescription": "546 款免费客户端浏览器工具，覆盖 12 大分类。图片、PDF、数据、代码与音视频全程本地运行，文件从不离开你的设备。",
+      "toolTitleSuffix": "免费在线工具 · 无需上传",
+      "toolDescSuffix": "100% 在当前浏览器本地运行，无需上传文件或注册账号。",
+      "categoryToolsLabel": "个工具",
+      "howToHeading": "使用步骤",
+      "faqHeading": "常见问题",
+      "relatedHeading": "相关工具",
+      "specsHeading": "技术规格",
+      "comparisonHeading": "高频工具与支持格式对比",
+      "zeroUploadNote": "纯浏览器本地计算，文件零上传、无需账号。",
+      "mcpBadgeLabel": "MCP Server（24 个 Agent 工具）",
+      "categories": {
+        "images": { "name": "图片处理", "description": "在浏览器本地裁剪、压缩、转换、加水印与调色。" },
+        "pdf": { "name": "PDF 文档", "description": "私密处理 PDF：合并、拆分、整理页面、签名与格式转换。" },
+        "data": { "name": "数据转换", "description": "浏览、清洗、绘图并互转 CSV、JSON、YAML 与 SQL。" },
+        "developer": { "name": "开发工具", "description": "格式化、编解码、正则测试、子网与 JWT/Cron 工具集。" },
+        "text": { "name": "文本编辑", "description": "撰写、去重清洗、字数统计与 Markdown 转换。" },
+        "design": { "name": "设计配色", "description": "调色盘、WCAG 对比度、渐变、CSS 特效、SVG 与字体排印。" },
+        "files": { "name": "文件工具", "description": "本地检查、ZIP 打包、批量重命名、比对与十六进制查看。" },
+        "utilities": { "name": "效率计算", "description": "单位换算、财务数学计算、世界时钟、二维码与生成器。" },
+        "business": { "name": "商务办公", "description": "发票、收据、报价单生成与利润率等商业计算器。" },
+        "social": { "name": "社交媒体", "description": "各平台封面尺寸图制作、文案排版与长推文拆分。" },
+        "security": { "name": "安全加密", "description": "强密码、密钥对、哈希校验、TOTP 动态口令与 AES 本地加密。" },
+        "media": { "name": "音视频", "description": "音频波形处理、视频剪辑转 GIF、录屏录音与 Web Audio 合成器。" }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP Server 与 AI Agent 接入指南 — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "将 Claude Desktop、Cursor、ChatGPT 与 Manus 接入 Jelly Tools 的 24 个零上传 MCP 工具，支持本地 stdio 与自托管 Streamable HTTP。"
+        },
+        "privacy": {
+          "title": "隐私中心 — Jelly Tools",
+          "h1": "隐私中心",
+          "description": "零上传浏览器架构说明：Jelly Tools 全部 546 个工具严格运行于当前浏览器标签页内。"
+        },
+        "contact": {
+          "title": "联系与支持 — Jelly Tools",
+          "h1": "联系与支持",
+          "description": "联系作者 Qiwihui、反馈边界问题或提交新的纯浏览器本地工具需求。"
+        },
+        "settings": {
+          "title": "设置 — Jelly Tools",
+          "h1": "设置",
+          "description": "Jelly Tools 外观主题、多语言与本地 IndexedDB 存储管理。"
+        },
+        "recent": {
+          "title": "最近使用 — Jelly Tools",
+          "h1": "最近文件与工具",
+          "description": "查看你在当前浏览器内最近使用过的工具与本地文件记录。"
+        },
+        "favorites": {
+          "title": "收藏夹 — Jelly Tools",
+          "h1": "我的收藏",
+          "description": "保存在当前浏览器 IndexedDB 中的常用 Jelly Tools 工具列表。"
+        }
+      }
+    },
+    "ja": {
+      "ogLocale": "ja_JP",
+      "tagline": "546種類の無料ブラウザツール・アップロード不要",
+      "siteDescription": "12カテゴリー・546種類の無料クライアントサイドツール。画像・PDF・データ・コードをブラウザ内だけで完結し、ファイルは端末から送信されません。",
+      "toolTitleSuffix": "無料オンラインツール（アップロード不要）",
+      "toolDescSuffix": "ブラウザ内で100%ローカル処理され、サーバーへの送信は一切ありません。",
+      "categoryToolsLabel": "ツール",
+      "howToHeading": "使い方",
+      "faqHeading": "よくある質問",
+      "relatedHeading": "関連ツール",
+      "specsHeading": "技術仕様",
+      "comparisonHeading": "主要ツールと対応形式の比較",
+      "zeroUploadNote": "ブラウザ完結・ファイル送信なし・登録不要。",
+      "mcpBadgeLabel": "MCP サーバー（24種のエージェントツール）",
+      "categories": {
+        "images": { "name": "画像", "description": "画像の編集・変換・圧縮・リサイズをローカルで実行。" },
+        "pdf": { "name": "PDF", "description": "PDFの結合・分割・ページ整理・署名・変換をプライベートに処理。" },
+        "data": { "name": "データ", "description": "CSV・JSON・YAMLの整形、クレンジング、グラフ化、変換。" },
+        "developer": { "name": "開発者", "description": "フォーマッタ、エンコーダ、正規表現、ネットワーク・JWT計算。" },
+        "text": { "name": "テキスト", "description": "文章の整形、重複削除、文字数カウント、Markdown変換。" },
+        "design": { "name": "デザイン", "description": "カラーパレット、WCAGコントラスト、グラデーション、SVG・タイポグラフィ。" },
+        "files": { "name": "ファイル", "description": "ZIP作成・閲覧、メタデータ解析、一括リネーム、バイナリ比較。" },
+        "utilities": { "name": "ユーティリティ", "description": "単位換算、金融計算、時計・タイマー、QR・バーコード生成。" },
+        "business": { "name": "ビジネス", "description": "請求書・見積書・領収書作成とビジネス収益計算ツール。" },
+        "social": { "name": "ソーシャル", "description": "SNSサイズ別画像作成、キャプション整形、スレッド分割。" },
+        "security": { "name": "セキュリティ", "description": "パスワード生成、ハッシュ、TOTP、AES-256-GCMローカル暗号化。" },
+        "media": { "name": "メディア", "description": "音声波形編集、動画トリミング・GIF化、録音録画とシンセ機能。" }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP サーバー＆AIエージェント連携 — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Claude Desktop、Cursor、ChatGPT、Manusから24個のローカルMCPツールを利用できます。"
+        },
+        "privacy": {
+          "title": "プライバシーセンター — Jelly Tools",
+          "h1": "プライバシーセンター",
+          "description": "546個の全ツールがブラウザタブ内のみで完結するゼロアップロード設計です。"
+        },
+        "contact": {
+          "title": "お問い合わせ・サポート — Jelly Tools",
+          "h1": "お問い合わせ・サポート",
+          "description": "開発者 Qiwihui への連絡、不具合報告、新ツールのリクエストはこちら。"
+        },
+        "settings": {
+          "title": "設定 — Jelly Tools",
+          "h1": "設定",
+          "description": "テーマ、言語、IndexedDBローカルストレージの設定管理。"
+        },
+        "recent": {
+          "title": "最近の履歴 — Jelly Tools",
+          "h1": "最近使ったファイルとツール",
+          "description": "このブラウザで最近開いたツールとローカルファイル一覧。"
+        },
+        "favorites": {
+          "title": "お気に入り — Jelly Tools",
+          "h1": "お気に入り",
+          "description": "ブラウザのIndexedDBに保存したスター済みツール。"
+        }
+      }
+    },
+    "es": {
+      "ogLocale": "es_ES",
+      "tagline": "546 Herramientas Gratis en el Navegador, Sin Subidas",
+      "siteDescription": "546 utilidades gratuitas en 12 categorías que se ejecutan 100% en tu navegador. Tus archivos nunca salen de tu dispositivo.",
+      "toolTitleSuffix": "Herramienta Online Gratis, Sin Subir Archivos",
+      "toolDescSuffix": "Se ejecuta 100% en tu navegador sin subir archivos ni crear cuenta.",
+      "categoryToolsLabel": "herramientas",
+      "howToHeading": "Cómo usar",
+      "faqHeading": "Preguntas frecuentes",
+      "relatedHeading": "Herramientas relacionadas",
+      "specsHeading": "Especificaciones técnicas",
+      "comparisonHeading": "Comparativa de herramientas y formatos",
+      "zeroUploadNote": "Procesamiento 100% local en tu navegador sin envíos al servidor.",
+      "mcpBadgeLabel": "Servidor MCP (24 Herramientas IA)",
+      "categories": {
+        "images": { "name": "Imágenes", "description": "Edita, convierte, comprime y transforma imágenes en local." },
+        "pdf": { "name": "PDF", "description": "Trabaja con PDF de forma privada: une, divide, ordena y firma." },
+        "data": { "name": "Datos", "description": "Explora, limpia, grafica y convierte CSV, JSON y YAML." },
+        "developer": { "name": "Desarrollo", "description": "Formateadores, codificadores, regex, subredes y JWT." },
+        "text": { "name": "Texto", "description": "Redacta, limpia duplicados, cuenta palabras y convierte Markdown." },
+        "design": { "name": "Diseño", "description": "Colores, degradados, sombras CSS, SVG y tipografía." },
+        "files": { "name": "Archivos", "description": "Inspecciona, comprime ZIP, renombra por lotes y compara archivos." },
+        "utilities": { "name": "Utilidades", "description": "Conversores, calculadoras financieras, relojes y códigos QR." },
+        "business": { "name": "Negocios", "description": "Facturas, recibos, presupuestos y calculadoras comerciales." },
+        "social": { "name": "Redes Sociales", "description": "Creador de imágenes por red social, textos y divisor de hilos." },
+        "security": { "name": "Seguridad", "description": "Contraseñas, claves, hashes, TOTP y cifrado AES local." },
+        "media": { "name": "Multimedia", "description": "Procesadores de audio, edición de vídeo a GIF y grabadores web." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "Servidor MCP e Integración IA — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Conecta Claude Desktop, Cursor, ChatGPT y Manus con 24 herramientas MCP sin subir datos."
+        },
+        "privacy": {
+          "title": "Centro de Privacidad — Jelly Tools",
+          "h1": "Centro de Privacidad",
+          "description": "Arquitectura sin subidas: las 546 herramientas se ejecutan únicamente en tu pestaña."
+        },
+        "contact": {
+          "title": "Contacto y Soporte — Jelly Tools",
+          "h1": "Contacto y Soporte",
+          "description": "Contacta con Qiwihui para reportar errores o sugerir nuevas herramientas locales."
+        },
+        "settings": {
+          "title": "Ajustes — Jelly Tools",
+          "h1": "Ajustes",
+          "description": "Preferencias de tema, idioma y almacenamiento local en IndexedDB."
+        },
+        "recent": {
+          "title": "Recientes — Jelly Tools",
+          "h1": "Archivos y herramientas recientes",
+          "description": "Historial local reciente en tu navegador."
+        },
+        "favorites": {
+          "title": "Favoritos — Jelly Tools",
+          "h1": "Favoritos",
+          "description": "Herramientas guardadas localmente en IndexedDB."
+        }
+      }
+    },
+    "fr": {
+      "ogLocale": "fr_FR",
+      "tagline": "546 Outils Gratuits dans le Navigateur, Sans Envoi",
+      "siteDescription": "546 outils gratuits dans 12 catégories exécutés 100% côté client. Vos fichiers ne quittent jamais votre appareil.",
+      "toolTitleSuffix": "Outil en Ligne Gratuit, Sans Téléversement",
+      "toolDescSuffix": "Exécution 100% locale dans votre navigateur, sans envoi de fichier.",
+      "categoryToolsLabel": "outils",
+      "howToHeading": "Comment utiliser",
+      "faqHeading": "Questions fréquentes",
+      "relatedHeading": "Outils associés",
+      "specsHeading": "Spécifications techniques",
+      "comparisonHeading": "Outils clés et formats pris en charge",
+      "zeroUploadNote": "Traitement 100% local sans serveur ni compte.",
+      "mcpBadgeLabel": "Serveur MCP (24 Outils Agent)",
+      "categories": {
+        "images": { "name": "Images", "description": "Éditez, convertissez, compressez et transformez vos images en local." },
+        "pdf": { "name": "PDF", "description": "Fusionnez, divisez, réorganisez et signez vos PDF en privé." },
+        "data": { "name": "Données", "description": "Explorez, nettoyez, visualisez et convertissez CSV, JSON et YAML." },
+        "developer": { "name": "Développeur", "description": "Formateurs, encodeurs, regex, sous-réseaux et inspecteurs JWT." },
+        "text": { "name": "Texte", "description": "Nettoyez, comptez les mots et convertissez Markdown ou HTML." },
+        "design": { "name": "Design", "description": "Couleurs, dégradés, ombres CSS, SVG et échelles typographiques." },
+        "files": { "name": "Fichiers", "description": "Inspectez, archivez en ZIP, renommez et comparez en local." },
+        "utilities": { "name": "Utilitaires", "description": "Convertisseurs, calculatrices financières, minuteurs et QR codes." },
+        "business": { "name": "Business", "description": "Factures, devis, reçus et calculateurs de marge." },
+        "social": { "name": "Réseaux Sociaux", "description": "Visuels aux formats sociaux, légendes et découpage de threads." },
+        "security": { "name": "Sécurité", "description": "Mots de passe, clés, hachages, TOTP et chiffrement AES local." },
+        "media": { "name": "Média", "description": "Traitement audio, découpe vidéo, GIF et synthétiseurs Web Audio." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "Serveur MCP & Intégration Agents IA — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Connectez Claude Desktop, Cursor, ChatGPT et Manus à 24 outils MCP locaux sans transfert cloud."
+        },
+        "privacy": {
+          "title": "Centre de Confidentialité — Jelly Tools",
+          "h1": "Centre de Confidentialité",
+          "description": "Architecture zéro envoi : les 546 outils tournent strictement dans votre navigateur."
+        },
+        "contact": {
+          "title": "Contact & Support — Jelly Tools",
+          "h1": "Contact & Support",
+          "description": "Contacter Qiwihui, signaler un bug ou proposer un nouvel outil navigateur."
+        },
+        "settings": {
+          "title": "Paramètres — Jelly Tools",
+          "h1": "Paramètres",
+          "description": "Préférences d'affichage, langue et gestion du stockage IndexedDB."
+        },
+        "recent": {
+          "title": "Récents — Jelly Tools",
+          "h1": "Fichiers et outils récents",
+          "description": "Historique local stocké dans votre navigateur."
+        },
+        "favorites": {
+          "title": "Favoris — Jelly Tools",
+          "h1": "Favoris",
+          "description": "Outils favoris enregistrés localement dans IndexedDB."
+        }
+      }
+    },
+    "de": {
+      "ogLocale": "de_DE",
+      "tagline": "546 Kostenlose Browser-Tools, Ohne Upload",
+      "siteDescription": "546 kostenlose Client-Side-Tools in 12 Kategorien. Alle Dateien werden direkt im Browser verarbeitet und verlassen nie dein Gerät.",
+      "toolTitleSuffix": "Kostenloses Online-Tool, Ohne Upload",
+      "toolDescSuffix": "Läuft zu 100% lokal im Browser ohne Datei-Upload oder Anmeldung.",
+      "categoryToolsLabel": "Tools",
+      "howToHeading": "Anleitung",
+      "faqHeading": "Häufige Fragen",
+      "relatedHeading": "Ähnliche Tools",
+      "specsHeading": "Technische Daten",
+      "comparisonHeading": "Wichtige Tools & Format-Übersicht",
+      "zeroUploadNote": "100% lokale Verarbeitung im Browser ohne Server-Upload.",
+      "mcpBadgeLabel": "MCP-Server (24 Agent-Tools)",
+      "categories": {
+        "images": { "name": "Bilder", "description": "Bilder lokal bearbeiten, komprimieren, konvertieren und zuschneiden." },
+        "pdf": { "name": "PDF", "description": "PDFs privat zusammenfügen, teilen, drehen, signieren und konvertieren." },
+        "data": { "name": "Daten", "description": "CSV, JSON und YAML prüfen, bereinigen, visualisieren und umwandeln." },
+        "developer": { "name": "Entwickler", "description": "Formatter, Encoder, Regex-Tester, Subnetz- und JWT-Werkzeuge." },
+        "text": { "name": "Text", "description": "Texte bereinigen, zählen, vergleichen und Markdown konvertieren." },
+        "design": { "name": "Design", "description": "Farben, WCAG-Kontrast, Verläufe, CSS-Effekte, SVG und Typografie." },
+        "files": { "name": "Dateien", "description": "Dateien analysieren, als ZIP packen, umbenennen und binär vergleichen." },
+        "utilities": { "name": "Werkzeuge", "description": "Einheitenrechner, Finanzmathematik, Timer und QR-Code-Generatoren." },
+        "business": { "name": "Business", "description": "Rechnungen, Angebote, Quittungen und Margenrechner." },
+        "social": { "name": "Social Media", "description": "Plattform-Grafiken erstellen, Captions formatieren und Threads teilen." },
+        "security": { "name": "Sicherheit", "description": "Passwörter, Hashes, TOTP, Schlüsselpaare und lokale AES-Verschlüsselung." },
+        "media": { "name": "Medien", "description": "Audio-Schnitt, Video-zu-GIF, Bildschirmrekorder und Web-Audio-Synth." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP-Server & KI-Agenten-Integration — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Verbinde Claude Desktop, Cursor, ChatGPT und Manus mit 24 lokalen MCP-Tools."
+        },
+        "privacy": {
+          "title": "Datenschutzzentrum — Jelly Tools",
+          "h1": "Datenschutzzentrum",
+          "description": "Zero-Upload-Architektur: Alle 546 Tools laufen lokal im Browser-Tab."
+        },
+        "contact": {
+          "title": "Kontakt & Support — Jelly Tools",
+          "h1": "Kontakt & Support",
+          "description": "Qiwihui kontaktieren, Fehler melden oder neue Browser-Tools vorschlagen."
+        },
+        "settings": {
+          "title": "Einstellungen — Jelly Tools",
+          "h1": "Einstellungen",
+          "description": "Design, Sprache und lokale IndexedDB-Speicherkontrolle."
+        },
+        "recent": {
+          "title": "Verlauf — Jelly Tools",
+          "h1": "Zuletzt verwendete Dateien & Tools",
+          "description": "Lokal im Browser gespeicherter Verlauf."
+        },
+        "favorites": {
+          "title": "Favoriten — Jelly Tools",
+          "h1": "Favoriten",
+          "description": "In IndexedDB gespeicherte Favoriten."
+        }
+      }
+    },
+    "hi": {
+      "ogLocale": "hi_IN",
+      "tagline": "546 मुफ़्त ब्राउज़र टूल, बिना किसी अपलोड के",
+      "siteDescription": "12 श्रेणियों में 546 मुफ़्त क्लाइंट-साइड ब्राउज़र टूल। आपकी फ़ाइलें कभी आपके डिवाइस से बाहर नहीं जातीं।",
+      "toolTitleSuffix": "मुफ़्त ऑनलाइन टूल, बिना अपलोड",
+      "toolDescSuffix": "यह 100% आपके ब्राउज़र के भीतर स्थानीय रूप से चलता है।",
+      "categoryToolsLabel": "टूल",
+      "howToHeading": "उपयोग कैसे करें",
+      "faqHeading": "अक्सर पूछे जाने वाले प्रश्न",
+      "relatedHeading": "संबंधित टूल",
+      "specsHeading": "तकनीकी विवरण",
+      "comparisonHeading": "प्रमुख टूल और फ़ॉर्मेट तुलना",
+      "zeroUploadNote": "100% ब्राउज़र में चलने वाला टूल, शून्य सर्वर अपलोड।",
+      "mcpBadgeLabel": "MCP सर्वर (24 एजेंट टूल)",
+      "categories": {
+        "images": { "name": "इमेज", "description": "इमेज को लोकल रूप से संपादित, कंप्रेस और कन्वर्ट करें।" },
+        "pdf": { "name": "PDF", "description": "PDF को निजी तौर पर मर्ज, स्प्लिट, साइन और कन्वर्ट करें।" },
+        "data": { "name": "डेटा", "description": "CSV, JSON और YAML को साफ़, चार्ट और कन्वर्ट करें।" },
+        "developer": { "name": "डेवलपर", "description": "फ़ॉर्मेटर, एनकोडर, रेगेक्स, सबनेट और JWT टूल।" },
+        "text": { "name": "टेक्स्ट", "description": "टेक्स्ट साफ़ करें, शब्द गिनें और Markdown बदलें।" },
+        "design": { "name": "डिज़ाइन", "description": "रंग, ग्रेडिएंट, CSS प्रभाव, SVG और टाइपोग्राफी टूल।" },
+        "files": { "name": "फ़ाइलें", "description": "ZIP आर्काइव, बैच रीनेम, मेटाडेटा और फ़ाइल तुलना।" },
+        "utilities": { "name": "यूटिलिटीज़", "description": "यूनिट कन्वर्टर, वित्तीय कैलकुलेटर, घड़ी और QR कोड।" },
+        "business": { "name": "बिज़नेस", "description": "इनवॉइस, रसीद, कोटेशन और बिज़नेस मार्जिन कैलकुलेटर।" },
+        "social": { "name": "सोशल", "description": "सोशल मीडिया इमेज मेकर, कैप्शन और थ्रेड स्प्लिटर।" },
+        "security": { "name": "सुरक्षा", "description": "पासवर्ड, हैश, TOTP और स्थानीय AES एन्क्रिप्शन।" },
+        "media": { "name": "मीडिया", "description": "ऑडियो प्रोसेसर, वीडियो से GIF और ब्राउज़र रिकॉर्डर।" }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP सर्वर और AI एजेंट इंटीग्रेशन — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Claude Desktop, Cursor, ChatGPT और Manus को 24 ज़ीरो-अपलोड MCP टूल से जोड़ें।"
+        },
+        "privacy": {
+          "title": "गोपनीयता केंद्र — Jelly Tools",
+          "h1": "गोपनीयता केंद्र",
+          "description": "ज़ीरो-अपलोड ब्राउज़र आर्किटेक्चर: सभी 546 टूल केवल आपके ब्राउज़र टैब में चलते हैं।"
+        },
+        "contact": {
+          "title": "संपर्क और सहायता — Jelly Tools",
+          "h1": "संपर्क और सहायता",
+          "description": "Qiwihui से संपर्क करें या नए क्लाइंट-साइड ब्राउज़र टूल का सुझाव दें।"
+        },
+        "settings": {
+          "title": "सेटिंग्स — Jelly Tools",
+          "h1": "सेटिंग्स",
+          "description": "थीम, भाषा और स्थानीय IndexedDB संग्रहण नियंत्रण।"
+        },
+        "recent": {
+          "title": "हाल ही में — Jelly Tools",
+          "h1": "हाल की फ़ाइलें और टूल",
+          "description": "इस ब्राउज़र में हाल ही में उपयोग किए गए टूल और फ़ाइलें।"
+        },
+        "favorites": {
+          "title": "पसंदीदा — Jelly Tools",
+          "h1": "पसंदीदा",
+          "description": "ब्राउज़र IndexedDB में सहेजे गए पसंदीदा टूल।"
+        }
+      }
+    },
+    "ar": {
+      "ogLocale": "ar_AR",
+      "tagline": "546 أداة مجانية في المتصفح بدون رفع ملفات",
+      "siteDescription": "546 أداة مجانية عبر 12 تصنيفاً تعمل بالكامل داخل متصفحك. ملفاتك لا تغادر جهازك أبداً.",
+      "toolTitleSuffix": "أداة مجانية عبر الإنترنت بدون رفع",
+      "toolDescSuffix": "تعمل محلياً بنسبة 100% داخل متصفحك دون رفع أي ملفات.",
+      "categoryToolsLabel": "أداة",
+      "howToHeading": "طريقة الاستخدام",
+      "faqHeading": "الأسئلة الشائعة",
+      "relatedHeading": "أدوات ذات صلة",
+      "specsHeading": "المواصفات التقنية",
+      "comparisonHeading": "مقارنة أبرز الأدوات والصيغ المدعومة",
+      "zeroUploadNote": "معالجة محلية 100% داخل المتصفح دون خوادم أو حسابات.",
+      "mcpBadgeLabel": "خادم MCP (24 أداة للوكلاء)",
+      "categories": {
+        "images": { "name": "الصور", "description": "تعديل وضغط وتحويل وتغيير مقاسات الصور محلياً." },
+        "pdf": { "name": "PDF", "description": "دمج وتقسيم وترتيب وتوقيع وتحويل ملفات PDF بخصوصية." },
+        "data": { "name": "البيانات", "description": "تنظيف وتحويل ورسم بيانات CSV و JSON و YAML." },
+        "developer": { "name": "المطورون", "description": "أدوات التنسيق والترميز والتعابير النمطية والشبكات و JWT." },
+        "text": { "name": "النصوص", "description": "تنظيف النصوص وحساب الكلمات وتحويل Markdown." },
+        "design": { "name": "التصميم", "description": "الألوان والتدرجات وتأثيرات CSS و SVG والخطوط." },
+        "files": { "name": "الملفات", "description": "فحص وأرشفة ZIP وإعادة التسمية ومقارنة الملفات." },
+        "utilities": { "name": "الأدوات المساعدة", "description": "محولات الوحدات والحاسبات المالية والمؤقتات ورموز QR." },
+        "business": { "name": "الأعمال", "description": "إنشاء الفواتير وعروض الأسعار والإيصالات وحاسبات الأرباح." },
+        "social": { "name": "التواصل الاجتماعي", "description": "تصميم صور المنصات وتنسيق النصوص وتقسيم السلاسل." },
+        "security": { "name": "الأمان", "description": "كلمات المرور والمفاتيح والتجزئة و TOTP والتشفير المحلي." },
+        "media": { "name": "الوسائط", "description": "معالجة الصوت وقص الفيديو وتحويله إلى GIF والتسجيل المحلي." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "خادم MCP وتكامل وكلاء الذكاء الاصطناعي — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "اربط Claude Desktop و Cursor و ChatGPT و Manus بـ 24 أداة MCP محلية دون رفع بيانات."
+        },
+        "privacy": {
+          "title": "مركز الخصوصية — Jelly Tools",
+          "h1": "مركز الخصوصية",
+          "description": "بنية بدون رفع ملفات: تعمل جميع الأدوات الـ 546 حصراً داخل تبويب متصفحك."
+        },
+        "contact": {
+          "title": "التواصل والدعم — Jelly Tools",
+          "h1": "التواصل والدعم",
+          "description": "تواصل مع Qiwihui للإبلاغ عن الأخطاء أو اقتراح أدوات متصفح جديدة."
+        },
+        "settings": {
+          "title": "الإعدادات — Jelly Tools",
+          "h1": "الإعدادات",
+          "description": "تفضيلات المظهر واللغة وإدارة تخزين IndexedDB المحلي."
+        },
+        "recent": {
+          "title": "الأخيرة — Jelly Tools",
+          "h1": "الملفات والأدوات الأخيرة",
+          "description": "سجل الاستخدام المحلي الحديث في هذا المتصفح."
+        },
+        "favorites": {
+          "title": "المفضلة — Jelly Tools",
+          "h1": "المفضلة",
+          "description": "الأدوات المميزة المحفوظة محلياً في IndexedDB."
+        }
+      }
+    }
+  },
+  "categoryGeo": {
+    "images": {
+      "summary": "Edit, compress, crop, frame, and inspect PNG, JPG, WebP, AVIF, and GIF assets inside Canvas 2D with full-resolution local exports and zero server upload.",
+      "runtimeStack": "HTML5 Canvas 2D, ImageData pixel kernels, gifenc, exifr, and JSZip batch bundling.",
+      "comparisonRows": [
+        { "task": "Retouch, crop, annotate & export raster photos", "toolSlug": "photo-editor", "toolTitle": "Photo Editor", "formats": "PNG, JPG, WebP, AVIF" },
+        { "task": "Wrap UI screenshots in macOS/Windows/phone frames", "toolSlug": "screenshot-studio", "toolTitle": "Screenshot Studio", "formats": "PNG, JPG, WebP" },
+        { "task": "Lossy/lossless image compression with size target", "toolSlug": "image-compress", "toolTitle": "Image Compress", "formats": "PNG, JPG, WebP, ZIP" },
+        { "task": "Read or scrub EXIF GPS & camera metadata", "toolSlug": "remove-metadata", "toolTitle": "Remove Metadata", "formats": "PNG, JPG, WebP, EXIF" },
+        { "task": "Convert formats and bulk resize folders", "toolSlug": "batch-convert", "toolTitle": "Batch Convert", "formats": "PNG, JPG, WebP, ZIP" }
+      ],
+      "faqs": [
+        { "q": "Do Jelly Tools image editors upload photos to a CDN or backend?", "a": "No. Every pixel operation reads your local File into Canvas 2D memory and writes a browser Blob URL directly to your downloads folder." },
+        { "q": "How do I strip GPS and EXIF data before sharing photos online?", "a": "Open Remove Metadata or EXIF Remover, drop your JPG/PNG files, and download freshly re-encoded images with zero camera metadata." },
+        { "q": "Can I convert dozens of images at once without a paywall?", "a": "Yes. Batch Compress, Batch Convert, and Batch Resize process local file queues and bundle outputs into a downloadable ZIP archive." }
+      ]
+    },
+    "pdf": {
+      "summary": "Assemble, merge, split, rotate, redact, watermark, sign, and convert confidential PDFs using native in-browser PDF.js rendering and pdf-lib object manipulation.",
+      "runtimeStack": "pdf-lib native PDF writer, locally bundled PDF.js worker (no CDN), and Canvas rasterizers.",
+      "comparisonRows": [
+        { "task": "All-in-one visual page organizer, sign & annotate", "toolSlug": "pdf-studio", "toolTitle": "PDF Studio", "formats": "PDF" },
+        { "task": "Combine multiple PDF contracts into one document", "toolSlug": "pdf-merge", "toolTitle": "PDF Merge", "formats": "PDF" },
+        { "task": "Split ranges or extract selected pages cleanly", "toolSlug": "pdf-split", "toolTitle": "PDF Split", "formats": "PDF" },
+        { "task": "Permanently black out sensitive regions", "toolSlug": "pdf-redact", "toolTitle": "PDF Redact", "formats": "PDF" },
+        { "task": "Render PDF pages as crisp PNG/JPG/WebP assets", "toolSlug": "pdf-to-images", "toolTitle": "PDF to Images", "formats": "PDF, PNG, JPG, WebP" }
+      ],
+      "faqs": [
+        { "q": "Is Jelly Tools safe for NDAs, tax returns, and legal PDFs?", "a": "Yes. Unlike cloud PDF sites, PDF.js and pdf-lib run inside your browser tab memory with zero network requests after page load." },
+        { "q": "Do PDF Merge and PDF Split preserve selectable vector text?", "a": "Yes. Structural tools copy native PDF page trees via pdf-lib so fonts, links, and vector graphics stay crisp." },
+        { "q": "Why does PDF rendering still work when offline?", "a": "The PDF.js worker script is bundled as a static local asset directly inside the application build." }
+      ]
+    },
+    "data": {
+      "summary": "Inspect, clean, validate, query, chart, and transform JSON, CSV, TSV, YAML, TypeScript interfaces, and SQL inserts in browser or via MCP.",
+      "runtimeStack": "PapaParse RFC 4180 CSV parser, js-yaml, JSONPath evaluator, plus MCP json_transform & csv_transform.",
+      "comparisonRows": [
+        { "task": "Format, sort, flatten, JSONPath query & YAML/TS export", "toolSlug": "json-studio", "toolTitle": "JSON Studio", "formats": "JSON, YAML, TypeScript", "mcpTool": "json_transform" },
+        { "task": "Clean rows, dedupe, summarize columns & convert CSV", "toolSlug": "csv-studio", "toolTitle": "CSV Studio", "formats": "CSV, TSV, JSON, SQL", "mcpTool": "csv_transform" },
+        { "task": "Plot bar/line/pie charts directly from CSV tables", "toolSlug": "csv-chart", "toolTitle": "CSV Chart", "formats": "CSV, TSV, JSON" },
+        { "task": "Generate realistic mock JSON and CSV datasets", "toolSlug": "mock-data-generator", "toolTitle": "Mock Data Generator", "formats": "JSON, CSV" },
+        { "task": "Generate SQL INSERT statements from tabular data", "toolSlug": "csv-to-sql", "toolTitle": "CSV to SQL", "formats": "CSV, SQL", "mcpTool": "csv_transform" }
+      ],
+      "faqs": [
+        { "q": "Can AI agents call Jelly Tools JSON and CSV transforms directly?", "a": "Yes. Install @qiwihui/jellytools-mcp to expose json_transform and csv_transform over stdio or Streamable HTTP." },
+        { "q": "How large a CSV or JSON file can the browser workspace handle?", "a": "Streaming PapaParse parsing and local memory typically handle tens of megabytes smoothly depending on device RAM." },
+        { "q": "Does JSON to TypeScript handle nested arrays and optional keys?", "a": "Yes. JSON Studio infers nested object interfaces, primitive unions, and array item shapes deterministically." }
+      ]
+    },
+    "developer": {
+      "summary": "Format code, test regular expressions, decode JWTs, compute IPv4/IPv6 CIDR subnets, inspect Unix chmod bits, explain cron schedules, and convert encodings.",
+      "runtimeStack": "Web Crypto API, sql-formatter, diff, sandboxed JS playground, plus 11 developer MCP tools.",
+      "comparisonRows": [
+        { "task": "Base64, URL, Hex, HTML entities, Base32 & ROT13 codecs", "toolSlug": "base64", "toolTitle": "Base64 Encoder", "formats": "UTF-8, Base64, Hex", "mcpTool": "encoding_convert" },
+        { "task": "Test regex flags, capture groups & batch replacements", "toolSlug": "regex-tester", "toolTitle": "Regex Tester", "formats": "RegExp, Plain Text", "mcpTool": "regex_test" },
+        { "task": "Decode headers/claims and inspect JWT signatures", "toolSlug": "jwt-decoder", "toolTitle": "JWT Decoder", "formats": "JWT, JSON", "mcpTool": "jwt_inspect_sign" },
+        { "task": "Format & minify PostgreSQL, MySQL, SQLite & BigQuery", "toolSlug": "sql-formatter", "toolTitle": "SQL Formatter", "formats": "SQL", "mcpTool": "sql_format" },
+        { "task": "Compute IPv4/IPv6 CIDR masks, hosts & subnet splits", "toolSlug": "subnet-calculator", "toolTitle": "Subnet Calculator", "formats": "CIDR, IPv4/IPv6", "mcpTool": "subnet_calculate" }
+      ],
+      "faqs": [
+        { "q": "Are JWT secrets or tokens logged when inspecting JWTs?", "a": "Never. Header/payload Base64Url decoding and HS256/384/512 verification run strictly inside browser Web Crypto or your local MCP process." },
+        { "q": "Which developer tools also exist in @qiwihui/jellytools-mcp?", "a": "Encoding, regex, JWT, UUID/NanoID, subnet, chmod, cron, semver, SQL formatting, and diff tools are all available in MCP." },
+        { "q": "Is the JavaScript Playground isolated from site storage?", "a": "Yes. User scripts execute inside a sandboxed iframe so experimental code cannot access cookies or IndexedDB." }
+      ]
+    },
+    "text": {
+      "summary": "Clean messy lines, deduplicate lists, extract emails/URLs, convert identifier casing, diff revisions, and edit sanitized Markdown locally.",
+      "runtimeStack": "marked Markdown parser, turndown HTML-to-MD, DOMPurify sanitizer, jsdiff, and 4 text MCP tools.",
+      "comparisonRows": [
+        { "task": "Live Markdown editor, HTML export & TOC extraction", "toolSlug": "markdown-editor", "toolTitle": "Markdown Editor", "formats": "Markdown, HTML, Text", "mcpTool": "markdown_convert" },
+        { "task": "Deduplicate, trim, sort lines & extract URLs/emails", "toolSlug": "text-cleaner", "toolTitle": "Text Cleaner", "formats": "Plain Text, Lines", "mcpTool": "text_clean_extract" },
+        { "task": "Convert camelCase, snake_case, kebab-case & slugs", "toolSlug": "case-converter", "toolTitle": "Case Converter", "formats": "Plain Text, Unicode", "mcpTool": "case_convert" },
+        { "task": "Line, word, and unified patch text comparison", "toolSlug": "text-diff", "toolTitle": "Text Diff", "formats": "Plain Text, Patch", "mcpTool": "text_diff" },
+        { "task": "Count words, characters, sentences & reading time", "toolSlug": "word-counter", "toolTitle": "Word Counter", "formats": "Markdown, Plain Text", "mcpTool": "text_clean_extract" }
+      ],
+      "faqs": [
+        { "q": "Does Markdown Preview sanitize untrusted HTML blocks?", "a": "Yes. Rendered HTML passes through DOMPurify before mounting to strip unsafe scripts or event handlers." },
+        { "q": "Can I automate line cleaning and diffing from an AI coding agent?", "a": "Yes. MCP exposes text_clean_extract, case_convert, markdown_convert, and text_diff with identical semantics." },
+        { "q": "Do word and character counters handle CJK and RTL scripts?", "a": "Yes. Counters split Unicode code points cleanly and support English, CJK, Hindi, and Arabic RTL layouts." }
+      ]
+    },
+    "design": {
+      "summary": "Pick HEX/RGB/HSL/OKLCH colors, audit WCAG 2.1 contrast, craft multi-stop gradients, inspect SVG/TTF fonts, and build CSS shadows and fluid type scales.",
+      "runtimeStack": "OKLCH perceptual color math, SVG DOM optimizer, opentype.js font parser, and CSS code generators.",
+      "comparisonRows": [
+        { "task": "Convert HEX/RGB/HSL/OKLCH & generate palettes", "toolSlug": "color-tools", "toolTitle": "Color Picker", "formats": "HEX, RGB, HSL, OKLCH", "mcpTool": "color_convert_contrast" },
+        { "task": "Test foreground/background WCAG AA & AAA contrast", "toolSlug": "contrast-checker", "toolTitle": "Contrast Checker", "formats": "HEX, CSS", "mcpTool": "color_convert_contrast" },
+        { "task": "Build linear, radial & conic CSS gradients", "toolSlug": "gradient-generator", "toolTitle": "Gradient Generator", "formats": "CSS, SVG, PNG" },
+        { "task": "Optimize SVG paths and convert SVG to crisp PNG", "toolSlug": "svg-tools", "toolTitle": "SVG Studio", "formats": "SVG, PNG, CSS" },
+        { "task": "Inspect TTF/OTF/WOFF glyphs and font metrics", "toolSlug": "font-inspector", "toolTitle": "Font Inspector", "formats": "TTF, OTF, WOFF" }
+      ],
+      "faqs": [
+        { "q": "Does Color Picker support modern OKLCH CSS colors?", "a": "Yes. Both the web UI and color_convert_contrast MCP tool compute HEX, RGB, HSL, and OKLCH coordinates plus WCAG luminance ratios." },
+        { "q": "Can SVG Studio export transparent high-DPI PNG icons?", "a": "Yes. You can inspect/minify SVG markup and rasterize clean transparent PNGs at custom pixel scales." },
+        { "q": "Do font inspection tools upload licensed font files?", "a": "No. opentype.js parses font tables locally inside browser memory." }
+      ]
+    },
+    "files": {
+      "summary": "Create and browse ZIP archives, inspect magic bytes and hex dumps, detect MIME signatures, find duplicate files, and batch rename files without uploads.",
+      "runtimeStack": "JSZip client archiving, SHA-256 duplicate hashing via Web Crypto, and File System / FileReader APIs.",
+      "comparisonRows": [
+        { "task": "Create, inspect & extract ZIP archives locally", "toolSlug": "zip-tool", "toolTitle": "ZIP Archive Tool", "formats": "ZIP, Any File" },
+        { "task": "Inspect file magic numbers, size & byte entropy", "toolSlug": "file-inspector", "toolTitle": "File Inspector", "formats": "Binary, Any File" },
+        { "task": "Detect duplicate files locally by content hash", "toolSlug": "duplicate-files", "toolTitle": "Duplicate Files", "formats": "Any File" },
+        { "task": "Read raw hex and ASCII offsets in browser", "toolSlug": "hex-viewer", "toolTitle": "Hex Viewer", "formats": "Binary, Hex" },
+        { "task": "Generate bulk rename rules and download ZIP", "toolSlug": "batch-rename", "toolTitle": "Batch Rename", "formats": "ZIP, Any File" }
+      ],
+      "faqs": [
+        { "q": "How does Duplicate Files find identical files without uploading?", "a": "It streams file slices locally into Web Crypto SHA-256 to group byte-identical files cleanly." },
+        { "q": "Can I peek inside a ZIP archive before extracting everything?", "a": "Yes. ZIP Browser lists compressed vs uncompressed sizes and previews or extracts individual entries." },
+        { "q": "Does File Type Detector rely only on filename extensions?", "a": "No. It reads leading file header magic bytes to identify mismatched or stripped extensions." }
+      ]
+    },
+    "utilities": {
+      "summary": "Convert physical and data units, run 56 financial/math formulas, manage timezones and timers, and generate custom QR codes and barcodes offline.",
+      "runtimeStack": "Deterministic factor tables, 56 formula engines, qrcode & JsBarcode, plus unit_convert, finance_calculate & qr_generate MCP tools.",
+      "comparisonRows": [
+        { "task": "Convert length, mass, temperature, speed & SI/IEC bytes", "toolSlug": "unit-converter", "toolTitle": "Unit Converter", "formats": "Metric, Imperial, IEC", "mcpTool": "unit_convert" },
+        { "task": "Generate SVG/PNG QR codes for URLs, Wi-Fi & vCards", "toolSlug": "qr-generator", "toolTitle": "QR Generator", "formats": "SVG, PNG, QR", "mcpTool": "qr_generate" },
+        { "task": "Compute compound interest & amortization schedules", "toolSlug": "compound-interest", "toolTitle": "Compound Interest", "formats": "Numeric, Currency", "mcpTool": "finance_calculate" },
+        { "task": "Compare timezones and convert Unix / ISO-8601 timestamps", "toolSlug": "timezone-converter", "toolTitle": "Timezone Converter", "formats": "ISO-8601, Epoch" },
+        { "task": "Generate EAN, UPC and Code128 vector barcodes", "toolSlug": "barcode-generator", "toolTitle": "Barcode Generator", "formats": "SVG, PNG" }
+      ],
+      "faqs": [
+        { "q": "Are Wi-Fi and vCard QR codes generated without pinging an external QR API?", "a": "Yes. qrcode renders the matrix directly inside browser JavaScript or your local MCP server—no external tracking redirect URLs are inserted." },
+        { "q": "What is the difference between KB and KiB in Bytes Converter?", "a": "Unit Converter distinguishes decimal SI prefixes (1 KB = 1,000 bytes) from binary IEC prefixes (1 KiB = 1,024 bytes)." },
+        { "q": "Can agents invoke Jelly Tools math formulas via MCP?", "a": "Yes. finance_calculate and unit_convert execute exact deterministic formulas over stdio or Streamable HTTP." }
+      ]
+    },
+    "business": {
+      "summary": "Draft printable PDF invoices, quotes, receipts, purchase orders, and credit notes alongside 20+ margin, ROI, CAGR, VAT, and break-even calculators.",
+      "runtimeStack": "Browser print & PDF templates, local draft persistence, and finance_calculate MCP pricing/margin tools.",
+      "comparisonRows": [
+        { "task": "Create itemized invoices with tax, discounts & PDF print", "toolSlug": "invoice-generator", "toolTitle": "Invoice Generator", "formats": "PDF, Print, JSON" },
+        { "task": "Draft itemized client estimates and quotes", "toolSlug": "quote-generator", "toolTitle": "Quote Generator", "formats": "PDF, Print, JSON" },
+        { "task": "Compute gross profit margin vs markup accurately", "toolSlug": "profit-margin", "toolTitle": "Profit Margin", "formats": "Percent, Currency", "mcpTool": "finance_calculate" },
+        { "task": "Calculate campaign return on investment & payback", "toolSlug": "roi-calculator", "toolTitle": "ROI Calculator", "formats": "Percent, Currency", "mcpTool": "finance_calculate" },
+        { "task": "Estimate break-even unit volume and revenue floor", "toolSlug": "break-even-calculator", "toolTitle": "Break-even Calculator", "formats": "Numeric, Currency", "mcpTool": "finance_calculate" }
+      ],
+      "faqs": [
+        { "q": "Are client names, bank details, or invoice totals sent to a server?", "a": "No. Invoice drafts stay in browser memory or optional local IndexedDB storage and render directly to browser Print/PDF." },
+        { "q": "How do Profit Margin and Markup calculators differ?", "a": "Margin divides profit by selling price, while markup divides profit by cost—Profit Margin shows both side by side to prevent pricing mistakes." },
+        { "q": "Can I export line items or reuse templates?", "a": "Yes. Document generators let you save/reload local JSON templates and export clean print-ready PDFs." }
+      ]
+    },
+    "social": {
+      "summary": "Build pixel-exact cover banners, profile avatars, Open Graph previews, and clean formatted captions or multi-post threads for major social platforms.",
+      "runtimeStack": "Canvas 2D platform aspect presets, Unicode grapheme splitter, and QR link makers.",
+      "comparisonRows": [
+        { "task": "Multi-platform social graphic composer & resizer", "toolSlug": "social-image-maker", "toolTitle": "Social Image Maker", "formats": "PNG, JPG, WebP" },
+        { "task": "Create crisp 1200×630 Open Graph link preview cards", "toolSlug": "og-image-maker", "toolTitle": "Open Graph Image (1200×630)", "formats": "PNG, JPG, WebP" },
+        { "task": "Frame 1600×900 X / Twitter timeline post visuals", "toolSlug": "x-post-image", "toolTitle": "X / Twitter Post Image (1600×900)", "formats": "PNG, JPG, WebP" },
+        { "task": "Split long essays cleanly into numbered thread posts", "toolSlug": "thread-splitter", "toolTitle": "Thread Splitter", "formats": "Plain Text, UTF-8" },
+        { "task": "Preserve clean paragraph line breaks in IG/LinkedIn bios", "toolSlug": "caption-formatter", "toolTitle": "Caption Formatter", "formats": "Plain Text, UTF-8" }
+      ],
+      "faqs": [
+        { "q": "Are social graphic presets sized to avoid timeline cropping?", "a": "Yes. Each tool presets platform-recommended dimensions (such as 1200×630 for OG cards and 1600×900 for X posts) with cover or padded fit modes." },
+        { "q": "How does Thread Splitter count emojis and links?", "a": "It splits at word boundaries below your target character budget while keeping multi-byte Unicode glyphs intact." },
+        { "q": "Does Social Image Maker add watermarks to exports?", "a": "Never. Exported PNG, JPG, and WebP graphics are 100% unbranded and watermark-free." }
+      ]
+    },
+    "security": {
+      "summary": "Generate CSPRNG passwords, SSH/RSA key pairs, RFC 6238 TOTP codes, SHA digests, and authenticated AES-256-GCM encrypted payloads locally.",
+      "runtimeStack": "Browser Web Crypto CSPRNG (crypto.getRandomValues / SubtleCrypto), JTL1 envelope, plus 5 security MCP tools.",
+      "comparisonRows": [
+        { "task": "Generate high-entropy CSPRNG passwords & secrets", "toolSlug": "password-generator", "toolTitle": "Password Generator", "formats": "Plain Text, Hex, Base64", "mcpTool": "password_generate" },
+        { "task": "Compute SHA-256/384/512 and HMAC file or text digests", "toolSlug": "hash-generator", "toolTitle": "Hash Generator", "formats": "SHA-256, SHA-512, Hex", "mcpTool": "hash_compute" },
+        { "task": "Authenticated AES-256-GCM text encryption (JTL1)", "toolSlug": "encrypt-text", "toolTitle": "Encrypt Text", "formats": "AES-GCM, Base64", "mcpTool": "crypto_aes_gcm" },
+        { "task": "Verify Base32 RFC 6238 TOTP authenticator codes", "toolSlug": "totp-generator", "toolTitle": "TOTP Generator", "formats": "Base32, TOTP", "mcpTool": "totp_generate" },
+        { "task": "Generate RSA / Ed25519 / SSH public-private key pairs", "toolSlug": "key-pair-generator", "toolTitle": "Key Pair Generator", "formats": "PEM, JWK, SSH" }
+      ],
+      "faqs": [
+        { "q": "Are passwords or AES-256-GCM keys generated with Math.random()?", "a": "Never. Both the browser UI and MCP server exclusively use CSPRNG entropy (Web Crypto getRandomValues and Node crypto.randomBytes)." },
+        { "q": "Is the JTL1 AES-GCM format compatible between the website and MCP server?", "a": "Yes. Payloads encrypted on the website using Encrypt Text decrypt identically via crypto_aes_gcm in @qiwihui/jellytools-mcp." },
+        { "q": "Should secrets ever touch a hosted remote MCP server?", "a": "Use the browser tool locally or run npx -y @qiwihui/jellytools-mcp over local stdio so passphrases never cross a network." }
+      ]
+    },
+    "media": {
+      "summary": "Inspect, trim, convert, normalize, and synthesize WAV/MP3 audio and trim, crop, or convert MP4/WebM video clips into animated GIFs right in your browser.",
+      "runtimeStack": "Web Audio API OfflineAudioContext, Canvas video frame capture, gifenc encoder, and MediaRecorder.",
+      "comparisonRows": [
+        { "task": "Trim MP4/WebM video start & end timestamps locally", "toolSlug": "video-trim", "toolTitle": "Video Trim", "formats": "MP4, WebM, MOV" },
+        { "task": "Convert video clips into optimized animated GIFs", "toolSlug": "video-to-gif", "toolTitle": "Video to GIF", "formats": "MP4, WebM, GIF" },
+        { "task": "Inspect sample rate, channels, duration & audio peaks", "toolSlug": "audio-inspector", "toolTitle": "Audio Inspector", "formats": "WAV, MP3, OGG, FLAC" },
+        { "task": "Trim, fade, normalize & export lossless WAV audio", "toolSlug": "audio-trimmer", "toolTitle": "Audio Trimmer", "formats": "WAV, MP3, OGG" },
+        { "task": "Generate sine/square calibration tones & binaural beats", "toolSlug": "tone-generator", "toolTitle": "Tone Generator", "formats": "Web Audio, WAV" }
+      ],
+      "faqs": [
+        { "q": "How does Jelly Tools trim video and audio without server FFmpeg?", "a": "Audio editing uses Web Audio API OfflineAudioContext to render clean PCM WAV buffers, while video tools decode local HTMLVideoElement streams through Canvas and MediaRecorder." },
+        { "q": "Can I capture screen recordings or voice memos without uploading?", "a": "Yes. Screen Recorder and Voice Recorder keep recorded streams strictly in local memory until you download the WebM or WAV file." },
+        { "q": "Are sample rates and waveforms processed cleanly offline?", "a": "Yes. Once loaded, Web Audio decoding, spectrogram plotting, and tone synthesis work offline with zero network traffic." }
+      ]
+    }
+  }
+}
