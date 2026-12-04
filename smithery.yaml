@@ -1,0 +1,26 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      SITE_URL:
+        type: string
+        description: Base URL used by catalog_search and discovery metadata.
+        default: https://jellytools.qiwihui.com
+      BRAND_NAME:
+        type: string
+        description: Brand label returned in discovery and catalog outputs.
+        default: Jelly Tools
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@qiwihui/jellytools-mcp'],
+      env: {
+        ...(config?.SITE_URL ? { SITE_URL: config.SITE_URL } : {}),
+        ...(config?.BRAND_NAME ? { BRAND_NAME: config.BRAND_NAME } : {}),
+      },
+    })
+  exampleConfig:
+    SITE_URL: https://jellytools.qiwihui.com
+    BRAND_NAME: Jelly Tools

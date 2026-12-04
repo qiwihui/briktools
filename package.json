@@ -12,6 +12,7 @@
     "verify": "node scripts/verify-registry.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "verify:i18n": "node scripts/verify-i18n.mjs",
+    "verify:mcp-manifests": "node scripts/verify-mcp-manifests.mjs",
     "og:generate": "node scripts/generate-og-images.mjs",
     "seo:indexnow": "node scripts/indexnow-ping.mjs"
   },

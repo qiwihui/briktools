@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jellytools-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "3333"
+      - key: SITE_URL
+        value: https://jellytools.qiwihui.com
+      - key: BRAND_NAME
+        value: Jelly Tools
