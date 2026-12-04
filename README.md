@@ -8,18 +8,27 @@ Live site: [https://jellytools.qiwihui.com](https://jellytools.qiwihui.com)
 
 - **100% Browser-Native Processing:** Images, PDFs, CSV/JSON, developer encoding, cryptography, audio, and video run directly inside the browser via Canvas 2D, `pdf-lib`, `pdfjs-dist`, Web Audio, Web Crypto, and IndexedDB. Files never leave your device.
 - **8 Languages + Light/Dark Soft Bento UI:** English, 中文, 日本語, Español, Français, Deutsch, हिन्दी, and العربية (RTL).
-- **SEO / GEO / AEO Ready:** Build-time static prerendering outputs 4,520 localized HTML pages with JSON-LD, `hreflang`, `sitemap-index.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt`, and `/.well-known/mcp.json`.
-- **Standard MCP Server (`packages/mcp-server/`):** Exposes 24 deterministic tools over both `stdio` and Streamable HTTP (`/mcp`). See `/mcp/` or [`packages/mcp-server/README.md`](./packages/mcp-server/README.md).
+- **SEO / GEO / AEO Ready:** Build-time static prerendering outputs 4,520 localized HTML pages with JSON-LD, `hreflang`, `xhtml:link` locale sitemaps (`562` indexable URLs/locale + `noindex, follow` on `/recent/`, `/favorites/`, `/settings/`), 14 generated `1200×630` PNG Open Graph cards (`public/og/`), IndexNow submission (`npm run seo:indexnow`), `robots.txt` (18 bots), `/llms.txt`, `/llms-full.txt`, `/.well-known/mcp.json`, `/.well-known/agent-card.json`, and `/openapi.json`. See [`docs/SEO-GEO-AEO-STRATEGY.md`](./docs/SEO-GEO-AEO-STRATEGY.md).
+- **Standard MCP Server (`packages/mcp-server/`):** Exposes 24 read-only annotated tools, 3 MCP Resources, and 4 MCP Prompts over both `stdio` and self-hosted Streamable HTTP (`--http --port`), with `server.json`, `smithery.yaml`, `glama.json`, `docker-compose.yml`, and `SKILL.md`. See `/mcp/` or [`packages/mcp-server/README.md`](./packages/mcp-server/README.md).
 
 ## Development
 
 ```bash
 pnpm install
+npm run og:generate
 npm run verify
 npm run typecheck
 npm run build
 npm run verify:seo
+npm run seo:indexnow -- --dry-run
 npm run preview
+```
+
+MCP server tests (stdio + live `--http`):
+
+```bash
+cd packages/mcp-server
+npm run build && npm run test:mcp
 ```
 
 ## Links
