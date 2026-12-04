@@ -60,6 +60,7 @@ const CATEGORIES = [
 const STATIC_PAGES = [
   { id: 'mcp', path: '/mcp/' },
   { id: 'privacy', path: '/privacy/' },
+  { id: 'terms', path: '/terms/' },
   { id: 'contact', path: '/contact/' },
   { id: 'settings', path: '/settings/' },
   { id: 'recent', path: '/recent/' },
@@ -759,6 +760,8 @@ async function main() {
     description: `${BRAND.name} MCP Server providing 24 deterministic developer, data, text, security, design, and utility tools.`,
     homepage: SITE_URL,
     docsUrl: `${SITE_URL}/mcp/`,
+    privacyPolicyUrl: `${SITE_URL}/privacy/`,
+    termsOfServiceUrl: `${SITE_URL}/terms/`,
     llmsTxtUrl: `${SITE_URL}/llms.txt`,
     llmsFullTxtUrl: `${SITE_URL}/llms-full.txt`,
     agentCardUrl: `${SITE_URL}/.well-known/agent-card.json`,
@@ -994,6 +997,10 @@ async function main() {
   const siteHostname = new URL(SITE_URL).hostname;
   await fsp.writeFile(path.join(DIST_DIR, '.nojekyll'), '', 'utf8');
   await fsp.writeFile(path.join(DIST_DIR, 'CNAME'), `${siteHostname}\n`, 'utf8');
+  const openAiChallenge = process.env.OPENAI_APPS_CHALLENGE?.trim();
+  if (openAiChallenge) {
+    await fsp.writeFile(path.join(wellKnownDir, 'openai-apps-challenge'), openAiChallenge, 'utf8');
+  }
   await fsp.copyFile(path.join(DIST_DIR, 'index.html'), path.join(DIST_DIR, '404.html'));
 
   const elapsedMs = Date.now() - t0;

@@ -11,6 +11,7 @@ import {
   PrivacyPage,
   RecentPage,
   SettingsPage,
+  TermsPage,
 } from './shell/LibraryPages';
 import { McpPage } from './shell/McpPage';
 import { ToolPage } from './shell/ToolPage';
@@ -35,6 +36,8 @@ const renderInnerRoutes = (prefix = '') => (
     <Route path={`${prefix}/favorites/`} element={<FavoritesPage />} />
     <Route path={`${prefix}/settings/`} element={<SettingsPage />} />
     <Route path={`${prefix}/privacy/`} element={<PrivacyPage />} />
+    <Route path={`${prefix}/terms/`} element={<TermsPage />} />
+    <Route path={`${prefix}/terms`} element={<TermsPage />} />
     <Route path={`${prefix}/contact/`} element={<ContactPage />} />
     <Route path={`${prefix}/career/`} element={<Navigate to="/" replace />} />
     <Route path={`${prefix}/mcp/`} element={<McpPage />} />

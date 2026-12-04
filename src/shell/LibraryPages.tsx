@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Coffee, ExternalLink, HardDrive, ShieldCheck, Star, Trash2 } from 'lucide-react';
+import { Clock, Coffee, ExternalLink, FileText, HardDrive, ShieldCheck, Star, Trash2 } from 'lucide-react';
 import { BrutalButton, BrutalToggle } from '../components/ui';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { localePath, t } from '../i18n/translations';
+import type { LocaleCode } from '../types/tool';
 import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
 import { TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
@@ -406,12 +407,312 @@ export const PrivacyPage: React.FC = () => {
           <div className="text-sm font-bold text-[var(--ink)]">{t(locale, 'browserStorageInventory')}</div>
           <div className="mt-1 font-mono text-xs text-[var(--ink-2)]">{usageText}</div>
         </div>
-        <BrutalButton
-          variant="danger"
-          onClick={() => void eraseAllData().then(() => setUsage({ totalBytes: 0 }))}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to={localePath(locale, '/terms/')} className="brutal-btn px-3 py-1.5 text-xs">
+            <FileText className="h-3.5 w-3.5" />
+            <span>{t(locale, 'terms')}</span>
+          </Link>
+          <BrutalButton
+            variant="danger"
+            onClick={() => void eraseAllData().then(() => setUsage({ totalBytes: 0 }))}
+          >
+            {t(locale, 'eraseLocalData')}
+          </BrutalButton>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface TermsCopy {
+  badge: string;
+  intro: string;
+  sections: Array<{ title: string; body: string }>;
+  updated: string;
+}
+
+const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
+  en: {
+    badge: 'MIT OPEN SOURCE · NO ACCOUNT REQUIRED',
+    intro:
+      'These Terms of Service govern your use of Jelly Tools web utilities at https://jellytools.app and the @qiwihui/jellytools-mcp server (local stdio and stateless Streamable HTTP at https://mcp.jellytools.app/mcp).',
+    updated: 'Last updated: 2026-12-04',
+    sections: [
+      {
+        title: '1. Service Scope & Free Access',
+        body: 'Jelly Tools provides 546 free client-side browser utilities and 24 read-only MCP tools for developer, data, security, text, design, and unit workflows without user registration or usage quotas.',
+      },
+      {
+        title: '2. Client-Side & Stateless MCP Processing',
+        body: 'All web utilities execute locally in your browser tab via Web APIs and IndexedDB. The hosted Streamable HTTP MCP endpoint is stateless, logs no user tool payloads, and enforces no server-side storage; for sensitive secrets or private keys, run locally in the browser or via npx -y @qiwihui/jellytools-mcp over stdio.',
+      },
+      {
+        title: '3. Acceptable Use',
+        body: 'You agree not to abuse, flood, probe, or disrupt the hosted https://mcp.jellytools.app/mcp endpoint or use the tools for unlawful activity, malware distribution, or automated denial-of-service traffic.',
+      },
+      {
+        title: '4. MIT License & No Warranty',
+        body: 'The software is provided under the MIT License "AS IS", without warranty of any kind, express or implied. Verify critical cryptographic, financial, legal, or production outputs independently.',
+      },
+      {
+        title: '5. Changes & Contact',
+        body: 'These terms may be updated as new tools or endpoints are added. Questions or abuse reports can be sent to hi@qiwihui.com or via the GitHub repository.',
+      },
+    ],
+  },
+  zh: {
+    badge: 'MIT 开源 · 无需注册账号',
+    intro:
+      '本服务条款适用于 https://jellytools.app 网页端纯本地工具以及 @qiwihui/jellytools-mcp 服务端（含本地 stdio 与位于 https://mcp.jellytools.app/mcp 的无状态 Streamable HTTP 端点）。',
+    updated: '最近更新：2026-12-04',
+    sections: [
+      {
+        title: '1. 服务范围与免费使用',
+        body: 'Jelly Tools 免费提供 546 款浏览器本地工具与 24 个只读 MCP 工具，覆盖开发、数据、安全、文本、设计与换算场景，无需注册或订阅。',
+      },
+      {
+        title: '2. 本地执行与无状态 MCP 处理',
+        body: '网页工具全部通过浏览器 Web API 与 IndexedDB 在本地标签页内完成计算。托管 Streamable HTTP 端点完全无状态且不持久化用户请求载荷；涉及私钥、口令等高敏感数据时，建议直接使用浏览器本地页面或本地运行 npx -y @qiwihui/jellytools-mcp。',
+      },
+      {
+        title: '3. 合理使用规范',
+        body: '禁止对 https://mcp.jellytools.app/mcp 发起恶意压测、高频爬虫轰炸、漏洞扫描或其他影响服务可用性的行为，也不得将工具用于违法用途。',
+      },
+      {
+        title: '4. MIT 开源许可与免责声明',
+        body: '本项目源码以 MIT 协议开源，按“现状（AS IS）”提供，不作任何明示或默示担保。用于生产加密、财务核算或合规用途的结果请自行二次核验。',
+      },
+      {
+        title: '5. 条款变更与联系方式',
+        body: '条款可能随功能或端点调整而更新。如有疑问或反馈，可发送邮件至 hi@qiwihui.com 或通过 GitHub 仓库联系维护者。',
+      },
+    ],
+  },
+  ja: {
+    badge: 'MIT オープンソース · アカウント不要',
+    intro:
+      '本利用規約は https://jellytools.app のブラウザツールおよび @qiwihui/jellytools-mcp（ローカル stdio および https://mcp.jellytools.app/mcp のステートレス Streamable HTTP）の利用に適用されます。',
+    updated: '最終更新日：2026-12-04',
+    sections: [
+      {
+        title: '1. 提供範囲と無料利用',
+        body: 'Jelly Tools は登録不要で 546 種類のローカルブラウザツールと 24 種類の読み取り専用 MCP ツールを無料で提供します。',
+      },
+      {
+        title: '2. クライアント処理とステートレス MCP',
+        body: 'Web ツールはすべてブラウザ内で完結します。ホスト型 MCP エンドポイントはステートレスであり入力データを保存しません。機密鍵やパスワードはローカルブラウザまたは stdio での利用を推奨します。',
+      },
+      {
+        title: '3. 禁止事項',
+        body: 'https://mcp.jellytools.app/mcp への過度な負荷、攻撃、不正アクセス、違法目的での利用を禁止します。',
+      },
+      {
+        title: '4. MIT ライセンスおよび無保証',
+        body: '本ソフトウェアは MIT ライセンスのもと「現状有姿（AS IS）」で提供され、いかなる保証も行いません。重要な出力結果は各自で検証してください。',
+      },
+      {
+        title: '5. 改定とお問い合わせ',
+        body: '規約は機能更新に伴い改定される場合があります。お問い合わせは hi@qiwihui.com または GitHub リポジトリまでご連絡ください。',
+      },
+    ],
+  },
+  es: {
+    badge: 'LICENCIA MIT · SIN CUENTA',
+    intro:
+      'Estos Términos de servicio regulan el uso de https://jellytools.app y del servidor @qiwihui/jellytools-mcp (stdio local y Streamable HTTP sin estado en https://mcp.jellytools.app/mcp).',
+    updated: 'Última actualización: 2026-12-04',
+    sections: [
+      {
+        title: '1. Alcance y acceso gratuito',
+        body: 'Jelly Tools ofrece 546 utilidades locales en navegador y 24 herramientas MCP de solo lectura sin registro.',
+      },
+      {
+        title: '2. Ejecución local y MCP sin estado',
+        body: 'Las herramientas web se ejecutan íntegramente en su navegador. El punto HTTP alojado no almacena datos enviados; para secretos sensibles utilice el navegador o npx -y @qiwihui/jellytools-mcp en local.',
+      },
+      {
+        title: '3. Uso aceptable',
+        body: 'No está permitido sobrecargar, atacar ni interrumpir https://mcp.jellytools.app/mcp ni utilizar el servicio para fines ilícitos.',
+      },
+      {
+        title: '4. Licencia MIT y exclusión de garantías',
+        body: 'El software se ofrece bajo licencia MIT "TAL CUAL", sin garantías de ningún tipo. Verifique por su cuenta resultados críticos.',
+      },
+      {
+        title: '5. Cambios y contacto',
+        body: 'Podemos actualizar estos términos conforme evolucione el proyecto. Contacto: hi@qiwihui.com o GitHub.',
+      },
+    ],
+  },
+  fr: {
+    badge: 'OPEN SOURCE MIT · SANS COMPTE',
+    intro:
+      'Les présentes Conditions d’utilisation régissent l’accès à https://jellytools.app et au serveur @qiwihui/jellytools-mcp (stdio local et Streamable HTTP sans état sur https://mcp.jellytools.app/mcp).',
+    updated: 'Dernière mise à jour : 2026-12-04',
+    sections: [
+      {
+        title: '1. Périmètre et gratuité',
+        body: 'Jelly Tools met gratuitement à disposition 546 outils locaux dans le navigateur et 24 outils MCP en lecture seule sans inscription.',
+      },
+      {
+        title: '2. Traitement local et MCP sans état',
+        body: 'Tous les outils Web s’exécutent localement dans votre onglet. Le point HTTP hébergé ne conserve aucune charge utile ; pour des secrets sensibles, privilégiez l’exécution locale via stdio.',
+      },
+      {
+        title: '3. Usage acceptable',
+        body: 'Il est interdit de saturer, sonder ou perturber https://mcp.jellytools.app/mcp ou d’utiliser le service à des fins illicites.',
+      },
+      {
+        title: '4. Licence MIT et absence de garantie',
+        body: 'Le logiciel est fourni sous licence MIT « EN L’ÉTAT », sans garantie. Vérifiez vos résultats critiques de manière indépendante.',
+      },
+      {
+        title: '5. Évolutions et contact',
+        body: 'Ces conditions peuvent évoluer avec les fonctionnalités. Contact : hi@qiwihui.com ou dépôt GitHub.',
+      },
+    ],
+  },
+  de: {
+    badge: 'MIT OPEN SOURCE · OHNE KONTO',
+    intro:
+      'Diese Nutzungsbedingungen gelten für die Web-Tools auf https://jellytools.app sowie den @qiwihui/jellytools-mcp Server (lokales stdio und zustandsloses Streamable HTTP unter https://mcp.jellytools.app/mcp).',
+    updated: 'Stand: 2026-12-04',
+    sections: [
+      {
+        title: '1. Leistungsumfang & kostenlose Nutzung',
+        body: 'Jelly Tools bietet 546 lokale Browser-Tools und 24 schreibgeschützte MCP-Tools ohne Registrierung kostenfrei an.',
+      },
+      {
+        title: '2. Lokale Verarbeitung & zustandsloses MCP',
+        body: 'Alle Web-Werkzeuge laufen ausschließlich lokal im Browser. Der gehostete HTTP-Endpunkt speichert keine Nutzdaten; vertrauliche Schlüssel sollten lokal im Browser oder per stdio verarbeitet werden.',
+      },
+      {
+        title: '3. Zulässige Nutzung',
+        body: 'Überlastung, Missbrauch, automatisiertes Flooding oder Störungen von https://mcp.jellytools.app/mcp sowie rechtswidrige Nutzung sind untersagt.',
+      },
+      {
+        title: '4. MIT-Lizenz & Gewährleistungsausschluss',
+        body: 'Die Bereitstellung erfolgt unter der MIT-Lizenz "WIE BESEHEN" ohne Gewährleistung. Kritische Ergebnisse bitte eigenständig prüfen.',
+      },
+      {
+        title: '5. Änderungen & Kontakt',
+        body: 'Diese Bedingungen können bei neuen Funktionen angepasst werden. Kontakt: hi@qiwihui.com oder GitHub.',
+      },
+    ],
+  },
+  hi: {
+    badge: 'MIT ओपन सोर्स · खाता आवश्यक नहीं',
+    intro:
+      'ये सेवा की शर्तें https://jellytools.app वेब टूल्स और @qiwihui/jellytools-mcp सर्वर (स्थानीय stdio और https://mcp.jellytools.app/mcp पर स्टेटलेस Streamable HTTP) के उपयोग पर लागू होती हैं।',
+    updated: 'अंतिम अपडेट: 2026-12-04',
+    sections: [
+      {
+        title: '1. सेवा का दायरा और निःशुल्क उपयोग',
+        body: 'Jelly Tools बिना पंजीकरण के 546 क्लाइंट-साइड ब्राउज़र टूल और 24 रीड-ओनली MCP टूल निःशुल्क प्रदान करता है।',
+      },
+      {
+        title: '2. लोकल प्रोसेसिंग और स्टेटलेस MCP',
+        body: 'सभी वेब टूल आपके ब्राउज़र में चलते हैं। होस्टेड HTTP एंडपॉइंट कोई पेलोड संग्रहीत नहीं करता; संवेदनशील कुंजियों के लिए ब्राउज़र या लोकल stdio का उपयोग करें।',
+      },
+      {
+        title: '3. स्वीकार्य उपयोग',
+        body: 'https://mcp.jellytools.app/mcp को बाधित करने, दुरुपयोग करने या अवैध गतिविधियों के लिए उपयोग करने की अनुमति नहीं है।',
+      },
+      {
+        title: '4. MIT लाइसेंस और कोई वारंटी नहीं',
+        body: 'सॉफ़्टवेयर MIT लाइसेंस के तहत "AS IS" प्रदान किया जाता है। महत्वपूर्ण परिणामों को स्वयं सत्यापित करें।',
+      },
+      {
+        title: '5. परिवर्तन और संपर्क',
+        body: 'नई सुविधाओं के साथ शर्तें अपडेट हो सकती हैं। संपर्क: hi@qiwihui.com या GitHub।',
+      },
+    ],
+  },
+  ar: {
+    badge: 'مصدر مفتيح MIT · بدون حساب',
+    intro:
+      'تنطبق شروط الخدمة هذه على استخدام أدوات الويب على https://jellytools.app وخادم @qiwihui/jellytools-mcp (عبر stdio المحلي وStreamable HTTP عديم الحالة على https://mcp.jellytools.app/mcp).',
+    updated: 'آخر تحديث: 2026-12-04',
+    sections: [
+      {
+        title: '1. نطاق الخدمة والاستخدام المجاني',
+        body: 'يوفر Jelly Tools عدد 546 أداة متصفح محلية و24 أداة MCP للقراءة فقط مجاناً ودون تسجيل.',
+      },
+      {
+        title: '2. المعالجة المحلية وMCP عديم الحالة',
+        body: 'تعمل جميع أدوات الويب محلياً داخل متصفحك. نقطة HTTP المستضافة عديمة الحالة ولا تحفظ حمولات المستخدمين؛ للبيانات الحساسة استخدم المتصفح أو التشغيل المحلي عبر stdio.',
+      },
+      {
+        title: '3. الاستخدام المقبول',
+        body: 'يُحظر إغراق أو تعطيل https://mcp.jellytools.app/mcp أو استخدام الخدمة في أنشطة غير قانونية.',
+      },
+      {
+        title: '4. رخصة MIT وإخلاء المسؤولية',
+        body: 'يُقدَّم البرنامج بموجب رخصة MIT "كما هو" دون أي ضمانات. يُرجى التحقق من المخرجات الحرجة بشكل مستقل.',
+      },
+      {
+        title: '5. التحديثات والتواصل',
+        body: 'قد يتم تحديث هذه الشروط مع إضافة ميزات جديدة. للتواصل: hi@qiwihui.com أو مستودع GitHub.',
+      },
+    ],
+  },
+};
+
+export const TermsPage: React.FC = () => {
+  const { settings } = useApp();
+  const locale = settings.locale;
+  const pageMeta =
+    seoContent.locales[locale]?.staticPages?.terms ?? seoContent.locales.en.staticPages.terms;
+  const copy = TERMS_COPY[locale] ?? TERMS_COPY.en;
+
+  useDocumentMeta({
+    title: pageMeta.title,
+    description: pageMeta.description,
+    pathWithoutLocale: '/terms/',
+    locale,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+  });
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="brutal-card border-[var(--accent)]/25 bg-[var(--accent-soft)] p-6">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--surface)] px-3 py-1 font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
+          <FileText className="h-3.5 w-3.5" />
+          <span>{copy.badge}</span>
+        </div>
+        <h1 className="display-heading mt-3 text-3xl text-[var(--ink)]">{t(locale, 'terms')}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">{copy.intro}</p>
+        <div className="mt-3 font-mono text-[11px] text-[var(--ink-3)]">{copy.updated}</div>
+      </div>
+
+      <div className="space-y-3">
+        {copy.sections.map((section) => (
+          <div key={section.title} className="brutal-card p-5">
+            <h2 className="text-sm font-bold text-[var(--ink)]">{section.title}</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-2)]">{section.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="brutal-card flex flex-wrap items-center justify-between gap-3 p-5">
+        <div className="flex flex-wrap gap-2">
+          <Link to={localePath(locale, '/privacy/')} className="brutal-btn px-3 py-1.5 text-xs">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>{t(locale, 'privacy')}</span>
+          </Link>
+          <Link to={localePath(locale, '/contact/')} className="brutal-btn px-3 py-1.5 text-xs">
+            <span>{t(locale, 'contact')}</span>
+          </Link>
+        </div>
+        <a
+          href={`${BRAND.githubUrl}/blob/main/LICENSE`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="brutal-btn px-3 py-1.5 text-xs"
         >
-          {t(locale, 'eraseLocalData')}
-        </BrutalButton>
+          <span>MIT LICENSE</span>
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
       </div>
     </div>
   );

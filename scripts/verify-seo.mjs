@@ -12,7 +12,7 @@ const CATEGORIES = [
   'images', 'pdf', 'data', 'developer', 'text', 'design',
   'files', 'utilities', 'business', 'social', 'security', 'media',
 ];
-const STATIC_PAGES = ['mcp', 'privacy', 'contact', 'settings', 'recent', 'favorites'];
+const STATIC_PAGES = ['mcp', 'privacy', 'terms', 'contact', 'settings', 'recent', 'favorites'];
 const NOINDEX_SLUGS = new Set(['recent', 'favorites', 'settings']);
 const OG_IMAGE_NAMES = ['default', 'mcp', ...CATEGORIES];
 
@@ -281,7 +281,7 @@ if (cname !== expectedHost) {
   fail(`CNAME expected "${expectedHost}", got "${cname}"`);
 }
 
-// 3. Verify all expected HTML files exist (8 locales × (home + 12 cats + 6 static + 546 tools) = 4,520)
+// 3. Verify all expected HTML files exist (8 locales × (home + 12 cats + 7 static + 546 tools) = 4,528)
 let checkedHtmlCount = 0;
 for (const loc of LOCALES) {
   const prefix = loc === 'en' ? '' : `${loc}/`;
@@ -300,19 +300,19 @@ for (const loc of LOCALES) {
     checkedHtmlCount++;
   }
 }
-if (checkedHtmlCount !== 4520) {
-  fail(`Expected 4520 prerendered HTML files, got ${checkedHtmlCount}`);
+if (checkedHtmlCount !== 4528) {
+  fail(`Expected 4528 prerendered HTML files, got ${checkedHtmlCount}`);
 }
 
-// 4. Verify sitemaps (562 URLs per locale, xhtml:link alternates, no noindex routes)
+// 4. Verify sitemaps (563 URLs per locale, xhtml:link alternates, no noindex routes)
 for (const loc of LOCALES) {
   const smXml = fs.readFileSync(assertExists(`sitemap-${loc}.xml`), 'utf8');
   if (!smXml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !smXml.includes('<xhtml:link ')) {
     fail(`sitemap-${loc}.xml missing xhtml:link alternate annotations`);
   }
   const locs = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 562) {
-    fail(`sitemap-${loc}.xml expected 562 URLs, got ${locs.length}`);
+  if (locs.length !== 563) {
+    fail(`sitemap-${loc}.xml expected 563 URLs, got ${locs.length}`);
   }
   for (const url of locs) {
     if (!url.startsWith(SITE_URL)) fail(`sitemap-${loc}.xml URL ${url} does not start with ${SITE_URL}`);
@@ -344,6 +344,8 @@ const samples = [
   ['ar/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/`, expectedOgImage: '/og/default.png', requiredHref: '/ar/images/' }],
   ['mcp/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/mcp/`, expectedOgImage: '/og/mcp.png' }],
   ['ar/mcp/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/mcp/`, expectedOgImage: '/og/mcp.png' }],
+  ['terms/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/terms/`, expectedOgImage: '/og/default.png' }],
+  ['zh/terms/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/terms/`, expectedOgImage: '/og/default.png' }],
   ['recent/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/recent/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
   ['favorites/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/favorites/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
   ['settings/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/settings/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
@@ -368,5 +370,5 @@ for (const [relPath, opts] of samples) {
 }
 
 console.log(
-  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, 8 locale sitemaps (562 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar pages, and JSON-LD schemas.`
+  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, 8 locale sitemaps (563 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar pages, and JSON-LD schemas.`
 );

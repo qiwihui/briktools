@@ -57,6 +57,7 @@ export type TranslationDict = {
   mcpNav: string;
   settings: string;
   privacy: string;
+  terms: string;
   contact: string;
   categoriesLabel: string;
   buyCoffee: string;
@@ -263,6 +264,7 @@ const EN: TranslationDict = {
   mcpNav: 'MCP / AI',
   settings: 'Settings',
   privacy: 'Privacy Center',
+  terms: 'Terms of Service',
   contact: 'Contact',
   categoriesLabel: 'Categories',
   buyCoffee: 'Buy me a coffee',
@@ -476,6 +478,7 @@ const ZH: TranslationDict = {
   mcpNav: 'MCP / AI',
   settings: '设置',
   privacy: '隐私中心',
+  terms: '服务条款',
   contact: '联系与支持',
   categoriesLabel: '全部分类',
   buyCoffee: '请作者喝杯咖啡',
@@ -683,6 +686,7 @@ const JA: TranslationDict = {
   mcpNav: 'MCP / AI',
   settings: '設定',
   privacy: 'プライバシー',
+  terms: '利用規約',
   contact: '連絡先',
   categoriesLabel: 'カテゴリ一覧',
   buyCoffee: '開発者を支援',
@@ -891,6 +895,7 @@ const ES: TranslationDict = {
   mcpNav: 'MCP / IA',
   settings: 'Ajustes',
   privacy: 'Privacidad',
+  terms: 'Términos de servicio',
   contact: 'Contacto',
   categoriesLabel: 'Categorías',
   buyCoffee: 'Invítame un café',
@@ -1099,6 +1104,7 @@ const FR: TranslationDict = {
   mcpNav: 'MCP / IA',
   settings: 'Paramètres',
   privacy: 'Confidentialité',
+  terms: 'Conditions d’utilisation',
   contact: 'Contact',
   categoriesLabel: 'Catégories',
   buyCoffee: 'Offrir un café',
@@ -1307,6 +1313,7 @@ const DE: TranslationDict = {
   mcpNav: 'MCP / KI',
   settings: 'Einstellungen',
   privacy: 'Datenschutz',
+  terms: 'Nutzungsbedingungen',
   contact: 'Kontakt',
   categoriesLabel: 'Kategorien',
   buyCoffee: 'Kaffee spendieren',
@@ -1515,6 +1522,7 @@ const HI: TranslationDict = {
   mcpNav: 'MCP / AI',
   settings: 'सेटिंग्स',
   privacy: 'गोपनीयता',
+  terms: 'सेवा की शर्तें',
   contact: 'संपर्क',
   categoriesLabel: 'श्रेणियाँ',
   buyCoffee: 'कॉफ़ी से सपोर्ट करें',
@@ -1723,6 +1731,7 @@ const AR: TranslationDict = {
   mcpNav: 'MCP / AI',
   settings: 'الإعدادات',
   privacy: 'الخصوصية',
+  terms: 'شروط الخدمة',
   contact: 'التواصل',
   categoriesLabel: 'التصنيفات',
   buyCoffee: 'ادعمنا بكوب قهوة',

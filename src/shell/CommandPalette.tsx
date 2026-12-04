@@ -154,6 +154,13 @@ export const CommandPalette: React.FC = () => {
         path: '/privacy/',
         keywords: 'privacy local zero upload',
       },
+      {
+        id: 'pg-terms',
+        label: t(locale, 'terms'),
+        subtitle: 'Jelly Tools & MCP usage terms',
+        path: '/terms/',
+        keywords: 'terms of service legal license',
+      },
     ];
 
     for (const pg of staticPages) {

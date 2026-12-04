@@ -7,6 +7,7 @@ export interface WorkerEnv {
   SITE_URL?: string;
   BRAND_NAME?: string;
   MCP_SERVER_NAME?: string;
+  OPENAI_APPS_CHALLENGE?: string;
 }
 
 const CORS_HEADERS: Record<string, string> = {
@@ -72,6 +73,28 @@ export default {
         tools: TOOL_NAMES.length,
         catalogTools: catalogCount,
         transport: 'streamable-http',
+      });
+    }
+
+    if (request.method === 'GET' && url.pathname === '/.well-known/openai-apps-challenge') {
+      const challengeToken = env.OPENAI_APPS_CHALLENGE?.trim();
+      if (!challengeToken) {
+        return new Response('Not configured', {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            ...CORS_HEADERS,
+          },
+        });
+      }
+      return new Response(challengeToken, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+          ...CORS_HEADERS,
+        },
       });
     }
 

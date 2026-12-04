@@ -59,6 +59,11 @@
           "title": "Favorites — Jelly Tools",
           "h1": "Favorites",
           "description": "Starred Jelly Tools utilities saved locally in your browser IndexedDB."
+        },
+        "terms": {
+          "title": "Terms of Service — Jelly Tools",
+          "h1": "Terms of Service",
+          "description": "Terms of service for Jelly Tools client-side utilities and the @qiwihui/jellytools-mcp server."
         }
       }
     },
@@ -120,6 +125,11 @@
           "title": "收藏夹 — Jelly Tools",
           "h1": "我的收藏",
           "description": "保存在当前浏览器 IndexedDB 中的常用 Jelly Tools 工具列表。"
+        },
+        "terms": {
+          "title": "服务条款 — Jelly Tools",
+          "h1": "服务条款",
+          "description": "Jelly Tools 纯本地浏览器工具箱及 @qiwihui/jellytools-mcp 服务的使用条款与 MIT 开源许可说明。"
         }
       }
     },
@@ -181,6 +191,11 @@
           "title": "お気に入り — Jelly Tools",
           "h1": "お気に入り",
           "description": "ブラウザのIndexedDBに保存したスター済みツール。"
+        },
+        "terms": {
+          "title": "利用規約 — Jelly Tools",
+          "h1": "利用規約",
+          "description": "Jelly Tools ブラウザツールおよび @qiwihui/jellytools-mcp サーバーの利用規約。"
         }
       }
     },
@@ -242,6 +257,11 @@
           "title": "Favoritos — Jelly Tools",
           "h1": "Favoritos",
           "description": "Herramientas guardadas localmente en IndexedDB."
+        },
+        "terms": {
+          "title": "Términos de servicio — Jelly Tools",
+          "h1": "Términos de servicio",
+          "description": "Términos de servicio de las herramientas locales Jelly Tools y del servidor @qiwihui/jellytools-mcp."
         }
       }
     },
@@ -303,6 +323,11 @@
           "title": "Favoris — Jelly Tools",
           "h1": "Favoris",
           "description": "Outils favoris enregistrés localement dans IndexedDB."
+        },
+        "terms": {
+          "title": "Conditions d’utilisation — Jelly Tools",
+          "h1": "Conditions d’utilisation",
+          "description": "Conditions d’utilisation des outils locaux Jelly Tools et du serveur @qiwihui/jellytools-mcp."
         }
       }
     },
@@ -364,6 +389,11 @@
           "title": "Favoriten — Jelly Tools",
           "h1": "Favoriten",
           "description": "In IndexedDB gespeicherte Favoriten."
+        },
+        "terms": {
+          "title": "Nutzungsbedingungen — Jelly Tools",
+          "h1": "Nutzungsbedingungen",
+          "description": "Nutzungsbedingungen für die lokalen Browser-Tools von Jelly Tools und den @qiwihui/jellytools-mcp Server."
         }
       }
     },
@@ -425,6 +455,11 @@
           "title": "पसंदीदा — Jelly Tools",
           "h1": "पसंदीदा",
           "description": "ब्राउज़र IndexedDB में सहेजे गए पसंदीदा टूल।"
+        },
+        "terms": {
+          "title": "सेवा की शर्तें — Jelly Tools",
+          "h1": "सेवा की शर्तें",
+          "description": "Jelly Tools ब्राउज़र टूल और @qiwihui/jellytools-mcp सर्वर की सेवा की शर्तें।"
         }
       }
     },
@@ -486,6 +521,11 @@
           "title": "المفضلة — Jelly Tools",
           "h1": "المفضلة",
           "description": "الأدوات المميزة المحفوظة محلياً في IndexedDB."
+        },
+        "terms": {
+          "title": "شروط الخدمة — Jelly Tools",
+          "h1": "شروط الخدمة",
+          "description": "شروط الخدمة لأدوات المتصفح المحلية Jelly Tools وخادم @qiwihui/jellytools-mcp."
         }
       }
     }
