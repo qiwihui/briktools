@@ -39,6 +39,19 @@ jobs:
       - name: Verify registry and brand hygiene
         run: npm run verify
 
+      - name: Verify i18n dictionaries and tool wiring
+        run: npm run verify:i18n
+
+      - name: Verify MCP manifests and Dockerfile
+        run: npm run verify:mcp-manifests
+
+      - name: Build and test MCP server (stdio + Streamable HTTP)
+        working-directory: packages/mcp-server
+        run: |
+          pnpm install --frozen-lockfile
+          npm run build
+          npm run test:mcp
+
       - name: Typecheck
         run: npm run typecheck
 

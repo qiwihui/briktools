@@ -3,7 +3,8 @@
 适用站点：[https://jellytools.qiwihui.com](https://jellytools.qiwihui.com)  
 源码仓库：[https://github.com/qiwihui/jellytools](https://github.com/qiwihui/jellytools)  
 MCP 包：`@qiwihui/jellytools-mcp`（位于 [`packages/mcp-server/`](../packages/mcp-server/README.md)）  
-参考策略：Nevo David（`@wickedguro`）于 `https://x.com/wickedguro/status/2128458618349760786` 分享的 Agent Distribution / AEO 路线
+参考策略：Nevo David（`@wickedguro`）于 `https://x.com/wickedguro/status/2128458618349760786` 分享的 Agent Distribution / AEO 路线  
+实操文案与提交命令清单：[`docs/DISTRIBUTION-KIT.md`](./DISTRIBUTION-KIT.md)
 
 ---
 
