@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { fail, ok } from '../config.js';
+import { fail, getToolAnnotations, ok } from '../config.js';
 
 interface RGB {
   r: number; // 0..255
@@ -267,7 +267,7 @@ export function registerDesignTools(server: McpServer): void {
           .optional()
           .describe('Optional background color for WCAG 2.1 contrast ratio & AA/AAA pass checks.'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('color_convert_contrast'),
     },
     async ({ color, background }) => {
       try {

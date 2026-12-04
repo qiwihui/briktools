@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { fail, ok } from '../config.js';
+import { fail, getToolAnnotations, ok } from '../config.js';
 
 const JTL1_MAGIC = Buffer.from([0x4a, 0x54, 0x4c, 0x31]); // JTL1
 const DEFAULT_PBKDF2_ITERATIONS = 100_000;
@@ -112,7 +112,7 @@ export function registerSecurityTools(server: McpServer): void {
         secret: z.string().optional().describe('Secret key (required when algorithm is "hmac_sha256").'),
         encoding: z.enum(['hex', 'base64']).default('hex').describe('Output encoding (default "hex").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('hash_compute'),
     },
     async ({ text, algorithm, secret, encoding }) => {
       if (algorithm === 'hmac_sha256') {
@@ -143,7 +143,7 @@ export function registerSecurityTools(server: McpServer): void {
           .default(DEFAULT_PBKDF2_ITERATIONS)
           .describe('PBKDF2 iterations (default 100000).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: false },
+      annotations: getToolAnnotations('crypto_aes_gcm'),
     },
     async ({ operation, text, passphrase, iterations }) => {
       if (operation === 'encrypt') {
@@ -212,7 +212,7 @@ export function registerSecurityTools(server: McpServer): void {
         excludeAmbiguous: z.boolean().default(false).describe('Exclude visually ambiguous characters (0, O, I, l, 1).'),
         separator: z.string().default('-').describe('Word separator for passphrase mode (default "-").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: false },
+      annotations: getToolAnnotations('password_generate'),
     },
     async ({ mode, length, count, uppercase, lowercase, numbers, symbols, excludeAmbiguous, separator }) => {
       const results: string[] = [];
@@ -294,7 +294,7 @@ export function registerSecurityTools(server: McpServer): void {
           .describe('JWT claims object or JSON string (required for sign).'),
         expiresInSeconds: z.number().int().positive().optional().describe('Optional exp offset in seconds when signing.'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: false },
+      annotations: getToolAnnotations('jwt_inspect_sign'),
     },
     async ({ operation, token, secret, payload, expiresInSeconds }) => {
       if (operation === 'sign') {
@@ -396,7 +396,7 @@ export function registerSecurityTools(server: McpServer): void {
         algorithm: z.enum(['sha1', 'sha256', 'sha512']).default('sha1').describe('HMAC algorithm (default "sha1").'),
         timestampMs: z.number().int().optional().describe('Optional Unix epoch milliseconds (defaults to now).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: false },
+      annotations: getToolAnnotations('totp_generate'),
     },
     async ({ secret, digits, period, algorithm, timestampMs }) => {
       try {
@@ -444,7 +444,7 @@ export function registerSecurityTools(server: McpServer): void {
         alphabet: z.string().min(2).max(256).optional().describe('Custom NanoID alphabet.'),
         uppercase: z.boolean().default(false).describe('Uppercase UUID hex characters (v4/v7 only).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: false },
+      annotations: getToolAnnotations('uuid_nanoid_generate'),
     },
     async ({ version, count, size, alphabet, uppercase }) => {
       const customAlphabet = alphabet ?? DEFAULT_NANOID_ALPHABET;

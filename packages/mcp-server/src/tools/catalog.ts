@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { SITE_URL, BRAND_NAME, ok } from '../config.js';
+import { SITE_URL, BRAND_NAME, getToolAnnotations, ok } from '../config.js';
 
 export interface CatalogEntry {
   slug: string;
@@ -12,7 +12,7 @@ export interface CatalogEntry {
   inputTypes: string[];
 }
 
-const SLUG_TO_MCP_TOOL: Record<string, string> = {
+export const SLUG_TO_MCP_TOOL: Record<string, string> = {
   // Data
   'json-formatter': 'json_transform',
   'json-studio': 'json_transform',
@@ -185,7 +185,7 @@ export function registerCatalogTools(server: McpServer): void {
           .describe('Optional category filter.'),
         limit: z.number().int().min(1).max(100).default(15).describe('Maximum results to return (1-100, default 15).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('catalog_search'),
     },
     async ({ query, category, limit }) => {
       const catalog = loadCatalog();

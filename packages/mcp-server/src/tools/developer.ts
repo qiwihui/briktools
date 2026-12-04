@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { format as formatSql, type SqlLanguage } from 'sql-formatter';
 import { z } from 'zod';
-import { fail, ok } from '../config.js';
+import { fail, getToolAnnotations, ok } from '../config.js';
 
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -441,7 +441,7 @@ export function registerDeveloperTools(server: McpServer): void {
           .describe('Encoding format.'),
         direction: z.enum(['encode', 'decode']).default('encode').describe('Conversion direction (default "encode").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('encoding_convert'),
     },
     async ({ input, format, direction }) => {
       try {
@@ -538,7 +538,7 @@ export function registerDeveloperTools(server: McpServer): void {
         text: z.string().describe('Test input text.'),
         replacement: z.string().optional().describe('Optional replacement string (supports $1, $<name>, etc.).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('regex_test'),
     },
     async ({ pattern, flags, text, replacement }) => {
       let regex: RegExp;
@@ -603,7 +603,7 @@ export function registerDeveloperTools(server: McpServer): void {
         cidr: z.string().describe('IPv4 CIDR (e.g. "192.168.1.42/24") or bare IPv4 address when mask is given.'),
         mask: z.string().optional().describe('Optional netmask or prefix (e.g. "255.255.255.0" or "24") if cidr omits "/prefix".'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('subnet_calculate'),
     },
     async ({ cidr, mask }) => {
       try {
@@ -673,7 +673,7 @@ export function registerDeveloperTools(server: McpServer): void {
       inputSchema: {
         input: z.string().describe('Octal (e.g. "755", "0644", "4755") or symbolic (e.g. "rwxr-xr-x", "-rw-r--r--") permission string.'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('chmod_calculate'),
     },
     async ({ input }) => {
       try {
@@ -694,7 +694,7 @@ export function registerDeveloperTools(server: McpServer): void {
         count: z.number().int().min(1).max(25).default(5).describe('Number of upcoming ISO timestamps to compute (1-25, default 5).'),
         from: z.string().optional().describe('Optional ISO 8601 start timestamp (defaults to current time).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('cron_explain'),
     },
     async ({ expression, count, from }) => {
       const parts = expression.trim().split(/\s+/);
@@ -805,7 +805,7 @@ export function registerDeveloperTools(server: McpServer): void {
           .describe('Bump type (required for "bump").'),
         preid: z.string().default('alpha').describe('Prerelease identifier for pre* bumps (default "alpha").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('semver_compare'),
     },
     async ({ operation, version, compareTo, release, preid }) => {
       try {
@@ -907,7 +907,7 @@ export function registerDeveloperTools(server: McpServer): void {
         tabWidth: z.number().int().min(1).max(8).default(2).describe('Spaces per indentation level (default 2).'),
         keywordCase: z.enum(['upper', 'lower', 'preserve']).default('upper').describe('Keyword casing (default "upper").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('sql_format'),
     },
     async ({ sql, operation, language, tabWidth, keywordCase }) => {
       try {

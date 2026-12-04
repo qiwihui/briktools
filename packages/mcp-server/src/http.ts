@@ -1,26 +1,31 @@
 #!/usr/bin/env node
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { BRAND_NAME, SERVER_NAME, SERVER_VERSION, SITE_URL } from './config.js';
-import { createMcpServer, TOOL_NAMES } from './server.js';
+import { createMcpServer, PROMPT_NAMES, RESOURCE_URIS, TOOL_NAMES } from './server.js';
 import { loadCatalog } from './tools/catalog.js';
 
-function resolvePort(argv: string[]): number {
+export function resolvePort(argv: string[]): number {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--port' && argv[i + 1]) {
+    if (arg === '--port' && argv[i + 1] !== undefined) {
       const p = Number(argv[i + 1]);
-      if (Number.isInteger(p) && p > 0 && p <= 65535) return p;
+      if (Number.isInteger(p) && p >= 0 && p <= 65535) return p;
     } else if (arg.startsWith('--port=')) {
       const p = Number(arg.slice('--port='.length));
-      if (Number.isInteger(p) && p > 0 && p <= 65535) return p;
+      if (Number.isInteger(p) && p >= 0 && p <= 65535) return p;
     }
   }
-  const envPort = Number(process.env.PORT);
-  if (Number.isInteger(envPort) && envPort > 0 && envPort <= 65535) return envPort;
+  const rawEnv = process.env.PORT?.trim();
+  if (rawEnv) {
+    const envPort = Number(rawEnv);
+    if (Number.isInteger(envPort) && envPort >= 0 && envPort <= 65535) return envPort;
+  }
   return 3333;
 }
 
@@ -145,74 +150,109 @@ async function handleMcpRequest(req: IncomingMessage, res: ServerResponse): Prom
   sendJson(res, 405, { error: 'Method not allowed' });
 }
 
-const port = resolvePort(process.argv.slice(2));
-const catalogCount = loadCatalog().length;
+export async function startHttpServer(
+  portOverride?: number
+): Promise<{ server: http.Server; port: number; url: string }> {
+  const port = portOverride !== undefined ? portOverride : resolvePort(process.argv.slice(2));
+  const catalogCount = loadCatalog().length;
 
-const httpServer = http.createServer(async (req, res) => {
-  setCorsHeaders(res);
+  const httpServer = http.createServer(async (req, res) => {
+    setCorsHeaders(res);
 
-  if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
-    return;
-  }
-
-  const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-
-  if (req.method === 'GET' && reqUrl.pathname === '/health') {
-    sendJson(res, 200, {
-      status: 'ok',
-      brand: BRAND_NAME,
-      server: SERVER_NAME,
-      version: SERVER_VERSION,
-      siteUrl: SITE_URL,
-      tools: TOOL_NAMES.length,
-      catalogTools: catalogCount,
-      activeSessions: sessions.size,
-      transport: 'streamable-http',
-    });
-    return;
-  }
-
-  if (req.method === 'GET' && reqUrl.pathname === '/.well-known/mcp.json') {
-    sendJson(res, 200, {
-      name: SERVER_NAME,
-      brand: BRAND_NAME,
-      version: SERVER_VERSION,
-      description: `${BRAND_NAME} local developer, security, data, text, design, and utility MCP server.`,
-      homepage: SITE_URL,
-      endpoint: '/mcp',
-      transports: ['streamable-http', 'stdio'],
-      capabilities: {
-        tools: true,
-        resources: false,
-        prompts: false,
-      },
-      toolCount: TOOL_NAMES.length,
-      catalogToolCount: catalogCount,
-      tools: TOOL_NAMES,
-    });
-    return;
-  }
-
-  if (reqUrl.pathname === '/mcp') {
-    try {
-      await handleMcpRequest(req, res);
-    } catch (err) {
-      if (!res.headersSent) {
-        sendJson(res, 500, {
-          jsonrpc: '2.0',
-          error: { code: -32603, message: err instanceof Error ? err.message : 'Internal server error' },
-          id: null,
-        });
-      }
+    if (req.method === 'OPTIONS') {
+      res.statusCode = 204;
+      res.end();
+      return;
     }
-    return;
+
+    const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+
+    if (req.method === 'GET' && reqUrl.pathname === '/health') {
+      sendJson(res, 200, {
+        status: 'ok',
+        brand: BRAND_NAME,
+        server: SERVER_NAME,
+        version: SERVER_VERSION,
+        siteUrl: SITE_URL,
+        tools: TOOL_NAMES.length,
+        catalogTools: catalogCount,
+        activeSessions: sessions.size,
+        transport: 'streamable-http',
+      });
+      return;
+    }
+
+    if (req.method === 'GET' && reqUrl.pathname === '/.well-known/mcp.json') {
+      sendJson(res, 200, {
+        name: SERVER_NAME,
+        brand: BRAND_NAME,
+        version: SERVER_VERSION,
+        description: `${BRAND_NAME} local developer, security, data, text, design, and utility MCP server.`,
+        homepage: SITE_URL,
+        endpoint: '/mcp',
+        serverJsonUrl: '/.well-known/mcp.json',
+        transports: ['streamable-http', 'stdio'],
+        capabilities: {
+          tools: true,
+          resources: true,
+          prompts: true,
+        },
+        toolCount: TOOL_NAMES.length,
+        catalogToolCount: catalogCount,
+        tools: TOOL_NAMES,
+        resources: RESOURCE_URIS,
+        prompts: PROMPT_NAMES,
+      });
+      return;
+    }
+
+    if (reqUrl.pathname === '/mcp') {
+      try {
+        await handleMcpRequest(req, res);
+      } catch (err) {
+        if (!res.headersSent) {
+          sendJson(res, 500, {
+            jsonrpc: '2.0',
+            error: { code: -32603, message: err instanceof Error ? err.message : 'Internal server error' },
+            id: null,
+          });
+        }
+      }
+      return;
+    }
+
+    sendJson(res, 404, { error: 'Not found', endpoints: ['/mcp', '/health', '/.well-known/mcp.json'] });
+  });
+
+  return await new Promise((resolve, reject) => {
+    const onError = (err: Error) => {
+      httpServer.off('error', onError);
+      reject(err);
+    };
+    httpServer.once('error', onError);
+    httpServer.listen(port, '0.0.0.0', () => {
+      httpServer.off('error', onError);
+      const addr = httpServer.address();
+      const actualPort = typeof addr === 'object' && addr !== null ? addr.port : port;
+      const url = `http://0.0.0.0:${actualPort}/mcp`;
+      console.log(`${BRAND_NAME} MCP HTTP server listening on ${url}`);
+      resolve({ server: httpServer, port: actualPort, url });
+    });
+  });
+}
+
+const isDirectExecution = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return pathToFileURL(fs.realpathSync(process.argv[1])).href === import.meta.url;
+  } catch {
+    return pathToFileURL(process.argv[1]).href === import.meta.url;
   }
+})();
 
-  sendJson(res, 404, { error: 'Not found', endpoints: ['/mcp', '/health', '/.well-known/mcp.json'] });
-});
-
-httpServer.listen(port, '0.0.0.0', () => {
-  console.log(`${BRAND_NAME} MCP HTTP server listening on http://0.0.0.0:${port}/mcp`);
-});
+if (isDirectExecution) {
+  startHttpServer().catch((err) => {
+    console.error('Fatal MCP HTTP server error:', err);
+    process.exit(1);
+  });
+}

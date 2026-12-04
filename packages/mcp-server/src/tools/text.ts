@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { createTwoFilesPatch, diffChars, diffLines, diffWords, diffWordsWithSpace } from 'diff';
 import { marked, type Token, type Tokens } from 'marked';
 import { z } from 'zod';
-import { ok } from '../config.js';
+import { getToolAnnotations, ok } from '../config.js';
 
 function tokenizeCaseWords(input: string): string[] {
   return input
@@ -130,7 +130,7 @@ export function registerTextTools(server: McpServer): void {
         descending: z.boolean().default(false).describe('Sort descending for sort_lines (default false).'),
         unique: z.boolean().default(true).describe('Deduplicate extracted matches (default true).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('text_clean_extract'),
     },
     async ({ text, operation, caseSensitive, descending, unique }) => {
       const lines = text.split(/\r?\n/);
@@ -270,7 +270,7 @@ export function registerTextTools(server: McpServer): void {
           .default('all')
           .describe('Target case format (default "all").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('case_convert'),
     },
     async ({ text, target }) => {
       const converted = convertCase(text, target);
@@ -294,7 +294,7 @@ export function registerTextTools(server: McpServer): void {
           .describe('Operation to run on the Markdown input.'),
         gfm: z.boolean().default(true).describe('Enable GitHub Flavored Markdown (default true).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('markdown_convert'),
     },
     async ({ markdown, operation, gfm }) => {
       if (operation === 'to_html') {
@@ -350,7 +350,7 @@ export function registerTextTools(server: McpServer): void {
         originalLabel: z.string().default('original').describe('Header label for original text in unified patch.'),
         modifiedLabel: z.string().default('modified').describe('Header label for modified text in unified patch.'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('text_diff'),
     },
     async ({ original, modified, mode, context, ignoreWhitespace, originalLabel, modifiedLabel }) => {
       if (mode === 'unified') {

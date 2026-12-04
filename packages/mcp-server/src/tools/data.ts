@@ -2,7 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import yaml from 'js-yaml';
 import Papa from 'papaparse';
 import { z } from 'zod';
-import { fail, ok } from '../config.js';
+import { fail, getToolAnnotations, ok } from '../config.js';
 
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
@@ -328,7 +328,7 @@ export function registerDataTools(server: McpServer): void {
         path: z.string().optional().describe('JSONPath expression (required for "jsonpath", e.g. "$.users[*].email").'),
         rootName: z.string().default('Root').describe('Root interface/type name for "to_typescript" (default "Root").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('json_transform'),
     },
     async ({ input, operation, indent, path, rootName }) => {
       if (operation === 'validate') {
@@ -423,7 +423,7 @@ export function registerDataTools(server: McpServer): void {
         keyColumn: z.string().optional().describe('Column name to deduplicate by (defaults to full-row deduplication).'),
         tableName: z.string().default('imported_data').describe('SQL table name for "to_sql" (default "imported_data").'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('csv_transform'),
     },
     async ({ input, operation, delimiter, hasHeader, keyColumn, tableName }) => {
       if (operation === 'from_json') {

@@ -10,14 +10,28 @@
     "url": "https://github.com/qiwihui/jellytools"
   },
   "homepage": "https://jellytools.qiwihui.com",
+  "mcpName": "io.github.qiwihui/jellytools",
   "main": "./dist/index.js",
   "bin": {
     "jellytools-mcp": "./dist/index.js"
   },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "developer-tools",
+    "json",
+    "crypto",
+    "jellytools"
+  ],
   "files": [
     "dist",
     "SKILL.md",
-    "README.md"
+    "README.md",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
+    "docker-compose.yml"
   ],
   "scripts": {
     "build:catalog": "node scripts/sync-catalog.mjs",

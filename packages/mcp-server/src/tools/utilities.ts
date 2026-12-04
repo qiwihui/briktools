@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import QRCode from 'qrcode';
 import { z } from 'zod';
-import { fail, ok } from '../config.js';
+import { fail, getToolAnnotations, ok } from '../config.js';
 
 export type UnitCategory =
   | 'Length'
@@ -221,7 +221,7 @@ export function registerUtilityTools(server: McpServer): void {
         from: z.string().describe('Source unit ID, symbol, or name (e.g. "km", "C", "GiB", "psi").'),
         to: z.string().optional().describe('Target unit ID, symbol, or name. Omit to convert to every unit in the category.'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('unit_convert'),
     },
     async ({ category, value, from, to }) => {
       const units = UNIT_CATALOG[category];
@@ -299,7 +299,7 @@ export function registerUtilityTools(server: McpServer): void {
         billableHoursPerWeek: z.number().positive().default(25).describe('Billable hours per week (freelance_rate, default 25).'),
         weeksPerYear: z.number().positive().default(48).describe('Working weeks per year (freelance_rate, default 48).'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('finance_calculate'),
     },
     async (args) => {
       switch (args.mode) {
@@ -479,7 +479,7 @@ export function registerUtilityTools(server: McpServer): void {
           .optional()
           .describe('Contact fields when type="vcard".'),
       },
-      annotations: { readOnlyHint: true, idempotentHint: true },
+      annotations: getToolAnnotations('qr_generate'),
     },
     async ({ content, type, format, errorCorrectionLevel, width, margin, wifi, vcard }) => {
       let payload = content ?? '';

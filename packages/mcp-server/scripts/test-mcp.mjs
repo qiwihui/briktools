@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = path.resolve(__dirname, '..');
+
+const NON_IDEMPOTENT_TOOLS = new Set([
+  'crypto_aes_gcm',
+  'password_generate',
+  'totp_generate',
+  'uuid_nanoid_generate',
+]);
 
 function parseToolJson(result) {
   assert.ok(!result.isError, `Tool call returned error: ${JSON.stringify(result)}`);
@@ -33,7 +42,62 @@ async function main() {
   try {
     const listed = await client.listTools();
     assert.equal(listed.tools.length, 24, `Expected 24 tools, got ${listed.tools.length}`);
-    console.log(`PASS listTools: ${listed.tools.length} tools registered`);
+    for (const tool of listed.tools) {
+      assert.equal(tool.annotations?.readOnlyHint, true, `${tool.name} missing readOnlyHint: true`);
+      assert.equal(tool.annotations?.destructiveHint, false, `${tool.name} missing destructiveHint: false`);
+      assert.equal(tool.annotations?.openWorldHint, false, `${tool.name} missing openWorldHint: false`);
+      assert.equal(typeof tool.annotations?.title, 'string', `${tool.name} missing annotations.title`);
+      const expectedIdempotent = !NON_IDEMPOTENT_TOOLS.has(tool.name);
+      assert.equal(
+        tool.annotations?.idempotentHint,
+        expectedIdempotent,
+        `${tool.name} expected idempotentHint=${expectedIdempotent}`
+      );
+    }
+    console.log(`PASS listTools: ${listed.tools.length} tools registered with full ToolAnnotations`);
+
+    // Verify Resources
+    const resourcesRes = await client.listResources();
+    const resourceUris = resourcesRes.resources.map((r) => r.uri);
+    assert.ok(resourceUris.includes('jellytools://catalog'), 'Missing jellytools://catalog resource');
+    assert.ok(resourceUris.includes('jellytools://categories'), 'Missing jellytools://categories resource');
+
+    const templatesRes = await client.listResourceTemplates();
+    const templateUris = templatesRes.resourceTemplates.map((t) => t.uriTemplate);
+    assert.ok(templateUris.includes('jellytools://tool/{slug}'), 'Missing jellytools://tool/{slug} template');
+
+    const categoriesRead = await client.readResource({ uri: 'jellytools://categories' });
+    const categoriesJson = JSON.parse(categoriesRead.contents[0].text);
+    assert.equal(categoriesJson.totalCategories, 12);
+    assert.equal(categoriesJson.categories.length, 12);
+    assert.equal(categoriesJson.totalTools, 546);
+
+    const toolDetailRead = await client.readResource({ uri: 'jellytools://tool/json-studio' });
+    const toolDetailJson = JSON.parse(toolDetailRead.contents[0].text);
+    assert.equal(toolDetailJson.found, true);
+    assert.equal(toolDetailJson.slug, 'json-studio');
+    assert.equal(toolDetailJson.mcpTool, 'json_transform');
+    assert.equal(toolDetailJson.url, 'https://jellytools.qiwihui.com/tools/json-studio/');
+
+    const catalogRead = await client.readResource({ uri: 'jellytools://catalog' });
+    const catalogJson = JSON.parse(catalogRead.contents[0].text);
+    assert.equal(catalogJson.totalTools, 546);
+    assert.equal(catalogJson.tools.length, 546);
+    console.log('PASS resources: 2 static resources + 1 template verified');
+
+    // Verify Prompts
+    const promptsRes = await client.listPrompts();
+    const promptNames = promptsRes.prompts.map((p) => p.name);
+    for (const expectedPrompt of ['find_tool', 'transform_data', 'security_toolkit', 'format_and_diff']) {
+      assert.ok(promptNames.includes(expectedPrompt), `Missing prompt ${expectedPrompt}`);
+    }
+    const promptResult = await client.getPrompt({
+      name: 'find_tool',
+      arguments: { task: 'merge pdf' },
+    });
+    assert.ok(Array.isArray(promptResult.messages) && promptResult.messages.length > 0, 'Missing prompt messages');
+    assert.ok(promptResult.messages[0].content.text.includes('merge pdf'));
+    console.log('PASS prompts: 4 prompts listed and getPrompt verified');
 
     // 1. catalog_search
     const cat = parseToolJson(
@@ -314,9 +378,110 @@ async function main() {
     assert.ok(sqlRes.result.includes('SELECT') && sqlRes.result.includes('FROM'));
     console.log('PASS sql_format');
 
-    console.log('\nALL 24 MCP TOOLS VERIFIED SUCCESSFULLY');
+    console.log('\nALL 24 MCP TOOLS + RESOURCES + PROMPTS VERIFIED OVER STDIO');
   } finally {
     await client.close();
+  }
+
+  await verifyHttpTransport();
+  console.log('\nALL STDIO AND STREAMABLE HTTP CHECKS PASSED');
+}
+
+async function startHttpChild() {
+  const child = spawn(process.execPath, [path.join(PKG_ROOT, 'dist/index.js'), '--http', '--port', '0'], {
+    cwd: PKG_ROOT,
+    env: {
+      ...process.env,
+      SITE_URL: 'https://jellytools.qiwihui.com',
+      BRAND_NAME: 'Jelly Tools',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  const port = await new Promise((resolve, reject) => {
+    let stdoutBuf = '';
+    let stderrBuf = '';
+    const timer = setTimeout(() => {
+      reject(new Error(`Timed out waiting for HTTP server startup. stdout=${stdoutBuf} stderr=${stderrBuf}`));
+    }, 10_000);
+
+    child.stdout.on('data', (chunk) => {
+      stdoutBuf += chunk.toString();
+      const match = stdoutBuf.match(/http:\/\/0\.0\.0\.0:(\d+)\/mcp/);
+      if (match) {
+        clearTimeout(timer);
+        resolve(Number(match[1]));
+      }
+    });
+
+    child.stderr.on('data', (chunk) => {
+      stderrBuf += chunk.toString();
+    });
+
+    child.once('exit', (code, signal) => {
+      clearTimeout(timer);
+      reject(new Error(`HTTP server exited early (code=${code}, signal=${signal}): ${stderrBuf}`));
+    });
+  });
+
+  return { child, port };
+}
+
+async function verifyHttpTransport() {
+  const { child, port } = await startHttpChild();
+  const baseUrl = `http://127.0.0.1:${port}`;
+  let httpClient;
+
+  try {
+    const healthRes = await fetch(`${baseUrl}/health`);
+    assert.equal(healthRes.status, 200);
+    const health = await healthRes.json();
+    assert.equal(health.status, 'ok');
+    assert.equal(health.tools, 24);
+    assert.equal(health.catalogTools, 546);
+    console.log(`PASS HTTP GET /health (port ${port})`);
+
+    const manifestRes = await fetch(`${baseUrl}/.well-known/mcp.json`);
+    assert.equal(manifestRes.status, 200);
+    const manifest = await manifestRes.json();
+    assert.equal(manifest.capabilities?.tools, true);
+    assert.equal(manifest.capabilities?.resources, true);
+    assert.equal(manifest.capabilities?.prompts, true);
+    assert.equal(manifest.toolCount, 24);
+    assert.equal(manifest.catalogToolCount, 546);
+    console.log('PASS HTTP GET /.well-known/mcp.json');
+
+    const httpTransport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp`));
+    httpClient = new Client({ name: 'jellytools-mcp-http-test-client', version: '1.0.0' });
+    await httpClient.connect(httpTransport);
+
+    const listed = await httpClient.listTools();
+    assert.equal(listed.tools.length, 24);
+    const hashRes = parseToolJson(
+      await httpClient.callTool({
+        name: 'hash_compute',
+        arguments: { text: 'hello', algorithm: 'sha256' },
+      })
+    );
+    assert.equal(hashRes.digest, '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+    console.log('PASS StreamableHTTPClientTransport tools/list + tools/call (hash_compute)');
+  } finally {
+    if (httpClient) {
+      await httpClient.close().catch(() => {});
+    }
+    if (!child.killed) {
+      child.kill('SIGTERM');
+      await new Promise((resolve) => {
+        const t = setTimeout(() => {
+          if (!child.killed) child.kill('SIGKILL');
+          resolve();
+        }, 2000);
+        child.once('exit', () => {
+          clearTimeout(t);
+          resolve();
+        });
+      });
+    }
   }
 }
 

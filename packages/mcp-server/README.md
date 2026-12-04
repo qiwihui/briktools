@@ -3,7 +3,8 @@
 Standard **Model Context Protocol (MCP)** server exposing 24 local developer, security, data, text, design, and utility tools plus build-time indexed search over Jelly Tools's 546-tool catalog.
 
 - Zero external API calls: all 24 tools execute locally in Node.js (`>=20`).
-- Dual transports: **Stdio** (`jellytools-mcp`) and **Streamable HTTP** (`/mcp`, `/health`, `/.well-known/mcp.json`).
+- Dual transports: **Stdio** (`jellytools-mcp`) and **Streamable HTTP** (`jellytools-mcp --http --port 3333` exposing `/mcp`, `/health`, `/.well-known/mcp.json`).
+- Full MCP primitives: **24 Tools** (with `ToolAnnotations`), **3 Resources**, and **4 Prompts**.
 - Rebrand-friendly: override `SITE_URL` and `BRAND_NAME` via environment variables.
 
 ## Quick Start
@@ -66,22 +67,35 @@ Or connect Cursor to a running Streamable HTTP instance:
 
 ### ChatGPT / Remote Streamable HTTP
 
-Start the HTTP server:
+Start the HTTP server via CLI flags or npm script:
 
 ```bash
-PORT=3333 SITE_URL=https://jellytools.qiwihui.com BRAND_NAME="Jelly Tools" npm run start:http
+PORT=3333 SITE_URL=https://jellytools.qiwihui.com BRAND_NAME="Jelly Tools" node dist/index.js --http --port 3333
+# or: npm run start:http
 ```
+
+CLI flags supported by `jellytools-mcp` (`dist/index.js`):
+- `--http` — start the Streamable HTTP server instead of stdio
+- `--port <N>` / `--port=<N>` — HTTP listen port (default `PORT` env or `3333`; supports `0` for ephemeral OS port)
+- `-v`, `--version` — print server name and version
+- `-h`, `--help` — show CLI usage
 
 Endpoints exposed:
 - `POST /mcp`, `GET /mcp`, `DELETE /mcp` — MCP Streamable HTTP (`StreamableHTTPServerTransport`)
 - `GET /health` — liveness & tool/catalog counts
-- `GET /.well-known/mcp.json` — MCP discovery manifest for directories and agents
+- `GET /.well-known/mcp.json` — MCP discovery manifest (`capabilities`, `tools`, `resources`, `prompts`)
 
 Expose over HTTPS (e.g., Cloudflare Tunnel, Caddy, or Nginx) and register `https://jellytools.qiwihui.com/mcp` in ChatGPT Connectors / Developer Mode or any remote MCP client.
 
 ## Docker Self-Hosting
 
-Make sure `src/data/catalog.json` is up to date (`npm run build:catalog`), then build and run from `packages/mcp-server/`:
+Make sure `src/data/catalog.json` is up to date (`npm run build:catalog`), then run with Docker Compose from `packages/mcp-server/`:
+
+```bash
+docker compose up -d --build
+```
+
+Or build and run directly with Docker:
 
 ```bash
 docker build -t jellytools-mcp .
@@ -107,7 +121,11 @@ curl http://localhost:3333/.well-known/mcp.json
 | `BRAND_NAME` | `Jelly Tools` | Brand label returned in discovery & catalog outputs |
 | `MCP_SERVER_NAME` | `@qiwihui/jellytools-mcp` | Reported MCP `serverInfo.name` |
 
-## 24 Included Tools
+## MCP Capabilities
+
+### 24 Included Tools
+
+All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`, and `idempotentHint: true` (or `false` for non-deterministic generators/encryption: `crypto_aes_gcm`, `password_generate`, `totp_generate`, `uuid_nanoid_generate`).
 
 1. `catalog_search` — Search all 546 tools by keyword/category with web URL & matching `mcpTool`
 2. `json_transform` — `format`, `minify`, `validate`, `sort_keys`, `flatten`, `unflatten`, `to_typescript`, `to_yaml`, `from_yaml`, `jsonpath`
@@ -134,9 +152,25 @@ curl http://localhost:3333/.well-known/mcp.json
 23. `text_diff` — unified patch or line/word/char diff
 24. `sql_format` — format or minify SQL across multiple dialects
 
-## Directory / mcptop Submission Notes
+### 3 MCP Resources
 
-- **Package**: `@qiwihui/jellytools-mcp` (`bin: jellytools-mcp`)
+- `jellytools://catalog` (`application/json`) — Complete 546-tool catalog snapshot with URLs and `mcpTool` mappings
+- `jellytools://categories` (`application/json`) — All 12 categories with tool counts and category links
+- `jellytools://tool/{slug}` (`application/json`) — Resource template for single-tool lookup by slug
+
+### 4 MCP Prompts
+
+- `find_tool` (`task`, optional `category`) — Find the best local MCP tool or web utility for a task
+- `transform_data` (`input`, optional `goal`) — Transform JSON, YAML, CSV, or TSV data locally
+- `security_toolkit` (`operation`, optional `details`) — Run hashing, AES-256-GCM, passwords, JWT, TOTP, or UUID/NanoID
+- `format_and_diff` (`content`, optional `compareWith`) — Clean/convert text, render Markdown, format SQL, or diff two inputs
+
+## Registry & Distribution Manifests
+
+- **Official MCP Registry**: `server.json` (`io.github.qiwihui/jellytools`)
+- **Smithery**: `smithery.yaml` (`npx -y @qiwihui/jellytools-mcp`)
+- **Glama**: `glama.json` (`maintainers: ["qiwihui"]`)
+- **Docker Compose**: `docker-compose.yml` (port `3333`, `/health` check)
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries
-- **Verification**: run `npm run build && npm run test:mcp` before tagging a release to confirm all 24 tools register and execute over stdio MCP SDK `Client`.
+- **Verification**: run `npm run build && npm run test:mcp` before tagging a release to confirm all 24 tools, 3 resources, 4 prompts, tool annotations, and Streamable HTTP endpoints pass end-to-end.
