@@ -748,7 +748,9 @@ async function main() {
   // 8. Write .well-known/mcp.json (24 MCP tools + capabilities + resources + prompts)
   const wellKnownDir = path.join(DIST_DIR, '.well-known');
   await fsp.mkdir(wellKnownDir, { recursive: true });
-  const mcpHttpUrl = process.env.MCP_HTTP_URL || 'http://localhost:3333/mcp';
+  const rawMcpHttp = process.env.MCP_HTTP_URL?.trim();
+  const mcpHttpOrigin = rawMcpHttp ? rawMcpHttp.replace(/\/mcp\/?$/, '').replace(/\/+$/, '') : '';
+  const mcpHttpUrl = mcpHttpOrigin ? `${mcpHttpOrigin}/mcp` : 'http://localhost:3333/mcp';
   const mcpManifest = {
     schemaVersion: '2025-03-26',
     name: BRAND.name,

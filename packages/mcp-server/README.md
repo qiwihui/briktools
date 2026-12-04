@@ -85,7 +85,19 @@ Endpoints exposed:
 - `GET /health` — liveness & tool/catalog counts
 - `GET /.well-known/mcp.json` — MCP discovery manifest (`capabilities`, `tools`, `resources`, `prompts`)
 
-Expose over HTTPS (e.g., Cloudflare Tunnel, Caddy, or Nginx) and register `https://jellytools.qiwihui.com/mcp` in ChatGPT Connectors / Developer Mode or any remote MCP client.
+Expose over HTTPS (e.g., Cloudflare Workers via `npm run deploy:cf`, Cloudflare Tunnel, Caddy, or Nginx) and register the live Streamable HTTP endpoint (`https://jellytools-mcp.qiwihui.com/mcp`) in ChatGPT Connectors / Developer Mode or any remote MCP client.
+
+## Cloudflare Workers Deployment
+
+This package includes a zero-FS stateless Cloudflare Worker entrypoint (`src/worker.ts` using `WebStandardStreamableHTTPServerTransport`) and `wrangler.jsonc`:
+
+```bash
+cd packages/mcp-server
+npm run deploy:cf
+# Verifies /health and Streamable HTTP POST /mcp at:
+# - https://jellytools-mcp.qiwihui.com/mcp
+# - https://jellytools-mcp.qiwihui.workers.dev/mcp
+```
 
 ## Docker Self-Hosting
 

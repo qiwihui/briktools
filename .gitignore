@@ -8,6 +8,8 @@ dist/
 
 packages/mcp-server/node_modules/
 packages/mcp-server/dist/
+.wrangler/
+**/.wrangler/
 
 # Local build/research artifacts never pushed to public repo
 scripts/data/

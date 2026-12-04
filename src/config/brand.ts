@@ -19,7 +19,7 @@ export const BRAND = {
   buyMeACoffeeUrl: 'https://buymeacoffee.com/qiwihui',
   mcpNpmPackage: '@qiwihui/jellytools-mcp',
   mcpEndpointPath: '/mcp',
-  mcpHttpUrl: (envMcpHttpUrl || '').replace(/\/+$/, ''),
+  mcpHttpUrl: (envMcpHttpUrl || '').trim().replace(/\/mcp\/?$/, '').replace(/\/+$/, ''),
   ogImageDefault: '/og/default.png',
   storagePrefix: 'jellytools',
   dbName: 'jellytools-local-v1',

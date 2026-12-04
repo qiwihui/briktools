@@ -521,12 +521,22 @@ export function registerUtilityTools(server: McpServer): void {
           });
           return ok({ format, type, payloadLength: payload.length, utf8 });
         }
-        const dataUrl = await QRCode.toDataURL(payload, {
-          errorCorrectionLevel,
-          width,
-          margin,
-        });
-        return ok({ format, type, payloadLength: payload.length, dataUrl });
+        try {
+          const dataUrl = await QRCode.toDataURL(payload, {
+            errorCorrectionLevel,
+            width,
+            margin,
+          });
+          return ok({ format, type, payloadLength: payload.length, dataUrl });
+        } catch (pngErr) {
+          const msg = pngErr instanceof Error ? pngErr.message : '';
+          if (msg.includes('canvas')) {
+            return fail(
+              'png_data_url is unavailable in canvas-less edge runtimes; use format="svg" or format="utf8", or run locally via npx @qiwihui/jellytools-mcp.'
+            );
+          }
+          throw pngErr;
+        }
       } catch (err) {
         return fail(err instanceof Error ? err.message : 'Failed to generate QR code.');
       }

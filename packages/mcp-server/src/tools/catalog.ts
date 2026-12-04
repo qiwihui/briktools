@@ -1,7 +1,7 @@
-import fs from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { SITE_URL, BRAND_NAME, getToolAnnotations, ok } from '../config.js';
+import { CATALOG_DATA } from '../data/catalog.js';
 
 export interface CatalogEntry {
   slug: string;
@@ -118,21 +118,8 @@ export const SLUG_TO_MCP_TOOL: Record<string, string> = {
   'vcard-qr': 'qr_generate',
 };
 
-let cachedCatalog: CatalogEntry[] | null = null;
-
 export function loadCatalog(): CatalogEntry[] {
-  if (cachedCatalog) return cachedCatalog;
-  const candidateUrls = [
-    new URL('../data/catalog.json', import.meta.url),
-    new URL('../../src/data/catalog.json', import.meta.url),
-  ];
-  for (const url of candidateUrls) {
-    if (fs.existsSync(url)) {
-      cachedCatalog = JSON.parse(fs.readFileSync(url, 'utf8')) as CatalogEntry[];
-      return cachedCatalog;
-    }
-  }
-  throw new Error('Catalog snapshot src/data/catalog.json not found. Run npm run build:catalog.');
+  return CATALOG_DATA as unknown as CatalogEntry[];
 }
 
 function scoreTool(tool: CatalogEntry, tokens: string[]): number {

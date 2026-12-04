@@ -38,6 +38,8 @@
     "build": "npm run build:catalog && tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/data',{recursive:true});fs.copyFileSync('src/data/catalog.json','dist/data/catalog.json');fs.chmodSync('dist/index.js',0o755);\"",
     "start": "node dist/index.js",
     "start:http": "node dist/http.js",
+    "dev:cf": "npx wrangler dev",
+    "deploy:cf": "npm run build:catalog && npx wrangler deploy",
     "test:mcp": "node scripts/test-mcp.mjs"
   },
   "dependencies": {

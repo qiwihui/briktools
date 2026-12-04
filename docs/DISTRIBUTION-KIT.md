@@ -81,11 +81,20 @@ mcp-publisher publish
 
 ---
 
-## 四、一键部署远程 Streamable HTTP `/mcp`（解锁 ChatGPT / Manus / Composio）
+## 四、远程 Streamable HTTP `/mcp` 部署与 Cloudflare Workers 托管（ChatGPT / Manus / Composio）
 
+已实现无状态 Cloudflare Worker 入口 [`packages/mcp-server/src/worker.ts`](../packages/mcp-server/src/worker.ts) 与 [`packages/mcp-server/wrangler.jsonc`](../packages/mcp-server/wrangler.jsonc)，并已部署上线：
+- 生产 Custom Domain：`https://jellytools-mcp.qiwihui.com/mcp`（健康检查 `/health`、发现清单 `/.well-known/mcp.json`）
+- Workers 默认域名：`https://jellytools-mcp.qiwihui.workers.dev/mcp`
+
+### 方案 A：Cloudflare Workers（当前生产使用）
+```bash
+cd /Users/qiwihui/Development/claws2/analysis2/jellykit/packages/mcp-server
+npm run deploy:cf
+```
+
+### 方案 B：Docker / Fly.io（可选私有自托管）
 已修正 [`packages/mcp-server/Dockerfile`](../packages/mcp-server/Dockerfile)（锁定 `pnpm@8` 匹配锁文件），并预置 [`fly.toml`](../packages/mcp-server/fly.toml)（支持空闲自动停机）与 [`render.yaml`](../packages/mcp-server/render.yaml)。
-
-### 方案 A：Fly.io（推荐，支持 idle stop-start）
 ```bash
 cd /Users/qiwihui/Development/claws2/analysis2/jellykit/packages/mcp-server
 fly launch --copy-config --no-deploy --name jellytools-mcp
@@ -105,14 +114,13 @@ gcloud run deploy jellytools-mcp \
   --set-env-vars SITE_URL=https://jellytools.qiwihui.com,BRAND_NAME="Jelly Tools"
 ```
 
-### 部署完成后回写站点变量
-取得公网 HTTPS 域名（如 `https://mcp.jellytools.qiwihui.com` 或 `https://jellytools-mcp.fly.dev`）后，执行：
+### 如需更换托管端点后回写站点变量
 ```bash
-gh variable set MCP_HTTP_URL --repo qiwihui/jellytools --body "https://mcp.jellytools.qiwihui.com"
-gh variable set VITE_MCP_HTTP_URL --repo qiwihui/jellytools --body "https://mcp.jellytools.qiwihui.com"
+gh variable set MCP_HTTP_URL --repo qiwihui/jellytools --body "https://jellytools-mcp.qiwihui.com"
+gh variable set VITE_MCP_HTTP_URL --repo qiwihui/jellytools --body "https://jellytools-mcp.qiwihui.com"
 gh workflow run deploy-pages.yml --repo qiwihui/jellytools
 ```
-工作流重跑完成后，`/mcp/`、`/.well-known/mcp.json`、`/.well-known/agent-card.json` 与 `/openapi.json` 会自动切换到公网 HTTPS `/mcp` 端点，随后即可提交 ChatGPT Connectors / Manus / Composio。
+工作流重跑完成后，`/mcp/`、`/.well-known/mcp.json`、`/.well-known/agent-card.json` 与 `/openapi.json` 会自动切换到最新公网 HTTPS `/mcp` 端点，随后即可直接提交 ChatGPT Connectors / Manus / Composio。
 
 ---
 
