@@ -86,6 +86,16 @@ for (const cloudFile of ['fly.toml', 'render.yaml']) {
   }
 }
 
+for (const [label, licensePath] of [
+  ['LICENSE', path.join(ROOT, 'LICENSE')],
+  ['packages/mcp-server/LICENSE', path.join(MCP_DIR, 'LICENSE')],
+]) {
+  const licenseText = readText(licensePath).trim();
+  if (!licenseText) {
+    fail(`${label}: LICENSE file must be non-empty`);
+  }
+}
+
 console.log(
   `PASS: MCP manifests verified (${pkgServer.name}, desc=${pkgServer.description.length}/100 chars, ${pkg.name}@${pkg.version}, pnpm@8 Docker, fly.toml & render.yaml present).`
 );
