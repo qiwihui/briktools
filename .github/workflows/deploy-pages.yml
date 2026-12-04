@@ -46,11 +46,14 @@ jobs:
         env:
           SITE_URL: https://jellytools.qiwihui.com
           VITE_SITE_URL: https://jellytools.qiwihui.com
+          MCP_HTTP_URL: ${{ vars.MCP_HTTP_URL }}
+          VITE_MCP_HTTP_URL: ${{ vars.VITE_MCP_HTTP_URL }}
         run: npm run build
 
       - name: Verify SEO and Pages artifacts
         env:
           SITE_URL: https://jellytools.qiwihui.com
+          MCP_HTTP_URL: ${{ vars.MCP_HTTP_URL }}
         run: npm run verify:seo
 
       - name: Setup Pages
