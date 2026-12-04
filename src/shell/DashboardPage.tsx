@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Coffee, Star } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
-import { localePath, t } from '../i18n/translations';
+import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
+import { getCategoryMeta, localePath, t, type TranslationDict } from '../i18n/translations';
 import {
   CATEGORIES,
   CATEGORY_LISTINGS,
@@ -17,19 +18,19 @@ import { CategoryIcon } from './CategoryIcon';
 import { UniversalDrop } from './UniversalDrop';
 import { useDocumentMeta } from './useDocumentMeta';
 
-const QUICK_ACTIONS = [
-  { slug: 'photo-editor', label: 'Edit photo' },
-  { slug: 'screenshot-studio', label: 'Frame screenshot' },
-  { slug: 'image-compress', label: 'Compress image' },
-  { slug: 'pdf-studio', label: 'Edit PDF' },
-  { slug: 'pdf-merge', label: 'Merge PDFs' },
-  { slug: 'json-studio', label: 'JSON Studio' },
-  { slug: 'csv-studio', label: 'CSV Studio' },
-  { slug: 'color-tools', label: 'Pick colors' },
-  { slug: 'gradient-generator', label: 'Gradient CSS' },
-  { slug: 'qr-generator', label: 'QR Code' },
-  { slug: 'invoice-generator', label: 'Invoice PDF' },
-  { slug: 'password-generator', label: 'Password' },
+const QUICK_ACTIONS: { slug: string; key: keyof TranslationDict }[] = [
+  { slug: 'photo-editor', key: 'qaEditPhoto' },
+  { slug: 'screenshot-studio', key: 'qaFrameScreenshot' },
+  { slug: 'image-compress', key: 'qaCompressImage' },
+  { slug: 'pdf-studio', key: 'qaEditPdf' },
+  { slug: 'pdf-merge', key: 'qaMergePdfs' },
+  { slug: 'json-studio', key: 'qaJsonStudio' },
+  { slug: 'csv-studio', key: 'qaCsvStudio' },
+  { slug: 'color-tools', key: 'qaPickColors' },
+  { slug: 'gradient-generator', key: 'qaGradientCss' },
+  { slug: 'qr-generator', key: 'qaQrCode' },
+  { slug: 'invoice-generator', key: 'qaInvoicePdf' },
+  { slug: 'password-generator', key: 'qaPassword' },
 ];
 
 export const DashboardPage: React.FC = () => {
@@ -59,13 +60,13 @@ export const DashboardPage: React.FC = () => {
                 {t(locale, 'heroEyebrow')}
               </span>
               <span className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[var(--accent)]">
-                546 LOCAL UTILITIES
+                {t(locale, 'heroBadge546')}
               </span>
             </div>
 
             <h1 className="display-heading text-3xl sm:text-5xl text-[var(--ink)]">
-              <span className="block">EVERYTHING YOU NEED.</span>
-              <span className="mt-1 block text-[var(--accent)]">ZERO UPLOADS.</span>
+              <span className="block">{t(locale, 'heroTitle1')}</span>
+              <span className="mt-1 block text-[var(--accent)]">{t(locale, 'heroTitle2')}</span>
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-[var(--ink-2)] sm:text-[15px]">
@@ -133,7 +134,7 @@ export const DashboardPage: React.FC = () => {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="mono-label text-[var(--ink-3)]">{t(locale, 'quickActions')}</span>
-          <span className="font-mono text-[11px] text-[var(--ink-3)]">Instant launch</span>
+          <span className="font-mono text-[11px] text-[var(--ink-3)]">{t(locale, 'instantLaunch')}</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {QUICK_ACTIONS.map((qa) => {
@@ -147,7 +148,7 @@ export const DashboardPage: React.FC = () => {
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--sh)]"
               >
                 <span className="h-2 w-2 rounded-full bg-[var(--cat)]" />
-                <span>{qa.label}</span>
+                <span>{t(locale, qa.key)}</span>
               </Link>
             );
           })}
@@ -160,7 +161,7 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'yourWorkspace')}</h2>
             <Link to={localePath(locale, '/recent/')} className="text-xs font-semibold text-[var(--accent)] hover:underline">
-              View all →
+              {t(locale, 'viewAll')}
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -168,7 +169,7 @@ export const DashboardPage: React.FC = () => {
               <div className="brutal-card p-4">
                 <div className="mb-2.5 flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[var(--ink-2)]">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                  <span>Favorites ({favorites.length})</span>
+                  <span>{t(locale, 'favoritesHeading')} ({favorites.length})</span>
                 </div>
                 <div className="space-y-1">
                   {favorites.slice(0, 4).map((slug) => {
@@ -180,7 +181,7 @@ export const DashboardPage: React.FC = () => {
                         to={localePath(locale, `/tools/${slug}/`)}
                         className="block truncate rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
                       >
-                        {tool.title}
+                        {getToolTitle(tool, locale)}
                       </Link>
                     );
                   })}
@@ -191,7 +192,7 @@ export const DashboardPage: React.FC = () => {
               <div className="brutal-card p-4">
                 <div className="mb-2.5 flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[var(--ink-2)]">
                   <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span>Recently used</span>
+                  <span>{t(locale, 'recentlyUsedHeading')}</span>
                 </div>
                 <div className="space-y-1">
                   {recentTools.slice(0, 4).map((r) => {
@@ -203,7 +204,7 @@ export const DashboardPage: React.FC = () => {
                         to={localePath(locale, `/tools/${r.slug}/`)}
                         className="block truncate rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
                       >
-                        {tool.title}
+                        {getToolTitle(tool, locale)}
                       </Link>
                     );
                   })}
@@ -212,7 +213,7 @@ export const DashboardPage: React.FC = () => {
             )}
             {recentFiles.length > 0 && (
               <div className="brutal-card p-4">
-                <div className="mb-2.5 font-mono text-xs font-bold uppercase text-[var(--ink-2)]">Recent files</div>
+                <div className="mb-2.5 font-mono text-xs font-bold uppercase text-[var(--ink-2)]">{t(locale, 'recentFilesHeading')}</div>
                 <div className="space-y-1">
                   {recentFiles.slice(0, 4).map((f) => (
                     <div
@@ -229,7 +230,7 @@ export const DashboardPage: React.FC = () => {
                           }}
                           className="shrink-0 font-mono text-[10px] font-bold text-[var(--accent)] hover:underline"
                         >
-                          Open
+                          {t(locale, 'openAction')}
                         </Link>
                       ) : (
                         <span className="shrink-0 font-mono text-[10px] text-[var(--ink-3)]">
@@ -249,45 +250,50 @@ export const DashboardPage: React.FC = () => {
       <section className="space-y-3.5">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'mostUsed')}</h2>
-          <span className="font-mono text-[11px] text-[var(--ink-3)]">01–{String(mostUsed.length).padStart(2, '0')} OF 546</span>
+          <span className="font-mono text-[11px] text-[var(--ink-3)]">
+            {t(locale, 'mostUsedRange', { count: String(mostUsed.length).padStart(2, '0') })}
+          </span>
         </div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {mostUsed.map((tool, idx) => (
-            <div
-              key={tool.slug}
-              data-cat={tool.primaryCategory}
-              className="brutal-card brutal-card-interactive relative flex flex-col justify-between p-4"
-            >
-              <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat)_28%,var(--line-mid))] bg-[var(--cat-tint)] text-[var(--cat)]">
-                    <CategoryIcon category={tool.primaryCategory} className="h-4 w-4" />
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-[var(--ink-3)]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-[var(--ink)]">{tool.title}</div>
-                  <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
-                    {tool.description}
-                  </div>
-                </div>
-              </Link>
-              <button
-                type="button"
-                aria-label={`Favorite ${tool.title}`}
-                onClick={() => void toggleFavorite(tool.slug)}
-                className="absolute right-10 top-4 cursor-pointer text-[var(--ink-4)] hover:text-amber-500"
+          {mostUsed.map((tool, idx) => {
+            const toolTitle = getToolTitle(tool, locale);
+            return (
+              <div
+                key={tool.slug}
+                data-cat={tool.primaryCategory}
+                className="brutal-card brutal-card-interactive relative flex flex-col justify-between p-4"
               >
-                <Star
-                  className={`h-3.5 w-3.5 ${
-                    isFavorite(tool.slug) ? 'fill-amber-400 text-amber-500' : ''
-                  }`}
-                />
-              </button>
-            </div>
-          ))}
+                <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat)_28%,var(--line-mid))] bg-[var(--cat-tint)] text-[var(--cat)]">
+                      <CategoryIcon category={tool.primaryCategory} className="h-4 w-4" />
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[var(--ink-3)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[var(--ink)]">{toolTitle}</div>
+                    <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
+                      {getToolDescription(tool, locale)}
+                    </div>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  aria-label={`${t(locale, 'favorites')} · ${toolTitle}`}
+                  onClick={() => void toggleFavorite(tool.slug)}
+                  className="absolute end-10 top-4 cursor-pointer text-[var(--ink-4)] hover:text-amber-500"
+                >
+                  <Star
+                    className={`h-3.5 w-3.5 ${
+                      isFavorite(tool.slug) ? 'fill-amber-400 text-amber-500' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -295,11 +301,12 @@ export const DashboardPage: React.FC = () => {
       <section className="space-y-3.5">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'browseAll')}</h2>
-          <span className="font-mono text-[11px] text-[var(--ink-3)]">12 categories</span>
+          <span className="font-mono text-[11px] text-[var(--ink-3)]">{t(locale, 'categoriesCountBadge')}</span>
         </div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat) => {
             const count = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+            const catMeta = getCategoryMeta(locale, cat.id);
             return (
               <Link
                 key={cat.id}
@@ -312,12 +319,12 @@ export const DashboardPage: React.FC = () => {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[15px] font-bold text-[var(--ink)]">{cat.name}</span>
+                    <span className="text-[15px] font-bold text-[var(--ink)]">{catMeta.name}</span>
                     <span className="rounded-full border border-[var(--line-mid)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-2)]">
                       {cat.index} · {count}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{cat.description}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{catMeta.description}</p>
                 </div>
               </Link>
             );
@@ -330,19 +337,20 @@ export const DashboardPage: React.FC = () => {
         {CATEGORIES.map((cat) => {
           const tools = getToolsForCategory(cat.id).slice(0, 4);
           const total = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+          const catMeta = getCategoryMeta(locale, cat.id);
           return (
             <div key={cat.id} data-cat={cat.id} className="space-y-3">
               <div className="flex items-center justify-between border-b border-[var(--line-mid)] pb-2">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--cat)]" />
                   <span className="font-mono text-xs font-semibold text-[var(--ink-3)]">{cat.index}</span>
-                  <h3 className="text-base font-bold text-[var(--ink)]">{cat.name}</h3>
+                  <h3 className="text-base font-bold text-[var(--ink)]">{catMeta.name}</h3>
                 </div>
                 <Link
                   to={localePath(locale, `/${cat.id}/`)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
                 >
-                  <span>All {total}</span>
+                  <span>{t(locale, 'allCategoryCount', { count: total })}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -353,9 +361,9 @@ export const DashboardPage: React.FC = () => {
                     to={localePath(locale, `/tools/${tool.slug}/`)}
                     className="brutal-card brutal-card-interactive block p-3.5"
                   >
-                    <div className="text-sm font-bold text-[var(--ink)]">{tool.title}</div>
+                    <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(tool, locale)}</div>
                     <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
-                      {tool.description}
+                      {getToolDescription(tool, locale)}
                     </div>
                   </Link>
                 ))}

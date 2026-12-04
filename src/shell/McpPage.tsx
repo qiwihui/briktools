@@ -14,9 +14,11 @@ import {
 import { BrutalTabs, CodeOutput, CopyButton } from '../components/ui';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
-import { localePath } from '../i18n/translations';
+import { getCategoryMeta, localePath, t } from '../i18n/translations';
+import { getToolTitle } from '../i18n/toolsI18n';
 import { TOOLS } from '../registry';
 import { useApp } from '../store/AppContext';
+import type { CategoryId } from '../types/tool';
 import { useDocumentMeta } from './useDocumentMeta';
 
 interface McpToolEntry {
@@ -200,6 +202,15 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
 
 type ClientConfigId = 'claude' | 'cursor' | 'chatgpt' | 'manus';
 
+const MCP_CATEGORY_MAP: Record<string, CategoryId> = {
+  Data: 'data',
+  Text: 'text',
+  Developer: 'developer',
+  Security: 'security',
+  Utilities: 'utilities',
+  Design: 'design',
+};
+
 export const McpPage: React.FC = () => {
   const { settings } = useApp();
   const locale = settings.locale;
@@ -219,7 +230,9 @@ export const McpPage: React.FC = () => {
   const remoteEndpoint = BRAND.mcpHttpUrl
     ? `${BRAND.mcpHttpUrl}${BRAND.mcpEndpointPath}`
     : `http://localhost:3333${BRAND.mcpEndpointPath}`;
-  const httpModeBadge = hasHostedMcp ? 'Hosted HTTP' : 'Self-Hosted / Local HTTP';
+  const httpModeBadge = hasHostedMcp
+    ? t(locale, 'mcpStreamHttpHosted')
+    : t(locale, 'mcpStreamHttpSelfHosted');
 
   const clientConfigs = useMemo<Record<ClientConfigId, { title: string; filename: string; note: string; code: string }>>(
     () => ({
@@ -328,26 +341,36 @@ services:
     for (const tool of TOOLS) {
       if (!tool.mcpTool) continue;
       const list = map.get(tool.mcpTool) ?? [];
-      list.push({ slug: tool.slug, title: tool.title });
+      list.push({ slug: tool.slug, title: getToolTitle(tool, locale) });
       map.set(tool.mcpTool, list);
     }
     return map;
-  }, []);
+  }, [locale]);
+
+  const getLocalizedCategory = (category: string): string => {
+    const catId = MCP_CATEGORY_MAP[category];
+    if (catId) return getCategoryMeta(locale, catId).name;
+    if (category === 'Discovery') return t(locale, 'browse');
+    return category;
+  };
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return MCP_TOOL_CATALOG;
     return MCP_TOOL_CATALOG.filter((entry) => {
       const linked = sluggableByMcp.get(entry.name) ?? [];
+      const catId = MCP_CATEGORY_MAP[entry.category];
+      const localizedCat = catId ? getCategoryMeta(locale, catId).name : entry.category;
       return (
         entry.name.toLowerCase().includes(q) ||
         entry.category.toLowerCase().includes(q) ||
+        localizedCat.toLowerCase().includes(q) ||
         entry.description.toLowerCase().includes(q) ||
         entry.params.toLowerCase().includes(q) ||
-        linked.some((t) => t.slug.includes(q) || t.title.toLowerCase().includes(q))
+        linked.some((item) => item.slug.includes(q) || item.title.toLowerCase().includes(q))
       );
     });
-  }, [query, sluggableByMcp]);
+  }, [query, sluggableByMcp, locale]);
 
   const activeCfg = clientConfigs[activeClient];
 
@@ -357,40 +380,20 @@ services:
       <section className="brutal-card bg-[var(--accent-soft)] p-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
           <Bot className="h-3.5 w-3.5" />
-          <span>MODEL CONTEXT PROTOCOL (MCP) · 24 AGENT TOOLS</span>
+          <span>{t(locale, 'mcpBadge')}</span>
         </div>
-        <h1 className="display-heading mt-2 text-3xl sm:text-4xl">
-          {BRAND.name} MCP Server
-        </h1>
+        <h1 className="display-heading mt-2 text-3xl sm:text-4xl">{t(locale, 'mcpTitle')}</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--ink-2)]">
-          Connect Claude Desktop, Cursor, ChatGPT, or Manus to {BRAND.name}’s deterministic transformation,
-          validation, crypto, network, and calculation tools. Run locally over stdio via{' '}
-          <code className="font-mono font-bold">npx -y {BRAND.mcpNpmPackage}</code> or start Streamable HTTP{' '}
-          <span className="inline-flex items-center rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)]">
-            {httpModeBadge}
-          </span>{' '}
-          {hasHostedMcp ? (
-            <>
-              at <code className="font-mono font-bold">{remoteEndpoint}</code>.
-            </>
-          ) : (
-            <>
-              via <code className="font-mono font-bold">npx -y {BRAND.mcpNpmPackage} --http --port 3333</code> (
-              <code className="font-mono font-bold">{remoteEndpoint}</code>; static docs pages do not accept POST JSON-RPC).
-            </>
-          )}
+          {t(locale, 'mcpSubtitle')}
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <CopyButton
             text={`npx -y ${BRAND.mcpNpmPackage}`}
-            label={`Copy npx ${BRAND.mcpNpmPackage}`}
+            label={t(locale, 'mcpCopyNpx')}
             variant="primary"
           />
-          <CopyButton
-            text={remoteEndpoint}
-            label={`Copy ${hasHostedMcp ? 'Hosted' : 'Local HTTP'} URL`}
-          />
+          <CopyButton text={remoteEndpoint} label={t(locale, 'mcpCopyHttp')} />
           <a
             href="/.well-known/mcp.json"
             target="_blank"
@@ -433,11 +436,9 @@ services:
         <div className="brutal-card p-5 space-y-2">
           <div className="flex items-center gap-2 text-sm font-black uppercase">
             <Terminal className="h-4 w-4" />
-            <span>1. Local stdio (Zero Upload)</span>
+            <span>{t(locale, 'mcpLocalStdioTitle')}</span>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-            Best for Claude Desktop, Cursor, and local CLI agents. Spawns inside your workstation so payloads never leave localhost.
-          </p>
+          <p className="text-xs leading-relaxed text-[var(--ink-2)]">{t(locale, 'mcpLocalStdioDesc')}</p>
           <pre className="overflow-x-auto rounded border border-[var(--line-mid)] bg-[var(--field)] p-2.5 font-mono text-xs">
             npx -y {BRAND.mcpNpmPackage}
           </pre>
@@ -447,7 +448,7 @@ services:
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-black uppercase">
               <Globe className="h-4 w-4" />
-              <span>2. Streamable HTTP</span>
+              <span>{t(locale, 'mcpStreamHttpTitle')}</span>
             </div>
             <span
               className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${
@@ -459,11 +460,7 @@ services:
               {httpModeBadge}
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-            {hasHostedMcp
-              ? 'Stateless Streamable HTTP MCP endpoint for web agents like ChatGPT Connectors, Manus, and Composio.'
-              : 'Static GitHub Pages docs do not run POST JSON-RPC. Start your own HTTP server via --http or Docker Compose:'}
-          </p>
+          <p className="text-xs leading-relaxed text-[var(--ink-2)]">{t(locale, 'mcpStreamHttpDesc')}</p>
           <pre className="overflow-x-auto rounded border border-[var(--line-mid)] bg-[var(--field)] p-2.5 font-mono text-xs">
             {hasHostedMcp
               ? remoteEndpoint
@@ -474,11 +471,9 @@ services:
         <div className="brutal-card p-5 space-y-2">
           <div className="flex items-center gap-2 text-sm font-black uppercase">
             <ShieldCheck className="h-4 w-4" />
-            <span>3. Machine Discovery</span>
+            <span>{t(locale, 'mcpDiscoveryTitle')}</span>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-            Crawlers and agent orchestrators auto-discover capabilities via standard manifests without scraping JS bundles.
-          </p>
+          <p className="text-xs leading-relaxed text-[var(--ink-2)]">{t(locale, 'mcpDiscoveryDesc')}</p>
           <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px]">
             <a href="/.well-known/mcp.json" className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]">
               .well-known/mcp.json
@@ -503,19 +498,19 @@ services:
       <section className="brutal-card space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="mono-label text-[var(--ink-3)]">MCP SERVER PRIMITIVES</div>
+            <div className="mono-label text-[var(--ink-3)]">{t(locale, 'mcpPrimitivesBadge')}</div>
             <h2 className="mt-0.5 text-base font-bold text-[var(--ink)]">
-              Resources, Prompts & Safety Annotations
+              {t(locale, 'mcpPrimitivesTitle')}
             </h2>
           </div>
           <span className="rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-2)]">
-            3 Resources · 4 Prompts · Read-Only Hints
+            {t(locale, 'mcpPrimitivesPill')}
           </span>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
             <div className="font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
-              3 Resources
+              {t(locale, 'mcpResourcesLabel')}
             </div>
             <div className="flex flex-col gap-1 font-mono text-xs text-[var(--ink)]">
               <code>jellytools://catalog</code>
@@ -525,7 +520,7 @@ services:
           </div>
           <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
             <div className="font-mono text-[11px] font-bold uppercase text-[var(--accent)]">
-              4 Prompts
+              {t(locale, 'mcpPromptsLabel')}
             </div>
             <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
               {['find_tool', 'transform_data', 'security_toolkit', 'format_and_diff'].map((promptName) => (
@@ -540,7 +535,7 @@ services:
           </div>
           <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
             <div className="font-mono text-[11px] font-bold uppercase text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
-              Tool Annotations
+              {t(locale, 'mcpAnnotationsLabel')}
             </div>
             <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
               <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
@@ -558,7 +553,7 @@ services:
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="display-heading text-xl">Client Setup Configs</h2>
+            <h2 className="display-heading text-xl">{t(locale, 'mcpClientConfigsTitle')}</h2>
             <p className="text-xs text-[var(--ink-2)]">{activeCfg.note}</p>
           </div>
           <BrutalTabs
@@ -584,15 +579,11 @@ services:
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Container className="h-4 w-4" />
-            <h2 className="display-heading text-lg">Self-Hosting via Docker &amp; Compose</h2>
+            <h2 className="display-heading text-lg">{t(locale, 'mcpDockerTitle')}</h2>
           </div>
-          <CopyButton text="docker compose up -d" label="Copy docker compose up -d" />
+          <CopyButton text="docker compose up -d" label="docker compose up -d" />
         </div>
-        <p className="text-xs leading-relaxed text-[var(--ink-2)]">
-          Keep remote HTTP tool execution inside your own VPC or homelab. Run via Docker or{' '}
-          <code className="font-mono font-bold">docker compose up -d</code>, expose behind TLS, and point any MCP client to{' '}
-          <code className="font-mono font-bold">https://your-host{BRAND.mcpEndpointPath}</code>.
-        </p>
+        <p className="text-xs leading-relaxed text-[var(--ink-2)]">{t(locale, 'mcpDockerDesc')}</p>
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeOutput
             title="Docker HTTP Server Command"
@@ -613,29 +604,29 @@ services:
           <div className="flex items-center gap-2">
             <Server className="h-5 w-5" />
             <h2 className="display-heading text-xl">
-              All {MCP_TOOL_CATALOG.length} MCP Tools
+              {t(locale, 'mcpAllToolsHeading', { count: MCP_TOOL_CATALOG.length })}
             </h2>
           </div>
           <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter MCP tools, params, slugs…"
-              className="brutal-input w-full pl-9"
+              placeholder={t(locale, 'mcpFilterPlaceholder')}
+              className="brutal-input w-full ps-9"
             />
           </div>
         </div>
 
         <div className="brutal-card overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full border-collapse text-start text-xs">
             <thead>
               <tr className="border-b border-[var(--line-mid)] bg-[var(--surface-2)] font-mono text-[11px] uppercase text-[var(--ink-2)]">
-                <th className="px-3.5 py-2.5">MCP Tool</th>
-                <th className="px-3.5 py-2.5">Category</th>
-                <th className="px-3.5 py-2.5">Capability & Parameters</th>
-                <th className="px-3.5 py-2.5">Browser Tools</th>
+                <th className="px-3.5 py-2.5">{t(locale, 'mcpColTool')}</th>
+                <th className="px-3.5 py-2.5">{t(locale, 'mcpColCategory')}</th>
+                <th className="px-3.5 py-2.5">{t(locale, 'mcpColCapability')}</th>
+                <th className="px-3.5 py-2.5">{t(locale, 'mcpColBrowserTools')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--line-soft)]">
@@ -649,7 +640,7 @@ services:
                       </span>
                     </td>
                     <td className="px-3.5 py-3 font-semibold text-[var(--ink-2)] whitespace-nowrap">
-                      {entry.category}
+                      {getLocalizedCategory(entry.category)}
                     </td>
                     <td className="px-3.5 py-3 space-y-1">
                       <div className="leading-relaxed text-[var(--ink)]">{entry.description}</div>
@@ -667,7 +658,7 @@ services:
                         </Link>
                         {matched.length > 1 && (
                           <span className="px-1 py-0.5 font-mono text-[10px] text-[var(--ink-3)]">
-                            +{matched.length - 1} more
+                            {t(locale, 'mcpMoreSuffix', { count: matched.length - 1 })}
                           </span>
                         )}
                       </div>
@@ -678,7 +669,7 @@ services:
               {filteredTools.length === 0 && (
                 <tr>
                   <td colSpan={4} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">
-                    No MCP tools match “{query}”.
+                    {t(locale, 'mcpNoMatch', { query })}
                   </td>
                 </tr>
               )}

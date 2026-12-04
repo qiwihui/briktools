@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { t } from '../i18n/translations';
 import type { LocaleCode } from '../types/tool';
 import {
   clearRecentFiles as dbClearRecentFiles,
@@ -145,7 +146,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [systemDark]);
 
   const setLocale = useCallback((locale: LocaleCode) => {
-    setSettings((s) => ({ ...s, locale }));
+    setSettings((s) => (s.locale === locale ? s : { ...s, locale }));
   }, []);
 
   const toggleSidebar = useCallback(() => {
@@ -167,9 +168,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const next = !favorites.includes(slug);
       setFavorites((prev) => (next ? [slug, ...prev] : prev.filter((x) => x !== slug)));
       await setFavorite(slug, next);
-      showToast(next ? 'Added to favorites' : 'Removed from favorites');
+      showToast(t(settings.locale, next ? 'toastFavAdded' : 'toastFavRemoved'));
     },
-    [favorites, showToast]
+    [favorites, settings.locale, showToast]
   );
 
   const markToolUsed = useCallback(async (slug: string) => {
@@ -181,8 +182,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const clearRecentTools = useCallback(async () => {
     await dbClearRecentTools();
     setRecentTools([]);
-    showToast('Tool history cleared');
-  }, [showToast]);
+    showToast(t(settings.locale, 'toastHistoryCleared'));
+  }, [settings.locale, showToast]);
 
   const registerFile = useCallback(
     async (file: File) => {
@@ -198,8 +199,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const clearRecentFiles = useCallback(async () => {
     await dbClearRecentFiles();
     setRecentFiles([]);
-    showToast('Recent files cleared');
-  }, [showToast]);
+    showToast(t(settings.locale, 'toastFilesCleared'));
+  }, [settings.locale, showToast]);
 
   const eraseAllData = useCallback(async () => {
     await dbEraseAll();
@@ -207,7 +208,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setRecentTools([]);
     setRecentFiles([]);
     setSettings({ ...settings, sidebarCollapsed: false });
-    showToast('All local data erased');
+    showToast(t(settings.locale, 'toastDataErased'));
   }, [settings, showToast]);
 
   const consumePendingFile = useCallback(() => {

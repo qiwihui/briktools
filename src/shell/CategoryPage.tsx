@@ -3,8 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { Search, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
-import { localePath, t } from '../i18n/translations';
-import { CATEGORY_MAP, getToolsForCategory } from '../registry';
+import { getCategoryMeta, localePath, t } from '../i18n/translations';
+import {
+  getCategoryGeoLocalized,
+  getToolDescription,
+  getToolTitle,
+  matchesToolQuery,
+} from '../i18n/toolsI18n';
+import { CATEGORY_MAP, getToolsForCategory, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import type { CategoryId, InputKind } from '../types/tool';
 import { CategoryIcon } from './CategoryIcon';
@@ -41,14 +47,15 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
 
   const allTools = useMemo(() => getToolsForCategory(cat.id), [cat.id]);
   const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
-  const localizedCat = localeSeo.categories?.[cat.id];
-  const catName = localizedCat?.name ?? cat.name;
-  const catDesc = localizedCat?.description ?? cat.description;
-  const categoryGeo = (seoContent.categoryGeo as Record<string, CategoryGeoEntry | undefined>)[cat.id];
+  const catMeta = getCategoryMeta(locale, cat.id);
+  const categoryGeo = useMemo(
+    () => getCategoryGeoLocalized(cat.id, locale, TOOL_BY_SLUG) as CategoryGeoEntry | undefined,
+    [cat.id, locale]
+  );
 
   useDocumentMeta({
-    title: `${catName} (${allTools.length} ${localeSeo.categoryToolsLabel}) — ${BRAND.name}`,
-    description: `${catDesc} ${localeSeo.zeroUploadNote}`,
+    title: `${catMeta.name} (${allTools.length} ${localeSeo.categoryToolsLabel}) — ${BRAND.name}`,
+    description: `${catMeta.description} ${localeSeo.zeroUploadNote}`,
     pathWithoutLocale: `/${cat.id}/`,
     locale,
     ogImage: `/og/${cat.id}.png`,
@@ -67,22 +74,18 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
   }, [recentTools]);
 
   const filteredTools = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
     const list = allTools.filter((tool) => {
       if (inputFilter !== 'all' && !tool.inputTypes.includes(inputFilter as InputKind)) return false;
-      if (!q) return true;
-      return (
-        tool.title.toLowerCase().includes(q) ||
-        tool.slug.toLowerCase().includes(q) ||
-        tool.description.toLowerCase().includes(q)
-      );
+      return matchesToolQuery(tool, filterText, locale);
     });
 
     if (sortBy === 'popular') {
       return [...list].sort((a, b) => a.popularRank - b.popularRank);
     }
     if (sortBy === 'az') {
-      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+      return [...list].sort((a, b) =>
+        getToolTitle(a, locale).localeCompare(getToolTitle(b, locale), locale)
+      );
     }
     if (sortBy === 'recent') {
       return [...list].sort((a, b) => {
@@ -92,7 +95,7 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
       });
     }
     return list;
-  }, [allTools, filterText, inputFilter, sortBy, recentOrderMap]);
+  }, [allTools, filterText, inputFilter, sortBy, recentOrderMap, locale]);
 
   return (
     <div data-cat={cat.id} className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
@@ -105,10 +108,10 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
             </span>
             <div>
               <div className="mono-label text-[var(--ink-3)]">
-                {cat.index}/12 · {allTools.length} TOOLS
+                {cat.index}/12 · {allTools.length} {t(locale, 'toolsCountLabel')}
               </div>
-              <h1 className="display-heading text-2xl sm:text-3xl">{cat.name}</h1>
-              <p className="mt-1 text-sm text-[var(--ink-2)]">{cat.description}</p>
+              <h1 className="display-heading text-2xl sm:text-3xl">{catMeta.name}</h1>
+              <p className="mt-1 text-sm text-[var(--ink-2)]">{catMeta.description}</p>
             </div>
           </div>
         </div>
@@ -118,13 +121,13 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
       <div className="space-y-3">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" />
             <input
               type="text"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder={`Filter ${allTools.length} tools…`}
-              className="brutal-input w-full pl-9"
+              placeholder={t(locale, 'filterToolsPlaceholder', { count: allTools.length })}
+              className="brutal-input w-full ps-9"
             />
           </div>
 
@@ -165,20 +168,20 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
                   : 'border-[var(--line-mid)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--accent)]'
               }`}
             >
-              All
+              {t(locale, 'filterAll')}
             </button>
             {availableInputs.map((kind) => (
               <button
                 key={kind}
                 type="button"
                 onClick={() => setInputFilter(kind)}
-                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold capitalize transition-colors ${
+                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                   inputFilter === kind
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--sh-sm)]'
                     : 'border-[var(--line-mid)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--accent)]'
                 }`}
               >
-                Works with {kind.toUpperCase()}
+                {t(locale, 'worksWithPrefix')} {kind.toUpperCase()}
               </button>
             ))}
           </div>
@@ -187,26 +190,30 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
 
       {/* Tool Grid */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredTools.map((tool) => (
-          <div
-            key={tool.slug}
-            data-cat={tool.primaryCategory}
-            className="brutal-card brutal-card-interactive relative flex flex-col justify-between p-4 hover:bg-[var(--cat-tint)]"
-          >
-            <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block pr-6">
-              <div className="text-sm font-bold text-[var(--ink)]">{tool.title}</div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{tool.description}</p>
-            </Link>
-            <button
-              type="button"
-              aria-label={`Star ${tool.title}`}
-              onClick={() => void toggleFavorite(tool.slug)}
-              className="absolute right-3 top-3.5 cursor-pointer text-[var(--ink-4)] hover:text-amber-500"
+        {filteredTools.map((tool) => {
+          const toolTitle = getToolTitle(tool, locale);
+          const toolDesc = getToolDescription(tool, locale);
+          return (
+            <div
+              key={tool.slug}
+              data-cat={tool.primaryCategory}
+              className="brutal-card brutal-card-interactive relative flex flex-col justify-between p-4 hover:bg-[var(--cat-tint)]"
             >
-              <Star className={`h-4 w-4 ${isFavorite(tool.slug) ? 'fill-amber-400 text-amber-500' : ''}`} />
-            </button>
-          </div>
-        ))}
+              <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block pe-6">
+                <div className="text-sm font-bold text-[var(--ink)]">{toolTitle}</div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{toolDesc}</p>
+              </Link>
+              <button
+                type="button"
+                aria-label={`Star ${toolTitle}`}
+                onClick={() => void toggleFavorite(tool.slug)}
+                className="absolute end-3 top-3.5 cursor-pointer text-[var(--ink-4)] hover:text-amber-500"
+              >
+                <Star className={`h-4 w-4 ${isFavorite(tool.slug) ? 'fill-amber-400 text-amber-500' : ''}`} />
+              </button>
+            </div>
+          );
+        })}
       </div>
 
       {/* GEO Comparison & FAQ Hub */}
@@ -215,25 +222,25 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
           <div className="brutal-card space-y-4 p-5 sm:p-6">
             <div className="space-y-1.5">
               <div className="mono-label text-[var(--ink-3)]">
-                {catName} · {localeSeo.zeroUploadNote}
+                {catMeta.name} · {localeSeo.zeroUploadNote}
               </div>
               <h2 className="display-heading text-xl text-[var(--ink)] sm:text-2xl">
                 {localeSeo.comparisonHeading ?? 'Popular tools & format comparison'}
               </h2>
               <p className="text-sm leading-relaxed text-[var(--ink-2)]">{categoryGeo.summary}</p>
               <p className="font-mono text-xs text-[var(--ink-3)]">
-                Runtime: {categoryGeo.runtimeStack}
+                {t(locale, 'geoRuntimeLabel')}: {categoryGeo.runtimeStack}
               </p>
             </div>
 
             <div className="overflow-x-auto rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)]">
-              <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+              <table className="w-full min-w-[600px] border-collapse text-start text-xs">
                 <thead>
                   <tr className="border-b border-[var(--line-mid)] bg-[var(--surface-2)] font-mono text-[11px] uppercase text-[var(--ink-2)]">
-                    <th className="px-3.5 py-2.5">Task</th>
-                    <th className="px-3.5 py-2.5">Recommended Tool</th>
-                    <th className="px-3.5 py-2.5">Formats</th>
-                    <th className="px-3.5 py-2.5">MCP</th>
+                    <th className="px-3.5 py-2.5">{t(locale, 'geoTaskCol')}</th>
+                    <th className="px-3.5 py-2.5">{t(locale, 'geoToolCol')}</th>
+                    <th className="px-3.5 py-2.5">{t(locale, 'geoFormatsCol')}</th>
+                    <th className="px-3.5 py-2.5">{t(locale, 'geoMcpCol')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--line-soft)]">
@@ -275,7 +282,9 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
                               <span>{row.mcpTool}</span>
                             </Link>
                           ) : (
-                            <span className="font-mono text-[10px] text-[var(--ink-3)]">Browser UI</span>
+                            <span className="font-mono text-[10px] text-[var(--ink-3)]">
+                              {t(locale, 'geoBrowserUi')}
+                            </span>
                           )}
                         </td>
                       </tr>
@@ -288,7 +297,7 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
 
           <div className="space-y-3">
             <h3 className="text-lg font-bold tracking-tight text-[var(--ink)]">
-              {localeSeo.faqHeading ?? 'Frequently asked questions'}
+              {localeSeo.faqHeading ?? t(locale, 'faqTitle')}
             </h3>
             <div className="grid gap-3 md:grid-cols-3">
               {categoryGeo.faqs.map((faq, idx) => (

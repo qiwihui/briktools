@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ChevronDown,
   ChevronRight,
   Clock,
   Coffee,
   Grid,
   Home,
-  Languages,
   Moon,
   PanelLeft,
   Search,
@@ -18,15 +16,16 @@ import {
   Terminal,
 } from 'lucide-react';
 import { BRAND } from '../config/brand';
-import { LOCALES, localePath, t } from '../i18n/translations';
+import { getToolTitle } from '../i18n/toolsI18n';
+import { getCategoryMeta, localePath, stripLocalePrefix, t } from '../i18n/translations';
 import { CATEGORIES, CATEGORY_LISTINGS, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { detectFileKind } from '../store/fileDetector';
-import type { CategoryId, LocaleCode } from '../types/tool';
+import type { CategoryId } from '../types/tool';
 import { BrandLogo } from './CategoryIcon';
 import { CommandPalette } from './CommandPalette';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { ShortcutsModal } from './ShortcutsModal';
-import { useDocumentMeta } from './useDocumentMeta';
 
 const XMarkIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -40,40 +39,6 @@ const GitHubMarkIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4
   </svg>
 );
 
-const STATIC_ROUTE_META: Record<string, { title: string; description: string }> = {
-  '/recent/': {
-    title: `Recent — ${BRAND.name}`,
-    description: `Recently opened files and tools stored locally in your browser on ${BRAND.name}.`,
-  },
-  '/favorites/': {
-    title: `Favorites — ${BRAND.name}`,
-    description: `Starred ${BRAND.name} tools saved locally in your browser IndexedDB.`,
-  },
-  '/settings/': {
-    title: `Settings — ${BRAND.name}`,
-    description: `Appearance, language, and local browser storage controls for ${BRAND.name}.`,
-  },
-  '/privacy/': {
-    title: `Privacy Center — ${BRAND.name}`,
-    description: `Zero-upload browser architecture: every ${BRAND.name} tool processes data locally on your device.`,
-  },
-  '/contact/': {
-    title: `Contact & Support — ${BRAND.name}`,
-    description: `Connect with ${BRAND.authorName} (${BRAND.authorHandle}), report edge cases, or suggest new zero-upload browser tools.`,
-  },
-};
-
-const StaticRouteMetaSync: React.FC<{ path: string; locale: LocaleCode }> = ({ path, locale }) => {
-  const meta = STATIC_ROUTE_META[path];
-  useDocumentMeta({
-    title: meta.title,
-    description: meta.description,
-    pathWithoutLocale: path,
-    locale,
-  });
-  return null;
-};
-
 export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -81,7 +46,6 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     settings,
     resolvedTheme,
     toggleTheme,
-    setLocale,
     toggleSidebar,
     setSearchOpen,
     setShortcutsOpen,
@@ -93,27 +57,11 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
   const [localPopoverOpen, setLocalPopoverOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const openFileRef = useRef<HTMLInputElement>(null);
 
   const locale = settings.locale;
   const collapsed = settings.sidebarCollapsed;
-
-  const stripLocale = (pathname: string) => {
-    const parts = pathname.split('/').filter(Boolean);
-    if (parts[0] && LOCALES.some((l) => l.code === parts[0] && l.code !== 'en')) {
-      return '/' + parts.slice(1).join('/') + (pathname.endsWith('/') && parts.length > 1 ? '/' : '');
-    }
-    return pathname;
-  };
-
-  const routePath = stripLocale(location.pathname);
-
-  const handleLocaleChange = (nextLocale: LocaleCode) => {
-    setLocale(nextLocale);
-    setLangMenuOpen(false);
-    navigate(localePath(nextLocale, routePath));
-  };
+  const routePath = stripLocalePrefix(location.pathname);
 
   const handleGlobalFile = (file: File) => {
     void registerFile(file);
@@ -166,7 +114,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           } else {
             navigate(localePath(locale, '/tools/word-counter/'));
           }
-          showToast('Pasted content opened locally');
+          showToast(t(locale, 'toastPastedLocal'));
         }
       }
     };
@@ -183,7 +131,6 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
   useEffect(() => {
     const close = () => {
       setLocalPopoverOpen(false);
-      setLangMenuOpen(false);
     };
     window.addEventListener('click', close);
     return () => window.removeEventListener('click', close);
@@ -193,9 +140,6 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
   return (
     <div className="min-h-screen text-[var(--ink)] md:flex">
-      {STATIC_ROUTE_META[routePath] ? (
-        <StaticRouteMetaSync path={routePath} locale={locale} />
-      ) : null}
       <input
         ref={openFileRef}
         type="file"
@@ -218,7 +162,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           <Link
             to={localePath(locale, '/')}
             className="flex items-center gap-2.5 overflow-hidden"
-            title={`${BRAND.name} Home`}
+            title={`${BRAND.name} · ${t(locale, 'home')}`}
           >
             <BrandLogo size={26} />
             {!collapsed && (
@@ -231,7 +175,8 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             <button
               type="button"
               onClick={toggleSidebar}
-              title="Collapse sidebar"
+              title={t(locale, 'collapseSidebar')}
+              aria-label={t(locale, 'collapseSidebar')}
               className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] border border-transparent text-[var(--ink-3)] hover:border-[var(--line-mid)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
             >
               <PanelLeft className="h-4 w-4" />
@@ -245,7 +190,8 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             <button
               type="button"
               onClick={toggleSidebar}
-              title="Expand sidebar"
+              title={t(locale, 'expandSidebar')}
+              aria-label={t(locale, 'expandSidebar')}
               className="mb-1 flex w-full cursor-pointer items-center justify-center rounded-[12px] py-2 text-[var(--ink-2)] hover:bg-[var(--surface)]"
             >
               <PanelLeft className="h-4 w-4" />
@@ -256,14 +202,14 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            title="Search everything (⌘K)"
+            title={`${t(locale, 'search546')} (⌘K)`}
             className={`mb-2.5 flex w-full cursor-pointer items-center rounded-[12px] border border-[var(--line-mid)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium shadow-[var(--sh-sm)] transition-colors hover:border-[var(--accent)] ${
               collapsed ? 'justify-center px-0' : 'justify-between'
             }`}
           >
             <span className="flex items-center gap-2">
               <Search className="h-3.5 w-3.5 text-[var(--ink-3)]" />
-              {!collapsed && <span className="text-[var(--ink-3)]">Search 546 tools…</span>}
+              {!collapsed && <span className="text-[var(--ink-3)]">{t(locale, 'search546')}</span>}
             </span>
             {!collapsed && <span className="brutal-kbd">⌘K</span>}
           </button>
@@ -273,7 +219,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             { path: '/', label: t(locale, 'home'), icon: <Home className="h-4 w-4" /> },
             { path: '/recent/', label: t(locale, 'recent'), icon: <Clock className="h-4 w-4" /> },
             { path: '/favorites/', label: t(locale, 'favorites'), icon: <Star className="h-4 w-4" /> },
-            { path: '/mcp/', label: 'MCP / AI', icon: <Terminal className="h-4 w-4" /> },
+            { path: '/mcp/', label: t(locale, 'mcpNav'), icon: <Terminal className="h-4 w-4" /> },
           ].map((item) => {
             const active = routePath === item.path || (item.path === '/mcp/' && routePath === '/mcp');
             return (
@@ -299,7 +245,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
           {!collapsed && (
             <div className="flex items-center justify-between px-2.5 pb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-              <span>Categories</span>
+              <span>{t(locale, 'categoriesLabel')}</span>
               <span>{CATEGORIES.length}</span>
             </div>
           )}
@@ -309,13 +255,14 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             const catActive = routePath === `/${cat.id}/`;
             const isExpanded = expandedCat === cat.id && !collapsed;
             const totalInCat = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+            const catMeta = getCategoryMeta(locale, cat.id);
 
             return (
               <div key={cat.id} data-cat={cat.id}>
                 <div className="flex items-center">
                   <Link
                     to={localePath(locale, `/${cat.id}/`)}
-                    title={cat.name}
+                    title={catMeta.name}
                     className={`flex flex-1 items-center gap-2.5 rounded-[12px] border px-2.5 py-1.5 text-[13px] transition-colors ${
                       collapsed ? 'justify-center px-0 py-2' : ''
                     } ${
@@ -331,7 +278,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                     />
                     {!collapsed && (
                       <>
-                        <span className="flex-1 truncate">{cat.name}</span>
+                        <span className="flex-1 truncate">{catMeta.name}</span>
                         <span className="font-mono text-[11px] text-[var(--ink-3)] tabular-nums">
                           {totalInCat}
                         </span>
@@ -341,9 +288,9 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                   {!collapsed && (
                     <button
                       type="button"
-                      aria-label={`Toggle ${cat.name} featured tools`}
+                      aria-label={catMeta.name}
                       onClick={() => setExpandedCat(isExpanded ? null : cat.id)}
-                      className="ml-0.5 flex h-7 w-6 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-3)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+                      className="ms-0.5 flex h-7 w-6 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-3)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
                     >
                       <ChevronRight
                         className={`h-3.5 w-3.5 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
@@ -353,7 +300,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 </div>
 
                 {isExpanded && (
-                  <div className="ml-4 mt-1 space-y-0.5 border-l border-[var(--line-mid)] pl-2.5 pb-1">
+                  <div className="ms-4 mt-1 space-y-0.5 border-s border-[var(--line-mid)] ps-2.5 pb-1">
                     {cat.featuredSlugs.map((slug) => {
                       const tool = TOOL_BY_SLUG[slug];
                       if (!tool) return null;
@@ -363,7 +310,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                           to={localePath(locale, `/tools/${slug}/`)}
                           className="block truncate rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--cat-soft)] hover:text-[var(--ink)]"
                         >
-                          {tool.title}
+                          {getToolTitle(tool, locale)}
                         </Link>
                       );
                     })}
@@ -371,7 +318,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                       to={localePath(locale, `/${cat.id}/`)}
                       className="block rounded-[8px] px-2 py-1 text-xs font-semibold text-[var(--accent)] hover:underline"
                     >
-                      All {totalInCat} →
+                      {t(locale, 'allCategoryCount', { count: totalInCat })} →
                     </Link>
                   </div>
                 )}
@@ -419,8 +366,8 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             </a>
             <Link
               to={localePath(locale, '/mcp/')}
-              title="MCP / AI"
-              aria-label="MCP / AI"
+              title={t(locale, 'mcpNav')}
+              aria-label={t(locale, 'mcpNav')}
               className="flex items-center justify-center rounded-[8px] p-1.5 text-[var(--ink-2)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
             >
               <Terminal className="h-4 w-4" />
@@ -460,13 +407,13 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
             {/* Desktop Shortcut Pills */}
             <div className="hidden items-center gap-2 md:flex">
-              <span className="mono-label mr-1 text-[var(--ink-3)]">{t(locale, 'dashboard')}</span>
+              <span className="mono-label me-1 text-[var(--ink-3)]">{t(locale, 'dashboard')}</span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-2)] shadow-[var(--sh-sm)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
               >
-                <span>search</span>
+                <span>{t(locale, 'searchShort')}</span>
                 <span className="brutal-kbd">⌘K</span>
               </button>
               <button
@@ -474,52 +421,18 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 onClick={() => openFileRef.current?.click()}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-2)] shadow-[var(--sh-sm)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
               >
-                <span>open</span>
+                <span>{t(locale, 'openShort')}</span>
                 <span className="brutal-kbd">⌘O</span>
               </button>
               <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-2)]">
-                <span>paste</span>
+                <span>{t(locale, 'pasteShort')}</span>
                 <span className="brutal-kbd">⌘V</span>
               </span>
             </div>
 
             {/* Right Controls */}
             <div className="relative flex items-center gap-2">
-              {/* Language Switcher */}
-              <div className="relative" onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLangMenuOpen((v) => !v);
-                    setLocalPopoverOpen(false);
-                  }}
-                  aria-label="Language"
-                  className="brutal-btn px-2.5 py-1.5 text-xs"
-                >
-                  <Languages className="h-3.5 w-3.5" />
-                  <span>{locale.toUpperCase()}</span>
-                  <ChevronDown className="h-3 w-3" />
-                </button>
-                {langMenuOpen && (
-                  <div className="brutal-card animate-pop-in absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden p-1.5">
-                    {LOCALES.map((l) => (
-                      <button
-                        key={l.code}
-                        type="button"
-                        onClick={() => handleLocaleChange(l.code)}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
-                          locale === l.code
-                            ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                            : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
-                        }`}
-                      >
-                        <span>{l.native}</span>
-                        <span className="font-mono text-[10px] opacity-75">{l.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <LanguageSwitcher onOpen={() => setLocalPopoverOpen(false)} />
 
               {/* Soft Emerald LOCAL Pill */}
               <div className="relative" onClick={(e) => e.stopPropagation()}>
@@ -527,7 +440,6 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                   type="button"
                   onClick={() => {
                     setLocalPopoverOpen((v) => !v);
-                    setLangMenuOpen(false);
                   }}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-bold text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-300 [[data-theme=dark]_&]:text-emerald-300"
                 >
@@ -535,7 +447,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                   <span>{t(locale, 'localBadge')}</span>
                 </button>
                 {localPopoverOpen && (
-                  <div className="brutal-card animate-pop-in absolute right-0 top-full z-50 mt-2 w-72 p-4">
+                  <div className="brutal-card animate-pop-in absolute end-0 top-full z-50 mt-2 w-72 p-4">
                     <div className="text-sm font-bold text-[var(--ink)]">{t(locale, 'localTitle')}</div>
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">
                       {t(locale, 'localDesc')}
@@ -554,14 +466,14 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={t(locale, 'toggleTheme')}
                 className="brutal-btn hidden p-1.5 md:inline-flex"
               >
                 {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
               <Link
                 to={localePath(locale, '/settings/')}
-                aria-label="Settings"
+                aria-label={t(locale, 'settings')}
                 className="brutal-btn hidden p-1.5 md:inline-flex"
               >
                 <Settings className="h-4 w-4" />
@@ -570,7 +482,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 href={BRAND.buyMeACoffeeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Buy me a coffee"
+                aria-label={t(locale, 'buyCoffee')}
                 className="inline-flex items-center justify-center rounded-[10px] border border-amber-500/35 bg-amber-500/15 p-1.5 text-amber-800 [[data-theme=dark]_&]:text-amber-300 md:hidden"
               >
                 <Coffee className="h-4 w-4" />
@@ -607,7 +519,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search tools"
+            aria-label={t(locale, 'searchShort')}
             className="-mt-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--sh-lg)]"
           >
             <Search className="h-5 w-5" />

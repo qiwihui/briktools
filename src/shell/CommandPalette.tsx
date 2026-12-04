@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Clock, Folder, Search, Star } from 'lucide-react';
-import { localePath, t } from '../i18n/translations';
-import { CATEGORIES, CATEGORY_MAP, searchTools, TOOL_BY_SLUG } from '../registry';
+import { getToolDescription, getToolTitle, matchesToolQuery } from '../i18n/toolsI18n';
+import { getCategoryMeta, localePath, t } from '../i18n/translations';
+import { CATEGORIES, getMostUsedTools, TOOL_BY_SLUG, TOOLS } from '../registry';
 import { useApp } from '../store/AppContext';
+import type { CategoryId } from '../types/tool';
 import { CategoryIcon } from './CategoryIcon';
 
 interface PaletteOption {
@@ -12,7 +14,7 @@ interface PaletteOption {
   subtitle: string;
   path: string;
   kind: 'tool' | 'category' | 'page';
-  catId?: keyof typeof CATEGORY_MAP;
+  catId?: CategoryId;
 }
 
 export const CommandPalette: React.FC = () => {
@@ -21,6 +23,7 @@ export const CommandPalette: React.FC = () => {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const locale = settings.locale;
 
   useEffect(() => {
     if (searchOpen) {
@@ -32,6 +35,7 @@ export const CommandPalette: React.FC = () => {
 
   const options: PaletteOption[] = useMemo(() => {
     const q = query.trim();
+    const ql = q.toLowerCase();
     const list: PaletteOption[] = [];
 
     if (!q) {
@@ -40,8 +44,8 @@ export const CommandPalette: React.FC = () => {
         if (tool) {
           list.push({
             id: `recent-${tool.slug}`,
-            label: tool.title,
-            subtitle: `${CATEGORY_MAP[tool.primaryCategory].name} · Recently used`,
+            label: getToolTitle(tool, locale),
+            subtitle: `${getCategoryMeta(locale, tool.primaryCategory).name} · ${t(locale, 'recentlyUsedHeading')}`,
             path: `/tools/${tool.slug}/`,
             kind: 'tool',
             catId: tool.primaryCategory,
@@ -54,8 +58,8 @@ export const CommandPalette: React.FC = () => {
         if (tool) {
           list.push({
             id: `fav-${tool.slug}`,
-            label: tool.title,
-            subtitle: `${CATEGORY_MAP[tool.primaryCategory].name} · Favorite`,
+            label: getToolTitle(tool, locale),
+            subtitle: `${getCategoryMeta(locale, tool.primaryCategory).name} · ${t(locale, 'favoritesHeading')}`,
             path: `/tools/${tool.slug}/`,
             kind: 'tool',
             catId: tool.primaryCategory,
@@ -64,26 +68,49 @@ export const CommandPalette: React.FC = () => {
       }
     }
 
-    const matchedTools = searchTools(q, q ? 28 : 16);
+    const matchedTools = q
+      ? TOOLS.filter((tool) => matchesToolQuery(tool, q, locale))
+          .map((tool) => {
+            const locTitle = getToolTitle(tool, locale).toLowerCase();
+            const enTitle = tool.title.toLowerCase();
+            const slug = tool.slug.toLowerCase();
+            let score = 0;
+            if (slug === ql || locTitle === ql || enTitle === ql) score = 100;
+            else if (locTitle.startsWith(ql) || enTitle.startsWith(ql) || slug.startsWith(ql)) score = 60;
+            else if (locTitle.includes(ql) || enTitle.includes(ql) || slug.includes(ql)) score = 35;
+            else score = 15;
+            return { tool, score };
+          })
+          .sort((a, b) => b.score - a.score || a.tool.popularRank - b.tool.popularRank)
+          .slice(0, 28)
+          .map((x) => x.tool)
+      : getMostUsedTools().slice(0, 16);
+
     for (const tool of matchedTools) {
       if (list.some((x) => x.path === `/tools/${tool.slug}/`)) continue;
       list.push({
         id: `tool-${tool.slug}`,
-        label: tool.title,
-        subtitle: tool.description,
+        label: getToolTitle(tool, locale),
+        subtitle: getToolDescription(tool, locale),
         path: `/tools/${tool.slug}/`,
         kind: 'tool',
         catId: tool.primaryCategory,
       });
     }
 
-    const ql = q.toLowerCase();
     for (const cat of CATEGORIES) {
-      if (!ql || cat.name.toLowerCase().includes(ql) || cat.description.toLowerCase().includes(ql)) {
+      const catMeta = getCategoryMeta(locale, cat.id);
+      if (
+        !ql ||
+        catMeta.name.toLowerCase().includes(ql) ||
+        catMeta.description.toLowerCase().includes(ql) ||
+        cat.name.toLowerCase().includes(ql) ||
+        cat.description.toLowerCase().includes(ql)
+      ) {
         list.push({
           id: `cat-${cat.id}`,
-          label: `${cat.name} tools`,
-          subtitle: cat.description,
+          label: t(locale, 'allCategoryTools', { cat: catMeta.name }).replace(/\s*[→←]\s*$/, ''),
+          subtitle: catMeta.description,
           path: `/${cat.id}/`,
           kind: 'category',
           catId: cat.id,
@@ -91,18 +118,57 @@ export const CommandPalette: React.FC = () => {
       }
     }
 
-    if (!ql || 'settings privacy recent favorites contact'.includes(ql)) {
-      list.push(
-        { id: 'pg-home', label: 'Dashboard', subtitle: 'Home & Universal Drop', path: '/', kind: 'page' },
-        { id: 'pg-recent', label: 'Recent', subtitle: 'Recent files and tools', path: '/recent/', kind: 'page' },
-        { id: 'pg-fav', label: 'Favorites', subtitle: 'Your starred tools', path: '/favorites/', kind: 'page' },
-        { id: 'pg-settings', label: 'Settings', subtitle: 'Theme, storage & local data', path: '/settings/', kind: 'page' },
-        { id: 'pg-privacy', label: 'Privacy Center', subtitle: 'How local browser processing works', path: '/privacy/', kind: 'page' }
-      );
+    const staticPages: { id: string; label: string; subtitle: string; path: string; keywords: string }[] = [
+      {
+        id: 'pg-home',
+        label: t(locale, 'dashboard'),
+        subtitle: `${t(locale, 'home')} · ${t(locale, 'dropTitle')}`,
+        path: '/',
+        keywords: 'dashboard home drop',
+      },
+      {
+        id: 'pg-recent',
+        label: t(locale, 'recent'),
+        subtitle: t(locale, 'recentSubtitle'),
+        path: '/recent/',
+        keywords: 'recent history files',
+      },
+      {
+        id: 'pg-fav',
+        label: t(locale, 'favorites'),
+        subtitle: t(locale, 'favoritesSubtitle'),
+        path: '/favorites/',
+        keywords: 'favorites starred',
+      },
+      {
+        id: 'pg-settings',
+        label: t(locale, 'settings'),
+        subtitle: t(locale, 'settingsSubtitle'),
+        path: '/settings/',
+        keywords: 'settings theme storage language',
+      },
+      {
+        id: 'pg-privacy',
+        label: t(locale, 'privacy'),
+        subtitle: t(locale, 'localDesc'),
+        path: '/privacy/',
+        keywords: 'privacy local zero upload',
+      },
+    ];
+
+    for (const pg of staticPages) {
+      if (
+        !ql ||
+        pg.label.toLowerCase().includes(ql) ||
+        pg.subtitle.toLowerCase().includes(ql) ||
+        pg.keywords.includes(ql)
+      ) {
+        list.push({ id: pg.id, label: pg.label, subtitle: pg.subtitle, path: pg.path, kind: 'page' });
+      }
     }
 
     return list;
-  }, [query, recentTools, favorites]);
+  }, [query, recentTools, favorites, locale]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -112,7 +178,7 @@ export const CommandPalette: React.FC = () => {
 
   const selectOption = (opt: PaletteOption) => {
     setSearchOpen(false);
-    navigate(localePath(settings.locale, opt.path));
+    navigate(localePath(locale, opt.path));
   };
 
   return (
@@ -126,7 +192,7 @@ export const CommandPalette: React.FC = () => {
         className="brutal-card animate-pop-in w-full max-w-2xl overflow-hidden"
         role="dialog"
         aria-modal="true"
-        aria-label="Search everything"
+        aria-label={t(locale, 'searchPlaceholder')}
       >
         <div className="flex items-center gap-2.5 border-b border-[var(--line-mid)] bg-[var(--field)] px-4 py-3">
           <Search className="h-4 w-4 text-[var(--ink-3)]" />
@@ -135,7 +201,7 @@ export const CommandPalette: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t(settings.locale, 'searchPlaceholder')}
+            placeholder={t(locale, 'searchPlaceholder')}
             className="w-full bg-transparent text-sm font-medium text-[var(--ink)] outline-none placeholder:text-[var(--ink-4)]"
             onKeyDown={(e) => {
               if (e.key === 'Escape') {
@@ -158,7 +224,7 @@ export const CommandPalette: React.FC = () => {
         <div className="max-h-[60vh] overflow-y-auto p-2" role="listbox">
           {options.length === 0 ? (
             <div className="py-10 text-center text-sm text-[var(--ink-3)]">
-              No tools found for “{query}”.
+              {t(locale, 'noToolsFound', { query })}
             </div>
           ) : (
             options.map((opt, idx) => {
@@ -172,7 +238,7 @@ export const CommandPalette: React.FC = () => {
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => selectOption(opt)}
                   data-cat={opt.catId}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[var(--r)] px-3 py-2 text-left transition-colors ${
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[var(--r)] px-3 py-2 text-start transition-colors ${
                     isActive ? 'bg-[var(--cat-soft,var(--surface-2))]' : 'hover:bg-[var(--surface-2)]'
                   }`}
                 >
@@ -198,8 +264,8 @@ export const CommandPalette: React.FC = () => {
         </div>
 
         <div className="flex items-center justify-between border-t border-[var(--line-mid)] bg-[var(--surface-2)] px-4 py-2 font-mono text-[11px] text-[var(--ink-3)]">
-          <span>↑ ↓ navigate · ↵ open</span>
-          <span>546 TOOLS · RUNS LOCALLY</span>
+          <span>{t(locale, 'paletteNavHint')}</span>
+          <span>{t(locale, 'paletteFooterRight')}</span>
         </div>
       </div>
     </div>

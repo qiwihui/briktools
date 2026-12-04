@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { LOCALES } from './i18n/translations';
+import { extractLocaleFromPathname, LOCALES } from './i18n/translations';
 import { CATEGORIES } from './registry';
 import { AppLayout } from './shell/AppLayout';
 import { CategoryPage } from './shell/CategoryPage';
@@ -15,22 +15,15 @@ import {
 import { McpPage } from './shell/McpPage';
 import { ToolPage } from './shell/ToolPage';
 import { AppProvider, useApp } from './store/AppContext';
-import type { LocaleCode } from './types/tool';
-
-const NON_EN_LOCALES = LOCALES.filter((l) => l.code !== 'en').map((l) => l.code);
 
 const LocaleUrlSync: React.FC = () => {
   const { pathname } = useLocation();
-  const { settings, setLocale } = useApp();
+  const { setLocale } = useApp();
 
   useEffect(() => {
-    const seg = pathname.split('/').filter(Boolean)[0];
-    const target: LocaleCode =
-      seg && NON_EN_LOCALES.includes(seg as LocaleCode) ? (seg as LocaleCode) : 'en';
-    if (settings.locale !== target) {
-      setLocale(target);
-    }
-  }, [pathname, settings.locale, setLocale]);
+    const target = extractLocaleFromPathname(pathname);
+    setLocale(target);
+  }, [pathname, setLocale]);
 
   return null;
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CornerDownLeft, File as FileIcon, Upload, X } from 'lucide-react';
+import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
 import { localePath, t } from '../i18n/translations';
 import { TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
@@ -66,7 +67,7 @@ export const UniversalDrop: React.FC = () => {
           </div>
           <button
             type="button"
-            aria-label="Clear file"
+            aria-label={t(settings.locale, 'clearFile')}
             onClick={() => setDetected(null)}
             className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--line-mid)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
           >
@@ -94,7 +95,7 @@ export const UniversalDrop: React.FC = () => {
               </div>
               <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[var(--success)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--success)]" />
-                <span>READ BY THIS TAB ONLY, NOT UPLOADED</span>
+                <span>{t(settings.locale, 'readByTabOnly')}</span>
               </div>
             </div>
           </div>
@@ -112,18 +113,20 @@ export const UniversalDrop: React.FC = () => {
                     type="button"
                     onClick={() => openToolWithFile(slug)}
                     data-cat={tool.primaryCategory}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] border px-3 py-2 text-left transition-all ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] border px-3 py-2 text-start transition-all ${
                       isPrimary
                         ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)] shadow-[var(--sh-sm)] hover:opacity-95'
                         : 'border-[var(--line-mid)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--cat-tint)]'
                     }`}
                   >
-                    <div className="min-w-0 pr-2">
+                    <div className="min-w-0 pe-2">
                       <div className="truncate text-xs font-bold">
-                        {isPrimary && primaryTool ? `Open in ${primaryTool.title}` : tool.title}
+                        {isPrimary && primaryTool
+                          ? `${t(settings.locale, 'openInTool')} ${getToolTitle(primaryTool, settings.locale)}`
+                          : getToolTitle(tool, settings.locale)}
                       </div>
                       <div className={`truncate text-[11px] ${isPrimary ? 'opacity-85' : 'text-[var(--ink-3)]'}`}>
-                        {tool.description}
+                        {getToolDescription(tool, settings.locale)}
                       </div>
                     </div>
                     {isPrimary ? (
@@ -174,7 +177,7 @@ export const UniversalDrop: React.FC = () => {
           <div className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-[var(--line-mid)] bg-[var(--surface)] text-[var(--accent)] shadow-[var(--sh-sm)]">
             <Upload className="h-5 w-5" />
           </div>
-          <span className="brutal-kbd">DROP OR SELECT</span>
+          <span className="brutal-kbd">{t(settings.locale, 'dropOrSelect')}</span>
         </div>
         <div>
           <h2 className="display-heading text-xl sm:text-2xl text-[var(--ink)]">

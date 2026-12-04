@@ -2,11 +2,14 @@ import React, { Component, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom';
 import { GitFork, Loader2, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
-import { localePath, t } from '../i18n/translations';
+import seoContent from '../config/seo-content.json';
+import { getCategoryMeta, localePath, t } from '../i18n/translations';
+import { getToolDescription, getToolGuide, getToolTitle } from '../i18n/toolsI18n';
 import { CATEGORY_MAP, getRelatedTools, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { loadToolEngine } from '../engines';
 import { CategoryIcon } from './CategoryIcon';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { useDocumentMeta } from './useDocumentMeta';
 
 class EngineErrorBoundary extends Component<
@@ -51,7 +54,7 @@ export const ToolPage: React.FC = () => {
   } = useApp();
 
   const locale = settings.locale;
-  const [statusText, setStatusText] = useState('Ready');
+  const [statusText, setStatusText] = useState(() => t(locale, 'readyStatus'));
   const [headerActions, setHeaderActions] = useState<React.ReactNode>(null);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [localOpen, setLocalOpen] = useState(false);
@@ -69,13 +72,23 @@ export const ToolPage: React.FC = () => {
     text: string | null;
   }>({ slug: slug ?? '', file: handoff.file, text: handoff.text });
 
+  const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
+  const toolTitle = tool ? getToolTitle(tool, locale) : '';
+  const toolDesc = tool ? getToolDescription(tool, locale) : '';
+
   useDocumentMeta({
-    title: tool ? `${tool.title} — ${BRAND.name}` : `Tool Not Found — ${BRAND.name}`,
-    description: tool ? tool.description : BRAND.description,
+    title: tool
+      ? `${toolTitle} — ${localeSeo.toolTitleSuffix} | ${BRAND.name}`
+      : `${t(locale, 'toolNotFound')} — ${BRAND.name}`,
+    description: tool ? `${toolDesc} ${localeSeo.toolDescSuffix}` : localeSeo.siteDescription,
     pathWithoutLocale: tool ? `/tools/${tool.slug}/` : '/',
     locale,
     ogImage: tool ? `/og/${tool.primaryCategory}.png` : BRAND.ogImageDefault,
   });
+
+  useEffect(() => {
+    setStatusText(t(locale, 'readyStatus'));
+  }, [slug, locale]);
 
   useEffect(() => {
     if (!slug) return;
@@ -86,7 +99,6 @@ export const ToolPage: React.FC = () => {
         text: consumePendingText(),
       });
     }
-    setStatusText('Ready');
     setHeaderActions(null);
     setRelatedOpen(false);
     setLocalOpen(false);
@@ -113,12 +125,12 @@ export const ToolPage: React.FC = () => {
     return (
       <div className="mx-auto max-w-3xl p-8">
         <div className="brutal-card p-6">
-          <h1 className="display-heading text-2xl">Tool not found</h1>
+          <h1 className="display-heading text-2xl">{t(locale, 'toolNotFound')}</h1>
           <p className="mt-2 text-sm text-[var(--ink-2)]">
-            No tool exists at slug <code className="font-mono">{slug}</code>.
+            {t(locale, 'toolNotFoundDesc')} <code className="font-mono">{slug}</code>.
           </p>
           <Link to={localePath(locale, '/')} className="brutal-btn brutal-btn-primary mt-4 inline-flex">
-            Back to Dashboard
+            {t(locale, 'backToDashboard')}
           </Link>
         </div>
       </div>
@@ -126,6 +138,8 @@ export const ToolPage: React.FC = () => {
   }
 
   const cat = CATEGORY_MAP[tool.primaryCategory];
+  const catMeta = getCategoryMeta(locale, cat.id);
+  const guide = getToolGuide(tool, locale);
   const related = getRelatedTools(tool);
   const starred = isFavorite(tool.slug);
 
@@ -137,7 +151,7 @@ export const ToolPage: React.FC = () => {
           <Link
             to={localePath(locale, `/${cat.id}/`)}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat)_30%,var(--line-mid))] bg-[var(--cat-tint)] text-[var(--cat)] shadow-[var(--sh-sm)]"
-            title={cat.name}
+            title={catMeta.name}
           >
             <CategoryIcon category={cat.id} className="h-4 w-4" />
           </Link>
@@ -146,18 +160,18 @@ export const ToolPage: React.FC = () => {
               to={localePath(locale, `/${cat.id}/`)}
               className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)] hover:text-[var(--accent)] hover:underline"
             >
-              {cat.name}
+              {catMeta.name}
             </Link>
             <h1 className="truncate text-sm font-bold tracking-tight sm:text-base">
-              {tool.title}
+              {toolTitle}
             </h1>
           </div>
 
           <button
             type="button"
             onClick={() => void toggleFavorite(tool.slug)}
-            aria-label={starred ? 'Remove from favorites' : 'Add to favorites'}
-            className="ml-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] hover:bg-[var(--surface-2)]"
+            aria-label={starred ? t(locale, 'toastFavRemoved') : t(locale, 'toastFavAdded')}
+            className="ms-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] hover:bg-[var(--surface-2)]"
           >
             <Star className={`h-4 w-4 ${starred ? 'fill-amber-400 text-amber-500' : 'text-[var(--ink-3)]'}`} />
           </button>
@@ -176,8 +190,8 @@ export const ToolPage: React.FC = () => {
               <span className="hidden sm:inline">{t(locale, 'related')}</span>
             </button>
             {relatedOpen && (
-              <div className="brutal-card animate-pop-in absolute left-0 top-full mt-2 w-64 p-2 z-50">
-                <div className="mono-label px-2 py-1 text-[var(--ink-3)]">You may also need</div>
+              <div className="brutal-card animate-pop-in absolute start-0 top-full mt-2 w-64 p-2 z-50">
+                <div className="mono-label px-2 py-1 text-[var(--ink-3)]">{t(locale, 'youMayAlsoNeed')}</div>
                 <div className="mt-1 space-y-0.5">
                   {related.map((r) => (
                     <Link
@@ -186,7 +200,7 @@ export const ToolPage: React.FC = () => {
                       onClick={() => setRelatedOpen(false)}
                       className="block rounded px-2 py-1.5 text-xs font-bold hover:bg-[var(--cat-soft)]"
                     >
-                      {r.title}
+                      {getToolTitle(r, locale)}
                     </Link>
                   ))}
                   <Link
@@ -194,7 +208,7 @@ export const ToolPage: React.FC = () => {
                     onClick={() => setRelatedOpen(false)}
                     className="mt-1 block border-t border-[var(--line-soft)] px-2 pt-2 pb-1 text-xs font-black underline"
                   >
-                    All {cat.name} tools →
+                    {t(locale, 'allCategoryTools', { cat: catMeta.name })}
                   </Link>
                 </div>
               </div>
@@ -202,19 +216,25 @@ export const ToolPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Actions + Local Pill */}
+        {/* Right Actions + Language Switcher + Local Pill */}
         <div className="flex items-center gap-2">
           {headerActions}
           {tool.mcpTool && (
             <Link
               to={localePath(locale, '/mcp/')}
               className="hidden items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent)] transition-colors hover:opacity-90 sm:inline-flex"
-              title={`Run ${tool.mcpTool} via MCP`}
+              title={`MCP: ${tool.mcpTool}`}
             >
               <Terminal className="h-3.5 w-3.5" />
               <span>MCP: {tool.mcpTool} →</span>
             </Link>
           )}
+          <LanguageSwitcher
+            onOpen={() => {
+              setRelatedOpen(false);
+              setLocalOpen(false);
+            }}
+          />
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
@@ -228,7 +248,7 @@ export const ToolPage: React.FC = () => {
               <span>{t(locale, 'localBadge')}</span>
             </button>
             {localOpen && (
-              <div className="brutal-card animate-pop-in absolute right-0 top-full z-50 mt-2 w-72 p-4">
+              <div className="brutal-card animate-pop-in absolute end-0 top-full z-50 mt-2 w-72 p-4">
                 <div className="text-sm font-bold text-[var(--ink)]">{t(locale, 'localTitle')}</div>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{t(locale, 'localDesc')}</p>
                 <Link
@@ -251,7 +271,7 @@ export const ToolPage: React.FC = () => {
               fallback={
                 <div className="brutal-card flex min-h-[260px] items-center justify-center gap-2.5 text-sm font-bold text-[var(--ink-2)]">
                   <Loader2 className="h-5 w-5 animate-spin" />
-                  <span>Loading tool…</span>
+                  <span>{t(locale, 'loadingTool')}</span>
                 </div>
               }
             >
@@ -285,10 +305,10 @@ export const ToolPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full border border-[color-mix(in_srgb,var(--cat)_30%,var(--line-mid))] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[var(--cat)]">
-                  OVERVIEW
+                  {t(locale, 'overviewBadge')}
                 </span>
                 <span className="font-mono text-xs font-semibold text-[var(--ink-2)]">
-                  {cat.name} · 100% Client-Side
+                  {catMeta.name} · {t(locale, 'clientSideBadge')}
                 </span>
               </div>
               {tool.mcpTool && (
@@ -297,17 +317,17 @@ export const ToolPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
                 >
                   <Terminal className="h-3.5 w-3.5" />
-                  <span>Available in MCP: {tool.mcpTool} →</span>
+                  <span>
+                    {t(locale, 'availableInMcp')}: {tool.mcpTool} →
+                  </span>
                 </Link>
               )}
             </div>
-            <p className="text-sm leading-relaxed text-[var(--ink)]">
-              {tool.answerSummary || tool.description}
-            </p>
+            <p className="text-sm leading-relaxed text-[var(--ink)]">{guide.summary}</p>
             {tool.supportedFormats && tool.supportedFormats.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                 <span className="font-mono text-[11px] font-bold uppercase text-[var(--ink-3)]">
-                  Formats:
+                  {t(locale, 'formatsLabel')}:
                 </span>
                 {tool.supportedFormats.map((fmt) => (
                   <span
@@ -322,27 +342,27 @@ export const ToolPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
               <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-                  Execution
+                  {t(locale, 'specExecution')}
                 </div>
-                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">100% Client-Side</div>
+                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">{t(locale, 'specExecutionVal')}</div>
               </div>
               <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-                  Privacy
+                  {t(locale, 'specPrivacy')}
                 </div>
                 <div className="mt-0.5 text-xs font-bold text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">
-                  Zero Upload
+                  {t(locale, 'specPrivacyVal')}
                 </div>
               </div>
               <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-                  Access
+                  {t(locale, 'specAccess')}
                 </div>
-                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">Free · No Account</div>
+                <div className="mt-0.5 text-xs font-bold text-[var(--ink)]">{t(locale, 'specAccessVal')}</div>
               </div>
               <div className="rounded-[10px] border border-[var(--line-mid)] bg-[var(--surface)] px-3 py-2">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-                  MCP Tool
+                  {t(locale, 'specMcpTool')}
                 </div>
                 <Link
                   to={localePath(locale, '/mcp/')}
@@ -357,10 +377,10 @@ export const ToolPage: React.FC = () => {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="space-y-3">
               <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">
-                {t(locale, 'howToUse')} {tool.title}
+                {t(locale, 'howToUse')} {toolTitle}
               </h2>
               <ol className="space-y-2">
-                {tool.howToSteps.map((step, i) => (
+                {guide.steps.map((step, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-2.5 rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3 text-sm"
@@ -377,7 +397,7 @@ export const ToolPage: React.FC = () => {
             <div className="space-y-3">
               <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'faqTitle')}</h2>
               <div className="space-y-2">
-                {tool.faqs.map((f, i) => (
+                {guide.faqs.map((f, i) => (
                   <div
                     key={i}
                     className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3"
@@ -391,7 +411,7 @@ export const ToolPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">Related tools</h2>
+            <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'relatedTools')}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <Link
@@ -400,8 +420,10 @@ export const ToolPage: React.FC = () => {
                   data-cat={r.primaryCategory}
                   className="brutal-card brutal-card-interactive block p-3.5"
                 >
-                  <div className="text-sm font-bold text-[var(--ink)]">{r.title}</div>
-                  <div className="mt-1 line-clamp-2 text-xs text-[var(--ink-2)]">{r.description}</div>
+                  <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(r, locale)}</div>
+                  <div className="mt-1 line-clamp-2 text-xs text-[var(--ink-2)]">
+                    {getToolDescription(r, locale)}
+                  </div>
                 </Link>
               ))}
             </div>
