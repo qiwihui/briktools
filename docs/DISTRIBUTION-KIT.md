@@ -1,12 +1,12 @@
 # Jelly Tools 外部分发与上线操作套件
 
-配合 [`docs/SEO-GEO-AEO-STRATEGY.md`](./SEO-GEO-AEO-STRATEGY.md) 使用。仓库内置文件与 npm 包 `@qiwihui/jellytools-mcp@1.0.0` 均已就绪，下方提供可直接复制提交的全部命令、清单条目与发布文案。
+配合 [`docs/SEO-GEO-AEO-STRATEGY.md`](./SEO-GEO-AEO-STRATEGY.md) 使用。仓库内置文件与 npm 包 `@qiwihui/jellytools-mcp@1.0.1` 均已就绪，下方提供可直接复制提交的全部命令、清单条目与发布文案。
 
 ---
 
 ## 一、Official MCP Registry 提交命令
 
-仓库根目录的 [`server.json`](../server.json) 与包目录的 [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) 已按官方 schema（`2025-12-11`）修正：描述长度 96 字符（限制 ≤ 100），带 `"subfolder": "packages/mcp-server"`，并与已发布的 `@qiwihui/jellytools-mcp@1.0.0` 对齐。
+仓库根目录的 [`server.json`](../server.json) 与包目录的 [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) 已按官方 schema（`2025-12-11`）修正：描述长度 96 字符（限制 ≤ 100），带 `"subfolder": "packages/mcp-server"`，并与已发布的 `@qiwihui/jellytools-mcp@1.0.1` 对齐。
 
 ```bash
 # 1. 安装官方 CLI（macOS）

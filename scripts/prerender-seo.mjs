@@ -755,7 +755,7 @@ async function main() {
     schemaVersion: '2025-03-26',
     name: BRAND.name,
     package: BRAND.mcpNpmPackage,
-    version: '1.0.0',
+    version: '1.0.1',
     description: `${BRAND.name} MCP Server providing 24 deterministic developer, data, text, security, design, and utility tools.`,
     homepage: SITE_URL,
     docsUrl: `${SITE_URL}/mcp/`,
@@ -805,7 +805,7 @@ async function main() {
     name: BRAND.name,
     description: BRAND.description,
     url: SITE_URL,
-    version: '1.0.0',
+    version: '1.0.1',
     provider: {
       organization: BRAND.name,
       url: BRAND.providerUrl,
@@ -854,7 +854,7 @@ async function main() {
     openapi: '3.1.0',
     info: {
       title: `${BRAND.name} MCP HTTP API`,
-      version: '1.0.0',
+      version: '1.0.1',
       description: `OpenAPI 3.1.0 specification for the ${BRAND.name} Streamable HTTP MCP server (${BRAND.mcpNpmPackage}).`,
       contact: {
         name: BRAND.authorName,
@@ -883,7 +883,7 @@ async function main() {
                       status: { type: 'string', example: 'ok' },
                       brand: { type: 'string', example: BRAND.name },
                       server: { type: 'string' },
-                      version: { type: 'string', example: '1.0.0' },
+                      version: { type: 'string', example: '1.0.1' },
                       siteUrl: { type: 'string', example: SITE_URL },
                       tools: { type: 'integer', example: 24 },
                       catalogTools: { type: 'integer', example: 546 },

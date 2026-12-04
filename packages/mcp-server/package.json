@@ -1,6 +1,6 @@
 {
   "name": "@qiwihui/jellytools-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Standard MCP (Model Context Protocol) server for Jelly Tools exposing 24 local developer, data, security, text, design, and utility tools plus full 546-tool catalog search.",
   "type": "module",
   "license": "MIT",
