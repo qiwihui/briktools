@@ -11,6 +11,7 @@ import { TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { estimateLocalStorageUsage } from '../store/db';
 import { formatBytes } from '../store/fileDetector';
+import { ToolIconBadge } from './ToolIcon';
 import { useDocumentMeta } from './useDocumentMeta';
 
 export const RecentPage: React.FC = () => {
@@ -97,9 +98,10 @@ export const RecentPage: React.FC = () => {
                   key={r.slug}
                   to={localePath(locale, `/tools/${tool.slug}/`)}
                   data-cat={tool.primaryCategory}
-                  className="brutal-card brutal-card-interactive flex items-center justify-between p-3.5"
+                  className="brutal-card brutal-card-interactive flex items-center gap-3 p-3.5"
                 >
-                  <div className="min-w-0">
+                  <ToolIconBadge tool={tool} size="sm" />
+                  <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-bold text-[var(--ink)]">
                       {getToolTitle(tool, locale)}
                     </div>
@@ -152,9 +154,12 @@ export const FavoritesPage: React.FC = () => {
                 data-cat={tool.primaryCategory}
                 className="brutal-card brutal-card-interactive relative flex items-center justify-between p-4"
               >
-                <Link to={localePath(locale, `/tools/${slug}/`)} className="block pe-8">
-                  <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(tool, locale)}</div>
-                  <div className="mt-1 text-xs text-[var(--ink-2)]">{getToolDescription(tool, locale)}</div>
+                <Link to={localePath(locale, `/tools/${slug}/`)} className="flex min-w-0 flex-1 items-start gap-3 pe-8">
+                  <ToolIconBadge tool={tool} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(tool, locale)}</div>
+                    <div className="mt-1 text-xs text-[var(--ink-2)]">{getToolDescription(tool, locale)}</div>
+                  </div>
                 </Link>
                 <button
                   type="button"

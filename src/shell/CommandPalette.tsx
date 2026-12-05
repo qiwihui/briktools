@@ -5,8 +5,9 @@ import { getToolDescription, getToolTitle, matchesToolQuery } from '../i18n/tool
 import { getCategoryMeta, localePath, t } from '../i18n/translations';
 import { CATEGORIES, getMostUsedTools, TOOL_BY_SLUG, TOOLS } from '../registry';
 import { useApp } from '../store/AppContext';
-import type { CategoryId } from '../types/tool';
+import type { CategoryId, ToolDefinition } from '../types/tool';
 import { CategoryIcon } from './CategoryIcon';
+import { ToolIcon } from './ToolIcon';
 
 interface PaletteOption {
   id: string;
@@ -15,6 +16,7 @@ interface PaletteOption {
   path: string;
   kind: 'tool' | 'category' | 'page';
   catId?: CategoryId;
+  tool?: ToolDefinition;
 }
 
 export const CommandPalette: React.FC = () => {
@@ -49,6 +51,7 @@ export const CommandPalette: React.FC = () => {
             path: `/tools/${tool.slug}/`,
             kind: 'tool',
             catId: tool.primaryCategory,
+            tool,
           });
         }
       }
@@ -63,6 +66,7 @@ export const CommandPalette: React.FC = () => {
             path: `/tools/${tool.slug}/`,
             kind: 'tool',
             catId: tool.primaryCategory,
+            tool,
           });
         }
       }
@@ -95,6 +99,7 @@ export const CommandPalette: React.FC = () => {
         path: `/tools/${tool.slug}/`,
         kind: 'tool',
         catId: tool.primaryCategory,
+        tool,
       });
     }
 
@@ -250,7 +255,9 @@ export const CommandPalette: React.FC = () => {
                   }`}
                 >
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat,var(--accent))_28%,var(--line-mid))] bg-[var(--cat-tint,var(--surface-2))] text-[var(--cat,var(--accent))]">
-                    {opt.catId ? (
+                    {opt.tool ? (
+                      <ToolIcon tool={opt.tool} className="h-4 w-4" />
+                    ) : opt.catId ? (
                       <CategoryIcon category={opt.catId} className="h-4 w-4" />
                     ) : opt.id.includes('recent') ? (
                       <Clock className="h-4 w-4" />

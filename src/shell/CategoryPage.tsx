@@ -14,6 +14,7 @@ import { CATEGORY_MAP, getToolsForCategory, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import type { CategoryId, InputKind } from '../types/tool';
 import { CategoryIcon } from './CategoryIcon';
+import { ToolIcon, ToolIconBadge } from './ToolIcon';
 import { useDocumentMeta } from './useDocumentMeta';
 
 type SortMode = 'recommended' | 'popular' | 'recent' | 'az';
@@ -199,9 +200,12 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
               data-cat={tool.primaryCategory}
               className="brutal-card brutal-card-interactive relative flex flex-col justify-between p-4 hover:bg-[var(--cat-tint)]"
             >
-              <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block pe-6">
-                <div className="text-sm font-bold text-[var(--ink)]">{toolTitle}</div>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{toolDesc}</p>
+              <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="flex items-start gap-3 pe-6">
+                <ToolIconBadge tool={tool} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold text-[var(--ink)]">{toolTitle}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{toolDesc}</p>
+                </div>
               </Link>
               <button
                 type="button"
@@ -245,6 +249,7 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
                 </thead>
                 <tbody className="divide-y divide-[var(--line-soft)]">
                   {categoryGeo.comparisonRows.map((row) => {
+                    const rowTool = TOOL_BY_SLUG[row.toolSlug];
                     const formats = row.formats
                       .split(',')
                       .map((f) => f.trim())
@@ -255,9 +260,10 @@ export const CategoryPage: React.FC<{ forcedCategory?: CategoryId }> = ({ forced
                         <td className="px-3.5 py-3 whitespace-nowrap">
                           <Link
                             to={localePath(locale, `/tools/${row.toolSlug}/`)}
-                            className="font-bold text-[var(--accent)] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-bold text-[var(--accent)] hover:underline"
                           >
-                            {row.toolTitle}
+                            {rowTool && <ToolIcon tool={rowTool} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />}
+                            <span>{row.toolTitle}</span>
                           </Link>
                         </td>
                         <td className="px-3.5 py-3">

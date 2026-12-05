@@ -6,6 +6,7 @@ import { localePath, t } from '../i18n/translations';
 import { TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { detectFileKind, formatBytes } from '../store/fileDetector';
+import { ToolIcon } from './ToolIcon';
 
 const SUPPORTED_BADGES = ['IMAGE', 'PDF', 'CSV', 'JSON', 'ZIP', 'TEXT', 'AUDIO', 'VIDEO', 'SVG', 'FONT'];
 
@@ -119,14 +120,17 @@ export const UniversalDrop: React.FC = () => {
                         : 'border-[var(--line-mid)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:bg-[var(--cat-tint)]'
                     }`}
                   >
-                    <div className="min-w-0 pe-2">
-                      <div className="truncate text-xs font-bold">
-                        {isPrimary && primaryTool
-                          ? `${t(settings.locale, 'openInTool')} ${getToolTitle(primaryTool, settings.locale)}`
-                          : getToolTitle(tool, settings.locale)}
-                      </div>
-                      <div className={`truncate text-[11px] ${isPrimary ? 'opacity-85' : 'text-[var(--ink-3)]'}`}>
-                        {getToolDescription(tool, settings.locale)}
+                    <div className="flex min-w-0 items-center gap-2.5 pe-2">
+                      <ToolIcon tool={tool} className={`h-4 w-4 shrink-0 ${isPrimary ? '' : 'text-[var(--cat)]'}`} />
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-bold">
+                          {isPrimary && primaryTool
+                            ? `${t(settings.locale, 'openInTool')} ${getToolTitle(primaryTool, settings.locale)}`
+                            : getToolTitle(tool, settings.locale)}
+                        </div>
+                        <div className={`truncate text-[11px] ${isPrimary ? 'opacity-85' : 'text-[var(--ink-3)]'}`}>
+                          {getToolDescription(tool, settings.locale)}
+                        </div>
                       </div>
                     </div>
                     {isPrimary ? (

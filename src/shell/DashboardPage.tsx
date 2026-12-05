@@ -15,6 +15,7 @@ import {
 import { useApp } from '../store/AppContext';
 import { formatBytes } from '../store/fileDetector';
 import { CategoryIcon } from './CategoryIcon';
+import { ToolIcon, ToolIconBadge } from './ToolIcon';
 import { UniversalDrop } from './UniversalDrop';
 import { useDocumentMeta } from './useDocumentMeta';
 
@@ -147,7 +148,7 @@ export const DashboardPage: React.FC = () => {
                 data-cat={tool.primaryCategory}
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--sh)]"
               >
-                <span className="h-2 w-2 rounded-full bg-[var(--cat)]" />
+                <ToolIcon tool={tool} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />
                 <span>{t(locale, qa.key)}</span>
               </Link>
             );
@@ -179,9 +180,11 @@ export const DashboardPage: React.FC = () => {
                       <Link
                         key={slug}
                         to={localePath(locale, `/tools/${slug}/`)}
-                        className="block truncate rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
+                        data-cat={tool.primaryCategory}
+                        className="flex items-center gap-2 rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
                       >
-                        {getToolTitle(tool, locale)}
+                        <ToolIcon tool={tool} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />
+                        <span className="truncate">{getToolTitle(tool, locale)}</span>
                       </Link>
                     );
                   })}
@@ -202,9 +205,11 @@ export const DashboardPage: React.FC = () => {
                       <Link
                         key={r.slug}
                         to={localePath(locale, `/tools/${r.slug}/`)}
-                        className="block truncate rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
+                        data-cat={tool.primaryCategory}
+                        className="flex items-center gap-2 rounded-[8px] px-2 py-1 text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"
                       >
-                        {getToolTitle(tool, locale)}
+                        <ToolIcon tool={tool} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />
+                        <span className="truncate">{getToolTitle(tool, locale)}</span>
                       </Link>
                     );
                   })}
@@ -265,9 +270,7 @@ export const DashboardPage: React.FC = () => {
               >
                 <Link to={localePath(locale, `/tools/${tool.slug}/`)} className="block space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat)_28%,var(--line-mid))] bg-[var(--cat-tint)] text-[var(--cat)]">
-                      <CategoryIcon category={tool.primaryCategory} className="h-4 w-4" />
-                    </span>
+                    <ToolIconBadge tool={tool} size="sm" />
                     <span className="font-mono text-[11px] font-semibold text-[var(--ink-3)]">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
@@ -359,11 +362,14 @@ export const DashboardPage: React.FC = () => {
                   <Link
                     key={tool.slug}
                     to={localePath(locale, `/tools/${tool.slug}/`)}
-                    className="brutal-card brutal-card-interactive block p-3.5"
+                    className="brutal-card brutal-card-interactive flex items-start gap-3 p-3.5"
                   >
-                    <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(tool, locale)}</div>
-                    <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
-                      {getToolDescription(tool, locale)}
+                    <ToolIconBadge tool={tool} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-bold text-[var(--ink)]">{getToolTitle(tool, locale)}</div>
+                      <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
+                        {getToolDescription(tool, locale)}
+                      </div>
                     </div>
                   </Link>
                 ))}

@@ -138,4 +138,38 @@ for (const filePath of collectBrandScanTargets()) {
   }
 }
 
-console.log(`PASS: 546 unique tools, 694 category listings, ${neededEngineIds.size} engines, ${calcTools.length} formula calculators, and brand hygiene verified.`);
+// Verify tool icon mappings cover all 39 engines, use zero dead slugs, and stay synced with ToolIcon.tsx
+const resolverSrc = fs.readFileSync(path.join(ROOT, 'src', 'shell', 'toolIconResolver.ts'), 'utf8');
+const toolIconSrc = fs.readFileSync(path.join(ROOT, 'src', 'shell', 'ToolIcon.tsx'), 'utf8');
+const iconNamesMatch = resolverSrc.match(/export const TOOL_ICON_NAMES = \[([\s\S]*?)\] as const;/);
+const slugIconMapMatch = resolverSrc.match(/export const SLUG_ICON_MAP:[^=]*= \{([\s\S]*?)\n\};/);
+const engineIconMapMatch = resolverSrc.match(/export const ENGINE_ICON_MAP:[^=]*= \{([\s\S]*?)\n\};/);
+const iconComponentsMatch = toolIconSrc.match(/export const ICON_COMPONENTS:[^=]*= \{([\s\S]*?)\n\};/);
+if (!iconNamesMatch || !slugIconMapMatch || !engineIconMapMatch || !iconComponentsMatch) {
+  console.error('FAIL: Missing expected icon tables in toolIconResolver.ts or ToolIcon.tsx');
+  process.exit(1);
+}
+const declaredIcons = [...iconNamesMatch[1].matchAll(/'([A-Za-z0-9]+)'/g)].map((m) => m[1]);
+const registeredIcons = new Set([...iconComponentsMatch[1].matchAll(/\b([A-Za-z0-9]+)\b/g)].map((m) => m[1]));
+for (const iconName of declaredIcons) {
+  if (!registeredIcons.has(iconName)) {
+    console.error(`FAIL: Icon "${iconName}" in TOOL_ICON_NAMES missing from ICON_COMPONENTS`);
+    process.exit(1);
+  }
+}
+const slugIconKeys = [...slugIconMapMatch[1].matchAll(/'([a-z0-9-]+)'\s*:/g)].map((m) => m[1]);
+for (const slugKey of slugIconKeys) {
+  if (!slugSet.has(slugKey)) {
+    console.error(`FAIL: SLUG_ICON_MAP contains unknown slug "${slugKey}"`);
+    process.exit(1);
+  }
+}
+const engineIconKeys = new Set([...engineIconMapMatch[1].matchAll(/'([a-z0-9-]+)'\s*:/g)].map((m) => m[1]));
+for (const eid of neededEngineIds) {
+  if (!engineIconKeys.has(eid)) {
+    console.error(`FAIL: ENGINE_ICON_MAP missing engineId "${eid}"`);
+    process.exit(1);
+  }
+}
+
+console.log(`PASS: 546 unique tools, 694 category listings, ${neededEngineIds.size} engines, ${calcTools.length} formula calculators, ${declaredIcons.length} tool icons (${slugIconKeys.length} exact overrides), and brand hygiene verified.`);

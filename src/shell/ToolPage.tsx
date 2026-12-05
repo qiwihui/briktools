@@ -8,8 +8,8 @@ import { getToolDescription, getToolGuide, getToolTitle } from '../i18n/toolsI18
 import { CATEGORY_MAP, getRelatedTools, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { loadToolEngine } from '../engines';
-import { CategoryIcon } from './CategoryIcon';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { ToolIcon, ToolIconBadge } from './ToolIcon';
 import { useDocumentMeta } from './useDocumentMeta';
 
 class EngineErrorBoundary extends Component<
@@ -153,7 +153,7 @@ export const ToolPage: React.FC = () => {
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--cat)_30%,var(--line-mid))] bg-[var(--cat-tint)] text-[var(--cat)] shadow-[var(--sh-sm)]"
             title={catMeta.name}
           >
-            <CategoryIcon category={cat.id} className="h-4 w-4" />
+            <ToolIcon tool={tool} className="h-4 w-4" />
           </Link>
           <div className="min-w-0">
             <Link
@@ -198,9 +198,11 @@ export const ToolPage: React.FC = () => {
                       key={r.slug}
                       to={localePath(locale, `/tools/${r.slug}/`)}
                       onClick={() => setRelatedOpen(false)}
-                      className="block rounded px-2 py-1.5 text-xs font-bold hover:bg-[var(--cat-soft)]"
+                      data-cat={r.primaryCategory}
+                      className="flex items-center gap-2 rounded px-2 py-1.5 text-xs font-bold hover:bg-[var(--cat-soft)]"
                     >
-                      {getToolTitle(r, locale)}
+                      <ToolIcon tool={r} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />
+                      <span className="truncate">{getToolTitle(r, locale)}</span>
                     </Link>
                   ))}
                   <Link
@@ -418,11 +420,14 @@ export const ToolPage: React.FC = () => {
                   key={r.slug}
                   to={localePath(locale, `/tools/${r.slug}/`)}
                   data-cat={r.primaryCategory}
-                  className="brutal-card brutal-card-interactive block p-3.5"
+                  className="brutal-card brutal-card-interactive flex items-start gap-3 p-3.5"
                 >
-                  <div className="text-sm font-bold text-[var(--ink)]">{getToolTitle(r, locale)}</div>
-                  <div className="mt-1 line-clamp-2 text-xs text-[var(--ink-2)]">
-                    {getToolDescription(r, locale)}
+                  <ToolIconBadge tool={r} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-bold text-[var(--ink)]">{getToolTitle(r, locale)}</div>
+                    <div className="mt-1 line-clamp-2 text-xs text-[var(--ink-2)]">
+                      {getToolDescription(r, locale)}
+                    </div>
                   </div>
                 </Link>
               ))}
