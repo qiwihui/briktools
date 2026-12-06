@@ -25,13 +25,15 @@ mcp-publisher publish
 
 ## 二、主流 MCP 目录提交模板
 
-| 目录站 | 提交入口 | 核心配置或字段 |
+| 目录站 | 提交入口 | 当前状态与核心配置 |
 | --- | --- | --- |
-| **Glama** | `https://glama.ai/mcp/servers`（Add Server） | Repo `https://github.com/qiwihui/jellytools`，仓库根目录已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`） |
-| **Smithery** | `https://smithery.ai/new` | Repo `https://github.com/qiwihui/jellytools`，根目录已备 [`smithery.yaml`](../smithery.yaml)（Base Directory 留空即可） |
-| **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | Package `@qiwihui/jellytools-mcp`，Homepage `https://jellytools.app/mcp/` |
-| **mcp.so** | `https://mcp.so/submit` | GitHub `https://github.com/qiwihui/jellytools`，npm `@qiwihui/jellytools-mcp` |
-| **mcptop.com** | `https://mcptop.com` | Manifest URL `https://jellytools.app/.well-known/mcp.json` |
+| **Glama** | `https://glama.ai/mcp/servers/qiwihui/jellytools` | 已通过审核。仓库已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`）与 MIT `LICENSE` |
+| **MCPRush** | `http://mcprush.com/qiwihui/jelly-tools-mcp` | 已收录 |
+| **Official MCP Registry** | `io.github.qiwihui/jellytools` | 已发布 `1.0.1` |
+| **Smithery** | 已关停 | 原 Smithery 平台已关停，对应配置已移除 |
+| **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | 待提交：Package `@qiwihui/jellytools-mcp`，Homepage `https://jellytools.app/mcp/`，HTTP `https://mcp.jellytools.app/mcp` |
+| **mcp.so** | `https://mcp.so/submit` | 待提交：GitHub `https://github.com/qiwihui/jellytools`，npm `@qiwihui/jellytools-mcp` |
+| **mcptop.com** | `https://mcptop.com` | 待提交：Manifest URL `https://jellytools.app/.well-known/mcp.json` |
 
 ### 目录通用介绍文案（English）
 
@@ -127,47 +129,57 @@ gh workflow run deploy-pages.yml --repo qiwihui/jellytools
 ## 五、冷启动首发与外链草稿
 
 ### 1. X / Twitter (`@qiwihuix`)
-> Built **Jelly Tools** — 546 free utilities (PDF merge/redact, image compression, JSON/CSV, AES-256-GCM, regex, JWT, subnets, audio/video) running 100% locally inside your browser tab. Zero uploads, 8 languages, free forever.
+> Built **Jelly Tools** — 546 free utilities (PDF merge/redact, image compression, JSON/CSV, AES-256-GCM, regex, JWT, subnets, audio/video) running 100% locally inside your browser tab. Zero uploads, offline PWA, 10 languages (including RTL Arabic & Hebrew), free forever.
 >
-> Also ships with an open-source MCP server for Claude, Cursor & Codex:
+> Also ships with an open-source MCP server (local stdio + stateless Cloudflare Workers HTTP):
 > `npx -y @qiwihui/jellytools-mcp`
 >
 > Live: https://jellytools.app
-> MCP docs: https://jellytools.app/mcp/
+> Hosted MCP: https://mcp.jellytools.app/mcp
 > Repo: https://github.com/qiwihui/jellytools
 
 ### 2. Show HN
-- **Title**: `Show HN: Jelly Tools – 546 zero-upload browser tools + local MCP server`
+- **Title**: `Show HN: Jelly Tools – 546 offline-first browser tools + local/remote MCP server`
 - **Text**:
   > Hey HN, I built Jelly Tools (https://jellytools.app), a collection of 546 client-side tools across 12 categories (PDF, images, CSV/JSON, dev encoders, Web Crypto, audio/video) where files never leave the browser tab.
   >
-  > You can verify zero uploads directly in DevTools → Network: processing runs via Canvas 2D, pdf-lib, locally bundled pdfjs-dist, Web Audio, Web Crypto (AES-256-GCM), and IndexedDB.
+  > You can verify zero uploads directly in DevTools -> Network: processing runs via Canvas 2D, pdf-lib, locally bundled pdfjs-dist, Web Audio, Web Crypto (AES-256-GCM), and IndexedDB. It installs as a standalone PWA backed by a versioned Service Worker for offline use and supports 10 languages (including RTL Arabic and Hebrew).
   >
-  > For coding agents (Claude Desktop, Cursor, Codex), the same core utilities ship as a read-only MIT MCP server on npm (`npx -y @qiwihui/jellytools-mcp`) exposing 24 deterministic tools, 3 catalog Resources, and 4 Prompts over stdio or self-hosted Streamable HTTP (`--http`).
+  > For coding agents (Claude Desktop, Cursor, Codex), the same core utilities ship as a read-only MIT MCP server on npm (`npx -y @qiwihui/jellytools-mcp`) exposing 24 deterministic tools, 3 catalog Resources, and 4 Prompts over stdio, self-hosted HTTP (`--http`), or a stateless Cloudflare Worker endpoint (`https://mcp.jellytools.app/mcp`).
   >
   > Repo: https://github.com/qiwihui/jellytools — feedback and edge-case bug reports welcome!
 
 ### 3. V2EX（分享创造）
-- **标题**：`做了一个 546 款工具的纯本地浏览器工具箱 Jelly Tools，顺便附带开源 MCP Server`
+- **标题**：`做了一个 546 款工具的纯本地浏览器工具箱 Jelly Tools（离线 PWA + 开源 MCP Server）`
 - **正文要点**：
   - 所有 PDF 合并/脱敏/签章、图片批处理、CSV/JSON、加解密与音视频剪辑 100% 跑在本地浏览器（Canvas 2D / pdf-lib / 本地 pdf.js Worker / Web Crypto / Web Audio），DevTools Network 可自证零上传。
-  - 支持包含简繁中、日、阿（RTL）在内的 8 种语言与浅/深色切换，已生成 4,520 个静态页面。
-  - 提供独立 MCP Server：`npx -y @qiwihui/jellytools-mcp`，24 个确定性只读工具 + 546 工具目录检索，适合接 Claude Desktop / Cursor / Codex，也可 `--http` Docker 自托管。
+  - 已支持离线 PWA 安装与 Service Worker 缓存，支持包含简中、日、阿（RTL）、希伯来（RTL）、土耳其在内的 10 种语言与浅/深色切换，构建输出 5,660 个静态页面。
+  - 提供开源 MCP Server：`npx -y @qiwihui/jellytools-mcp`（或远程无状态 Streamable HTTP `https://mcp.jellytools.app/mcp`），含 24 个确定性只读工具 + 546 工具目录检索，适合接 Claude Desktop / Cursor / Codex，也可 `--http` Docker 自托管。
   - 在线地址：`https://jellytools.app` | GitHub：`https://github.com/qiwihui/jellytools`
 
-### 4. GitHub Profile README (`qiwihui/qiwihui`) 实体外链片段
+### 4. Reddit (`r/selfhosted` / `r/webdev`)
+- **Title**: `I built an MIT-licensed, zero-upload suite of 546 browser tools + self-hostable MCP server (offline PWA, Docker ready)`
+- **Body**:
+  > If you want a single lightweight, self-hostable or offline-capable toolbox without server uploads, ads, or file-size paywalls, check out Jelly Tools (`https://github.com/qiwihui/jellytools` / `https://jellytools.app`).
+  >
+  > - **100% client-side:** PDF editing/redaction, batch image compression/conversion, JSON/CSV transforms, AES-256-GCM, and audio/video utilities execute strictly in the browser (verifiable in DevTools Network).
+  > - **Offline PWA:** Installable via `manifest.webmanifest` with Service Worker asset caching once loaded.
+  > - **10 languages:** English, Chinese, Japanese, Spanish, French, German, Hindi, Arabic (RTL), Hebrew (RTL), and Turkish.
+  > - **MCP ready:** Ships `@qiwihui/jellytools-mcp` (MIT) with 24 read-only tools over local `stdio` (`npx -y @qiwihui/jellytools-mcp`), Docker/HTTP (`--http`), or hosted stateless Cloudflare Workers (`https://mcp.jellytools.app/mcp`).
+
+### 5. GitHub Profile README (`qiwihui/qiwihui`) 实体外链片段
 ```markdown
-- **[Jelly Tools](https://jellytools.app)** ([GitHub](https://github.com/qiwihui/jellytools) · [npm](https://www.npmjs.com/package/@qiwihui/jellytools-mcp)) — 546 free zero-upload client-side browser utilities in 8 languages + 24-tool MCP server (`npx -y @qiwihui/jellytools-mcp`).
+- **[Jelly Tools](https://jellytools.app)** ([GitHub](https://github.com/qiwihui/jellytools) · [npm](https://www.npmjs.com/package/@qiwihui/jellytools-mcp)) — 546 free zero-upload offline-capable browser utilities in 10 languages + 24-tool MCP server (`npx -y @qiwihui/jellytools-mcp`).
 ```
 
 ---
 
 ## 六、GTM 单页应用触发检查 & 每周 GEO 审计记录表
 
-### GTM `GTM-KBDXRHR6` SPA 路由触发确认
-由于站点使用 React Router 浏览器端跳转，仅在 GTM 默认配置 `All Pages` 只会统计首次进站。请在 Google Tag Manager 控制台确认已配置：
-1. 新建 Trigger → **History Change**（历史记录更改）。
-2. 将 GA4 Pageview / 配置标签同时绑定 `Initialization - All Pages` 与 `History Change`，用 Tag Assistant 预览切换分类和工具页时确认每次 `pushState` 均触发一次 `page_view`。
+### GTM `GTM-KBDXRHR6` SPA 路由与交互事件确认
+站点已配置标准 GTM 初始化（`gtm.start` + `gtm.js` + `<noscript>`）及路由/工具埋点 [`src/lib/analytics.ts`](../src/lib/analytics.ts)（不记录任何文件名或用户输入内容，仅发送路由、语言与安全扩展名）。请在 Google Tag Manager 控制台确认以下 Custom Event Trigger：
+1. **SPA 切页**：新建 Trigger（Custom Event）匹配 `virtual_page_view`（以及首屏默认 `Initialization - All Pages`），对应事件变量 `page_path`、`page_title`、`site_locale`、`page_type`、`tool_slug`、`tool_category`。
+2. **核心工具漏斗**：按需为 Custom Event `tool_open`、`tool_export`（含 `output_format`）、`tool_copy`、`tool_favorite` 绑定 GA4 Event Tag，用于统计各工具真实使用量与导出转化率。
 
 ### 每周 GEO 10 词引用审计记录表
 

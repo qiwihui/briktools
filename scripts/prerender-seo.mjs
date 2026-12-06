@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -197,7 +198,6 @@ function buildHeadInjection({ locale, title, description, routePath, categoryId,
     alternates,
     `    <link rel="alternate" hreflang="x-default" href="${escAttr(enUrl)}" />`,
     `    <link rel="alternate" type="text/markdown" href="${escAttr(`${SITE_URL}/llms.txt`)}" title="LLMs Guide" />`,
-    `    <link rel="manifest" href="/manifest.webmanifest" />`,
     `    <meta name="robots" content="${escAttr(robotsContent)}" />`,
     `    <meta property="og:site_name" content="${escAttr(BRAND.name)}" />`,
     `    <meta property="og:type" content="${ogType}" />`,
@@ -260,7 +260,7 @@ async function main() {
     }
   };
 
-  // 1. All 8 locales × (Home, 12 categories, 6 static pages)
+  // 1. All 10 locales × (Home, 12 categories, 7 static pages)
   for (const locale of LOCALES) {
     const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
     const locCategories = locContent.categories || {};
@@ -495,7 +495,7 @@ async function main() {
     }
   }
 
-  // 2. All 546 tools × 8 locales (4,368 HTML files)
+  // 2. All 546 tools × 10 locales (5,460 HTML files)
   for (const tool of tools) {
     const cat = catMap.get(tool.primaryCategory) || { id: tool.primaryCategory, name: tool.primaryCategory };
     const summaryText = tool.answerSummary || tool.description;
@@ -614,7 +614,7 @@ async function main() {
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-  // 3. Copy public/og/*.png and IndexNow key file into dist/ only if missing (for standalone runs without prior vite build)
+  // 3. Copy public/og/*.png, public/icons/*.png, and IndexNow key file into dist/ only if missing (for standalone runs without prior vite build)
   const publicOgDir = path.join(PUBLIC_DIR, 'og');
   if (fs.existsSync(publicOgDir)) {
     const distOgDir = path.join(DIST_DIR, 'og');
@@ -622,6 +622,15 @@ async function main() {
     const ogFiles = fs.readdirSync(publicOgDir).filter((f) => f.endsWith('.png'));
     await Promise.all(
       ogFiles.map((f) => copyStaticAssetIfMissing(path.join(publicOgDir, f), path.join(distOgDir, f)))
+    );
+  }
+  const publicIconsDir = path.join(PUBLIC_DIR, 'icons');
+  if (fs.existsSync(publicIconsDir)) {
+    const distIconsDir = path.join(DIST_DIR, 'icons');
+    await fsp.mkdir(distIconsDir, { recursive: true });
+    const iconFiles = fs.readdirSync(publicIconsDir).filter((f) => f.endsWith('.png'));
+    await Promise.all(
+      iconFiles.map((f) => copyStaticAssetIfMissing(path.join(publicIconsDir, f), path.join(distIconsDir, f)))
     );
   }
   await copyStaticAssetIfMissing(
@@ -642,7 +651,7 @@ async function main() {
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
-  // 5. Write sitemap-index.xml + sitemap.xml + 8 locale sitemaps (562 indexable URLs each, with xhtml:link alternates)
+  // 5. Write sitemap-index.xml + sitemap.xml + 10 locale sitemaps (563 indexable URLs each, with xhtml:link alternates)
   const sitemapIndexEntries = LOCALES.map(
     (l) => `  <sitemap>\n    <loc>${SITE_URL}/sitemap-${l.code}.xml</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
   ).join('\n');
@@ -978,22 +987,156 @@ async function main() {
 
   // 11. Write manifest.webmanifest
   const manifest = {
+    id: '/',
     name: BRAND.name,
     short_name: BRAND.name,
     description: BRAND.description,
     start_url: '/',
+    scope: '/',
     display: 'standalone',
     background_color: '#f2f5fa',
     theme_color: '#2563eb',
+    categories: ['utilities', 'productivity', 'developer'],
     icons: [
       {
-        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.75'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.75'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.45'/%3E%3C/svg%3E",
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: '/icons/icon-192.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/icons/icon-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/icons/icon-maskable-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
       },
     ],
   };
   await fsp.writeFile(path.join(DIST_DIR, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+  // 11b. Write build-time versioned Service Worker (dist/sw.js)
+  const entryAssets = new Set();
+  for (const m of template.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
+    entryAssets.add(m[1]);
+  }
+  const distAssetsDir = path.join(DIST_DIR, 'assets');
+  const distAssetFiles = fs.existsSync(distAssetsDir)
+    ? fs.readdirSync(distAssetsDir).sort()
+    : [];
+  const precacheUrls = [
+    '/',
+    '/manifest.webmanifest',
+    '/icons/icon-192.png',
+    '/icons/icon-512.png',
+    ...Array.from(entryAssets).sort(),
+  ];
+  const swHash = crypto
+    .createHash('sha256')
+    .update(JSON.stringify({ precacheUrls, distAssetFiles }))
+    .digest('hex')
+    .slice(0, 10);
+  const swCacheName = `jellytools-v-${swHash}`;
+  const swSource = `const CACHE_NAME = ${JSON.stringify(swCacheName)};
+const PRECACHE_URLS = ${JSON.stringify(precacheUrls, null, 2)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((key) => key.startsWith('jellytools-') && key !== CACHE_NAME).map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (
+    url.pathname.startsWith('/.well-known/') ||
+    url.pathname.startsWith('/sitemap') ||
+    url.pathname === '/robots.txt'
+  ) {
+    return;
+  }
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          return (await cache.match(request)) || (await cache.match(url.pathname)) || (await cache.match('/'));
+        })
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const res = await fetch(request);
+        if (res.ok && res.type === 'basic') {
+          cache.put(request, res.clone());
+        }
+        return res;
+      })
+    );
+    return;
+  }
+
+  if (
+    url.pathname.startsWith('/icons/') ||
+    url.pathname.startsWith('/og/') ||
+    url.pathname === '/manifest.webmanifest'
+  ) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((res) => {
+            if (res.ok && res.type === 'basic') {
+              cache.put(request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+  }
+});
+`;
+  await fsp.writeFile(path.join(DIST_DIR, 'sw.js'), swSource, 'utf8');
 
   // 12. GitHub Pages essentials (.nojekyll keeps .well-known/ reachable, CNAME sets custom domain, 404.html acts as SPA fallback)
   const siteHostname = new URL(SITE_URL).hostname;

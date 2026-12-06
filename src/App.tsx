@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { extractLocaleFromPathname, LOCALES } from './i18n/translations';
+import { trackVirtualPageView } from './lib/analytics';
 import { CATEGORIES } from './registry';
 import { AppLayout } from './shell/AppLayout';
 import { CategoryPage } from './shell/CategoryPage';
@@ -25,6 +26,24 @@ const LocaleUrlSync: React.FC = () => {
     const target = extractLocaleFromPathname(pathname);
     setLocale(target);
   }, [pathname, setLocale]);
+
+  return null;
+};
+
+const AnalyticsRouteTracker: React.FC = () => {
+  const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      trackVirtualPageView(pathname, document.title);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   return null;
 };
@@ -58,6 +77,7 @@ export const App: React.FC = () => (
   <BrowserRouter>
     <AppProvider>
       <LocaleUrlSync />
+      <AnalyticsRouteTracker />
       <AppLayout>
         <Routes>
           {renderInnerRoutes('')}

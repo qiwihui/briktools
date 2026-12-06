@@ -27,9 +27,15 @@ function chunkArray(arr, size) {
 }
 
 async function main() {
-  const args = new Set(process.argv.slice(2));
+  const rawArgs = process.argv.slice(2);
+  const args = new Set(rawArgs);
   const dryRun = args.has('--dry-run');
   const allLocales = args.has('--all-locales');
+  const localesArg = rawArgs.find((a) => a.startsWith('--locales='));
+
+  if (allLocales && localesArg) {
+    throw new Error('Cannot combine --all-locales with --locales=...');
+  }
 
   const keyFileName = `${INDEXNOW_KEY}.txt`;
   const keyFilePath = path.join(DIST_DIR, keyFileName);
@@ -49,6 +55,26 @@ async function main() {
       .sort();
     if (sitemapFiles.length === 0) {
       throw new Error(`No locale sitemap-*.xml files found in ${DIST_DIR}`);
+    }
+  } else if (localesArg) {
+    const requested = localesArg
+      .slice('--locales='.length)
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (requested.length === 0) {
+      throw new Error('Empty --locales= argument. Provide comma-separated 2-letter locale codes, e.g. --locales=he,tr');
+    }
+    sitemapFiles = [];
+    for (const code of requested) {
+      if (!/^[a-z]{2}$/.test(code)) {
+        throw new Error(`Invalid locale code "${code}" in --locales=`);
+      }
+      const file = `sitemap-${code}.xml`;
+      if (!fs.existsSync(path.join(DIST_DIR, file))) {
+        throw new Error(`Missing ${path.join(DIST_DIR, file)}`);
+      }
+      sitemapFiles.push(file);
     }
   } else {
     const defaultSitemap = 'sitemap-en.xml';

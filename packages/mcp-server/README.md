@@ -180,8 +180,8 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 ## Registry & Distribution Manifests
 
 - **Official MCP Registry**: `server.json` (`io.github.qiwihui/jellytools`)
-- **Smithery**: `smithery.yaml` (`npx -y @qiwihui/jellytools-mcp`)
 - **Glama**: `glama.json` (`maintainers: ["qiwihui"]`)
+- **MCPRush**: Listed at `http://mcprush.com/qiwihui/jelly-tools-mcp`
 - **Docker Compose**: `docker-compose.yml` (port `3333`, `/health` check)
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries

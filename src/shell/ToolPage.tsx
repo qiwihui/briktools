@@ -1,10 +1,11 @@
-import React, { Component, Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { GitFork, Loader2, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { getCategoryMeta, localePath, t } from '../i18n/translations';
 import { getToolDescription, getToolGuide, getToolTitle } from '../i18n/toolsI18n';
+import { trackToolEvent } from '../lib/analytics';
 import { CATEGORY_MAP, getRelatedTools, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { loadToolEngine } from '../engines';
@@ -58,6 +59,7 @@ export const ToolPage: React.FC = () => {
   const [headerActions, setHeaderActions] = useState<React.ReactNode>(null);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [localOpen, setLocalOpen] = useState(false);
+  const lastOpenedSlugRef = useRef<string | null>(null);
 
   // Capture initial file/text once per tool slug entry
   const [handoff] = useState<{ file: File | null; text: string | null }>(() => ({
@@ -104,8 +106,16 @@ export const ToolPage: React.FC = () => {
     setLocalOpen(false);
     if (tool) {
       void markToolUsed(tool.slug);
+      if (lastOpenedSlugRef.current !== tool.slug) {
+        lastOpenedSlugRef.current = tool.slug;
+        trackToolEvent('tool_open', {
+          slug: tool.slug,
+          category: tool.primaryCategory,
+          locale,
+        });
+      }
     }
-  }, [slug, tool, markToolUsed, consumePendingFile, consumePendingText, slugHandoff.slug]);
+  }, [slug, tool, locale, markToolUsed, consumePendingFile, consumePendingText, slugHandoff.slug]);
 
   useEffect(() => {
     const close = () => {
@@ -169,7 +179,16 @@ export const ToolPage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => void toggleFavorite(tool.slug)}
+            onClick={() => {
+              if (!starred) {
+                trackToolEvent('tool_favorite', {
+                  slug: tool.slug,
+                  category: tool.primaryCategory,
+                  locale,
+                });
+              }
+              void toggleFavorite(tool.slug);
+            }}
             aria-label={starred ? t(locale, 'toastFavRemoved') : t(locale, 'toastFavAdded')}
             className="ms-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] hover:bg-[var(--surface-2)]"
           >

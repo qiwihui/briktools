@@ -15,6 +15,7 @@ const CATEGORIES = [
 const STATIC_PAGES = ['mcp', 'privacy', 'terms', 'contact', 'settings', 'recent', 'favorites'];
 const NOINDEX_SLUGS = new Set(['recent', 'favorites', 'settings']);
 const OG_IMAGE_NAMES = ['default', 'mcp', ...CATEGORIES];
+const PWA_ICON_NAMES = ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 const BOT_USER_AGENTS = [
   'Googlebot',
@@ -151,8 +152,21 @@ function verifyHtmlSample(
   if (!html.includes('<meta name="twitter:card" content="summary_large_image" />')) {
     fail(`${relPath}: missing twitter:card="summary_large_image"`);
   }
+  if (!html.includes("event: 'gtm.js'") || !html.includes('gtm.start')) {
+    fail(`${relPath}: missing GTM gtm.start / gtm.js bootstrap`);
+  }
   if (!html.includes('https://www.googletagmanager.com/gtm.js?id=GTM-KBDXRHR6')) {
     fail(`${relPath}: missing Google tag GTM-KBDXRHR6`);
+  }
+  if (!html.includes('https://www.googletagmanager.com/ns.html?id=GTM-KBDXRHR6')) {
+    fail(`${relPath}: missing GTM noscript iframe GTM-KBDXRHR6`);
+  }
+  const manifestLinks = html.match(/<link\s+rel="manifest"\s+href="\/manifest\.webmanifest"\s*\/?>/gi) || [];
+  if (manifestLinks.length !== 1) {
+    fail(`${relPath}: expected exactly 1 manifest link, found ${manifestLinks.length}`);
+  }
+  if (!html.includes('<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />')) {
+    fail(`${relPath}: missing apple-touch-icon link`);
   }
   if (!html.includes('<meta name="twitter:site" content="@qiwihuix" />')) {
     fail(`${relPath}: missing twitter:site="@qiwihuix"`);
@@ -216,9 +230,12 @@ function verifyHtmlSample(
 const tools = loadRegistryTools();
 if (tools.length !== 546) fail(`Expected 546 tools, found ${tools.length}`);
 
-// 1. Verify all 14 OG PNG images
+// 1. Verify all 14 OG PNG images and 4 PWA PNG icons
 for (const name of OG_IMAGE_NAMES) {
   verifyPng(`og/${name}.png`);
+}
+for (const iconFile of PWA_ICON_NAMES) {
+  verifyPng(`icons/${iconFile}`);
 }
 
 // 2. Top-level manifests, IndexNow key, robots, llms, MCP, A2A, OpenAPI
@@ -272,7 +289,25 @@ if (openApi.openapi !== '3.1.0' || !openApi.paths?.['/mcp'] || !openApi.paths?.[
   fail('openapi.json missing OpenAPI 3.1.0 version or required paths (/mcp, /health)');
 }
 
-JSON.parse(fs.readFileSync(assertExists('manifest.webmanifest'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(assertExists('manifest.webmanifest'), 'utf8'));
+if (manifest.id !== '/' || manifest.start_url !== '/' || manifest.display !== 'standalone') {
+  fail('manifest.webmanifest missing id="/", start_url="/", or display="standalone"');
+}
+const iconSizes = new Set((manifest.icons || []).map((i) => `${i.sizes}:${i.purpose}:${i.type}`));
+for (const req of ['192x192:any:image/png', '512x512:any:image/png', '512x512:maskable:image/png']) {
+  if (!iconSizes.has(req)) {
+    fail(`manifest.webmanifest missing required PNG icon spec ${req}`);
+  }
+}
+if (JSON.stringify(manifest.icons).includes('data:image/svg+xml')) {
+  fail('manifest.webmanifest still contains legacy data:image/svg+xml icon');
+}
+
+const swText = fs.readFileSync(assertExists('sw.js'), 'utf8');
+if (!swText.includes('jellytools-v-') || !swText.includes('/manifest.webmanifest') || !/\/assets\/[^"]+\.js/.test(swText) || !/\/assets\/[^"]+\.css/.test(swText)) {
+  fail('sw.js missing versioned cache key, manifest precache, or /assets/ JS/CSS entries');
+}
+
 assertExists('.nojekyll');
 assertExists('404.html');
 const cname = fs.readFileSync(assertExists('CNAME'), 'utf8').trim();

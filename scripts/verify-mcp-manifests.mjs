@@ -26,8 +26,6 @@ const rootServer = readJson(path.join(ROOT, 'server.json'));
 const pkgServer = readJson(path.join(MCP_DIR, 'server.json'));
 const rootGlama = readJson(path.join(ROOT, 'glama.json'));
 const pkgGlama = readJson(path.join(MCP_DIR, 'glama.json'));
-const rootSmithery = readText(path.join(ROOT, 'smithery.yaml'));
-const pkgSmithery = readText(path.join(MCP_DIR, 'smithery.yaml'));
 const dockerfile = readText(path.join(MCP_DIR, 'Dockerfile'));
 
 if (!pkg.mcpName || pkg.mcpName !== pkgServer.name) {
@@ -68,12 +66,13 @@ if (!Array.isArray(pkgGlama.maintainers) || !pkgGlama.maintainers.includes('qiwi
   fail('glama.json missing maintainer "qiwihui"');
 }
 
-if (rootSmithery.trim() !== pkgSmithery.trim()) {
-  fail('Root smithery.yaml and packages/mcp-server/smithery.yaml have drifted out of sync');
-}
-
-if (!rootSmithery.includes(pkg.name)) {
-  fail(`smithery.yaml does not reference ${pkg.name}`);
+for (const deadSmithery of [
+  path.join(ROOT, 'smithery.yaml'),
+  path.join(MCP_DIR, 'smithery.yaml'),
+]) {
+  if (fs.existsSync(deadSmithery)) {
+    fail(`Shut-down Smithery manifest should not exist: ${path.relative(ROOT, deadSmithery)}`);
+  }
 }
 
 if (!dockerfile.includes('pnpm@8') || dockerfile.includes('pnpm@latest')) {

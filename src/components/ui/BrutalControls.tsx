@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
+import { extractSafeFormat, trackToolEvent } from '../../lib/analytics';
 import { useApp } from '../../store/AppContext';
 
 export const BrutalButton: React.FC<
@@ -178,6 +179,7 @@ export const CopyButton: React.FC<{
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(text);
+      trackToolEvent('tool_copy');
       setCopied(true);
       showToast('Copied to clipboard');
       window.setTimeout(() => setCopied(false), 1500);
@@ -202,6 +204,7 @@ export const CopyButton: React.FC<{
 };
 
 export function triggerBlobDownload(blob: Blob, filename: string): void {
+  trackToolEvent('tool_export', { format: extractSafeFormat(filename) });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
