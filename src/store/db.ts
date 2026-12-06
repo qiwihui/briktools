@@ -1,4 +1,5 @@
 import { BRAND } from '../config/brand';
+import type { LocaleCode } from '../types/tool';
 
 export interface FavoriteEntry {
   slug: string;
@@ -34,7 +35,7 @@ const SETTINGS_KEY = `${BRAND.storagePrefix}.settings.v1`;
 
 export interface AppSettings {
   theme: 'light' | 'dark' | 'system';
-  locale: 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de' | 'hi' | 'ar';
+  locale: LocaleCode;
   sidebarCollapsed: boolean;
   trackRecentFiles: boolean;
   keepFileCopies: boolean; // up to 25 MB

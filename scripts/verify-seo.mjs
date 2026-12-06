@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.app').replace(/\/+$/, '');
 
-const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar'];
+const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar', 'he', 'tr'];
 const CATEGORIES = [
   'images', 'pdf', 'data', 'developer', 'text', 'design',
   'files', 'utilities', 'business', 'social', 'security', 'media',
@@ -281,7 +281,7 @@ if (cname !== expectedHost) {
   fail(`CNAME expected "${expectedHost}", got "${cname}"`);
 }
 
-// 3. Verify all expected HTML files exist (8 locales × (home + 12 cats + 7 static + 546 tools) = 4,528)
+// 3. Verify all expected HTML files exist (10 locales × (home + 12 cats + 7 static + 546 tools) = 5,660)
 let checkedHtmlCount = 0;
 for (const loc of LOCALES) {
   const prefix = loc === 'en' ? '' : `${loc}/`;
@@ -300,8 +300,8 @@ for (const loc of LOCALES) {
     checkedHtmlCount++;
   }
 }
-if (checkedHtmlCount !== 4528) {
-  fail(`Expected 4528 prerendered HTML files, got ${checkedHtmlCount}`);
+if (checkedHtmlCount !== 5660) {
+  fail(`Expected 5660 prerendered HTML files, got ${checkedHtmlCount}`);
 }
 
 // 4. Verify sitemaps (563 URLs per locale, xhtml:link alternates, no noindex routes)
@@ -342,6 +342,8 @@ const samples = [
   ['index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/`, expectedOgImage: '/og/default.png', requiredHref: '/images/' }],
   ['zh/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/`, expectedOgImage: '/og/default.png', requiredHref: '/zh/images/' }],
   ['ar/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/`, expectedOgImage: '/og/default.png', requiredHref: '/ar/images/' }],
+  ['he/index.html', { expectedLang: 'he', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/he/`, expectedOgImage: '/og/default.png', requiredHref: '/he/images/' }],
+  ['tr/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/`, expectedOgImage: '/og/default.png', requiredHref: '/tr/images/' }],
   ['mcp/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/mcp/`, expectedOgImage: '/og/mcp.png' }],
   ['ar/mcp/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/mcp/`, expectedOgImage: '/og/mcp.png' }],
   ['terms/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/terms/`, expectedOgImage: '/og/default.png' }],
@@ -358,6 +360,8 @@ const samples = [
   ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
   ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, expectedOgImage: '/og/security.png', requireToolSchema: true }],
   ['ar/tools/json-studio/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['he/tools/json-studio/index.html', { expectedLang: 'he', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/he/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tr/tools/pdf-merge/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
   ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true }],
 ];
 
@@ -370,5 +374,5 @@ for (const [relPath, opts] of samples) {
 }
 
 console.log(
-  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, 8 locale sitemaps (563 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar pages, and JSON-LD schemas.`
+  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, ${LOCALES.length} locale sitemaps (563 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar/he pages, and JSON-LD schemas.`
 );

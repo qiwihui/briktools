@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
-import { LOCALES } from '../i18n/translations';
+import { isRtlLocale, LOCALES } from '../i18n/translations';
 import type { LocaleCode } from '../types/tool';
 
 export interface DocumentMetaOptions {
@@ -71,7 +71,7 @@ export function useDocumentMeta({
         : `${BRAND.siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
 
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = isRtlLocale(locale) ? 'rtl' : 'ltr';
     document.title = title;
 
     upsertMeta('name', 'description', description);

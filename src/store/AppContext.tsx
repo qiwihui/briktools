@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { t } from '../i18n/translations';
+import { isRtlLocale, LOCALES, t } from '../i18n/translations';
 import type { LocaleCode } from '../types/tool';
 import {
   clearRecentFiles as dbClearRecentFiles,
@@ -69,7 +69,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const base = loadSettings();
     if (typeof window !== 'undefined') {
       const seg = window.location.pathname.split('/').filter(Boolean)[0];
-      if (seg && ['zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar'].includes(seg)) {
+      if (seg && LOCALES.some((l) => l.code === seg && l.code !== 'en')) {
         return { ...base, locale: seg as LocaleCode };
       }
     }
@@ -104,7 +104,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     document.documentElement.lang = settings.locale;
-    document.documentElement.dir = settings.locale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = isRtlLocale(settings.locale) ? 'rtl' : 'ltr';
   }, [settings.locale]);
 
   useEffect(() => {

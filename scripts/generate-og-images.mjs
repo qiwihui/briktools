@@ -146,7 +146,7 @@ function main() {
   const specs = [
     {
       file: 'default.png',
-      eyebrow: '100% CLIENT-SIDE · 8 LANGUAGES',
+      eyebrow: '100% CLIENT-SIDE · 10 LANGUAGES',
       title: '546 Free Browser Tools',
       subtitle: 'Images, PDFs, Data, Code, Security and Media processed locally without uploads.',
       accentHex: '#2563eb',

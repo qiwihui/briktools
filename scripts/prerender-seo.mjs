@@ -40,6 +40,8 @@ const LOCALES = [
   { code: 'de', name: 'Deutsch', dir: 'ltr' },
   { code: 'hi', name: 'हिन्दी', dir: 'ltr' },
   { code: 'ar', name: 'العربية', dir: 'rtl' },
+  { code: 'he', name: 'עברית', dir: 'rtl' },
+  { code: 'tr', name: 'Türkçe', dir: 'ltr' },
 ];
 
 const CATEGORIES = [
@@ -685,12 +687,12 @@ async function main() {
   const llmsTxt = [
     `# ${BRAND.name}`,
     '',
-    `> ${BRAND.description} Available in 8 languages (en, zh, ja, es, fr, de, hi, ar) and via Model Context Protocol (MCP) for AI agents.`,
+    `> ${BRAND.description} Available in 10 languages (en, zh, ja, es, fr, de, hi, ar, he, tr) and via Model Context Protocol (MCP) for AI agents.`,
     '',
     '## Quick Facts',
     `- Canonical URL: ${SITE_URL}/`,
     `- Total Web Tools: 546 across 12 categories`,
-    `- Languages: 8 (en, zh, ja, es, fr, de, hi, ar — including RTL Arabic)`,
+    `- Languages: 10 (en, zh, ja, es, fr, de, hi, ar, he, tr — including RTL Arabic & Hebrew)`,
     `- MCP Tools: 24 deterministic tools via \`${BRAND.mcpNpmPackage}\``,
     `- Author: ${BRAND.authorName} (${BRAND.xUrl})`,
     `- Source Repository: ${BRAND.githubUrl}`,

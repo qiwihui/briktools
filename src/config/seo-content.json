@@ -528,6 +528,138 @@
           "description": "شروط الخدمة لأدوات المتصفح المحلية Jelly Tools وخادم @qiwihui/jellytools-mcp."
         }
       }
+    },
+    "he": {
+      "ogLocale": "he_IL",
+      "tagline": "546 כלי דפדפן חינמיים ללא העלאות",
+      "siteDescription": "546 כלים חינמיים ב-12 קטגוריות הפועלים ישירות בדפדפן שלך. הקבצים לעולם לא עוזבים את המכשיר.",
+      "toolTitleSuffix": "כלי אונליין חינמי ללא העלאה",
+      "toolDescSuffix": "פועל 100% מקומית בדפדפן שלך ללא העלאת קבצים.",
+      "categoryToolsLabel": "כלים",
+      "howToHeading": "איך משתמשים",
+      "faqHeading": "שאלות נפוצות",
+      "relatedHeading": "כלים קשורים",
+      "specsHeading": "מפרט טכני",
+      "comparisonHeading": "השוואת כלים פופולריים ופורמטים",
+      "zeroUploadNote": "עיבוד 100% בצד הלקוח בדפדפן ללא העלאות או הרשמה.",
+      "mcpBadgeLabel": "שרת MCP (24 כלי סוכן)",
+      "categories": {
+        "images": { "name": "תמונות", "description": "עריכה, המרה, דחיסה, חיתוך ושינוי גודל תמונות מקומית." },
+        "pdf": { "name": "PDF", "description": "מיזוג, פיצול, ארגון, חתימה והמרת מסמכי PDF בפרטיות." },
+        "data": { "name": "נתונים", "description": "ניקוי, ניתוח, גרפים והמרת CSV, JSON ו-YAML." },
+        "developer": { "name": "מפתחים", "description": "מפרמטים, מקודדים, מפענחים, Regex, רשתות ו-JWT." },
+        "text": { "name": "טקסט", "description": "ניקוי טקסט, ספירת מילים, השוואה ועריכת Markdown." },
+        "design": { "name": "עיצוב", "description": "צבעים, גרדיאנטים, אפקטי CSS, SVG וטיפוגרפיה." },
+        "files": { "name": "קבצים", "description": "בדיקת קבצים, ארכיון ZIP, שינוי שמות והשוואה." },
+        "utilities": { "name": "כלים שימושיים", "description": "ממירי יחידות, מחשבונים פיננסיים, טיימרים וקודי QR." },
+        "business": { "name": "עסקים", "description": "חשבוניות, הצעות מחיר, קבלות ומחשבוני רווחיות." },
+        "social": { "name": "רשתות חברתיות", "description": "יצירת תמונות לפי מידות פלטפורמה, עיצוב כיתובים ושרשורים." },
+        "security": { "name": "אבטחה", "description": "סיסמאות, מפתחות, האשים, TOTP והצפנת קבצים מקומית." },
+        "media": { "name": "מדיה", "description": "עיבוד אודיו, חיתוך וידאו, הקלטה ומחוללי צליל Web Audio." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "שרת MCP ואינטגרציית AI — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "חבר את Claude Desktop, Cursor, ChatGPT או Manus ל-24 כלי MCP מקומיים ללא העלאת נתונים."
+        },
+        "privacy": {
+          "title": "מרכז פרטיות — Jelly Tools",
+          "h1": "מרכז פרטיות",
+          "description": "ארכיטקטורה ללא העלאות: כל 546 הכלים רצים בלעדית בתוך לשונית הדפדפן."
+        },
+        "contact": {
+          "title": "יצירת קשר ותמיכה — Jelly Tools",
+          "h1": "יצירת קשר ותמיכה",
+          "description": "צור קשר עם Qiwihui לדיווח על תקלות או בקשת כלי דפדפן חדשים."
+        },
+        "settings": {
+          "title": "הגדרות — Jelly Tools",
+          "h1": "הגדרות",
+          "description": "העדפות מראה, שפה וניהול אחסון IndexedDB מקומי בדפדפן."
+        },
+        "recent": {
+          "title": "אחרונים — Jelly Tools",
+          "h1": "קבצים וכלים אחרונים",
+          "description": "קבצים וכלים שהשתמשת בהם לאחרונה בדפדפן זה."
+        },
+        "favorites": {
+          "title": "מועדפים — Jelly Tools",
+          "h1": "מועדפים",
+          "description": "כלים מועדפים השמורים מקומית ב-IndexedDB של הדפדפן."
+        },
+        "terms": {
+          "title": "תנאי שימוש — Jelly Tools",
+          "h1": "תנאי שימוש",
+          "description": "תנאי שימוש עבור כלי הדפדפן של Jelly Tools ושרת @qiwihui/jellytools-mcp."
+        }
+      }
+    },
+    "tr": {
+      "ogLocale": "tr_TR",
+      "tagline": "Yüklemesiz 546 Ücretsiz Çevrimiçi Araç",
+      "siteDescription": "12 kategoride 546 ücretsiz araç doğrudan tarayıcınızda çalışır. Dosyalarınız cihazınızdan asla çıkmaz.",
+      "toolTitleSuffix": "Ücretsiz Yüklemesiz Çevrimiçi Araç",
+      "toolDescSuffix": "Hiçbir dosya yüklemeden %100 yerel olarak tarayıcınızda çalışır.",
+      "categoryToolsLabel": "Araç",
+      "howToHeading": "Nasıl kullanılır",
+      "faqHeading": "Sıkça sorulan sorular",
+      "relatedHeading": "İlgili araçlar",
+      "specsHeading": "Teknik özellikler",
+      "comparisonHeading": "Popüler araçlar ve format karşılaştırması",
+      "zeroUploadNote": "Yükleme veya hesap olmadan %100 tarayıcı tarafında çalıştırma.",
+      "mcpBadgeLabel": "MCP Sunucusu (24 Ajan Aracı)",
+      "categories": {
+        "images": { "name": "Görseller", "description": "Görselleri yerelde düzenleyin, dönüştürün, sıkıştırın ve kırpın." },
+        "pdf": { "name": "PDF", "description": "PDF dosyalarını gizlilikle birleştirin, bölün, imzalayın ve dönüştürün." },
+        "data": { "name": "Veri", "description": "CSV, JSON ve YAML verilerini temizleyin, analiz edin ve grafikleştirin." },
+        "developer": { "name": "Geliştirici", "description": "Biçimlendiriciler, kodlayıcılar, Regex, ağ ve JWT araçları." },
+        "text": { "name": "Metin", "description": "Metin temizleme, kelime sayma, karşılaştırma ve Markdown araçları." },
+        "design": { "name": "Tasarım", "description": "Renkler, gradyanlar, CSS efektleri, SVG ve tipografi." },
+        "files": { "name": "Dosyalar", "description": "Dosya inceleme, ZIP arşivleme, toplu adlandırma ve karşılaştırma." },
+        "utilities": { "name": "Yardımcı Araçlar", "description": "Birim dönüştürücüler, finansal hesaplayıcılar, saatler ve QR kodları." },
+        "business": { "name": "İş", "description": "Faturalar, teklifler, makbuzlar ve kâr marjı hesaplayıcıları." },
+        "social": { "name": "Sosyal Medya", "description": "Platform görsel oluşturucular, başlık ve flood bölücüler." },
+        "security": { "name": "Güvenlik", "description": "Parolalar, anahtarlar, hash, TOTP ve yerel dosya şifreleme." },
+        "media": { "name": "Medya", "description": "Ses işleme, video kırpma, kaydediciler ve Web Audio sentezleyiciler." }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP Sunucusu ve Yapay Zekâ Entegrasyonu — Jelly Tools",
+          "h1": "Jelly Tools MCP Server",
+          "description": "Claude Desktop, Cursor, ChatGPT veya Manus’u yüklemesiz 24 yerel MCP aracına bağlayın."
+        },
+        "privacy": {
+          "title": "Gizlilik Merkezi — Jelly Tools",
+          "h1": "Gizlilik Merkezi",
+          "description": "Sıfır yükleme mimarisi: Jelly Tools’taki 546 aracın tamamı yalnızca tarayıcı sekmenizde çalışır."
+        },
+        "contact": {
+          "title": "İletişim ve Destek — Jelly Tools",
+          "h1": "İletişim ve Destek",
+          "description": "Qiwihui ile iletişime geçin, hata bildirin veya yeni yerel tarayıcı araçları önerin."
+        },
+        "settings": {
+          "title": "Ayarlar — Jelly Tools",
+          "h1": "Ayarlar",
+          "description": "Jelly Tools için tema, dil ve yerel IndexedDB depolama tercihleri."
+        },
+        "recent": {
+          "title": "Son Kullanılanlar — Jelly Tools",
+          "h1": "Son Dosyalar ve Araçlar",
+          "description": "Bu tarayıcıda yakın zamanda kullandığınız dosya ve araçlar."
+        },
+        "favorites": {
+          "title": "Favoriler — Jelly Tools",
+          "h1": "Favoriler",
+          "description": "Tarayıcınızın IndexedDB alanında saklanan favori araçlarınız."
+        },
+        "terms": {
+          "title": "Kullanım Koşulları — Jelly Tools",
+          "h1": "Kullanım Koşulları",
+          "description": "Jelly Tools tarayıcı araçları ve @qiwihui/jellytools-mcp sunucusu kullanım koşulları."
+        }
+      }
     }
   },
   "categoryGeo": {

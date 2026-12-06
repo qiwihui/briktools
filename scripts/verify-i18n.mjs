@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 
-const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar'];
+const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar', 'he', 'tr'];
 const CATEGORIES = [
   'images',
   'pdf',
@@ -121,7 +121,7 @@ for (const locale of LOCALES) {
   }
 }
 
-// 3. Check seo-content.json categories across all 8 locales
+// 3. Check seo-content.json categories across all 10 locales
 const seoContent = JSON.parse(readRel('src/config/seo-content.json'));
 const enCategories = seoContent.locales?.en?.categories;
 if (!enCategories) {

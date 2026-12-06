@@ -27,7 +27,7 @@ export type InputKind =
   | 'font'
   | 'file';
 
-export type LocaleCode = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de' | 'hi' | 'ar';
+export type LocaleCode = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de' | 'hi' | 'ar' | 'he' | 'tr';
 
 export type EngineId =
   // Images (7)

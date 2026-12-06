@@ -661,6 +661,62 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
     ],
   },
+  he: {
+    badge: 'קוד פתוח MIT · ללא הרשמה',
+    intro:
+      'תנאי שימוש אלה חלים על השימוש בכלי הדפדפן בכתובת https://jellytools.app ובשרת @qiwihui/jellytools-mcp (הן ב-stdio מקומי והן ב-Streamable HTTP ללא שמירת מצב בכתובת https://mcp.jellytools.app/mcp).',
+    updated: 'עדכון אחרון: 2026-12-04',
+    sections: [
+      {
+        title: '1. היקף השירות ושימוש חינמי',
+        body: 'Jelly Tools מספק 546 כלי דפדפן מקומיים ו-24 כלי MCP לקריאה בלבד בחינם וללא הרשמה או מכסות שימוש.',
+      },
+      {
+        title: '2. עיבוד מקומי בדפדפן ו-MCP ללא מצב',
+        body: 'כל כלי האינטרנט רצים מקומית בלשונית הדפדפן. נקודת הקצה המתארחת היא חסרת מצב ואינה שומרת נתוני משתמש; עבור סודות או מפתחות רגישים מומלץ להשתמש בדפדפן או להפעיל מקומית דרך npx -y @qiwihui/jellytools-mcp.',
+      },
+      {
+        title: '3. שימוש הוגן ומותר',
+        body: 'אין להעמיס, לסרוק, לשבש או לפגוע בזמינות של https://mcp.jellytools.app/mcp או להשתמש בכלים למטרות בלתי חוקיות.',
+      },
+      {
+        title: '4. רישיון MIT והיעדר אחריות',
+        body: 'התוכנה מסופקת תחת רישיון MIT כמות שהיא ("AS IS") ללא כל אחריות. יש לאמת באופן עצמאי תוצאות קריטיות.',
+      },
+      {
+        title: '5. שינויים ויצירת קשר',
+        body: 'התנאים עשויים להתעדכן עם הוספת כלים חדשים. ליצירת קשר: hi@qiwihui.com או דרך מאגר GitHub.',
+      },
+    ],
+  },
+  tr: {
+    badge: 'MIT AÇIK KAYNAK · HESAP GEREKMEZ',
+    intro:
+      'Bu Kullanım Koşulları, https://jellytools.app adresindeki tarayıcı araçlarının ve @qiwihui/jellytools-mcp sunucusunun (yerel stdio ve https://mcp.jellytools.app/mcp üzerindeki durumsuz Streamable HTTP) kullanımını kapsar.',
+    updated: 'Son güncelleme: 2026-12-04',
+    sections: [
+      {
+        title: '1. Hizmet Kapsamı ve Ücretsiz Erişim',
+        body: 'Jelly Tools, kayıt veya kullanım kotası olmadan 546 istemci tarafı tarayıcı aracı ve 24 salt okunur MCP aracı sunar.',
+      },
+      {
+        title: '2. Tarayıcı İçi Yerel ve Durumsuz MCP İşleme',
+        body: 'Tüm web araçları yerel olarak tarayıcı sekmenizde çalışır. Barındırılan Streamable HTTP uç noktası durumsuzdur ve kullanıcı verisi saklamaz; hassas anahtarlar için tarayıcıyı veya yerel stdio kipini (npx -y @qiwihui/jellytools-mcp) tercih edin.',
+      },
+      {
+        title: '3. Kabul Edilebilir Kullanım',
+        body: 'https://mcp.jellytools.app/mcp uç noktasını aşırı yüklemek, taramak, kesintiye uğratmak veya hizmeti yasa dışı amaçlarla kullanmak yasaktır.',
+      },
+      {
+        title: '4. MIT Lisansı ve Garanti Reddi',
+        body: 'Yazılım MIT Lisansı kapsamında "OLDUĞU GİBİ" (AS IS), açık veya zımni hiçbir garanti olmaksızın sunulur. Kritik çıktıları bağımsız olarak doğrulayın.',
+      },
+      {
+        title: '5. Değişiklikler ve İletişim',
+        body: 'Yeni özellikler eklendikçe bu koşullar güncellenebilir. Sorularınız için hi@qiwihui.com veya GitHub üzerinden ulaşabilirsiniz.',
+      },
+    ],
+  },
 };
 
 export const TermsPage: React.FC = () => {
