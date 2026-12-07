@@ -61,6 +61,7 @@ const CATEGORIES = [
 ];
 
 const STATIC_PAGES = [
+  { id: 'pipelines', path: '/pipelines/' },
   { id: 'mcp', path: '/mcp/' },
   { id: 'privacy', path: '/privacy/' },
   { id: 'terms', path: '/terms/' },
@@ -68,6 +69,37 @@ const STATIC_PAGES = [
   { id: 'settings', path: '/settings/' },
   { id: 'recent', path: '/recent/' },
   { id: 'favorites', path: '/favorites/' },
+];
+
+const PIPELINE_PRERENDER_PRESETS = [
+  {
+    title: 'Web-Ready Image Pack',
+    subtitle: 'Resize -> Strip EXIF Metadata -> Convert to WebP in one local click',
+    steps: [
+      { title: 'Resize to Web Max Width', toolSlug: 'image-resize' },
+      { title: 'Strip EXIF & GPS Metadata', toolSlug: 'remove-metadata' },
+      { title: 'Encode Optimized WebP', toolSlug: 'image-compress' },
+    ],
+  },
+  {
+    title: 'Clean Text Pipeline',
+    subtitle: 'Strip HTML -> Normalize Whitespace -> Deduplicate Lines -> Word Count',
+    steps: [
+      { title: 'Strip HTML & Decode Entities', toolSlug: 'text-cleaner' },
+      { title: 'Normalize Whitespace', toolSlug: 'text-cleaner' },
+      { title: 'Deduplicate Lines', toolSlug: 'remove-duplicate-lines' },
+      { title: 'Word & Reading-Time Audit', toolSlug: 'word-counter' },
+    ],
+  },
+  {
+    title: 'Dev JSON Pipeline',
+    subtitle: 'Format & Validate -> Deep Sort Keys -> Convert to YAML / CSV / JSON',
+    steps: [
+      { title: 'Parse & Pretty-Format JSON', toolSlug: 'json-formatter' },
+      { title: 'Deep Sort Object Keys', toolSlug: 'json-studio' },
+      { title: 'Convert to YAML / CSV / JSON', toolSlug: 'yaml-json' },
+    ],
+  },
 ];
 
 const NOINDEX_ROUTES = new Set(['/recent/', '/favorites/', '/settings/']);
@@ -260,7 +292,7 @@ async function main() {
     }
   };
 
-  // 1. All 10 locales × (Home, 12 categories, 7 static pages)
+  // 1. All 10 locales × (Home, 12 categories, 8 static pages)
   for (const locale of LOCALES) {
     const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
     const locCategories = locContent.categories || {};
@@ -469,6 +501,61 @@ async function main() {
         ).join('');
         const mcpFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(pageH1)}</span></nav><h1>${escHtml(pageH1)}</h1><p>${escHtml(pageDesc)}</p><p>stdio: <code>npx -y ${escHtml(BRAND.mcpNpmPackage)}</code> · HTTP: <code>npx -y ${escHtml(BRAND.mcpNpmPackage)} --http --port 3333</code> · <a href="/.well-known/mcp.json">.well-known/mcp.json</a> · <a href="/.well-known/agent-card.json">agent-card.json</a> · <a href="/openapi.json">openapi.json</a> · <a href="/llms.txt">llms.txt</a></p><h2>${escHtml(mcpLabel)}</h2><ul>${mcpToolsList}</ul></main>`;
         addJob(locale, page.path, pageTitle, pageDesc, mcpJsonLd, mcpFallback);
+      } else if (page.id === 'pipelines') {
+        const pipelinesJsonLd = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              name: `${BRAND.name} Workflow Pipelines`,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'Any',
+              url: pageUrl,
+              inLanguage: locale.code,
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'Do my images, HTML snippets, or JSON payloads ever get uploaded?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'No. Every pipeline executes locally inside your browser tab via HTML5 Canvas 2D, in-memory DOM-free HTML stripping, and js-yaml with zero server uploads.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What workflows are included in Pipelines?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Web-Ready Image Pack (Resize -> Strip EXIF -> WebP), Clean Text Pipeline (Strip HTML -> Normalize -> Dedup -> Word Count), and Dev JSON Pipeline (Validate -> Deep Sort Keys -> YAML/CSV/JSON).',
+                  },
+                },
+              ],
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
+                { '@type': 'ListItem', position: 2, name: pageH1, item: pageUrl },
+              ],
+            },
+          ],
+        };
+        const presetListHtml = PIPELINE_PRERENDER_PRESETS.map((preset) => {
+          const stepsLinks = preset.steps
+            .map(
+              (st) =>
+                `<li><a href="${prefix}/tools/${st.toolSlug}/">${escHtml(st.title)}</a></li>`
+            )
+            .join('');
+          return `<section><h2>${escHtml(preset.title)}</h2><p>${escHtml(preset.subtitle)}</p><ol>${stepsLinks}</ol></section>`;
+        }).join('');
+        const pipelinesFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(pageH1)}</span></nav><h1>${escHtml(pageH1)}</h1><p>${escHtml(pageDesc)}</p>${presetListHtml}</main>`;
+        addJob(locale, page.path, pageTitle, pageDesc, pipelinesJsonLd, pipelinesFallback);
       } else {
         const staticJsonLd = {
           '@context': 'https://schema.org',
@@ -651,7 +738,7 @@ async function main() {
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
-  // 5. Write sitemap-index.xml + sitemap.xml + 10 locale sitemaps (563 indexable URLs each, with xhtml:link alternates)
+  // 5. Write sitemap-index.xml + sitemap.xml + 10 locale sitemaps (564 indexable URLs each, with xhtml:link alternates)
   const sitemapIndexEntries = LOCALES.map(
     (l) => `  <sitemap>\n    <loc>${SITE_URL}/sitemap-${l.code}.xml</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
   ).join('\n');
@@ -721,6 +808,7 @@ async function main() {
     `- A2A Agent Card v0.2: ${SITE_URL}/.well-known/agent-card.json`,
     `- OpenAPI 3.1.0 HTTP spec: ${SITE_URL}/openapi.json`,
     `- Interactive MCP Setup & Explorer: ${SITE_URL}/mcp/`,
+    `- Multi-tool client-side Workflow Pipelines: ${SITE_URL}/pipelines/`,
     `- Local stdio transport: \`npx -y ${BRAND.mcpNpmPackage}\``,
     `- Self-hosted Streamable HTTP: \`npx -y ${BRAND.mcpNpmPackage} --http --port 3333\``,
     '',

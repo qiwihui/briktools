@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Coffee, Star } from 'lucide-react';
+import { ArrowRight, Clock, Coffee, Star, Workflow } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
@@ -94,6 +94,13 @@ export const DashboardPage: React.FC = () => {
 
             {/* Creator & Support Links */}
             <div className="flex flex-wrap gap-2.5">
+              <Link
+                to={localePath(locale, '/pipelines/')}
+                className="brutal-btn brutal-btn-primary text-xs"
+              >
+                <Workflow className="h-3.5 w-3.5" />
+                <span>{t(locale, 'pipelinesCta')}</span>
+              </Link>
               {BRAND.showSupportButton && (
                 <a
                   href={BRAND.buyMeACoffeeUrl}

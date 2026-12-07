@@ -14,6 +14,7 @@ import {
   Star,
   Sun,
   Terminal,
+  Workflow,
 } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { getToolTitle } from '../i18n/toolsI18n';
@@ -217,11 +218,15 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           {/* Primary Nav */}
           {[
             { path: '/', label: t(locale, 'home'), icon: <Home className="h-4 w-4" /> },
+            { path: '/pipelines/', label: t(locale, 'pipelinesNav'), icon: <Workflow className="h-4 w-4" />, badge: '3' },
             { path: '/recent/', label: t(locale, 'recent'), icon: <Clock className="h-4 w-4" /> },
             { path: '/favorites/', label: t(locale, 'favorites'), icon: <Star className="h-4 w-4" /> },
             { path: '/mcp/', label: t(locale, 'mcpNav'), icon: <Terminal className="h-4 w-4" /> },
           ].map((item) => {
-            const active = routePath === item.path || (item.path === '/mcp/' && routePath === '/mcp');
+            const active =
+              routePath === item.path ||
+              (item.path === '/mcp/' && routePath === '/mcp') ||
+              (item.path === '/pipelines/' && routePath === '/pipelines');
             return (
               <Link
                 key={item.path}
@@ -236,7 +241,12 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 }`}
               >
                 {item.icon}
-                {!collapsed && <span>{item.label}</span>}
+                {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
+                {!collapsed && item.badge && (
+                  <span className="font-mono text-[11px] font-bold text-[var(--ink-3)] tabular-nums">
+                    {item.badge}
+                  </span>
+                )}
               </Link>
             );
           })}

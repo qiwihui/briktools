@@ -24,6 +24,7 @@ const CORE_KEYS = [
   'heroTitle1',
   'heroHighlight',
   'home',
+  'pipelinesNav',
   'recent',
   'favorites',
   'settings',

@@ -132,6 +132,13 @@ export const CommandPalette: React.FC = () => {
         keywords: 'dashboard home drop',
       },
       {
+        id: 'pg-pipelines',
+        label: t(locale, 'pipelinesNav'),
+        subtitle: t(locale, 'pipelinesSubtitle'),
+        path: '/pipelines/',
+        keywords: 'pipelines workflow chain batch image webp exif text cleaner json yaml csv',
+      },
+      {
         id: 'pg-recent',
         label: t(locale, 'recent'),
         subtitle: t(locale, 'recentSubtitle'),

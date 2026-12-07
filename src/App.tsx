@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { extractLocaleFromPathname, LOCALES } from './i18n/translations';
 import { trackVirtualPageView } from './lib/analytics';
@@ -17,6 +17,8 @@ import {
 import { McpPage } from './shell/McpPage';
 import { ToolPage } from './shell/ToolPage';
 import { AppProvider, useApp } from './store/AppContext';
+
+const PipelinesPage = React.lazy(() => import('./shell/PipelinesPage'));
 
 const LocaleUrlSync: React.FC = () => {
   const { pathname } = useLocation();
@@ -61,6 +63,22 @@ const renderInnerRoutes = (prefix = '') => (
     <Route path={`${prefix}/career/`} element={<Navigate to="/" replace />} />
     <Route path={`${prefix}/mcp/`} element={<McpPage />} />
     <Route path={`${prefix}/mcp`} element={<McpPage />} />
+    <Route
+      path={`${prefix}/pipelines/`}
+      element={
+        <Suspense fallback={<div className="mx-auto max-w-6xl p-8 text-sm font-bold text-[var(--ink-2)]">Loading…</div>}>
+          <PipelinesPage />
+        </Suspense>
+      }
+    />
+    <Route
+      path={`${prefix}/pipelines`}
+      element={
+        <Suspense fallback={<div className="mx-auto max-w-6xl p-8 text-sm font-bold text-[var(--ink-2)]">Loading…</div>}>
+          <PipelinesPage />
+        </Suspense>
+      }
+    />
     {CATEGORIES.map((c) => (
       <Route
         key={`${prefix}-${c.id}`}
