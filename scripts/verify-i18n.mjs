@@ -34,7 +34,7 @@ const CORE_KEYS = [
   'mcpTitle',
   'qaEditPhoto',
 ];
-// Branded proper-noun title (`Jelly Tools MCP Server`) stays identical across locales;
+// Branded proper-noun title (`BrikTools MCP Server`) stays identical across locales;
 // verify `mcpSubtitle` as well so MCP copy localization is still guarded.
 const PROPER_NOUN_KEYS = new Set(['mcpTitle']);
 const EXTRA_LOCALIZED_KEYS = ['mcpSubtitle'];
@@ -160,10 +160,13 @@ if (!/import\s*\{[^}]*\bLanguageSwitcher\b[^}]*\}\s*from\s*['"]\.\/LanguageSwitc
 // 5. Zero legacy forbidden brand strings in src/i18n/
 const forbiddenPatterns = [
   new RegExp('jelly' + 'kit', 'i'),
+  new RegExp('jelly' + 'tools', 'i'),
+  new RegExp('jelly' + ' tools', 'i'),
+  new RegExp('\\bjtl' + 't?1\\b', 'i'),
   new RegExp('\\bcla' + 've\\b', 'i'),
   new RegExp('abhi' + 'nav', 'i'),
   new RegExp('qiwihui' + ' tools', 'i'),
-  new RegExp('(?<!jellytools\\.)tools\\.qiwihui\\.com', 'i'),
+  new RegExp('(?<![a-z0-9-])tools\\.qiwihui\\.com', 'i'),
   new RegExp('jlkt' + '1', 'i'),
   new RegExp('jlk' + '1', 'i'),
   new RegExp('qwh' + '1', 'i'),

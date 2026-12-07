@@ -23,16 +23,18 @@ function buildBrandSvg(maskable = false) {
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#60a5fa"/>
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#g)"/>
-  <g transform="translate(106, 106) scale(9.375)">
-    <rect x="6" y="6" width="8.5" height="8.5" rx="2" fill="#ffffff"/>
-    <rect x="17.5" y="6" width="8.5" height="8.5" rx="2" fill="#ffffff" fill-opacity="0.72"/>
-    <rect x="6" y="17.5" width="8.5" height="8.5" rx="2" fill="#ffffff" fill-opacity="0.72"/>
-    <circle cx="21.75" cy="21.75" r="4.25" fill="#ffffff"/>
+  <g transform="translate(96, 96) scale(10)">
+    <rect x="5.5" y="6.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+    <rect x="19" y="6.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="5.5" y="13.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="14.5" y="13.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+    <rect x="5.5" y="20.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+    <rect x="19" y="20.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
   </g>
 </svg>`;
   }
@@ -41,15 +43,17 @@ function buildBrandSvg(maskable = false) {
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#60a5fa"/>
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
   </defs>
   <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <rect x="6" y="6" width="8.5" height="8.5" rx="2" fill="#ffffff"/>
-  <rect x="17.5" y="6" width="8.5" height="8.5" rx="2" fill="#ffffff" fill-opacity="0.65"/>
-  <rect x="6" y="17.5" width="8.5" height="8.5" rx="2" fill="#ffffff" fill-opacity="0.65"/>
-  <circle cx="21.75" cy="21.75" r="4.25" fill="#ffffff"/>
+  <rect x="5.5" y="6.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+  <rect x="19" y="6.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+  <rect x="5.5" y="13.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+  <rect x="14.5" y="13.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+  <rect x="5.5" y="20.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+  <rect x="19" y="20.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
 </svg>`;
 }
 

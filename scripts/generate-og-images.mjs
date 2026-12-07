@@ -93,13 +93,17 @@ function buildOgSvg({
   <!-- Top Brand Row -->
   <g transform="translate(108, 106)">
     <rect width="56" height="56" rx="14" fill="url(#logoGrad)"/>
-    <rect x="11" y="11" width="15" height="15" rx="4" fill="#ffffff"/>
-    <rect x="30" y="11" width="15" height="15" rx="4" fill="#ffffff" fill-opacity="0.65"/>
-    <rect x="11" y="30" width="15" height="15" rx="4" fill="#ffffff" fill-opacity="0.65"/>
-    <circle cx="37.5" cy="37.5" r="7.5" fill="#ffffff"/>
+    <g transform="scale(1.75)">
+      <rect x="5.5" y="6.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+      <rect x="19" y="6.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+      <rect x="5.5" y="13.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+      <rect x="14.5" y="13.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+      <rect x="5.5" y="20.5" width="12" height="5" rx="1.6" fill="#ffffff"/>
+      <rect x="19" y="20.5" width="7.5" height="5" rx="1.6" fill="#ffffff" fill-opacity="0.72"/>
+    </g>
   </g>
 
-  <text x="182" y="131" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="800" fill="#0f172a">Jelly Tools</text>
+  <text x="182" y="131" font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="800" fill="#0f172a">BrikTools</text>
   <text x="182" y="157" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="${accentHex}">${escXml(eyebrow)}</text>
 
   <!-- Right Pill -->
@@ -116,7 +120,7 @@ function buildOgSvg({
   <rect x="108" y="494" width="330" height="42" rx="12" fill="${accentSoft}" stroke="${accentHex}" stroke-opacity="0.32" stroke-width="1.5"/>
   <text x="128" y="521" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="${accentHex}">${escXml(pillLeft)}</text>
 
-  <text x="1092" y="521" text-anchor="end" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#475569">jellytools.app · @qiwihuix</text>
+  <text x="1092" y="521" text-anchor="end" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#475569">briktools.com · @qiwihuix</text>
 </svg>
 `;
 }
@@ -157,11 +161,11 @@ function main() {
     {
       file: 'mcp.png',
       eyebrow: 'MODEL CONTEXT PROTOCOL · AEO',
-      title: 'Jelly Tools MCP Server',
-      subtitle: '24 deterministic tools for Claude Desktop, Cursor, ChatGPT and Manus.',
+      title: 'BrikTools MCP Server',
+      subtitle: '24 deterministic tools for Claude Desktop, Cursor, ChatGPT and coding agents.',
       accentHex: '#059669',
       accentSoft: '#d1fae5',
-      pillLeft: 'npx @qiwihui/jellytools-mcp',
+      pillLeft: 'npx @qiwihui/briktools-mcp',
       pillRight: 'STDIO + STREAM HTTP',
     },
     ...Object.entries(CATEGORY_COLORS).map(([catId, meta]) => {

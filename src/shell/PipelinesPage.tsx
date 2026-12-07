@@ -125,7 +125,7 @@ const EN_PIPELINES_COPY: PipelinesCopy = {
     },
     {
       q: 'Can I also run each step individually or via AI agents?',
-      a: 'Yes. Every step in the trace links directly to its standalone Jelly Tools utility page, and core text, JSON, CSV, and YAML transforms are also available in @qiwihui/jellytools-mcp.',
+      a: 'Yes. Every step in the trace links directly to its standalone BrikTools utility page, and core text, JSON, CSV, and YAML transforms are also available in @qiwihui/briktools-mcp.',
     },
     {
       q: 'How are animated GIF, WebP, or APNG files handled in the image pipeline?',
@@ -1008,7 +1008,7 @@ export const PipelinesPage: React.FC = () => {
                           ? new Blob([jsonResult.outputText], { type: jsonResult.outputMime })
                           : null
                       }
-                      filename={jsonResult?.outputFilename ?? 'jellytools-pipeline.txt'}
+                      filename={jsonResult?.outputFilename ?? 'briktools-pipeline.txt'}
                       disabled={!jsonResult?.outputText || Boolean(jsonError)}
                     />
                   </div>

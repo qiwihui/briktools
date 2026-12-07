@@ -1,18 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jellytools-mcp",
+  "name": "briktools-mcp",
   "main": "src/worker.ts",
   "compatibility_date": "2025-05-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "routes": [
     {
-      "pattern": "mcp.jellytools.app",
+      "pattern": "mcp.briktools.com",
       "custom_domain": true
     }
   ],
   "vars": {
-    "SITE_URL": "https://jellytools.app",
-    "BRAND_NAME": "Jelly Tools"
+    "SITE_URL": "https://briktools.com",
+    "BRAND_NAME": "BrikTools"
   }
 }

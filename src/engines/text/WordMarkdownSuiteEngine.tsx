@@ -18,7 +18,7 @@ import type { ToolEngineProps } from '../../types/tool';
 
 type WordMdTab = 'counter' | 'markdown' | 'convert' | 'toclinks' | 'diff' | 'lorem' | 'redactor';
 
-const SAMPLE_MD = `# Jelly Tools Markdown Suite
+const SAMPLE_MD = `# BrikTools Markdown Suite
 
 Write, preview, and convert **Markdown** locally in your browser.
 
@@ -35,7 +35,7 @@ export const greet = (name: string) => \`Hello, \${name}!\`;
 Check [Local Docs](#features) or \`inline code\` — external images stay blocked by default.
 `;
 
-const SAMPLE_HTML = `<h1>Hello Jelly Tools</h1>
+const SAMPLE_HTML = `<h1>Hello BrikTools</h1>
 <p>Convert <strong>HTML</strong> back into clean <em>Markdown</em> locally.</p>
 <ul>
   <li>Zero server uploads</li>

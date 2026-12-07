@@ -21,9 +21,9 @@ type CleanerTab =
 type ExtractKind = 'urls' | 'emails' | 'hashtags' | 'mentions' | 'numbers' | 'phones';
 type LineOp = 'dedupe' | 'sort' | 'reverse' | 'shuffle' | 'numbers' | 'empty';
 
-const SAMPLE_DIRTY_TEXT = `  Hello   "world" — from   Jelly Tools!  
+const SAMPLE_DIRTY_TEXT = `  Hello   "world" — from   BrikTools!  
 Contact ada@northstar.dev or support@acme.io for details.
-Visit https://jellytools.app/tools and http://example.org/docs?v=2.
+Visit https://briktools.com/tools and http://example.org/docs?v=2.
   <p>HTML <strong>tags</strong> should be stripped cleanly.</p>  
 Call +1 (415) 555-0199 or 800-555-0142. Tags: #devtools #localfirst #devtools
   Duplicate line example
@@ -118,8 +118,8 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
   const [extractFormat, setExtractFormat] = useState<'lines' | 'json' | 'csv'>('lines');
 
   // Find & Replace
-  const [findQuery, setFindQuery] = useState<string>('Jelly Tools');
-  const [replaceQuery, setReplaceQuery] = useState<string>('Jelly Tools Pro');
+  const [findQuery, setFindQuery] = useState<string>('BrikTools');
+  const [replaceQuery, setReplaceQuery] = useState<string>('BrikTools Pro');
   const [findRegex, setFindRegex] = useState<boolean>(false);
   const [findCase, setFindCase] = useState<boolean>(false);
 

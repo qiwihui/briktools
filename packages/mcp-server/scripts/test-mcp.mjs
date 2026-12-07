@@ -31,12 +31,12 @@ async function main() {
     cwd: PKG_ROOT,
     env: {
       ...process.env,
-      SITE_URL: 'https://jellytools.app',
-      BRAND_NAME: 'Jelly Tools',
+      SITE_URL: 'https://briktools.com',
+      BRAND_NAME: 'BrikTools',
     },
   });
 
-  const client = new Client({ name: 'jellytools-mcp-test-client', version: '1.0.0' });
+  const client = new Client({ name: 'briktools-mcp-test-client', version: '1.0.0' });
   await client.connect(transport);
 
   try {
@@ -59,27 +59,27 @@ async function main() {
     // Verify Resources
     const resourcesRes = await client.listResources();
     const resourceUris = resourcesRes.resources.map((r) => r.uri);
-    assert.ok(resourceUris.includes('jellytools://catalog'), 'Missing jellytools://catalog resource');
-    assert.ok(resourceUris.includes('jellytools://categories'), 'Missing jellytools://categories resource');
+    assert.ok(resourceUris.includes('briktools://catalog'), 'Missing briktools://catalog resource');
+    assert.ok(resourceUris.includes('briktools://categories'), 'Missing briktools://categories resource');
 
     const templatesRes = await client.listResourceTemplates();
     const templateUris = templatesRes.resourceTemplates.map((t) => t.uriTemplate);
-    assert.ok(templateUris.includes('jellytools://tool/{slug}'), 'Missing jellytools://tool/{slug} template');
+    assert.ok(templateUris.includes('briktools://tool/{slug}'), 'Missing briktools://tool/{slug} template');
 
-    const categoriesRead = await client.readResource({ uri: 'jellytools://categories' });
+    const categoriesRead = await client.readResource({ uri: 'briktools://categories' });
     const categoriesJson = JSON.parse(categoriesRead.contents[0].text);
     assert.equal(categoriesJson.totalCategories, 12);
     assert.equal(categoriesJson.categories.length, 12);
     assert.equal(categoriesJson.totalTools, 546);
 
-    const toolDetailRead = await client.readResource({ uri: 'jellytools://tool/json-studio' });
+    const toolDetailRead = await client.readResource({ uri: 'briktools://tool/json-studio' });
     const toolDetailJson = JSON.parse(toolDetailRead.contents[0].text);
     assert.equal(toolDetailJson.found, true);
     assert.equal(toolDetailJson.slug, 'json-studio');
     assert.equal(toolDetailJson.mcpTool, 'json_transform');
-    assert.equal(toolDetailJson.url, 'https://jellytools.app/tools/json-studio/');
+    assert.equal(toolDetailJson.url, 'https://briktools.com/tools/json-studio/');
 
-    const catalogRead = await client.readResource({ uri: 'jellytools://catalog' });
+    const catalogRead = await client.readResource({ uri: 'briktools://catalog' });
     const catalogJson = JSON.parse(catalogRead.contents[0].text);
     assert.equal(catalogJson.totalTools, 546);
     assert.equal(catalogJson.tools.length, 546);
@@ -105,7 +105,7 @@ async function main() {
     );
     assert.equal(cat.totalCatalogTools, 546);
     assert.ok(cat.results.some((r) => r.slug === 'subnet-calculator' && r.mcpTool === 'subnet_calculate'));
-    assert.ok(cat.results[0].url.startsWith('https://jellytools.app/tools/'));
+    assert.ok(cat.results[0].url.startsWith('https://briktools.com/tools/'));
     console.log('PASS catalog_search');
 
     // 2. json_transform (to_yaml + jsonpath + to_typescript)
@@ -144,7 +144,7 @@ async function main() {
     const textRes = parseToolJson(
       await client.callTool({
         name: 'text_clean_extract',
-        arguments: { text: 'Contact ops@qiwihui.com or visit https://jellytools.app #mcp', operation: 'extract_emails' },
+        arguments: { text: 'Contact ops@qiwihui.com or visit https://briktools.com #mcp', operation: 'extract_emails' },
       })
     );
     assert.deepEqual(textRes.matches, ['ops@qiwihui.com']);
@@ -164,10 +164,10 @@ async function main() {
     const encRes = parseToolJson(
       await client.callTool({
         name: 'encoding_convert',
-        arguments: { input: 'Jelly Tools MCP', format: 'base64', direction: 'encode' },
+        arguments: { input: 'BrikTools MCP', format: 'base64', direction: 'encode' },
       })
     );
-    assert.equal(encRes.result, 'SmVsbHkgVG9vbHMgTUNQ');
+    assert.equal(encRes.result, 'QnJpa1Rvb2xzIE1DUA==');
     console.log('PASS encoding_convert');
 
     // 7. regex_test
@@ -195,18 +195,18 @@ async function main() {
     const encrypted = parseToolJson(
       await client.callTool({
         name: 'crypto_aes_gcm',
-        arguments: { operation: 'encrypt', text: 'secret-jellytools-payload', passphrase: 'correct-horse-battery' },
+        arguments: { operation: 'encrypt', text: 'secret-briktools-payload', passphrase: 'correct-horse-battery' },
       })
     );
-    assert.equal(encrypted.format, 'JTL1');
-    assert.ok(Buffer.from(encrypted.payload, 'base64').subarray(0, 4).toString('ascii') === 'JTL1');
+    assert.equal(encrypted.format, 'BKT1');
+    assert.ok(Buffer.from(encrypted.payload, 'base64').subarray(0, 4).toString('ascii') === 'BKT1');
     const decrypted = parseToolJson(
       await client.callTool({
         name: 'crypto_aes_gcm',
         arguments: { operation: 'decrypt', text: encrypted.payload, passphrase: 'correct-horse-battery' },
       })
     );
-    assert.equal(decrypted.plaintext, 'secret-jellytools-payload');
+    assert.equal(decrypted.plaintext, 'secret-briktools-payload');
     console.log('PASS crypto_aes_gcm');
 
     // 10. password_generate
@@ -340,7 +340,7 @@ async function main() {
     const qrRes = parseToolJson(
       await client.callTool({
         name: 'qr_generate',
-        arguments: { content: 'https://jellytools.app', format: 'svg' },
+        arguments: { content: 'https://briktools.com', format: 'svg' },
       })
     );
     assert.ok(qrRes.svg.includes('<svg'));
@@ -350,11 +350,11 @@ async function main() {
     const mdRes = parseToolJson(
       await client.callTool({
         name: 'markdown_convert',
-        arguments: { markdown: '# Title\n\n[Jelly Tools](https://jellytools.app)', operation: 'extract_links' },
+        arguments: { markdown: '# Title\n\n[BrikTools](https://briktools.com)', operation: 'extract_links' },
       })
     );
     assert.equal(mdRes.count, 1);
-    assert.equal(mdRes.links[0].href, 'https://jellytools.app');
+    assert.equal(mdRes.links[0].href, 'https://briktools.com');
     console.log('PASS markdown_convert');
 
     // 23. text_diff
@@ -392,8 +392,8 @@ async function startHttpChild() {
     cwd: PKG_ROOT,
     env: {
       ...process.env,
-      SITE_URL: 'https://jellytools.app',
-      BRAND_NAME: 'Jelly Tools',
+      SITE_URL: 'https://briktools.com',
+      BRAND_NAME: 'BrikTools',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -452,7 +452,7 @@ async function verifyHttpTransport() {
     console.log('PASS HTTP GET /.well-known/mcp.json');
 
     const httpTransport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp`));
-    httpClient = new Client({ name: 'jellytools-mcp-http-test-client', version: '1.0.0' });
+    httpClient = new Client({ name: 'briktools-mcp-http-test-client', version: '1.0.0' });
     await httpClient.connect(httpTransport);
 
     const listed = await httpClient.listTools();

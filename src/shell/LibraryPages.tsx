@@ -440,20 +440,20 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   en: {
     badge: 'MIT OPEN SOURCE · NO ACCOUNT REQUIRED',
     intro:
-      'These Terms of Service govern your use of Jelly Tools web utilities at https://jellytools.app and the @qiwihui/jellytools-mcp server (local stdio and stateless Streamable HTTP at https://mcp.jellytools.app/mcp).',
+      'These Terms of Service govern your use of BrikTools web utilities at https://briktools.com and the @qiwihui/briktools-mcp server (local stdio and stateless Streamable HTTP at https://mcp.briktools.com/mcp).',
     updated: 'Last updated: 2026-12-04',
     sections: [
       {
         title: '1. Service Scope & Free Access',
-        body: 'Jelly Tools provides 546 free client-side browser utilities and 24 read-only MCP tools for developer, data, security, text, design, and unit workflows without user registration or usage quotas.',
+        body: 'BrikTools provides 546 free client-side browser utilities and 24 read-only MCP tools for developer, data, security, text, design, and unit workflows without user registration or usage quotas.',
       },
       {
         title: '2. Client-Side & Stateless MCP Processing',
-        body: 'All web utilities execute locally in your browser tab via Web APIs and IndexedDB. The hosted Streamable HTTP MCP endpoint is stateless, logs no user tool payloads, and enforces no server-side storage; for sensitive secrets or private keys, run locally in the browser or via npx -y @qiwihui/jellytools-mcp over stdio.',
+        body: 'All web utilities execute locally in your browser tab via Web APIs and IndexedDB. The hosted Streamable HTTP MCP endpoint is stateless, logs no user tool payloads, and enforces no server-side storage; for sensitive secrets or private keys, run locally in the browser or via npx -y @qiwihui/briktools-mcp over stdio.',
       },
       {
         title: '3. Acceptable Use',
-        body: 'You agree not to abuse, flood, probe, or disrupt the hosted https://mcp.jellytools.app/mcp endpoint or use the tools for unlawful activity, malware distribution, or automated denial-of-service traffic.',
+        body: 'You agree not to abuse, flood, probe, or disrupt the hosted https://mcp.briktools.com/mcp endpoint or use the tools for unlawful activity, malware distribution, or automated denial-of-service traffic.',
       },
       {
         title: '4. MIT License & No Warranty',
@@ -468,20 +468,20 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   zh: {
     badge: 'MIT 开源 · 无需注册账号',
     intro:
-      '本服务条款适用于 https://jellytools.app 网页端纯本地工具以及 @qiwihui/jellytools-mcp 服务端（含本地 stdio 与位于 https://mcp.jellytools.app/mcp 的无状态 Streamable HTTP 端点）。',
+      '本服务条款适用于 https://briktools.com 网页端纯本地工具以及 @qiwihui/briktools-mcp 服务端（含本地 stdio 与位于 https://mcp.briktools.com/mcp 的无状态 Streamable HTTP 端点）。',
     updated: '最近更新：2026-12-04',
     sections: [
       {
         title: '1. 服务范围与免费使用',
-        body: 'Jelly Tools 免费提供 546 款浏览器本地工具与 24 个只读 MCP 工具，覆盖开发、数据、安全、文本、设计与换算场景，无需注册或订阅。',
+        body: 'BrikTools 免费提供 546 款浏览器本地工具与 24 个只读 MCP 工具，覆盖开发、数据、安全、文本、设计与换算场景，无需注册或订阅。',
       },
       {
         title: '2. 本地执行与无状态 MCP 处理',
-        body: '网页工具全部通过浏览器 Web API 与 IndexedDB 在本地标签页内完成计算。托管 Streamable HTTP 端点完全无状态且不持久化用户请求载荷；涉及私钥、口令等高敏感数据时，建议直接使用浏览器本地页面或本地运行 npx -y @qiwihui/jellytools-mcp。',
+        body: '网页工具全部通过浏览器 Web API 与 IndexedDB 在本地标签页内完成计算。托管 Streamable HTTP 端点完全无状态且不持久化用户请求载荷；涉及私钥、口令等高敏感数据时，建议直接使用浏览器本地页面或本地运行 npx -y @qiwihui/briktools-mcp。',
       },
       {
         title: '3. 合理使用规范',
-        body: '禁止对 https://mcp.jellytools.app/mcp 发起恶意压测、高频爬虫轰炸、漏洞扫描或其他影响服务可用性的行为，也不得将工具用于违法用途。',
+        body: '禁止对 https://mcp.briktools.com/mcp 发起恶意压测、高频爬虫轰炸、漏洞扫描或其他影响服务可用性的行为，也不得将工具用于违法用途。',
       },
       {
         title: '4. MIT 开源许可与免责声明',
@@ -496,12 +496,12 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   ja: {
     badge: 'MIT オープンソース · アカウント不要',
     intro:
-      '本利用規約は https://jellytools.app のブラウザツールおよび @qiwihui/jellytools-mcp（ローカル stdio および https://mcp.jellytools.app/mcp のステートレス Streamable HTTP）の利用に適用されます。',
+      '本利用規約は https://briktools.com のブラウザツールおよび @qiwihui/briktools-mcp（ローカル stdio および https://mcp.briktools.com/mcp のステートレス Streamable HTTP）の利用に適用されます。',
     updated: '最終更新日：2026-12-04',
     sections: [
       {
         title: '1. 提供範囲と無料利用',
-        body: 'Jelly Tools は登録不要で 546 種類のローカルブラウザツールと 24 種類の読み取り専用 MCP ツールを無料で提供します。',
+        body: 'BrikTools は登録不要で 546 種類のローカルブラウザツールと 24 種類の読み取り専用 MCP ツールを無料で提供します。',
       },
       {
         title: '2. クライアント処理とステートレス MCP',
@@ -509,7 +509,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
       {
         title: '3. 禁止事項',
-        body: 'https://mcp.jellytools.app/mcp への過度な負荷、攻撃、不正アクセス、違法目的での利用を禁止します。',
+        body: 'https://mcp.briktools.com/mcp への過度な負荷、攻撃、不正アクセス、違法目的での利用を禁止します。',
       },
       {
         title: '4. MIT ライセンスおよび無保証',
@@ -524,20 +524,20 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   es: {
     badge: 'LICENCIA MIT · SIN CUENTA',
     intro:
-      'Estos Términos de servicio regulan el uso de https://jellytools.app y del servidor @qiwihui/jellytools-mcp (stdio local y Streamable HTTP sin estado en https://mcp.jellytools.app/mcp).',
+      'Estos Términos de servicio regulan el uso de https://briktools.com y del servidor @qiwihui/briktools-mcp (stdio local y Streamable HTTP sin estado en https://mcp.briktools.com/mcp).',
     updated: 'Última actualización: 2026-12-04',
     sections: [
       {
         title: '1. Alcance y acceso gratuito',
-        body: 'Jelly Tools ofrece 546 utilidades locales en navegador y 24 herramientas MCP de solo lectura sin registro.',
+        body: 'BrikTools ofrece 546 utilidades locales en navegador y 24 herramientas MCP de solo lectura sin registro.',
       },
       {
         title: '2. Ejecución local y MCP sin estado',
-        body: 'Las herramientas web se ejecutan íntegramente en su navegador. El punto HTTP alojado no almacena datos enviados; para secretos sensibles utilice el navegador o npx -y @qiwihui/jellytools-mcp en local.',
+        body: 'Las herramientas web se ejecutan íntegramente en su navegador. El punto HTTP alojado no almacena datos enviados; para secretos sensibles utilice el navegador o npx -y @qiwihui/briktools-mcp en local.',
       },
       {
         title: '3. Uso aceptable',
-        body: 'No está permitido sobrecargar, atacar ni interrumpir https://mcp.jellytools.app/mcp ni utilizar el servicio para fines ilícitos.',
+        body: 'No está permitido sobrecargar, atacar ni interrumpir https://mcp.briktools.com/mcp ni utilizar el servicio para fines ilícitos.',
       },
       {
         title: '4. Licencia MIT y exclusión de garantías',
@@ -552,12 +552,12 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   fr: {
     badge: 'OPEN SOURCE MIT · SANS COMPTE',
     intro:
-      'Les présentes Conditions d’utilisation régissent l’accès à https://jellytools.app et au serveur @qiwihui/jellytools-mcp (stdio local et Streamable HTTP sans état sur https://mcp.jellytools.app/mcp).',
+      'Les présentes Conditions d’utilisation régissent l’accès à https://briktools.com et au serveur @qiwihui/briktools-mcp (stdio local et Streamable HTTP sans état sur https://mcp.briktools.com/mcp).',
     updated: 'Dernière mise à jour : 2026-12-04',
     sections: [
       {
         title: '1. Périmètre et gratuité',
-        body: 'Jelly Tools met gratuitement à disposition 546 outils locaux dans le navigateur et 24 outils MCP en lecture seule sans inscription.',
+        body: 'BrikTools met gratuitement à disposition 546 outils locaux dans le navigateur et 24 outils MCP en lecture seule sans inscription.',
       },
       {
         title: '2. Traitement local et MCP sans état',
@@ -565,7 +565,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
       {
         title: '3. Usage acceptable',
-        body: 'Il est interdit de saturer, sonder ou perturber https://mcp.jellytools.app/mcp ou d’utiliser le service à des fins illicites.',
+        body: 'Il est interdit de saturer, sonder ou perturber https://mcp.briktools.com/mcp ou d’utiliser le service à des fins illicites.',
       },
       {
         title: '4. Licence MIT et absence de garantie',
@@ -580,12 +580,12 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   de: {
     badge: 'MIT OPEN SOURCE · OHNE KONTO',
     intro:
-      'Diese Nutzungsbedingungen gelten für die Web-Tools auf https://jellytools.app sowie den @qiwihui/jellytools-mcp Server (lokales stdio und zustandsloses Streamable HTTP unter https://mcp.jellytools.app/mcp).',
+      'Diese Nutzungsbedingungen gelten für die Web-Tools auf https://briktools.com sowie den @qiwihui/briktools-mcp Server (lokales stdio und zustandsloses Streamable HTTP unter https://mcp.briktools.com/mcp).',
     updated: 'Stand: 2026-12-04',
     sections: [
       {
         title: '1. Leistungsumfang & kostenlose Nutzung',
-        body: 'Jelly Tools bietet 546 lokale Browser-Tools und 24 schreibgeschützte MCP-Tools ohne Registrierung kostenfrei an.',
+        body: 'BrikTools bietet 546 lokale Browser-Tools und 24 schreibgeschützte MCP-Tools ohne Registrierung kostenfrei an.',
       },
       {
         title: '2. Lokale Verarbeitung & zustandsloses MCP',
@@ -593,7 +593,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
       {
         title: '3. Zulässige Nutzung',
-        body: 'Überlastung, Missbrauch, automatisiertes Flooding oder Störungen von https://mcp.jellytools.app/mcp sowie rechtswidrige Nutzung sind untersagt.',
+        body: 'Überlastung, Missbrauch, automatisiertes Flooding oder Störungen von https://mcp.briktools.com/mcp sowie rechtswidrige Nutzung sind untersagt.',
       },
       {
         title: '4. MIT-Lizenz & Gewährleistungsausschluss',
@@ -608,12 +608,12 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   hi: {
     badge: 'MIT ओपन सोर्स · खाता आवश्यक नहीं',
     intro:
-      'ये सेवा की शर्तें https://jellytools.app वेब टूल्स और @qiwihui/jellytools-mcp सर्वर (स्थानीय stdio और https://mcp.jellytools.app/mcp पर स्टेटलेस Streamable HTTP) के उपयोग पर लागू होती हैं।',
+      'ये सेवा की शर्तें https://briktools.com वेब टूल्स और @qiwihui/briktools-mcp सर्वर (स्थानीय stdio और https://mcp.briktools.com/mcp पर स्टेटलेस Streamable HTTP) के उपयोग पर लागू होती हैं।',
     updated: 'अंतिम अपडेट: 2026-12-04',
     sections: [
       {
         title: '1. सेवा का दायरा और निःशुल्क उपयोग',
-        body: 'Jelly Tools बिना पंजीकरण के 546 क्लाइंट-साइड ब्राउज़र टूल और 24 रीड-ओनली MCP टूल निःशुल्क प्रदान करता है।',
+        body: 'BrikTools बिना पंजीकरण के 546 क्लाइंट-साइड ब्राउज़र टूल और 24 रीड-ओनली MCP टूल निःशुल्क प्रदान करता है।',
       },
       {
         title: '2. लोकल प्रोसेसिंग और स्टेटलेस MCP',
@@ -621,7 +621,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
       {
         title: '3. स्वीकार्य उपयोग',
-        body: 'https://mcp.jellytools.app/mcp को बाधित करने, दुरुपयोग करने या अवैध गतिविधियों के लिए उपयोग करने की अनुमति नहीं है।',
+        body: 'https://mcp.briktools.com/mcp को बाधित करने, दुरुपयोग करने या अवैध गतिविधियों के लिए उपयोग करने की अनुमति नहीं है।',
       },
       {
         title: '4. MIT लाइसेंस और कोई वारंटी नहीं',
@@ -636,12 +636,12 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   ar: {
     badge: 'مصدر مفتيح MIT · بدون حساب',
     intro:
-      'تنطبق شروط الخدمة هذه على استخدام أدوات الويب على https://jellytools.app وخادم @qiwihui/jellytools-mcp (عبر stdio المحلي وStreamable HTTP عديم الحالة على https://mcp.jellytools.app/mcp).',
+      'تنطبق شروط الخدمة هذه على استخدام أدوات الويب على https://briktools.com وخادم @qiwihui/briktools-mcp (عبر stdio المحلي وStreamable HTTP عديم الحالة على https://mcp.briktools.com/mcp).',
     updated: 'آخر تحديث: 2026-12-04',
     sections: [
       {
         title: '1. نطاق الخدمة والاستخدام المجاني',
-        body: 'يوفر Jelly Tools عدد 546 أداة متصفح محلية و24 أداة MCP للقراءة فقط مجاناً ودون تسجيل.',
+        body: 'يوفر BrikTools عدد 546 أداة متصفح محلية و24 أداة MCP للقراءة فقط مجاناً ودون تسجيل.',
       },
       {
         title: '2. المعالجة المحلية وMCP عديم الحالة',
@@ -649,7 +649,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
       {
         title: '3. الاستخدام المقبول',
-        body: 'يُحظر إغراق أو تعطيل https://mcp.jellytools.app/mcp أو استخدام الخدمة في أنشطة غير قانونية.',
+        body: 'يُحظر إغراق أو تعطيل https://mcp.briktools.com/mcp أو استخدام الخدمة في أنشطة غير قانونية.',
       },
       {
         title: '4. رخصة MIT وإخلاء المسؤولية',
@@ -664,20 +664,20 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   he: {
     badge: 'קוד פתוח MIT · ללא הרשמה',
     intro:
-      'תנאי שימוש אלה חלים על השימוש בכלי הדפדפן בכתובת https://jellytools.app ובשרת @qiwihui/jellytools-mcp (הן ב-stdio מקומי והן ב-Streamable HTTP ללא שמירת מצב בכתובת https://mcp.jellytools.app/mcp).',
+      'תנאי שימוש אלה חלים על השימוש בכלי הדפדפן בכתובת https://briktools.com ובשרת @qiwihui/briktools-mcp (הן ב-stdio מקומי והן ב-Streamable HTTP ללא שמירת מצב בכתובת https://mcp.briktools.com/mcp).',
     updated: 'עדכון אחרון: 2026-12-04',
     sections: [
       {
         title: '1. היקף השירות ושימוש חינמי',
-        body: 'Jelly Tools מספק 546 כלי דפדפן מקומיים ו-24 כלי MCP לקריאה בלבד בחינם וללא הרשמה או מכסות שימוש.',
+        body: 'BrikTools מספק 546 כלי דפדפן מקומיים ו-24 כלי MCP לקריאה בלבד בחינם וללא הרשמה או מכסות שימוש.',
       },
       {
         title: '2. עיבוד מקומי בדפדפן ו-MCP ללא מצב',
-        body: 'כל כלי האינטרנט רצים מקומית בלשונית הדפדפן. נקודת הקצה המתארחת היא חסרת מצב ואינה שומרת נתוני משתמש; עבור סודות או מפתחות רגישים מומלץ להשתמש בדפדפן או להפעיל מקומית דרך npx -y @qiwihui/jellytools-mcp.',
+        body: 'כל כלי האינטרנט רצים מקומית בלשונית הדפדפן. נקודת הקצה המתארחת היא חסרת מצב ואינה שומרת נתוני משתמש; עבור סודות או מפתחות רגישים מומלץ להשתמש בדפדפן או להפעיל מקומית דרך npx -y @qiwihui/briktools-mcp.',
       },
       {
         title: '3. שימוש הוגן ומותר',
-        body: 'אין להעמיס, לסרוק, לשבש או לפגוע בזמינות של https://mcp.jellytools.app/mcp או להשתמש בכלים למטרות בלתי חוקיות.',
+        body: 'אין להעמיס, לסרוק, לשבש או לפגוע בזמינות של https://mcp.briktools.com/mcp או להשתמש בכלים למטרות בלתי חוקיות.',
       },
       {
         title: '4. רישיון MIT והיעדר אחריות',
@@ -692,20 +692,20 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
   tr: {
     badge: 'MIT AÇIK KAYNAK · HESAP GEREKMEZ',
     intro:
-      'Bu Kullanım Koşulları, https://jellytools.app adresindeki tarayıcı araçlarının ve @qiwihui/jellytools-mcp sunucusunun (yerel stdio ve https://mcp.jellytools.app/mcp üzerindeki durumsuz Streamable HTTP) kullanımını kapsar.',
+      'Bu Kullanım Koşulları, https://briktools.com adresindeki tarayıcı araçlarının ve @qiwihui/briktools-mcp sunucusunun (yerel stdio ve https://mcp.briktools.com/mcp üzerindeki durumsuz Streamable HTTP) kullanımını kapsar.',
     updated: 'Son güncelleme: 2026-12-04',
     sections: [
       {
         title: '1. Hizmet Kapsamı ve Ücretsiz Erişim',
-        body: 'Jelly Tools, kayıt veya kullanım kotası olmadan 546 istemci tarafı tarayıcı aracı ve 24 salt okunur MCP aracı sunar.',
+        body: 'BrikTools, kayıt veya kullanım kotası olmadan 546 istemci tarafı tarayıcı aracı ve 24 salt okunur MCP aracı sunar.',
       },
       {
         title: '2. Tarayıcı İçi Yerel ve Durumsuz MCP İşleme',
-        body: 'Tüm web araçları yerel olarak tarayıcı sekmenizde çalışır. Barındırılan Streamable HTTP uç noktası durumsuzdur ve kullanıcı verisi saklamaz; hassas anahtarlar için tarayıcıyı veya yerel stdio kipini (npx -y @qiwihui/jellytools-mcp) tercih edin.',
+        body: 'Tüm web araçları yerel olarak tarayıcı sekmenizde çalışır. Barındırılan Streamable HTTP uç noktası durumsuzdur ve kullanıcı verisi saklamaz; hassas anahtarlar için tarayıcıyı veya yerel stdio kipini (npx -y @qiwihui/briktools-mcp) tercih edin.',
       },
       {
         title: '3. Kabul Edilebilir Kullanım',
-        body: 'https://mcp.jellytools.app/mcp uç noktasını aşırı yüklemek, taramak, kesintiye uğratmak veya hizmeti yasa dışı amaçlarla kullanmak yasaktır.',
+        body: 'https://mcp.briktools.com/mcp uç noktasını aşırı yüklemek, taramak, kesintiye uğratmak veya hizmeti yasa dışı amaçlarla kullanmak yasaktır.',
       },
       {
         title: '4. MIT Lisansı ve Garanti Reddi',

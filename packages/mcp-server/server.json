@@ -1,21 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.qiwihui/jellytools",
-  "title": "Jelly Tools MCP",
+  "name": "io.github.qiwihui/briktools",
+  "title": "BrikTools MCP",
   "description": "24 local dev, data, security, text & utility MCP tools plus search across 546 zero-upload tools.",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "repository": {
-    "url": "https://github.com/qiwihui/jellytools",
+    "url": "https://github.com/qiwihui/briktools",
     "source": "github",
     "subfolder": "packages/mcp-server"
   },
-  "websiteUrl": "https://jellytools.app",
+  "websiteUrl": "https://briktools.com",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@qiwihui/jellytools-mcp",
-      "version": "1.0.1",
+      "identifier": "@qiwihui/briktools-mcp",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       },
@@ -24,13 +24,13 @@
           "name": "SITE_URL",
           "description": "Base URL used by catalog_search and discovery metadata.",
           "isRequired": false,
-          "default": "https://jellytools.app"
+          "default": "https://briktools.com"
         },
         {
           "name": "BRAND_NAME",
           "description": "Brand label returned in discovery and catalog outputs.",
           "isRequired": false,
-          "default": "Jelly Tools"
+          "default": "BrikTools"
         }
       ]
     }

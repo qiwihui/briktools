@@ -20,10 +20,10 @@ type FormatLang = 'sql' | 'html' | 'css' | 'xml' | 'yaml';
 
 const SAMPLES: Record<FormatLang, string> = {
   sql: `SELECT u.id, u.email, COUNT(o.id) AS total_orders, SUM(o.amount) AS revenue FROM users u LEFT JOIN orders o ON o.user_id = u.id WHERE u.active = true AND o.created_at >= '2026-01-01' GROUP BY u.id, u.email ORDER BY revenue DESC LIMIT 20;`,
-  html: `<div class="card"><header><h1>Jelly Tools</h1><p>Local tools</p></header><main><button type="button" class="btn">Run</button></main></div>`,
+  html: `<div class="card"><header><h1>BrikTools</h1><p>Local tools</p></header><main><button type="button" class="btn">Run</button></main></div>`,
   css: `.card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid #2b2a27; border-radius: 6px; background: #f8f5ee; } .card:hover { transform: translate(-2px, -2px); }`,
   xml: `<catalog><book id="bk101"><author>Ada Lovelace</author><title>Notes on the Analytical Engine</title><year>1843</year></book></catalog>`,
-  yaml: `service:   jellytools\nversion: 2.0\nfeatures:\n  - json\n  -   csv\n  - sql\nlimits:\n    timeoutMs: 5000\n    retries: 3\n`,
+  yaml: `service:   briktools\nversion: 2.0\nfeatures:\n  - json\n  -   csv\n  - sql\nlimits:\n    timeoutMs: 5000\n    retries: 3\n`,
 };
 
 function formatHtmlSimple(html: string, indentStr = '  '): string {
@@ -166,7 +166,7 @@ export const CodeFormatPlaygroundEngine: React.FC<ToolEngineProps> = ({
   );
 
   // Playground
-  const [pgHtml, setPgHtml] = useState('<div class="box">\n  <h2>Hello Jelly Tools</h2>\n  <button id="btn">Click me</button>\n</div>');
+  const [pgHtml, setPgHtml] = useState('<div class="box">\n  <h2>Hello BrikTools</h2>\n  <button id="btn">Click me</button>\n</div>');
   const [pgCss, setPgCss] = useState('.box {\n  font-family: system-ui;\n  padding: 20px;\n  border: 2px solid #2b2a27;\n  border-radius: 8px;\n  background: #fadd7c;\n}\nbutton {\n  margin-top: 8px;\n  padding: 6px 12px;\n  font-weight: 700;\n  cursor: pointer;\n}');
   const [pgJs, setPgJs] = useState("const btn = document.getElementById('btn');\nconsole.log('Playground initialized');\nif (btn) {\n  btn.addEventListener('click', () => console.log('Button clicked at', new Date().toLocaleTimeString()));\n}");
   const [pgLogs, setPgLogs] = useState<string[]>([]);

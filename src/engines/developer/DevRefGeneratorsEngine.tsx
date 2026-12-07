@@ -290,7 +290,7 @@ export const DevRefGeneratorsEngine: React.FC<ToolEngineProps> = ({
     initialText ||
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzQyIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MDAwMDAwMCwiZXhwIjoxOTAwMDAwMDAwfQ.dummy'
   );
-  const [jwtSecret, setJwtSecret] = useState<string>('jellytools-local-secret');
+  const [jwtSecret, setJwtSecret] = useState<string>('briktools-local-secret');
   const [jwtVerified, setJwtVerified] = useState<boolean | null>(null);
   const [jwtGenAlg, setJwtGenAlg] = useState<'HS256' | 'HS384' | 'HS512'>('HS256');
   const [jwtGenPayload, setJwtGenPayload] = useState<string>(
@@ -413,7 +413,7 @@ export const DevRefGeneratorsEngine: React.FC<ToolEngineProps> = ({
   const [commitDesc, setCommitDesc] = useState('add CSV SQL export');
   const [commitBreaking, setCommitBreaking] = useState(false);
   const [branchPrefix, setBranchPrefix] = useState('feat');
-  const [branchTicket, setBranchTicket] = useState('JELLY-42');
+  const [branchTicket, setBranchTicket] = useState('BRIK-42');
   const [branchTitle, setBranchTitle] = useState('Add JSON Path Filter Support');
 
   const generatedGitignore = useMemo(

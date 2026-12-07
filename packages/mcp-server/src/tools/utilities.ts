@@ -532,7 +532,7 @@ export function registerUtilityTools(server: McpServer): void {
           const msg = pngErr instanceof Error ? pngErr.message : '';
           if (msg.includes('canvas')) {
             return fail(
-              'png_data_url is unavailable in canvas-less edge runtimes; use format="svg" or format="utf8", or run locally via npx @qiwihui/jellytools-mcp.'
+              'png_data_url is unavailable in canvas-less edge runtimes; use format="svg" or format="utf8", or run locally via npx @qiwihui/briktools-mcp.'
             );
           }
           throw pngErr;

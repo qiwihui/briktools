@@ -230,7 +230,7 @@ export type TranslationDict = {
 
 const EN: TranslationDict = {
   dashboard: 'Dashboard',
-  heroEyebrow: 'JELLY TOOLS · RUNS IN YOUR BROWSER',
+  heroEyebrow: 'BRIKTOOLS · RUNS IN YOUR BROWSER',
   heroBadge546: '546 LOCAL UTILITIES',
   heroTitle1: 'EVERYTHING YOU NEED.',
   heroTitle2: 'ZERO UPLOADS.',
@@ -370,7 +370,7 @@ const EN: TranslationDict = {
   eraseAllData: 'Erase all local data',
   zeroUploadArch: 'ZERO-UPLOAD ARCHITECTURE',
   privacyHeroDesc:
-    'Every one of the 546 tools in Jelly Tools runs strictly inside your browser tab via JavaScript, Canvas 2D, Web Audio, Web Crypto, and local IndexedDB storage. Your files never touch any backend server.',
+    'Every one of the 546 tools in BrikTools runs strictly inside your browser tab via JavaScript, Canvas 2D, Web Audio, Web Crypto, and local IndexedDB storage. Your files never touch any backend server.',
   inBrowserProcessing: 'In-Browser Processing',
   inBrowserProcessingDesc:
     'Files are read via File.arrayBuffer() and Blob URLs directly in memory and revoked when finished.',
@@ -380,7 +380,7 @@ const EN: TranslationDict = {
   eeatBadge: 'OPEN-SOURCE E-E-A-T & VERIFICATION',
   eeatTitle: 'Independently Verifiable Architecture',
   eeatDesc:
-    'Jelly Tools is authored by Qiwihui (@qiwihuix) with full public source code. Verify zero-upload behavior yourself in 10 seconds:',
+    'BrikTools is authored by Qiwihui (@qiwihuix) with full public source code. Verify zero-upload behavior yourself in 10 seconds:',
   eeatStep1: 'Open DevTools → Network tab (F12) and filter by Fetch/XHR before dropping a PDF, photo, or CSV.',
   eeatStep2: 'Process files locally and observe zero outbound file-upload payloads in the network log.',
   browserStorageInventory: 'Browser storage inventory',
@@ -396,10 +396,10 @@ const EN: TranslationDict = {
   supportCardDesc: 'Help keep all 546 tools free, fast, and ad-free with zero tracking or uploads.',
   supportAuthor: 'Support Qiwihui →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 AGENT TOOLS',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Connect Claude Desktop, Cursor, ChatGPT, or Manus to deterministic transformation, validation, crypto, network, and calculation tools via local stdio or self-hosted Streamable HTTP.',
-  mcpCopyNpx: 'Copy npx @qiwihui/jellytools-mcp',
+  mcpCopyNpx: 'Copy npx @qiwihui/briktools-mcp',
   mcpCopyHttp: 'Copy HTTP Endpoint URL',
   mcpLocalStdioTitle: '1. Local stdio (Zero Upload)',
   mcpLocalStdioDesc:
@@ -449,7 +449,7 @@ const EN: TranslationDict = {
 
 const ZH: TranslationDict = {
   dashboard: '工作台',
-  heroEyebrow: 'JELLY TOOLS · 纯浏览器本地运行',
+  heroEyebrow: 'BRIKTOOLS · 纯浏览器本地运行',
   heroBadge546: '546 款本地实用工具',
   heroTitle1: '你需要的工具',
   heroTitle2: '零文件上传。',
@@ -587,14 +587,14 @@ const ZH: TranslationDict = {
   eraseAllData: '清空所有本地数据',
   zeroUploadArch: '零上传架构',
   privacyHeroDesc:
-    'Jelly Tools 的全部 546 个工具均严格在浏览器标签页内部通过 JavaScript、Canvas 2D、Web Audio、Web Crypto 与本地 IndexedDB 运行，文件从不触碰任何后台服务器。',
+    'BrikTools 的全部 546 个工具均严格在浏览器标签页内部通过 JavaScript、Canvas 2D、Web Audio、Web Crypto 与本地 IndexedDB 运行，文件从不触碰任何后台服务器。',
   inBrowserProcessing: '纯浏览器处理',
   inBrowserProcessingDesc: '通过 File.arrayBuffer() 与 Blob URL 在内存中直接读取处理，完成后立即释放。',
   sanitizedRendering: '安全沙盒渲染',
   sanitizedRenderingDesc: 'HTML、Markdown 与 SVG 预览经过 DOMPurify 清洗，JS 沙盒运行在隔离 iframe 中。',
   eeatBadge: '开源可验证 · E-E-A-T',
   eeatTitle: '公开源码、可独立自证的零上传架构',
-  eeatDesc: 'Jelly Tools 由 Qiwihui（@qiwihuix）构建并公开全部源码。你可以随时在 10 秒内亲自验证零上传：',
+  eeatDesc: 'BrikTools 由 Qiwihui（@qiwihuix）构建并公开全部源码。你可以随时在 10 秒内亲自验证零上传：',
   eeatStep1: '在拖入 PDF、图片或 CSV 前，打开浏览器开发者工具（F12）→ Network 并筛选 Fetch/XHR。',
   eeatStep2: '在页面完成文件处理，观察网络面板中不会产生任何对外文件上传请求。',
   browserStorageInventory: '浏览器存储占用清单',
@@ -610,10 +610,10 @@ const ZH: TranslationDict = {
   supportCardDesc: '支持项目持续免费、高速、无广告、无追踪与零文件上传。',
   supportAuthor: '请 Qiwihui 喝咖啡 →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 个 AGENT 工具',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
-    '将 Claude Desktop、Cursor、ChatGPT 或 Manus 接入 Jelly Tools 的 24 个确定性转换、校验、加密与计算工具，支持本地 stdio 与自托管 Streamable HTTP。',
-  mcpCopyNpx: '复制 npx @qiwihui/jellytools-mcp',
+    '将 Claude Desktop、Cursor、ChatGPT 或 Manus 接入 BrikTools 的 24 个确定性转换、校验、加密与计算工具，支持本地 stdio 与自托管 Streamable HTTP。',
+  mcpCopyNpx: '复制 npx @qiwihui/briktools-mcp',
   mcpCopyHttp: '复制 HTTP 端点地址',
   mcpLocalStdioTitle: '1. 本地 stdio（零上传）',
   mcpLocalStdioDesc: '适用于 Claude Desktop、Cursor 及本地命令行 Agent，直接在本地进程运行，数据不出本机。',
@@ -660,7 +660,7 @@ const ZH: TranslationDict = {
 
 const JA: TranslationDict = {
   dashboard: 'ダッシュボード',
-  heroEyebrow: 'JELLY TOOLS · ブラウザ内で完結',
+  heroEyebrow: 'BRIKTOOLS · ブラウザ内で完結',
   heroBadge546: '546種類のローカルツール',
   heroTitle1: '必要なツールを、',
   heroTitle2: 'アップロード不要で。',
@@ -798,7 +798,7 @@ const JA: TranslationDict = {
   eraseAllData: 'ローカルデータをすべて消去',
   zeroUploadArch: 'ゼロアップロード設計',
   privacyHeroDesc:
-    'Jelly Tools の全 546 ツールは JavaScript、Canvas 2D、Web Audio、Web Crypto、IndexedDB を用いてブラウザタブ内で完結します。ファイルは外部サーバーへ送信されません。',
+    'BrikTools の全 546 ツールは JavaScript、Canvas 2D、Web Audio、Web Crypto、IndexedDB を用いてブラウザタブ内で完結します。ファイルは外部サーバーへ送信されません。',
   inBrowserProcessing: 'ブラウザ内完結処理',
   inBrowserProcessingDesc: 'File.arrayBuffer() と Blob URL をメモリ内で処理し、完了後に破棄します。',
   sanitizedRendering: 'サニタイズ描画',
@@ -821,10 +821,10 @@ const JA: TranslationDict = {
   supportCardDesc: '546ツールを無料・高速・広告なし・送信ゼロで維持するための支援。',
   supportAuthor: 'Qiwihui を支援 →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 エージェントツール',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Claude Desktop、Cursor、ChatGPT、Manus に24個の決定論的ツールを接続。ローカル stdio およびセルフホスト HTTP に対応。',
-  mcpCopyNpx: 'npx @qiwihui/jellytools-mcp をコピー',
+  mcpCopyNpx: 'npx @qiwihui/briktools-mcp をコピー',
   mcpCopyHttp: 'HTTP URL をコピー',
   mcpLocalStdioTitle: '1. ローカル stdio（送信ゼロ）',
   mcpLocalStdioDesc: 'Claude Desktop や Cursor 向け。ローカル端末内で実行されるためペイロードは外部へ出ません。',
@@ -871,7 +871,7 @@ const JA: TranslationDict = {
 
 const ES: TranslationDict = {
   dashboard: 'Panel',
-  heroEyebrow: 'JELLY TOOLS · EN TU NAVEGADOR',
+  heroEyebrow: 'BRIKTOOLS · EN TU NAVEGADOR',
   heroBadge546: '546 UTILIDADES LOCALES',
   heroTitle1: 'TODO LO QUE NECESITAS.',
   heroTitle2: 'CERO SUBIDAS.',
@@ -1010,14 +1010,14 @@ const ES: TranslationDict = {
   eraseAllData: 'Borrar todos los datos locales',
   zeroUploadArch: 'ARQUITECTURA SIN SUBIDAS',
   privacyHeroDesc:
-    'Cada una de las 546 herramientas de Jelly Tools corre dentro de tu navegador usando JavaScript, Canvas 2D, Web Audio, Web Crypto e IndexedDB. Tus archivos nunca tocan un servidor.',
+    'Cada una de las 546 herramientas de BrikTools corre dentro de tu navegador usando JavaScript, Canvas 2D, Web Audio, Web Crypto e IndexedDB. Tus archivos nunca tocan un servidor.',
   inBrowserProcessing: 'Procesamiento en navegador',
   inBrowserProcessingDesc: 'Los archivos se leen en memoria con File.arrayBuffer() y URLs Blob temporales.',
   sanitizedRendering: 'Renderizado seguro',
   sanitizedRenderingDesc: 'HTML, Markdown y SVG se sanitizan con DOMPurify y JS corre en iframe aislado.',
   eeatBadge: 'CÓDIGO ABIERTO · VERIFICABLE',
   eeatTitle: 'Arquitectura verificable de forma independiente',
-  eeatDesc: 'Jelly Tools es mantenido por Qiwihui (@qiwihuix). Comprueba que no hay subidas en 10 segundos:',
+  eeatDesc: 'BrikTools es mantenido por Qiwihui (@qiwihuix). Comprueba que no hay subidas en 10 segundos:',
   eeatStep1: 'Abre DevTools (F12) → Network y filtra por Fetch/XHR antes de soltar un archivo.',
   eeatStep2: 'Procesa el archivo y confirma que no se envía ninguna petición de subida.',
   browserStorageInventory: 'Uso de almacenamiento local',
@@ -1033,10 +1033,10 @@ const ES: TranslationDict = {
   supportCardDesc: 'Ayuda a mantener las 546 herramientas gratis, rápidas y sin rastreadores.',
   supportAuthor: 'Apoyar a Qiwihui →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 HERRAMIENTAS',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Conecta Claude Desktop, Cursor, ChatGPT o Manus con 24 herramientas deterministas vía stdio local o HTTP autoalojado.',
-  mcpCopyNpx: 'Copiar npx @qiwihui/jellytools-mcp',
+  mcpCopyNpx: 'Copiar npx @qiwihui/briktools-mcp',
   mcpCopyHttp: 'Copiar URL HTTP',
   mcpLocalStdioTitle: '1. Stdio local (Sin subidas)',
   mcpLocalStdioDesc: 'Ideal para Claude Desktop y Cursor. Corre en tu equipo sin enviar datos fuera.',
@@ -1083,7 +1083,7 @@ const ES: TranslationDict = {
 
 const FR: TranslationDict = {
   dashboard: 'Tableau de bord',
-  heroEyebrow: 'JELLY TOOLS · DANS VOTRE NAVIGATEUR',
+  heroEyebrow: 'BRIKTOOLS · DANS VOTRE NAVIGATEUR',
   heroBadge546: '546 OUTILS LOCAUX',
   heroTitle1: 'TOUT CE DONT VOUS AVEZ BESOIN.',
   heroTitle2: 'ZÉRO ENVOI.',
@@ -1222,7 +1222,7 @@ const FR: TranslationDict = {
   eraseAllData: 'Tout effacer localement',
   zeroUploadArch: 'ARCHITECTURE ZÉRO ENVOI',
   privacyHeroDesc:
-    'Chacun des 546 outils Jelly Tools tourne uniquement dans votre onglet via JavaScript, Canvas 2D, Web Audio, Web Crypto et IndexedDB.',
+    'Chacun des 546 outils BrikTools tourne uniquement dans votre onglet via JavaScript, Canvas 2D, Web Audio, Web Crypto et IndexedDB.',
   inBrowserProcessing: 'Traitement local',
   inBrowserProcessingDesc: 'Lecture directe en mémoire via File.arrayBuffer() et Blob URLs.',
   sanitizedRendering: 'Rendu sécurisé',
@@ -1245,10 +1245,10 @@ const FR: TranslationDict = {
   supportCardDesc: 'Aidez à garder les 546 outils gratuits et sans publicité.',
   supportAuthor: 'Soutenir Qiwihui →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 OUTILS AGENT',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Connectez Claude Desktop, Cursor, ChatGPT ou Manus à 24 outils déterministes via stdio local ou HTTP auto-hébergé.',
-  mcpCopyNpx: 'Copier npx @qiwihui/jellytools-mcp',
+  mcpCopyNpx: 'Copier npx @qiwihui/briktools-mcp',
   mcpCopyHttp: 'Copier l’URL HTTP',
   mcpLocalStdioTitle: '1. Stdio local (Zéro envoi)',
   mcpLocalStdioDesc: 'Recommandé pour Claude Desktop et Cursor. Tourne localement sans réseau.',
@@ -1295,7 +1295,7 @@ const FR: TranslationDict = {
 
 const DE: TranslationDict = {
   dashboard: 'Übersicht',
-  heroEyebrow: 'JELLY TOOLS · DIREKT IM BROWSER',
+  heroEyebrow: 'BRIKTOOLS · DIREKT IM BROWSER',
   heroBadge546: '546 LOKALE TOOLS',
   heroTitle1: 'ALLES WAS DU BRAUCHST.',
   heroTitle2: 'KEIN UPLOAD.',
@@ -1434,7 +1434,7 @@ const DE: TranslationDict = {
   eraseAllData: 'Alle lokalen Daten löschen',
   zeroUploadArch: 'ZERO-UPLOAD-ARCHITEKTUR',
   privacyHeroDesc:
-    'Alle 546 Tools in Jelly Tools laufen ausschließlich in deinem Browser-Tab per JavaScript, Canvas 2D, Web Audio, Web Crypto und IndexedDB.',
+    'Alle 546 Tools in BrikTools laufen ausschließlich in deinem Browser-Tab per JavaScript, Canvas 2D, Web Audio, Web Crypto und IndexedDB.',
   inBrowserProcessing: 'Browser-Verarbeitung',
   inBrowserProcessingDesc: 'Dateien werden direkt per File.arrayBuffer() im Speicher verarbeitet.',
   sanitizedRendering: 'Sicheres Rendering',
@@ -1457,10 +1457,10 @@ const DE: TranslationDict = {
   supportCardDesc: 'Hilf mit, alle 546 Tools dauerhaft kostenlos und werbefrei zu halten.',
   supportAuthor: 'Qiwihui unterstützen →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 AGENT-TOOLS',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Verbinde Claude Desktop, Cursor, ChatGPT oder Manus per lokalem stdio oder selbst gehostetem Streamable HTTP mit 24 deterministischen Tools.',
-  mcpCopyNpx: 'npx @qiwihui/jellytools-mcp kopieren',
+  mcpCopyNpx: 'npx @qiwihui/briktools-mcp kopieren',
   mcpCopyHttp: 'HTTP-URL kopieren',
   mcpLocalStdioTitle: '1. Lokales stdio (Kein Upload)',
   mcpLocalStdioDesc: 'Optimal für Claude Desktop und Cursor direkt auf deinem Rechner.',
@@ -1507,7 +1507,7 @@ const DE: TranslationDict = {
 
 const HI: TranslationDict = {
   dashboard: 'डैशबोर्ड',
-  heroEyebrow: 'JELLY TOOLS · सीधे ब्राउज़र में',
+  heroEyebrow: 'BRIKTOOLS · सीधे ब्राउज़र में',
   heroBadge546: '546 लोकल यूटिलिटीज़',
   heroTitle1: 'जो भी आपको चाहिए,',
   heroTitle2: 'बिना किसी अपलोड के।',
@@ -1646,7 +1646,7 @@ const HI: TranslationDict = {
   eraseAllData: 'सारा लोकल डेटा मिटाएँ',
   zeroUploadArch: 'ज़ीरो-अपलोड आर्किटेक्चर',
   privacyHeroDesc:
-    'Jelly Tools के सभी 546 टूल JavaScript, Canvas 2D, Web Audio, Web Crypto और IndexedDB के ज़रिए सीधे आपके ब्राउज़र टैब में चलते हैं।',
+    'BrikTools के सभी 546 टूल JavaScript, Canvas 2D, Web Audio, Web Crypto और IndexedDB के ज़रिए सीधे आपके ब्राउज़र टैब में चलते हैं।',
   inBrowserProcessing: 'ब्राउज़र के भीतर प्रोसेसिंग',
   inBrowserProcessingDesc: 'फ़ाइलें मेमोरी में File.arrayBuffer() से पढ़ी जाती हैं।',
   sanitizedRendering: 'सुरक्षित रेंडरिंग',
@@ -1669,10 +1669,10 @@ const HI: TranslationDict = {
   supportCardDesc: 'सभी 546 टूल को मुफ़्त, तेज़ और विज्ञापन-रहित रखने में मदद करें।',
   supportAuthor: 'Qiwihui का समर्थन करें →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 एजेंट टूल',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Claude Desktop, Cursor, ChatGPT या Manus को 24 लोकल stdio या सेल्फ़-होस्टेड Streamable HTTP टूल से जोड़ें।',
-  mcpCopyNpx: 'npx @qiwihui/jellytools-mcp कॉपी करें',
+  mcpCopyNpx: 'npx @qiwihui/briktools-mcp कॉपी करें',
   mcpCopyHttp: 'HTTP URL कॉपी करें',
   mcpLocalStdioTitle: '1. लोकल stdio (शून्य अपलोड)',
   mcpLocalStdioDesc: 'Claude Desktop और Cursor के लिए। सब कुछ लोकल मशीन पर चलता है।',
@@ -1719,7 +1719,7 @@ const HI: TranslationDict = {
 
 const AR: TranslationDict = {
   dashboard: 'لوحة التحكم',
-  heroEyebrow: 'JELLY TOOLS · يعمل داخل متصفحك',
+  heroEyebrow: 'BRIKTOOLS · يعمل داخل متصفحك',
   heroBadge546: '546 أداة محلية',
   heroTitle1: 'كل ما تحتاجه.',
   heroTitle2: 'دون رفع ملفات.',
@@ -1858,7 +1858,7 @@ const AR: TranslationDict = {
   eraseAllData: 'مسح كل البيانات المحلية',
   zeroUploadArch: 'بنية دون رفع ملفات',
   privacyHeroDesc:
-    'تعمل جميع الأدوات الـ 546 في Jelly Tools داخل تبويب متصفحك فقط عبر JavaScript و Canvas 2D و Web Audio و Web Crypto و IndexedDB.',
+    'تعمل جميع الأدوات الـ 546 في BrikTools داخل تبويب متصفحك فقط عبر JavaScript و Canvas 2D و Web Audio و Web Crypto و IndexedDB.',
   inBrowserProcessing: 'معالجة داخل المتصفح',
   inBrowserProcessingDesc: 'تُقرأ الملفات في الذاكرة مباشرة عبر File.arrayBuffer() وروابط Blob المؤقتة.',
   sanitizedRendering: 'عرض آمن ومعزول',
@@ -1881,10 +1881,10 @@ const AR: TranslationDict = {
   supportCardDesc: 'ساعد في إبقاء الـ 546 أداة مجانية وسريعة ودون إعلانات أو تتبع.',
   supportAuthor: 'ادعم Qiwihui ←',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 أداة للوكلاء',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'اربط Claude Desktop أو Cursor أو ChatGPT أو Manus بـ 24 أداة حتمية عبر stdio المحلي أو HTTP مستضاف ذاتياً.',
-  mcpCopyNpx: 'نسخ npx @qiwihui/jellytools-mcp',
+  mcpCopyNpx: 'نسخ npx @qiwihui/briktools-mcp',
   mcpCopyHttp: 'نسخ رابط HTTP',
   mcpLocalStdioTitle: '1. stdio المحلي (دون رفع)',
   mcpLocalStdioDesc: 'الأنسب لـ Claude Desktop و Cursor مع تنفيذ محلي كامل.',
@@ -1931,7 +1931,7 @@ const AR: TranslationDict = {
 
 const HE: TranslationDict = {
   dashboard: 'לוח בקרה',
-  heroEyebrow: 'JELLY TOOLS · פועל ישירות בדפדפן',
+  heroEyebrow: 'BRIKTOOLS · פועל ישירות בדפדפן',
   heroBadge546: '546 כלים מקומיים',
   heroTitle1: 'כל מה שצריך.',
   heroTitle2: 'אפס העלאות.',
@@ -2071,7 +2071,7 @@ const HE: TranslationDict = {
   eraseAllData: 'מחק את כל הנתונים המקומיים',
   zeroUploadArch: 'ארכיטקטורה ללא העלאות',
   privacyHeroDesc:
-    'כל אחד מ-546 הכלים ב-Jelly Tools פועל בלעדית בתוך לשונית הדפדפן באמצעות JavaScript, Canvas 2D, Web Audio, Web Crypto ו-IndexedDB. הקבצים לעולם אינם מגיעים לשרת.',
+    'כל אחד מ-546 הכלים ב-BrikTools פועל בלעדית בתוך לשונית הדפדפן באמצעות JavaScript, Canvas 2D, Web Audio, Web Crypto ו-IndexedDB. הקבצים לעולם אינם מגיעים לשרת.',
   inBrowserProcessing: 'עיבוד בדפדפן',
   inBrowserProcessingDesc:
     'הקבצים נקראים ישירות בזיכרון דרך File.arrayBuffer() ו-Blob URL ומשוחררים מיד בסיום.',
@@ -2081,7 +2081,7 @@ const HE: TranslationDict = {
   eeatBadge: 'קוד פתוח ואימות עצמאי',
   eeatTitle: 'ארכיטקטורה הניתנת לאימות עצמאי',
   eeatDesc:
-    'Jelly Tools נבנה על ידי Qiwihui (@qiwihuix) בקוד פתוח מלא. אפשר לאמת אפס העלאות תוך 10 שניות:',
+    'BrikTools נבנה על ידי Qiwihui (@qiwihuix) בקוד פתוח מלא. אפשר לאמת אפס העלאות תוך 10 שניות:',
   eeatStep1: 'פתח DevTools ← לשונית Network (F12) וסנן לפי Fetch/XHR לפני גרירת PDF, תמונה או CSV.',
   eeatStep2: 'בצע פעולות מקומית ובדוק שאין שום בקשת העלאה יוצאת ברשת.',
   browserStorageInventory: 'מצב אחסון הדפדפן',
@@ -2097,10 +2097,10 @@ const HE: TranslationDict = {
   supportCardDesc: 'עזור לשמור על 546 הכלים חינמיים, מהירים וללא פרסומות או מעקב.',
   supportAuthor: 'תמיכה ב-Qiwihui →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 כלי סוכן',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'חבר את Claude Desktop, Cursor, ChatGPT או Manus ל-24 כלי עיבוד, אימות, הצפנה, רשת וחישוב דטרמיניסטיים דרך stdio מקומי או Streamable HTTP.',
-  mcpCopyNpx: 'העתק npx @qiwihui/jellytools-mcp',
+  mcpCopyNpx: 'העתק npx @qiwihui/briktools-mcp',
   mcpCopyHttp: 'העתק כתובת HTTP',
   mcpLocalStdioTitle: '1. הרצת stdio מקומית (ללא העלאות)',
   mcpLocalStdioDesc:
@@ -2150,7 +2150,7 @@ const HE: TranslationDict = {
 
 const TR: TranslationDict = {
   dashboard: 'Kontrol Paneli',
-  heroEyebrow: 'JELLY TOOLS · TARAYICINIZDA ÇALIŞIR',
+  heroEyebrow: 'BRIKTOOLS · TARAYICINIZDA ÇALIŞIR',
   heroBadge546: '546 YEREL ARAÇ',
   heroTitle1: 'İHTİYACINIZ OLAN HER ŞEY.',
   heroTitle2: 'SIFIR YÜKLEME.',
@@ -2290,7 +2290,7 @@ const TR: TranslationDict = {
   eraseAllData: 'Tüm yerel verileri sil',
   zeroUploadArch: 'SIFIR YÜKLEME MİMARİSİ',
   privacyHeroDesc:
-    'Jelly Tools’taki 546 aracın tamamı yalnızca tarayıcı sekmenizde JavaScript, Canvas 2D, Web Audio, Web Crypto ve yerel IndexedDB ile çalışır. Dosyalarınız hiçbir arka uç sunucusuna ulaşmaz.',
+    'BrikTools’taki 546 aracın tamamı yalnızca tarayıcı sekmenizde JavaScript, Canvas 2D, Web Audio, Web Crypto ve yerel IndexedDB ile çalışır. Dosyalarınız hiçbir arka uç sunucusuna ulaşmaz.',
   inBrowserProcessing: 'Tarayıcı İçi İşleme',
   inBrowserProcessingDesc:
     'Dosyalar doğrudan bellekte File.arrayBuffer() ve Blob URL ile okunur, işlem bitince serbest bırakılır.',
@@ -2300,7 +2300,7 @@ const TR: TranslationDict = {
   eeatBadge: 'AÇIK KAYNAK VE DOĞRULANABİLİR MİMARİ',
   eeatTitle: 'Bağımsız Olarak Doğrulanabilir',
   eeatDesc:
-    'Jelly Tools, Qiwihui (@qiwihuix) tarafından tam açık kaynak kodla geliştirilmiştir. Sıfır yüklemeyi 10 saniyede kendiniz doğrulayın:',
+    'BrikTools, Qiwihui (@qiwihuix) tarafından tam açık kaynak kodla geliştirilmiştir. Sıfır yüklemeyi 10 saniyede kendiniz doğrulayın:',
   eeatStep1: 'Bir PDF, görsel veya CSV bırakmadan önce DevTools → Network sekmesini (F12) açıp Fetch/XHR filtresini seçin.',
   eeatStep2: 'Dosyayı yerel olarak işleyin ve ağ günlüğünde hiçbir dosya yükleme trafiği olmadığını görün.',
   browserStorageInventory: 'Tarayıcı depolama envanteri',
@@ -2316,10 +2316,10 @@ const TR: TranslationDict = {
   supportCardDesc: '546 aracın tamamını ücretsiz, hızlı, reklamsız ve izlemesiz tutmaya destek olun.',
   supportAuthor: 'Qiwihui’yi Destekle →',
   mcpBadge: 'MODEL CONTEXT PROTOCOL (MCP) · 24 AJAN ARACI',
-  mcpTitle: 'Jelly Tools MCP Server',
+  mcpTitle: 'BrikTools MCP Server',
   mcpSubtitle:
     'Claude Desktop, Cursor, ChatGPT veya Manus’u yerel stdio ya da Streamable HTTP üzerinden belirleyici dönüştürme, doğrulama, kripto, ağ ve hesaplama araçlarına bağlayın.',
-  mcpCopyNpx: 'npx @qiwihui/jellytools-mcp kopyala',
+  mcpCopyNpx: 'npx @qiwihui/briktools-mcp kopyala',
   mcpCopyHttp: 'HTTP Uç Nokta URL’sini Kopyala',
   mcpLocalStdioTitle: '1. Yerel stdio (Sıfır Yükleme)',
   mcpLocalStdioDesc:

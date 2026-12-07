@@ -173,7 +173,7 @@ const PdfConvertInspectEngine: React.FC<ToolEngineProps> = ({
   const [docText, setDocText] = useState(() => {
     if (mode === 'markdown-to-pdf') return SAMPLE_MD;
     if (mode === 'html-to-pdf') return SAMPLE_HTML;
-    return 'Jelly Tools Local Document\n\nPaste or upload plain text to generate a clean, paginated PDF directly in your browser.';
+    return 'BrikTools Local Document\n\nPaste or upload plain text to generate a clean, paginated PDF directly in your browser.';
   });
   const [docPagePreset, setDocPagePreset] = useState('a4');
   const [docFont, setDocFont] = useState<'sans' | 'serif' | 'mono'>('sans');
@@ -696,7 +696,7 @@ const PdfConvertInspectEngine: React.FC<ToolEngineProps> = ({
       const bytes = new Uint8Array(await file.arrayBuffer());
       await doc.attach(bytes, file.name, {
         mimeType: file.type || 'application/octet-stream',
-        description: 'Attached via Jelly Tools',
+        description: 'Attached via BrikTools',
         creationDate: new Date(),
         modificationDate: new Date(),
       });

@@ -307,7 +307,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
       zip.file(`${base}-${idx + 1}.${ext}`, q.outBlob);
     });
     const zipBlob = await zip.generateAsync({ type: 'blob' });
-    triggerBlobDownload(zipBlob, `jellytools-images-${ext}.zip`);
+    triggerBlobDownload(zipBlob, `briktools-images-${ext}.zip`);
     showToast(`Exported ${ready.length} images in ZIP`);
   };
 

@@ -57,8 +57,8 @@ jobs:
 
       - name: Build and prerender static SEO/GEO/AEO pages
         env:
-          SITE_URL: https://jellytools.app
-          VITE_SITE_URL: https://jellytools.app
+          SITE_URL: https://briktools.com
+          VITE_SITE_URL: https://briktools.com
           MCP_HTTP_URL: ${{ vars.MCP_HTTP_URL }}
           VITE_MCP_HTTP_URL: ${{ vars.VITE_MCP_HTTP_URL }}
           OPENAI_APPS_CHALLENGE: ${{ vars.OPENAI_APPS_CHALLENGE }}
@@ -66,7 +66,7 @@ jobs:
 
       - name: Verify SEO and Pages artifacts
         env:
-          SITE_URL: https://jellytools.app
+          SITE_URL: https://briktools.com
           MCP_HTTP_URL: ${{ vars.MCP_HTTP_URL }}
         run: npm run verify:seo
 

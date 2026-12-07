@@ -294,6 +294,6 @@ export function createSampleGradientCanvas(width = 960, height = 640): HTMLCanva
   ctx.font = '900 44px Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('JELLY TOOLS SAMPLE', width / 2, height / 2);
+  ctx.fillText('BRIKTOOLS SAMPLE', width / 2, height / 2);
   return c;
 }

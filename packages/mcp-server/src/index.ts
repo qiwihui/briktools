@@ -5,7 +5,7 @@ import { resolvePort, startHttpServer } from './http.js';
 import { createMcpServer } from './server.js';
 
 function printUsage(): void {
-  console.log(`Usage: jellytools-mcp [options]
+  console.log(`Usage: briktools-mcp [options]
 
 Options:
   --http            Start the Streamable HTTP server instead of stdio

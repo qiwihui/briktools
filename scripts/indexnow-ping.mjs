@@ -5,14 +5,14 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://briktools.com').replace(/\/+$/, '');
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const BATCH_SIZE = 10000;
 
 const seoContent = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src', 'config', 'seo-content.json'), 'utf8')
 );
-const INDEXNOW_KEY = seoContent.indexNowKey || 'jellytools-indexnow-9f4e2a7c1b8d3e60';
+const INDEXNOW_KEY = seoContent.indexNowKey || 'briktools-indexnow-4c8e2b7a9d1f6035';
 
 function extractLocs(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());

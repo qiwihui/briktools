@@ -169,7 +169,7 @@ export const CommandPalette: React.FC = () => {
       {
         id: 'pg-terms',
         label: t(locale, 'terms'),
-        subtitle: 'Jelly Tools & MCP usage terms',
+        subtitle: 'BrikTools & MCP usage terms',
         path: '/terms/',
         keywords: 'terms of service legal license',
       },

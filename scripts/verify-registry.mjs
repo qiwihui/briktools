@@ -94,7 +94,20 @@ for (const t of calcTools) {
 // Brand hygiene check across index.html, src/, scripts/*.mjs, and packages/mcp-server/src/
 const IGNORED_DIRS = new Set(['data', 'node_modules', 'dist']);
 const FORBIDDEN_BRAND_RE = new RegExp(
-  ['jelly' + 'kit', '\\bcla' + 've\\b', 'abhi' + 'nav', 'jlkt' + '1', 'jlk' + '1', 'qiwihui' + ' tools', '(?<![a-z0-9-])tools\\.qiwihui' + '\\.com', 'jellytools' + '\\.qiwihui\\.com', 'jellytools-mcp' + '\\.qiwihui\\.com', 'qwh' + '1', 'qwht' + '1'].join('|'),
+  [
+    'jelly' + 'kit',
+    'jelly' + 'tools',
+    'jelly' + ' tools',
+    '\\bjtl' + 't?1\\b',
+    '\\bcla' + 've\\b',
+    'abhi' + 'nav',
+    'jlkt' + '1',
+    'jlk' + '1',
+    'qiwihui' + ' tools',
+    '(?<![a-z0-9-])tools\\.qiwihui' + '\\.com',
+    'qwh' + '1',
+    'qwht' + '1',
+  ].join('|'),
   'i'
 );
 

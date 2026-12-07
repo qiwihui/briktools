@@ -37,9 +37,9 @@ export const TOOL_NAMES = [
 ] as const;
 
 export const RESOURCE_URIS = [
-  'jellytools://catalog',
-  'jellytools://categories',
-  'jellytools://tool/{slug}',
+  'briktools://catalog',
+  'briktools://categories',
+  'briktools://tool/{slug}',
 ] as const;
 
 export const PROMPT_NAMES = [
@@ -66,8 +66,8 @@ const CATALOG_CATEGORIES = [
 
 function registerResources(server: McpServer): void {
   server.registerResource(
-    'jellytools-catalog',
-    'jellytools://catalog',
+    'briktools-catalog',
+    'briktools://catalog',
     {
       title: `${BRAND_NAME} Full Tool Catalog`,
       description: `Complete JSON snapshot of all ${BRAND_NAME} utilities with web URLs and matching local MCP tool names.`,
@@ -105,8 +105,8 @@ function registerResources(server: McpServer): void {
   );
 
   server.registerResource(
-    'jellytools-categories',
-    'jellytools://categories',
+    'briktools-categories',
+    'briktools://categories',
     {
       title: `${BRAND_NAME} Categories`,
       description: `All 12 ${BRAND_NAME} utility categories with tool counts and category links.`,
@@ -149,8 +149,8 @@ function registerResources(server: McpServer): void {
   );
 
   server.registerResource(
-    'jellytools-tool-detail',
-    new ResourceTemplate('jellytools://tool/{slug}', { list: undefined }),
+    'briktools-tool-detail',
+    new ResourceTemplate('briktools://tool/{slug}', { list: undefined }),
     {
       title: `${BRAND_NAME} Tool Detail`,
       description: `Look up a single ${BRAND_NAME} utility by slug, returning metadata, web URL, and local MCP tool mapping.`,
@@ -211,7 +211,7 @@ function registerPrompts(server: McpServer): void {
   server.registerPrompt(
     'find_tool',
     {
-      title: 'Find Jelly Tools Utility',
+      title: 'Find BrikTools Utility',
       description: 'Discover the right local MCP tool or web utility for a given task.',
       argsSchema: {
         task: z.string().describe('Task to accomplish (e.g. "merge pdf", "subnet mask", "jwt decode").'),
@@ -227,7 +227,7 @@ function registerPrompts(server: McpServer): void {
             text: [
               `Find the best ${BRAND_NAME} utility for: "${task}"${category ? ` in category "${category}"` : ''}.`,
               `Use \`catalog_search\` with query="${task}"${category ? ` and category="${category}"` : ''}.`,
-              `If a matching \`mcpTool\` is present, run it directly; otherwise inspect \`jellytools://tool/{slug}\` and provide the ${SITE_URL} link.`,
+              `If a matching \`mcpTool\` is present, run it directly; otherwise inspect \`briktools://tool/{slug}\` and provide the ${SITE_URL} link.`,
             ].join('\n'),
           },
         },

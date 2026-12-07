@@ -184,18 +184,18 @@ function resolveInitialCodec(mode: string): { codec: CodecId; dir: 'encode' | 'd
 }
 
 const SAMPLE_BY_CODEC: Record<CodecId, { encode: string; decode: string }> = {
-  base64: { encode: 'Hello Jelly Tools! 🚀 Local UTF-8 encoding.', decode: 'SGVsbG8gSmVsbHkgVG9vbHMhIPCfmoAgTG9jYWwgVVRGLTggZW5jb2Rpbmcu' },
-  url: { encode: 'https://jellytools.app/search?q=json & csv&lang=zh', decode: 'https%3A%2F%2Fjellytools.app%2Fsearch%3Fq%3Djson%20%26%20csv' },
+  base64: { encode: 'Hello BrikTools! 🚀 Local UTF-8 encoding.', decode: 'SGVsbG8gQnJpa1Rvb2xzISDwn5qAIExvY2FsIFVURi04IGVuY29kaW5nLg==' },
+  url: { encode: 'https://briktools.com/search?q=json & csv&lang=zh', decode: 'https%3A%2F%2Fbriktools.com%2Fsearch%3Fq%3Djson%20%26%20csv%26lang%3Dzh' },
   html: { encode: '<div class="card">5 > 3 & "OK" ©</div>', decode: '&lt;div class=&quot;card&quot;&gt;5 &gt; 3 &amp; &quot;OK&quot; &#169;&lt;/div&gt;' },
-  hex: { encode: 'JellyTools', decode: '4a 65 6c 6c 79 54 6f 6f 6c 73' },
+  hex: { encode: 'BrikTools', decode: '42 72 69 6b 54 6f 6f 6c 73' },
   binary: { encode: 'ABC', decode: '01000001 01000010 01000011' },
   ascii: { encode: 'Hello!', decode: '72 101 108 108 111 33' },
   octal: { encode: 'Hello!', decode: '110 145 154 154 157 041' },
   unicode: { encode: 'Café ☕ 🚀', decode: 'Caf\\u00e9 \\u2615 \\u{1f680}' },
   codepoint: { encode: 'Hi 👋 世界', decode: 'U+0048 U+0069 U+0020 U+1F44B U+0020 U+4E16 U+754C' },
-  base32: { encode: 'JellyTools', decode: 'JJSWY3DZKRXW63DT' },
+  base32: { encode: 'BrikTools', decode: 'IJZGS22UN5XWY4Y=' },
   rot13: { encode: 'The quick brown fox jumps over 13 lazy dogs.', decode: 'Gur dhvpx oebja sbk whzcf bire 13 ynml qbtf.' },
-  morse: { encode: 'SOS JELLY 2026', decode: '... --- ... / .--- . .-.. .-.. -.-- / ..--- ----- ..--- -....' },
+  morse: { encode: 'SOS BRIK 2026', decode: '... --- ... / -... .-. .. -.- / ..--- ----- ..--- -....' },
   inspector: { encode: 'Aé中🚀\u200D💻', decode: 'Aé中🚀\u200D💻' },
 };
 

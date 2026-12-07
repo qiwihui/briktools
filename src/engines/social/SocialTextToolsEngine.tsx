@@ -43,7 +43,7 @@ function resolveMode(raw: unknown): SocialTextMode {
   return 'social-character-counter';
 }
 
-const DEFAULT_SAMPLE_TEXT = `Shipping Jelly Tools v1.0 today — 100% browser-native image, PDF, social, and dev tools with zero server uploads.
+const DEFAULT_SAMPLE_TEXT = `Shipping BrikTools v1.0 today — 100% browser-native image, PDF, social, and dev tools with zero server uploads.
 
 Try dropping a screenshot, resizing for Instagram or X, or splitting a long announcement into a clean thread.
 

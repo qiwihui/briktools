@@ -255,9 +255,9 @@ export const HttpUrlNetworkEngine: React.FC<ToolEngineProps> = ({
     { key: 'Content-Type', value: 'application/json' },
     { key: 'Accept', value: 'application/json' },
   ]);
-  const [httpBody, setHttpBody] = useState<string>('{\n  "tool": "jellytools",\n  "local": true\n}');
+  const [httpBody, setHttpBody] = useState<string>('{\n  "tool": "briktools",\n  "local": true\n}');
   const [curlText, setCurlText] = useState<string>(
-    `curl -X POST 'https://httpbin.org/post' \\\n  -H 'Content-Type: application/json' \\\n  -d '{"tool":"jellytools","local":true}'`
+    `curl -X POST 'https://httpbin.org/post' \\\n  -H 'Content-Type: application/json' \\\n  -d '{"tool":"briktools","local":true}'`
   );
   const [codegenLang, setCodegenLang] = useState<'curl' | 'fetch' | 'axios' | 'httpie'>(() => {
     if (mode === 'fetch-generator') return 'fetch';
@@ -282,7 +282,7 @@ export const HttpUrlNetworkEngine: React.FC<ToolEngineProps> = ({
   // URL & UTM tab
   const [rawUrl, setRawUrl] = useState<string>(
     initialText ||
-      'https://jellytools.app/tools/url-parser?q=developer+tools&utm_source=newsletter&utm_medium=email&utm_campaign=launch&fbclid=IwAR123'
+      'https://briktools.com/tools/url-parser?q=developer+tools&utm_source=newsletter&utm_medium=email&utm_campaign=launch&fbclid=IwAR123'
   );
   const [utmSource, setUtmSource] = useState('newsletter');
   const [utmMedium, setUtmMedium] = useState('email');

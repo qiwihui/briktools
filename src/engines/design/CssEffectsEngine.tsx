@@ -186,7 +186,7 @@ const CssEffectsEngine: React.FC<ToolEngineProps> = ({ tool, onStatusChange }) =
     { id: 'ts-1', enabled: true, x: 3, y: 3, blur: 0, color: '#3554F5', opacity: 90 },
     { id: 'ts-2', enabled: true, x: 6, y: 6, blur: 14, color: '#000000', opacity: 25 },
   ]);
-  const [sampleText, setSampleText] = useState('JELLY TOOLS DESIGN');
+  const [sampleText, setSampleText] = useState('BRIKTOOLS DESIGN');
   const [textSize, setTextSize] = useState(52);
   const [textColor, setTextColor] = useState('#FFFFFF');
   const [textStageBg, setTextStageBg] = useState('#1E1B4B');

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://briktools.com').replace(/\/+$/, '');
 
 const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar', 'he', 'tr'];
 const CATEGORIES = [
@@ -257,8 +257,8 @@ if (sitemapIndexXml !== sitemapXml) {
   fail('sitemap.xml and sitemap-index.xml contents differ');
 }
 
-const indexNowKeyFile = fs.readFileSync(assertExists('jellytools-indexnow-9f4e2a7c1b8d3e60.txt'), 'utf8').trim();
-if (indexNowKeyFile !== 'jellytools-indexnow-9f4e2a7c1b8d3e60') {
+const indexNowKeyFile = fs.readFileSync(assertExists('briktools-indexnow-4c8e2b7a9d1f6035.txt'), 'utf8').trim();
+if (indexNowKeyFile !== 'briktools-indexnow-4c8e2b7a9d1f6035') {
   fail(`IndexNow key file content mismatch: "${indexNowKeyFile}"`);
 }
 
@@ -304,7 +304,7 @@ if (JSON.stringify(manifest.icons).includes('data:image/svg+xml')) {
 }
 
 const swText = fs.readFileSync(assertExists('sw.js'), 'utf8');
-if (!swText.includes('jellytools-v-') || !swText.includes('/manifest.webmanifest') || !/\/assets\/[^"]+\.js/.test(swText) || !/\/assets\/[^"]+\.css/.test(swText)) {
+if (!swText.includes('briktools-v-') || !swText.includes('/manifest.webmanifest') || !/\/assets\/[^"]+\.js/.test(swText) || !/\/assets\/[^"]+\.css/.test(swText)) {
   fail('sw.js missing versioned cache key, manifest precache, or /assets/ JS/CSS entries');
 }
 

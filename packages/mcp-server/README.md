@@ -1,9 +1,9 @@
-# @qiwihui/jellytools-mcp
+# @qiwihui/briktools-mcp
 
-Standard **Model Context Protocol (MCP)** server exposing 24 local developer, security, data, text, design, and utility tools plus build-time indexed search over Jelly Tools's 546-tool catalog.
+Standard **Model Context Protocol (MCP)** server exposing 24 local developer, security, data, text, design, and utility tools plus build-time indexed search over BrikTools's 546-tool catalog.
 
 - Zero external API calls: all 24 tools execute locally in Node.js (`>=20`).
-- Dual transports: **Stdio** (`jellytools-mcp`) and **Streamable HTTP** (`jellytools-mcp --http --port 3333` exposing `/mcp`, `/health`, `/.well-known/mcp.json`).
+- Dual transports: **Stdio** (`briktools-mcp`) and **Streamable HTTP** (`briktools-mcp --http --port 3333` exposing `/mcp`, `/health`, `/.well-known/mcp.json`).
 - Full MCP primitives: **24 Tools** (with `ToolAnnotations`), **3 Resources**, and **4 Prompts**.
 - Rebrand-friendly: override `SITE_URL` and `BRAND_NAME` via environment variables.
 
@@ -24,19 +24,19 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 ```json
 {
   "mcpServers": {
-    "jellytools": {
+    "briktools": {
       "command": "node",
-      "args": ["/absolute/path/to/jellytools/packages/mcp-server/dist/index.js"],
+      "args": ["/absolute/path/to/briktools/packages/mcp-server/dist/index.js"],
       "env": {
-        "BRAND_NAME": "Jelly Tools",
-        "SITE_URL": "https://jellytools.app"
+        "BRAND_NAME": "BrikTools",
+        "SITE_URL": "https://briktools.com"
       }
     }
   }
 }
 ```
 
-Once published to npm, replace `command` / `args` with `"command": "npx", "args": ["-y", "@qiwihui/jellytools-mcp"]`.
+Once published to npm, replace `command` / `args` with `"command": "npx", "args": ["-y", "@qiwihui/briktools-mcp"]`.
 
 ### Cursor
 
@@ -45,9 +45,9 @@ Add to `.cursor/mcp.json` or `~/.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "jellytools": {
+    "briktools": {
       "command": "node",
-      "args": ["/absolute/path/to/jellytools/packages/mcp-server/dist/index.js"]
+      "args": ["/absolute/path/to/briktools/packages/mcp-server/dist/index.js"]
     }
   }
 }
@@ -58,7 +58,7 @@ Or connect Cursor to a running Streamable HTTP instance:
 ```json
 {
   "mcpServers": {
-    "jellytools-http": {
+    "briktools-http": {
       "url": "http://localhost:3333/mcp"
     }
   }
@@ -70,11 +70,11 @@ Or connect Cursor to a running Streamable HTTP instance:
 Start the HTTP server via CLI flags or npm script:
 
 ```bash
-PORT=3333 SITE_URL=https://jellytools.app BRAND_NAME="Jelly Tools" node dist/index.js --http --port 3333
+PORT=3333 SITE_URL=https://briktools.com BRAND_NAME="BrikTools" node dist/index.js --http --port 3333
 # or: npm run start:http
 ```
 
-CLI flags supported by `jellytools-mcp` (`dist/index.js`):
+CLI flags supported by `briktools-mcp` (`dist/index.js`):
 - `--http` — start the Streamable HTTP server instead of stdio
 - `--port <N>` / `--port=<N>` — HTTP listen port (default `PORT` env or `3333`; supports `0` for ephemeral OS port)
 - `-v`, `--version` — print server name and version
@@ -85,7 +85,7 @@ Endpoints exposed:
 - `GET /health` — liveness & tool/catalog counts
 - `GET /.well-known/mcp.json` — MCP discovery manifest (`capabilities`, `tools`, `resources`, `prompts`)
 
-Expose over HTTPS (e.g., Cloudflare Workers via `npm run deploy:cf`, Cloudflare Tunnel, Caddy, or Nginx) and register the live Streamable HTTP endpoint (`https://mcp.jellytools.app/mcp`) in ChatGPT Connectors / Developer Mode or any remote MCP client.
+Expose over HTTPS (e.g., Cloudflare Workers via `npm run deploy:cf`, Cloudflare Tunnel, Caddy, or Nginx) and register the live Streamable HTTP endpoint (`https://mcp.briktools.com/mcp`) in ChatGPT Connectors / Developer Mode or any remote MCP client.
 
 ## Cloudflare Workers Deployment
 
@@ -95,8 +95,8 @@ This package includes a zero-FS stateless Cloudflare Worker entrypoint (`src/wor
 cd packages/mcp-server
 npm run deploy:cf
 # Verifies /health and Streamable HTTP POST /mcp at:
-# - https://mcp.jellytools.app/mcp
-# - https://jellytools-mcp.qiwihui.workers.dev/mcp
+# - https://mcp.briktools.com/mcp
+# - https://briktools-mcp.qiwihui.workers.dev/mcp
 ```
 
 ## Docker Self-Hosting
@@ -110,11 +110,11 @@ docker compose up -d --build
 Or build and run directly with Docker:
 
 ```bash
-docker build -t jellytools-mcp .
-docker run -d --name jellytools-mcp -p 3333:3333 \
-  -e SITE_URL=https://jellytools.app \
-  -e BRAND_NAME="Jelly Tools" \
-  jellytools-mcp
+docker build -t briktools-mcp .
+docker run -d --name briktools-mcp -p 3333:3333 \
+  -e SITE_URL=https://briktools.com \
+  -e BRAND_NAME="BrikTools" \
+  briktools-mcp
 ```
 
 Verify:
@@ -129,9 +129,9 @@ curl http://localhost:3333/.well-known/mcp.json
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `3333` | HTTP server port (`--port <n>` overrides) |
-| `SITE_URL` | `https://jellytools.app` | Base URL used by `catalog_search` and discovery metadata |
-| `BRAND_NAME` | `Jelly Tools` | Brand label returned in discovery & catalog outputs |
-| `MCP_SERVER_NAME` | `@qiwihui/jellytools-mcp` | Reported MCP `serverInfo.name` |
+| `SITE_URL` | `https://briktools.com` | Base URL used by `catalog_search` and discovery metadata |
+| `BRAND_NAME` | `BrikTools` | Brand label returned in discovery & catalog outputs |
+| `MCP_SERVER_NAME` | `@qiwihui/briktools-mcp` | Reported MCP `serverInfo.name` |
 
 ## MCP Capabilities
 
@@ -147,7 +147,7 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 6. `encoding_convert` — `base64`, `url`, `html`, `hex`, `binary`, `base32`, `rot13`, `morse` (`encode`/`decode`)
 7. `regex_test` — test pattern & flags, capture/named groups, replacement preview
 8. `hash_compute` — `md5`, `sha1`, `sha256`, `sha384`, `sha512`, `hmac_sha256`
-9. `crypto_aes_gcm` — PBKDF2-SHA256 + AES-256-GCM encrypt/decrypt (`JTL1` compact Base64 format)
+9. `crypto_aes_gcm` — PBKDF2-SHA256 + AES-256-GCM encrypt/decrypt (`BKT1` compact Base64 format)
 10. `password_generate` — `password`, `passphrase`, `hex`, `base64`, `pin` + entropy bits
 11. `jwt_inspect_sign` — `decode`, `sign` (HS256), `verify` (HS256)
 12. `totp_generate` — RFC 6238 Base32 secret -> 6/8-digit code & seconds remaining
@@ -166,9 +166,9 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 
 ### 3 MCP Resources
 
-- `jellytools://catalog` (`application/json`) — Complete 546-tool catalog snapshot with URLs and `mcpTool` mappings
-- `jellytools://categories` (`application/json`) — All 12 categories with tool counts and category links
-- `jellytools://tool/{slug}` (`application/json`) — Resource template for single-tool lookup by slug
+- `briktools://catalog` (`application/json`) — Complete 546-tool catalog snapshot with URLs and `mcpTool` mappings
+- `briktools://categories` (`application/json`) — All 12 categories with tool counts and category links
+- `briktools://tool/{slug}` (`application/json`) — Resource template for single-tool lookup by slug
 
 ### 4 MCP Prompts
 
@@ -179,9 +179,9 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 
 ## Registry & Distribution Manifests
 
-- **Official MCP Registry**: `server.json` (`io.github.qiwihui/jellytools`)
+- **Official MCP Registry**: `server.json` (`io.github.qiwihui/briktools`)
 - **Glama**: `glama.json` (`maintainers: ["qiwihui"]`)
-- **MCPRush**: Listed at `http://mcprush.com/qiwihui/jelly-tools-mcp`
+- **MCPRush**: Listed at `Pending submission under @qiwihui/briktools-mcp`
 - **Docker Compose**: `docker-compose.yml` (port `3333`, `/health` check)
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries
@@ -189,6 +189,6 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 
 ## Glama MCP Server Listing
 
-[![qiwihui/jellytools MCP server](https://glama.ai/mcp/servers/qiwihui/jellytools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/jellytools)
+[![qiwihui/briktools MCP server](https://glama.ai/mcp/servers/qiwihui/briktools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/briktools)
 
-Visit the [Glama MCP server listing](https://glama.ai/mcp/servers/qiwihui/jellytools) to browse tools, inspect its score, or test it directly online with [MCP Inspector](https://glama.ai/mcp/inspector).
+Visit the [Glama MCP server listing](https://glama.ai/mcp/servers/qiwihui/briktools) to browse tools, inspect its score, or test it directly online with [MCP Inspector](https://glama.ai/mcp/inspector).

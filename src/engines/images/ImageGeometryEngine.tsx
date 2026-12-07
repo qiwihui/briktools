@@ -640,7 +640,7 @@ const ImageGeometryEngine: React.FC<ToolEngineProps> = ({
         zip.file(`${stripExtension(entries[i].file.name)}-${mode}.png`, b);
       }
       const zipBlob = await zip.generateAsync({ type: 'blob' });
-      triggerBlobDownload(zipBlob, `jellytools-${mode}.zip`);
+      triggerBlobDownload(zipBlob, `briktools-${mode}.zip`);
       showToast(`Exported ${entries.length} images in ZIP`);
       return;
     }

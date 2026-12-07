@@ -9,26 +9,26 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const DIST_DIR = path.join(ROOT, 'dist');
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://jellytools.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://briktools.com').replace(/\/+$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const seoContent = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src', 'config', 'seo-content.json'), 'utf8')
 );
-const INDEXNOW_KEY = seoContent.indexNowKey || 'jellytools-indexnow-9f4e2a7c1b8d3e60';
+const INDEXNOW_KEY = seoContent.indexNowKey || 'briktools-indexnow-4c8e2b7a9d1f6035';
 
 const BRAND = {
-  name: 'Jelly Tools',
-  shortName: 'JELLY TOOLS',
+  name: 'BrikTools',
+  shortName: 'BRIKTOOLS',
   tagline: seoContent.locales.en.tagline,
   description: seoContent.locales.en.siteDescription,
   authorName: 'Qiwihui',
   authorHandle: '@qiwihuix',
-  githubUrl: 'https://github.com/qiwihui/jellytools',
+  githubUrl: 'https://github.com/qiwihui/briktools',
   providerUrl: 'https://github.com/qiwihui',
   xUrl: 'https://x.com/qiwihuix',
   buyMeACoffeeUrl: 'https://buymeacoffee.com/qiwihui',
-  mcpNpmPackage: '@qiwihui/jellytools-mcp',
+  mcpNpmPackage: '@qiwihui/briktools-mcp',
   mcpEndpointPath: '/mcp',
 };
 
@@ -133,7 +133,7 @@ const MCP_TOOLS = [
   { name: 'encoding_convert', category: 'Developer', description: 'UTF-8 safe encode/decode for Base64, Base32, URL percent-encoding, HTML entities, Hex, Binary, Octal, and ROT13.', exampleSlug: 'base64', parameters: ['input', 'codec', 'direction'], idempotentHint: true },
   { name: 'regex_test', category: 'Developer', description: 'Evaluate regular expressions with g/i/m/s/u flags and return match offsets, capture groups, splits, or escapes.', exampleSlug: 'regex-tester', parameters: ['pattern', 'text', 'flags', 'operation'], idempotentHint: true },
   { name: 'hash_compute', category: 'Security', description: 'Compute cryptographic digests (SHA-256, SHA-384, SHA-512, SHA-1) and HMAC-SHA256 signatures.', exampleSlug: 'hash-generator', parameters: ['input', 'algorithm', 'hmacKey', 'encoding'], idempotentHint: true },
-  { name: 'crypto_aes_gcm', category: 'Security', description: 'Authenticated AES-256-GCM encryption and decryption with PBKDF2-SHA256 key derivation.', exampleSlug: 'encrypt-text', parameters: ['mode', 'payload', 'passphrase', 'iterations'], idempotentHint: false },
+  { name: 'crypto_aes_gcm', category: 'Security', description: 'Authenticated AES-256-GCM encryption and decryption (BKT1) with PBKDF2-SHA256 key derivation.', exampleSlug: 'encrypt-text', parameters: ['mode', 'payload', 'passphrase', 'iterations'], idempotentHint: false },
   { name: 'password_generate', category: 'Security', description: 'Generate CSPRNG passwords, passphrases, hex tokens, Base64 secrets, and PINs with entropy bits.', exampleSlug: 'password-generator', parameters: ['type', 'length', 'count', 'symbols'], idempotentHint: false },
   { name: 'jwt_inspect_sign', category: 'Developer', description: 'Decode JWT headers and claims, inspect timestamps, and sign or verify HS256/HS384/HS512 tokens.', exampleSlug: 'jwt-decoder', parameters: ['operation', 'token', 'payload', 'secret', 'alg'], idempotentHint: false },
   { name: 'totp_generate', category: 'Security', description: 'Generate RFC 6238 time-based one-time passwords (TOTP) from Base32 secrets.', exampleSlug: 'totp-generator', parameters: ['secret', 'digits', 'period', 'algorithm'], idempotentHint: false },
@@ -855,7 +855,7 @@ async function main() {
     schemaVersion: '2025-03-26',
     name: BRAND.name,
     package: BRAND.mcpNpmPackage,
-    version: '1.0.1',
+    version: '1.0.0',
     description: `${BRAND.name} MCP Server providing 24 deterministic developer, data, text, security, design, and utility tools.`,
     homepage: SITE_URL,
     docsUrl: `${SITE_URL}/mcp/`,
@@ -870,7 +870,7 @@ async function main() {
       resources: true,
       prompts: true,
     },
-    resources: ['jellytools://catalog', 'jellytools://categories', 'jellytools://tool/{slug}'],
+    resources: ['briktools://catalog', 'briktools://categories', 'briktools://tool/{slug}'],
     prompts: ['find_tool', 'transform_data', 'security_toolkit', 'format_and_diff'],
     transports: {
       stdio: {
@@ -907,7 +907,7 @@ async function main() {
     name: BRAND.name,
     description: BRAND.description,
     url: SITE_URL,
-    version: '1.0.1',
+    version: '1.0.0',
     provider: {
       organization: BRAND.name,
       url: BRAND.providerUrl,
@@ -956,7 +956,7 @@ async function main() {
     openapi: '3.1.0',
     info: {
       title: `${BRAND.name} MCP HTTP API`,
-      version: '1.0.1',
+      version: '1.0.0',
       description: `OpenAPI 3.1.0 specification for the ${BRAND.name} Streamable HTTP MCP server (${BRAND.mcpNpmPackage}).`,
       contact: {
         name: BRAND.authorName,
@@ -985,7 +985,7 @@ async function main() {
                       status: { type: 'string', example: 'ok' },
                       brand: { type: 'string', example: BRAND.name },
                       server: { type: 'string' },
-                      version: { type: 'string', example: '1.0.1' },
+                      version: { type: 'string', example: '1.0.0' },
                       siteUrl: { type: 'string', example: SITE_URL },
                       tools: { type: 'integer', example: 24 },
                       catalogTools: { type: 'integer', example: 546 },
@@ -1083,7 +1083,7 @@ async function main() {
     scope: '/',
     display: 'standalone',
     background_color: '#f2f5fa',
-    theme_color: '#2563eb',
+    theme_color: '#1d4ed8',
     categories: ['utilities', 'productivity', 'developer'],
     icons: [
       {
@@ -1129,7 +1129,7 @@ async function main() {
     .update(JSON.stringify({ precacheUrls, distAssetFiles }))
     .digest('hex')
     .slice(0, 10);
-  const swCacheName = `jellytools-v-${swHash}`;
+  const swCacheName = `briktools-v-${swHash}`;
   const swSource = `const CACHE_NAME = ${JSON.stringify(swCacheName)};
 const PRECACHE_URLS = ${JSON.stringify(precacheUrls, null, 2)};
 
@@ -1148,7 +1148,7 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key.startsWith('jellytools-') && key !== CACHE_NAME).map((key) => caches.delete(key))
+          keys.filter((key) => key.startsWith('briktools-') && key !== CACHE_NAME).map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())

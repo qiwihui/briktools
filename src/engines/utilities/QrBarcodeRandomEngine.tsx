@@ -242,7 +242,7 @@ const QrGeneratorPanel: React.FC<{ initialText?: string | null; onStatus?: (s: s
   initialText,
   onStatus,
 }) => {
-  const [text, setText] = useState(() => initialText || 'https://jellytools.app');
+  const [text, setText] = useState(() => initialText || 'https://briktools.com');
 
   return (
     <div className="space-y-4">
@@ -589,8 +589,8 @@ function computeEanUpcCheckDigit(digits: string): string {
 }
 
 const DEFAULT_BARCODE_VALUES: Record<BarcodeFormat, string> = {
-  CODE128: 'JELLYTOOLS-2026',
-  CODE39: 'JELLY123',
+  CODE128: 'BRIKTOOLS-2026',
+  CODE39: 'BRIK123',
   EAN13: '4006381333931',
   EAN8: '96385074',
   UPC: '036000291452',

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: jellytools-mcp
+    name: briktools-mcp
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -9,6 +9,6 @@ services:
       - key: PORT
         value: "3333"
       - key: SITE_URL
-        value: https://jellytools.app
+        value: https://briktools.com
       - key: BRAND_NAME
-        value: Jelly Tools
+        value: BrikTools

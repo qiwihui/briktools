@@ -1,9 +1,9 @@
 import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 
-export const BRAND_NAME = process.env.BRAND_NAME?.trim() || 'Jelly Tools';
-export const SITE_URL = (process.env.SITE_URL?.trim() || 'https://jellytools.app').replace(/\/+$/, '');
-export const SERVER_NAME = process.env.MCP_SERVER_NAME?.trim() || '@qiwihui/jellytools-mcp';
-export const SERVER_VERSION = '1.0.1';
+export const BRAND_NAME = process.env.BRAND_NAME?.trim() || 'BrikTools';
+export const SITE_URL = (process.env.SITE_URL?.trim() || 'https://briktools.com').replace(/\/+$/, '');
+export const SERVER_NAME = process.env.MCP_SERVER_NAME?.trim() || '@qiwihui/briktools-mcp';
+export const SERVER_VERSION = '1.0.0';
 
 export type McpToolAnnotationSpec = ToolAnnotations & {
   title: string;

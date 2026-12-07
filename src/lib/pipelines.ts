@@ -296,32 +296,32 @@ export async function generateSampleHeroImage(): Promise<File> {
   ctx.fill();
   ctx.stroke();
 
-  // Brand emblem
+  // Brand emblem (BrikTools modular bricks)
   const logoGrad = ctx.createLinearGradient(280, 320, 420, 460);
-  logoGrad.addColorStop(0, '#2563eb');
-  logoGrad.addColorStop(1, '#60a5fa');
+  logoGrad.addColorStop(0, '#1d4ed8');
+  logoGrad.addColorStop(1, '#0ea5e9');
   ctx.fillStyle = logoGrad;
   ctx.beginPath();
   ctx.roundRect(280, 320, 140, 140, 34);
   ctx.fill();
 
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.roundRect(306, 346, 38, 38, 10);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.68)';
-  ctx.beginPath();
-  ctx.roundRect(356, 346, 38, 38, 10);
-  ctx.roundRect(306, 396, 38, 38, 10);
-  ctx.fill();
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(375, 415, 19, 0, Math.PI * 2);
-  ctx.fill();
+  const scale = 140 / 32;
+  const drawBrick = (x: number, y: number, w: number, h: number, alpha: number) => {
+    ctx.fillStyle = alpha < 1 ? `rgba(255,255,255,${alpha})` : '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(280 + x * scale, 320 + y * scale, w * scale, h * scale, 1.6 * scale);
+    ctx.fill();
+  };
+  drawBrick(5.5, 6.5, 12, 5, 1);
+  drawBrick(19, 6.5, 7.5, 5, 0.72);
+  drawBrick(5.5, 13.5, 7.5, 5, 0.72);
+  drawBrick(14.5, 13.5, 12, 5, 1);
+  drawBrick(5.5, 20.5, 12, 5, 1);
+  drawBrick(19, 20.5, 7.5, 5, 0.72);
 
   ctx.fillStyle = '#0f172a';
   ctx.font = '800 96px Inter, system-ui, -apple-system, sans-serif';
-  ctx.fillText('Jelly Tools Image Pipeline', 280, 620);
+  ctx.fillText('BrikTools Image Pipeline', 280, 620);
 
   ctx.fillStyle = '#475569';
   ctx.font = '500 46px Inter, system-ui, -apple-system, sans-serif';
@@ -467,9 +467,9 @@ export const DEFAULT_TEXT_SAMPLE = `<article class="post">
   <!-- Draft exported from CMS -->
   <style>.post { color: #111; }</style>
   <h1>Zero-Upload   Browser&nbsp;Pipelines</h1>
-  <p>Jelly Tools runs 100% locally&mdash;files &amp; snippets never leave your tab.</p>
+  <p>BrikTools runs 100% locally&mdash;files &amp; snippets never leave your tab.</p>
   <p>Drag in raw HTML,   normalize whitespace,   and remove duplicate lines.</p>
-  <p>Jelly Tools runs 100% locally&mdash;files &amp; snippets never leave your tab.</p>
+  <p>BrikTools runs 100% locally&mdash;files &amp; snippets never leave your tab.</p>
   <ul>
     <li>Fast in-memory Web APIs</li>
     <li>Zero server uploads</li>
@@ -672,7 +672,7 @@ export interface JsonPipelineResult {
 
 export const DEFAULT_JSON_SAMPLE = JSON.stringify(
   {
-    service: 'jellytools-edge',
+    service: 'briktools-edge',
     region: 'global',
     version: '2.0.0',
     privacy: {
@@ -810,23 +810,23 @@ export function runJsonPipeline(
   // Step 3: Convert to YAML / CSV / JSON
   const t3 = performance.now();
   let outputText = '';
-  let outputFilename = 'jellytools-pipeline.yaml';
+  let outputFilename = 'briktools-pipeline.yaml';
   let outputMime = 'application/yaml';
   let formatLabel = 'YAML';
 
   if (opts.targetFormat === 'yaml') {
     outputText = yaml.dump(sorted, { lineWidth: -1, noRefs: true });
-    outputFilename = 'jellytools-pipeline.yaml';
+    outputFilename = 'briktools-pipeline.yaml';
     outputMime = 'application/yaml';
     formatLabel = 'YAML';
   } else if (opts.targetFormat === 'csv') {
     outputText = toRfc4180Csv(sorted);
-    outputFilename = 'jellytools-pipeline.csv';
+    outputFilename = 'briktools-pipeline.csv';
     outputMime = 'text/csv;charset=utf-8';
     formatLabel = 'CSV';
   } else {
     outputText = JSON.stringify(sorted, null, 2);
-    outputFilename = 'jellytools-pipeline.json';
+    outputFilename = 'briktools-pipeline.json';
     outputMime = 'application/json;charset=utf-8';
     formatLabel = 'JSON';
   }

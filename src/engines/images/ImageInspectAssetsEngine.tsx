@@ -1067,7 +1067,7 @@ const ImageInspectAssetsEngine: React.FC<ToolEngineProps> = ({
                     )
                   );
                   const z = await zip.generateAsync({ type: 'blob' });
-                  triggerBlobDownload(z, 'jellytools-icons-bundle.zip');
+                  triggerBlobDownload(z, 'briktools-icons-bundle.zip');
                   showToast('Downloaded ZIP icon bundle');
                 }}
               >
@@ -1334,7 +1334,7 @@ const ImageInspectAssetsEngine: React.FC<ToolEngineProps> = ({
                 <BrutalButton
                   size="sm"
                   variant="accent"
-                  onClick={() => triggerBlobDownload(gifBlob, 'jellytools-animation.gif')}
+                  onClick={() => triggerBlobDownload(gifBlob, 'briktools-animation.gif')}
                 >
                   <Download className="h-3.5 w-3.5" />
                   Download .GIF ({formatBytes(gifBlob.size)})

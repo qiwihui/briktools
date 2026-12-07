@@ -243,7 +243,7 @@ export const McpPage: React.FC = () => {
         code: JSON.stringify(
           {
             mcpServers: {
-              jellytools: {
+              briktools: {
                 command: 'npx',
                 args: ['-y', BRAND.mcpNpmPackage],
               },
@@ -262,11 +262,11 @@ export const McpPage: React.FC = () => {
         code: JSON.stringify(
           {
             mcpServers: {
-              jellytools: {
+              briktools: {
                 command: 'npx',
                 args: ['-y', BRAND.mcpNpmPackage],
               },
-              'jellytools-http': {
+              'briktools-http': {
                 url: remoteEndpoint,
               },
             },
@@ -302,7 +302,7 @@ export const McpPage: React.FC = () => {
         code: JSON.stringify(
           {
             mcpServers: {
-              jellytools: {
+              briktools: {
                 transport: 'http',
                 url: remoteEndpoint,
                 fallbackStdio: {
@@ -320,13 +320,13 @@ export const McpPage: React.FC = () => {
     [remoteEndpoint, hasHostedMcp, httpModeBadge]
   );
 
-  const dockerSnippet = `docker run -d --name jellytools-mcp -p 3000:3000 \\
+  const dockerSnippet = `docker run -d --name briktools-mcp -p 3000:3000 \\
   -e PORT=3000 \\
   node:22-alpine sh -c "npx -y ${BRAND.mcpNpmPackage} --http --port 3000"`;
 
   const dockerComposeSnippet = `# docker-compose.yml
 services:
-  jellytools-mcp:
+  briktools-mcp:
     image: node:22-alpine
     command: sh -c "npx -y ${BRAND.mcpNpmPackage} --http --port 3333"
     ports:
@@ -513,9 +513,9 @@ services:
               {t(locale, 'mcpResourcesLabel')}
             </div>
             <div className="flex flex-col gap-1 font-mono text-xs text-[var(--ink)]">
-              <code>jellytools://catalog</code>
-              <code>jellytools://categories</code>
-              <code>jellytools://tool/{'{slug}'}</code>
+              <code>briktools://catalog</code>
+              <code>briktools://categories</code>
+              <code>briktools://tool/{'{slug}'}</code>
             </div>
           </div>
           <div className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] p-3.5 space-y-2">
@@ -587,7 +587,7 @@ services:
         <div className="grid gap-4 lg:grid-cols-2">
           <CodeOutput
             title="Docker HTTP Server Command"
-            filename="start-jellytools-mcp.sh"
+            filename="start-briktools-mcp.sh"
             code={dockerSnippet}
           />
           <CodeOutput

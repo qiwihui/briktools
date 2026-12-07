@@ -692,7 +692,7 @@ export function getToolGuide(
     }
   > = {
     zh: {
-      summary: `${title}属于 Jelly Tools「${catName}」分类，支持 ${formats}。${desc}${mcpNote}`,
+      summary: `${title}属于 BrikTools「${catName}」分类，支持 ${formats}。${desc}${mcpNote}`,
       steps: [
         `将本地文件或内容拖入、粘贴或选择加载到「${title}」工作区。`,
         `在界面中调整所需参数并实时预览输出效果，支持格式包括 ${formats}。`,
@@ -714,7 +714,7 @@ export function getToolGuide(
       ],
     },
     ja: {
-      summary: `${title} は Jelly Tools の「${catName}」カテゴリーのツールです（対応形式: ${formats}）。${desc}${mcpNote}`,
+      summary: `${title} は BrikTools の「${catName}」カテゴリーのツールです（対応形式: ${formats}）。${desc}${mcpNote}`,
       steps: [
         `ローカルファイルまたはテキストを「${title}」にドロップ・貼り付け・選択します。`,
         `必要に応じて設定を調整し、リアルタイムプレビューを確認します（${formats}）。`,
@@ -736,7 +736,7 @@ export function getToolGuide(
       ],
     },
     es: {
-      summary: `${title} pertenece a la categoría ${catName} de Jelly Tools (${formats}). ${desc}${mcpNote}`,
+      summary: `${title} pertenece a la categoría ${catName} de BrikTools (${formats}). ${desc}${mcpNote}`,
       steps: [
         `Suelta, pega o selecciona tu archivo o texto en ${title}.`,
         `Ajusta las opciones necesarias y revisa la vista previa en vivo (${formats}).`,
@@ -758,7 +758,7 @@ export function getToolGuide(
       ],
     },
     fr: {
-      summary: `${title} fait partie de la catégorie ${catName} de Jelly Tools (${formats}). ${desc}${mcpNote}`,
+      summary: `${title} fait partie de la catégorie ${catName} de BrikTools (${formats}). ${desc}${mcpNote}`,
       steps: [
         `Déposez, collez ou sélectionnez votre fichier ou contenu dans ${title}.`,
         `Réglez les paramètres et vérifiez le résultat en direct (${formats}).`,
@@ -780,7 +780,7 @@ export function getToolGuide(
       ],
     },
     de: {
-      summary: `${title} gehört zur Kategorie ${catName} bei Jelly Tools (${formats}). ${desc}${mcpNote}`,
+      summary: `${title} gehört zur Kategorie ${catName} bei BrikTools (${formats}). ${desc}${mcpNote}`,
       steps: [
         `Datei oder Eingabe direkt in ${title} ablegen, einfügen oder auswählen.`,
         `Parameter einstellen und die Live-Vorschau prüfen (${formats}).`,
@@ -802,7 +802,7 @@ export function getToolGuide(
       ],
     },
     hi: {
-      summary: `${title} Jelly Tools की «${catName}» श्रेणी में आता है (${formats})। ${desc}${mcpNote}`,
+      summary: `${title} BrikTools की «${catName}» श्रेणी में आता है (${formats})। ${desc}${mcpNote}`,
       steps: [
         `${title} में अपनी फ़ाइल या सामग्री ड्रॉप करें, पेस्ट करें या चुनें।`,
         `आवश्यक विकल्प बदलें और तुरंत लाइव प्रीव्यू देखें (${formats})।`,
@@ -824,7 +824,7 @@ export function getToolGuide(
       ],
     },
     ar: {
-      summary: `${title} ضمن تصنيف «${catName}» في Jelly Tools (${formats}). ${desc}${mcpNote}`,
+      summary: `${title} ضمن تصنيف «${catName}» في BrikTools (${formats}). ${desc}${mcpNote}`,
       steps: [
         `اسحب ملفك أو الصق المحتوى أو اختره من جهازك داخل ${title}.`,
         `اضبط الإعدادات وعاين النتيجة مباشرة (${formats}).`,
@@ -846,7 +846,7 @@ export function getToolGuide(
       ],
     },
     he: {
-      summary: `${title} הוא כלי בקטגוריית «${catName}» של Jelly Tools (${formats}). ${desc}${mcpNote}`,
+      summary: `${title} הוא כלי בקטגוריית «${catName}» של BrikTools (${formats}). ${desc}${mcpNote}`,
       steps: [
         `גרור, הדבק או בחר קובץ או תוכן מהמכשיר לתוך ${title}.`,
         `התאם את ההגדרות וצפה בתצוגה המקדימה בזמן אמת (${formats}).`,
@@ -868,7 +868,7 @@ export function getToolGuide(
       ],
     },
     tr: {
-      summary: `${title}, Jelly Tools’un «${catName}» kategorisinde yer alır (${formats}). ${desc}${mcpNote}`,
+      summary: `${title}, BrikTools’un «${catName}» kategorisinde yer alır (${formats}). ${desc}${mcpNote}`,
       steps: [
         `${title} içine cihazınızdan dosya sürükleyin, yapıştırın veya seçin.`,
         `Parametreleri ayarlayıp canlı önizlemeyi kontrol edin (${formats}).`,
@@ -921,7 +921,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `是否可以通过 AI Agent / MCP 调用相关能力？`,
-        a: `可参考上方表格中的 MCP 标识，使用 @qiwihui/jellytools-mcp 在本地或自托管环境中调用。`,
+        a: `可参考上方表格中的 MCP 标识，使用 @qiwihui/briktools-mcp 在本地或自托管环境中调用。`,
       },
     ],
     ja: [
@@ -935,7 +935,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `AI エージェントから MCP 経由で利用できますか？`,
-        a: `表内の MCP 列に対応するツールは @qiwihui/jellytools-mcp から呼び出せます。`,
+        a: `表内の MCP 列に対応するツールは @qiwihui/briktools-mcp から呼び出せます。`,
       },
     ],
     es: [
@@ -949,7 +949,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `¿Se pueden usar mediante MCP con agentes IA?`,
-        a: `Las herramientas marcadas en la columna MCP están disponibles en @qiwihui/jellytools-mcp.`,
+        a: `Las herramientas marcadas en la columna MCP están disponibles en @qiwihui/briktools-mcp.`,
       },
     ],
     fr: [
@@ -963,7 +963,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `Sont-ils accessibles via MCP ?`,
-        a: `Les outils marqués dans la colonne MCP sont exposés par @qiwihui/jellytools-mcp.`,
+        a: `Les outils marqués dans la colonne MCP sont exposés par @qiwihui/briktools-mcp.`,
       },
     ],
     de: [
@@ -977,7 +977,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `Gibt es eine MCP-Integration für KI-Agenten?`,
-        a: `Einträge mit MCP-Badge lassen sich direkt über @qiwihui/jellytools-mcp aufrufen.`,
+        a: `Einträge mit MCP-Badge lassen sich direkt über @qiwihui/briktools-mcp aufrufen.`,
       },
     ],
     hi: [
@@ -991,7 +991,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `क्या AI एजेंट MCP के ज़रिए इन्हें उपयोग कर सकते हैं?`,
-        a: `तालिका में MCP कॉलम वाले टूल @qiwihui/jellytools-mcp में उपलब्ध हैं।`,
+        a: `तालिका में MCP कॉलम वाले टूल @qiwihui/briktools-mcp में उपलब्ध हैं।`,
       },
     ],
     ar: [
@@ -1005,7 +1005,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `هل يمكن تشغيلها عبر MCP للوكلاء؟`,
-        a: `الأدوات الموضحة في عمود MCP متوفرة داخل حزمة @qiwihui/jellytools-mcp.`,
+        a: `الأدوات الموضحة في عمود MCP متوفرة داخل حزمة @qiwihui/briktools-mcp.`,
       },
     ],
     he: [
@@ -1019,7 +1019,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `האם ניתן להפעיל את היכולות דרך AI Agent / MCP?`,
-        a: `כלים המסומנים בעמודת MCP זמינים בחבילה @qiwihui/jellytools-mcp לשימוש מקומי או מתארח.`,
+        a: `כלים המסומנים בעמודת MCP זמינים בחבילה @qiwihui/briktools-mcp לשימוש מקומי או מתארח.`,
       },
     ],
     tr: [
@@ -1033,7 +1033,7 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
       },
       {
         q: `Yapay zekâ ajanları bu yetenekleri MCP ile çağırabilir mi?`,
-        a: `Yukarıdaki tabloda MCP sütununda belirtilen araçlar @qiwihui/jellytools-mcp üzerinden çağrılabilir.`,
+        a: `Yukarıdaki tabloda MCP sütununda belirtilen araçlar @qiwihui/briktools-mcp üzerinden çağrılabilir.`,
       },
     ],
   };

@@ -1,4 +1,4 @@
-app = "jellytools-mcp"
+app = "briktools-mcp"
 primary_region = "sin"
 
 [build]
@@ -6,8 +6,8 @@ primary_region = "sin"
 
 [env]
   PORT = "3333"
-  SITE_URL = "https://jellytools.app"
-  BRAND_NAME = "Jelly Tools"
+  SITE_URL = "https://briktools.com"
+  BRAND_NAME = "BrikTools"
 
 [http_service]
   internal_port = 3333

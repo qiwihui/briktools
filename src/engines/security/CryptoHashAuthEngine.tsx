@@ -259,8 +259,8 @@ function hmacMd5Bytes(keyInput: Uint8Array, msg: Uint8Array): Uint8Array {
 /* -------------------------------------------------------------------------- */
 
 const PBKDF2_ITERATIONS = 100_000;
-const TEXT_MAGIC = new Uint8Array([0x4a, 0x54, 0x4c, 0x31]); // JTL1
-const FILE_MAGIC = new Uint8Array([0x4a, 0x54, 0x4c, 0x54, 0x31]); // JTLT1
+const TEXT_MAGIC = new Uint8Array([0x42, 0x4b, 0x54, 0x31]); // BKT1
+const FILE_MAGIC = new Uint8Array([0x42, 0x4b, 0x54, 0x46, 0x31]); // BKTF1
 
 async function deriveAesKey(
   passphrase: string,
@@ -502,7 +502,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
   }, [tool]);
 
   /* ---- 1. Text Hash ---- */
-  const [hashText, setHashText] = useState(initialText ?? 'Hello, Jelly Tools!');
+  const [hashText, setHashText] = useState(initialText ?? 'Hello, BrikTools!');
   const [hashEncoding, setHashEncoding] = useState<'hex-lower' | 'hex-upper' | 'base64'>('hex-lower');
   const [hmacEnabled, setHmacEnabled] = useState(false);
   const [hmacKey, setHmacKey] = useState('my-secret-key');
@@ -686,7 +686,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
         }
         for (let i = 0; i < 4; i++) {
           if (payload[i] !== TEXT_MAGIC[i]) {
-            throw new Error('Unrecognized payload header (expected JTL1).');
+            throw new Error('Unrecognized payload header (expected BKT1).');
           }
         }
         salt = payload.subarray(4, 20);
@@ -788,11 +788,11 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
     try {
       const data = new Uint8Array(await decFile.arrayBuffer());
       if (data.length < FILE_MAGIC.length + 16 + 12 + 16 + 4) {
-        throw new Error('File is too small to be a valid Jelly Tools encrypted file.');
+        throw new Error('File is too small to be a valid BrikTools encrypted file.');
       }
       for (let i = 0; i < FILE_MAGIC.length; i++) {
         if (data[i] !== FILE_MAGIC[i]) {
-          throw new Error('Invalid file header (expected JTLT1).');
+          throw new Error('Invalid file header (expected BKTF1).');
         }
       }
       const salt = data.subarray(5, 21);
@@ -834,7 +834,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
 
   /* ---- 7. TOTP Generator ---- */
   const [totpSecret, setTotpSecret] = useState(() => generateRandomBase32Secret(20));
-  const [totpIssuer, setTotpIssuer] = useState('Jelly Tools');
+  const [totpIssuer, setTotpIssuer] = useState('BrikTools');
   const [totpAccount, setTotpAccount] = useState('user@example.com');
   const [totpAlg, setTotpAlg] = useState<'SHA-1' | 'SHA-256' | 'SHA-512'>('SHA-1');
   const [totpDigits, setTotpDigits] = useState<6 | 8>(6);
@@ -1019,7 +1019,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
   /* ---- 9. SSH Key Generator ---- */
   type SshAlg = 'Ed25519' | 'RSA-2048' | 'RSA-4096';
   const [sshAlg, setSshAlg] = useState<SshAlg>('RSA-2048');
-  const [sshComment, setSshComment] = useState('user@jellytools.app');
+  const [sshComment, setSshComment] = useState('user@briktools.com');
   const [sshPrivFormat, setSshPrivFormat] = useState<'openssh' | 'pkcs8'>('openssh');
   const [sshBusy, setSshBusy] = useState(false);
   const [sshError, setSshError] = useState<string | null>(null);
@@ -1253,12 +1253,12 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
         break;
       case 'encrypt-file':
         onStatusChange?.(
-          encFile ? `${encFile.name} (${formatBytes(encFile.size)}) · JTLT1 AES-256-GCM` : 'Drop a file to encrypt'
+          encFile ? `${encFile.name} (${formatBytes(encFile.size)}) · BKTF1 AES-256-GCM` : 'Drop a file to encrypt'
         );
         break;
       case 'decrypt-file':
         onStatusChange?.(
-          decFile ? `${decFile.name} (${formatBytes(decFile.size)}) · JTLT1 AES-256-GCM` : 'Drop a .enc file to decrypt'
+          decFile ? `${decFile.name} (${formatBytes(decFile.size)}) · BKTF1 AES-256-GCM` : 'Drop a .enc file to decrypt'
         );
         break;
       case 'totp-generator':
@@ -1635,7 +1635,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
               value={encFormat}
               onChange={(e) => setEncFormat(e.target.value as 'compact' | 'json')}
             >
-              <option value="compact">Compact Base64 (JTL1 + Salt + IV + Ciphertext)</option>
+              <option value="compact">Compact Base64 (BKT1 + Salt + IV + Ciphertext)</option>
               <option value="json">JSON Envelope (with metadata)</option>
             </BrutalSelect>
 
@@ -1695,7 +1695,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 className="brutal-textarea w-full font-mono text-xs"
                 value={decTextInput}
                 onChange={(e) => setDecTextInput(e.target.value)}
-                placeholder="Paste JTL1 Base64 ciphertext or JSON envelope…"
+                placeholder="Paste BKT1 Base64 ciphertext or JSON envelope…"
               />
             </label>
 
@@ -1744,7 +1744,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             compact={Boolean(encFile)}
             initialFile={initialFile}
             title={encFile ? `${encFile.name} (${formatBytes(encFile.size)})` : 'Drop any file to encrypt'}
-            subtitle="Encrypted locally with AES-256-GCM (JTLT1 + 16B salt + 12B IV + authenticated metadata)"
+            subtitle="Encrypted locally with AES-256-GCM (BKTF1 + 16B salt + 12B IV + authenticated metadata)"
             onFiles={(files) => {
               if (files[0]) {
                 setEncFile(files[0]);
@@ -1804,7 +1804,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             compact={Boolean(decFile)}
             initialFile={initialFile}
             title={decFile ? `${decFile.name} (${formatBytes(decFile.size)})` : 'Drop a .enc file to decrypt'}
-            subtitle="Expects JTLT1 AES-256-GCM binary format created by Jelly Tools"
+            subtitle="Expects BKTF1 AES-256-GCM binary format created by BrikTools"
             onFiles={(files) => {
               if (files[0]) {
                 setDecFile(files[0]);
@@ -1889,7 +1889,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 label="Issuer"
                 value={totpIssuer}
                 onChange={(e) => setTotpIssuer(e.target.value)}
-                placeholder="Jelly Tools"
+                placeholder="BrikTools"
               />
               <BrutalInput
                 label="Account"

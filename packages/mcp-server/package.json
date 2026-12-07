@@ -1,19 +1,19 @@
 {
-  "name": "@qiwihui/jellytools-mcp",
-  "version": "1.0.1",
-  "description": "Standard MCP (Model Context Protocol) server for Jelly Tools exposing 24 local developer, data, security, text, design, and utility tools plus full 546-tool catalog search.",
+  "name": "@qiwihui/briktools-mcp",
+  "version": "1.0.0",
+  "description": "Standard MCP (Model Context Protocol) server for BrikTools exposing 24 local developer, data, security, text, design, and utility tools plus full 546-tool catalog search.",
   "type": "module",
   "license": "MIT",
   "author": "Qiwihui",
   "repository": {
     "type": "git",
-    "url": "https://github.com/qiwihui/jellytools"
+    "url": "https://github.com/qiwihui/briktools"
   },
-  "homepage": "https://jellytools.app",
-  "mcpName": "io.github.qiwihui/jellytools",
+  "homepage": "https://briktools.com",
+  "mcpName": "io.github.qiwihui/briktools",
   "main": "./dist/index.js",
   "bin": {
-    "jellytools-mcp": "./dist/index.js"
+    "briktools-mcp": "./dist/index.js"
   },
   "keywords": [
     "mcp",
@@ -22,7 +22,7 @@
     "developer-tools",
     "json",
     "crypto",
-    "jellytools"
+    "briktools"
   ],
   "files": [
     "dist",

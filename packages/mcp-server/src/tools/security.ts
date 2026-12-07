@@ -3,7 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { fail, getToolAnnotations, ok } from '../config.js';
 
-const JTL1_MAGIC = Buffer.from([0x4a, 0x54, 0x4c, 0x31]); // JTL1
+const BKT1_MAGIC = Buffer.from([0x42, 0x4b, 0x54, 0x31]); // BKT1
 const DEFAULT_PBKDF2_ITERATIONS = 100_000;
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -130,10 +130,10 @@ export function registerSecurityTools(server: McpServer): void {
     {
       title: 'AES-256-GCM Encrypt & Decrypt',
       description:
-        'Encrypt or decrypt text with AES-256-GCM and PBKDF2-SHA256 key derivation using the compact JTL1 Base64 payload format.',
+        'Encrypt or decrypt text with AES-256-GCM and PBKDF2-SHA256 key derivation using the compact BKT1 Base64 payload format.',
       inputSchema: {
-        operation: z.enum(['encrypt', 'decrypt']).describe('Whether to encrypt plaintext or decrypt JTL1 ciphertext.'),
-        text: z.string().describe('Plaintext to encrypt, or JTL1 Base64 payload to decrypt.'),
+        operation: z.enum(['encrypt', 'decrypt']).describe('Whether to encrypt plaintext or decrypt BKT1 ciphertext.'),
+        text: z.string().describe('Plaintext to encrypt, or BKT1 Base64 payload to decrypt.'),
         passphrase: z.string().min(1).describe('Passphrase used for PBKDF2-SHA256 key derivation.'),
         iterations: z
           .number()
@@ -153,9 +153,9 @@ export function registerSecurityTools(server: McpServer): void {
         const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
         const encrypted = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
         const authTag = cipher.getAuthTag();
-        const payload = Buffer.concat([JTL1_MAGIC, salt, iv, encrypted, authTag]).toString('base64');
+        const payload = Buffer.concat([BKT1_MAGIC, salt, iv, encrypted, authTag]).toString('base64');
         return ok({
-          format: 'JTL1',
+          format: 'BKT1',
           algorithm: 'AES-256-GCM',
           kdf: 'PBKDF2-SHA256',
           iterations,
@@ -168,8 +168,8 @@ export function registerSecurityTools(server: McpServer): void {
         if (raw.length < 4 + 16 + 12 + 16) {
           return fail('Ciphertext payload is too short.');
         }
-        if (!raw.subarray(0, 4).equals(JTL1_MAGIC)) {
-          return fail('Unrecognized payload header (expected JTL1).');
+        if (!raw.subarray(0, 4).equals(BKT1_MAGIC)) {
+          return fail('Unrecognized payload header (expected BKT1).');
         }
         const salt = raw.subarray(4, 20);
         const iv = raw.subarray(20, 32);

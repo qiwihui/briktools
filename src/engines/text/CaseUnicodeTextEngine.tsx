@@ -193,7 +193,7 @@ export const CaseUnicodeTextEngine: React.FC<ToolEngineProps> = ({
   const [input, setInput] = useState<string>(() => {
     if (initialText) return initialText;
     if (mode === 'fancy-to-plain-text') return '𝐇𝐞𝐥𝐥𝐨 𝓠𝓲𝔀𝓲𝓱𝓾𝓲! Ⓑⓤⓑⓑⓛⓔ';
-    return 'Jelly Tools local developer tools';
+    return 'BrikTools local developer tools';
   });
 
   const caseOutputs = useMemo(
@@ -214,7 +214,7 @@ export const CaseUnicodeTextEngine: React.FC<ToolEngineProps> = ({
 
   const handleSample = useCallback(() => {
     setInput(
-      activeTab === 'plain' ? '𝐇𝐞𝐥𝐥𝐨 𝓙𝓮𝓵𝓵𝔂 𝓣𝓸𝓸𝓵𝓼! Ⓑⓤⓑⓑⓛⓔ' : 'Jelly Tools local developer tools'
+      activeTab === 'plain' ? '𝐇𝐞𝐥𝐥𝐨 𝓑𝓻𝓲𝓴𝓣𝓸𝓸𝓵𝓼! Ⓑⓤⓑⓑⓛⓔ' : 'BrikTools local developer tools'
     );
   }, [activeTab]);
 

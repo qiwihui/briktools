@@ -39,7 +39,7 @@ type IndentOption = '2' | '4' | 'tab';
 
 const SAMPLE_JSON = JSON.stringify(
   {
-    service: 'jellytools-api',
+    service: 'briktools-api',
     version: '2.4.0',
     active: true,
     limits: {
@@ -58,7 +58,7 @@ const SAMPLE_JSON = JSON.stringify(
 
 const SAMPLE_DIFF_RIGHT = JSON.stringify(
   {
-    service: 'jellytools-api',
+    service: 'briktools-api',
     version: '2.5.0',
     active: true,
     limits: {
@@ -76,7 +76,7 @@ const SAMPLE_DIFF_RIGHT = JSON.stringify(
   2
 );
 
-const SAMPLE_YAML = `service: jellytools-api
+const SAMPLE_YAML = `service: briktools-api
 version: 2.4.0
 active: true
 limits:
@@ -684,7 +684,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
     if (mode === 'json-escape') return 'Hello "JSON" world\nLine 2\tTabbed';
     if (mode === 'json-unescape') return '"Hello \\"JSON\\" world\\nLine 2\\tTabbed"';
     if (mode === 'json-unflatten') {
-      return JSON.stringify({ 'app.name': 'Jelly Tools', 'app.port': 3000, 'tags.0': 'fast', 'tags.1': 'local' }, null, 2);
+      return JSON.stringify({ 'app.name': 'BrikTools', 'app.port': 3000, 'tags.0': 'fast', 'tags.1': 'local' }, null, 2);
     }
     return SAMPLE_JSON;
   });
@@ -814,7 +814,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
     if (activeTab === 'flatten' && flattenMode === 'unflatten') {
       setRawText(
         JSON.stringify(
-          { 'app.name': 'Jelly Tools', 'app.port': 3000, 'tags.0': 'fast', 'tags.1': 'local' },
+          { 'app.name': 'BrikTools', 'app.port': 3000, 'tags.0': 'fast', 'tags.1': 'local' },
           null,
           2
         )

@@ -278,7 +278,7 @@ const INITIAL_STATE: EditorState = {
     thickness: 24,
     color: '#ffffff',
     radius: 0,
-    caption: 'Jelly Tools Studio',
+    caption: 'BrikTools Studio',
   },
   layers: [],
   strokes: [],

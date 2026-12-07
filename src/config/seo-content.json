@@ -1,5 +1,5 @@
 {
-  "indexNowKey": "jellytools-indexnow-9f4e2a7c1b8d3e60",
+  "indexNowKey": "briktools-indexnow-4c8e2b7a9d1f6035",
   "locales": {
     "en": {
       "ogLocale": "en_US",
@@ -67,42 +67,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP Server & AI Agent Integration — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
-          "description": "Connect Claude Desktop, Cursor, ChatGPT, and Manus to Jelly Tools' 24 zero-upload MCP tools via local stdio (@qiwihui/jellytools-mcp) or self-hosted Streamable HTTP."
+          "title": "MCP Server & AI Agent Integration — BrikTools",
+          "h1": "BrikTools MCP Server",
+          "description": "Connect Claude Desktop, Cursor, ChatGPT, and Manus to BrikTools' 24 zero-upload MCP tools via local stdio (@qiwihui/briktools-mcp) or self-hosted Streamable HTTP."
         },
         "privacy": {
-          "title": "Privacy Center — Jelly Tools",
+          "title": "Privacy Center — BrikTools",
           "h1": "Privacy Center",
-          "description": "Zero-upload browser architecture: every one of the 546 Jelly Tools utilities runs strictly inside your browser tab."
+          "description": "Zero-upload browser architecture: every one of the 546 BrikTools utilities runs strictly inside your browser tab."
         },
         "contact": {
-          "title": "Contact & Support — Jelly Tools",
+          "title": "Contact & Support — BrikTools",
           "h1": "Contact & Support",
-          "description": "Contact Qiwihui, report edge cases, or request new zero-upload client-side browser tools for Jelly Tools."
+          "description": "Contact Qiwihui, report edge cases, or request new zero-upload client-side browser tools for BrikTools."
         },
         "settings": {
-          "title": "Settings — Jelly Tools",
+          "title": "Settings — BrikTools",
           "h1": "Settings",
-          "description": "Preferences, theme, language, and local IndexedDB storage controls for Jelly Tools."
+          "description": "Preferences, theme, language, and local IndexedDB storage controls for BrikTools."
         },
         "recent": {
-          "title": "Recent — Jelly Tools",
+          "title": "Recent — BrikTools",
           "h1": "Recent Files & Tools",
-          "description": "Files and tools you used recently in your browser on Jelly Tools."
+          "description": "Files and tools you used recently in your browser on BrikTools."
         },
         "favorites": {
-          "title": "Favorites — Jelly Tools",
+          "title": "Favorites — BrikTools",
           "h1": "Favorites",
-          "description": "Starred Jelly Tools utilities saved locally in your browser IndexedDB."
+          "description": "Starred BrikTools utilities saved locally in your browser IndexedDB."
         },
         "terms": {
-          "title": "Terms of Service — Jelly Tools",
+          "title": "Terms of Service — BrikTools",
           "h1": "Terms of Service",
-          "description": "Terms of service for Jelly Tools client-side utilities and the @qiwihui/jellytools-mcp server."
+          "description": "Terms of service for BrikTools client-side utilities and the @qiwihui/briktools-mcp server."
         },
         "pipelines": {
-          "title": "Workflow Pipelines — Multi-Tool Client-Side Chains | Jelly Tools",
+          "title": "Workflow Pipelines — Multi-Tool Client-Side Chains | BrikTools",
           "h1": "Multi-Tool Workflow Pipelines",
           "description": "Chain Image Resize + EXIF Strip + WebP, HTML/Text Clean + Dedup + Word Count, and JSON Sort + YAML/CSV conversion in one local browser click."
         }
@@ -174,42 +174,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP Server 与 AI Agent 接入指南 — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
-          "description": "将 Claude Desktop、Cursor、ChatGPT 与 Manus 接入 Jelly Tools 的 24 个零上传 MCP 工具，支持本地 stdio 与自托管 Streamable HTTP。"
+          "title": "MCP Server 与 AI Agent 接入指南 — BrikTools",
+          "h1": "BrikTools MCP Server",
+          "description": "将 Claude Desktop、Cursor、ChatGPT 与 Manus 接入 BrikTools 的 24 个零上传 MCP 工具，支持本地 stdio 与自托管 Streamable HTTP。"
         },
         "privacy": {
-          "title": "隐私中心 — Jelly Tools",
+          "title": "隐私中心 — BrikTools",
           "h1": "隐私中心",
-          "description": "零上传浏览器架构说明：Jelly Tools 全部 546 个工具严格运行于当前浏览器标签页内。"
+          "description": "零上传浏览器架构说明：BrikTools 全部 546 个工具严格运行于当前浏览器标签页内。"
         },
         "contact": {
-          "title": "联系与支持 — Jelly Tools",
+          "title": "联系与支持 — BrikTools",
           "h1": "联系与支持",
           "description": "联系作者 Qiwihui、反馈边界问题或提交新的纯浏览器本地工具需求。"
         },
         "settings": {
-          "title": "设置 — Jelly Tools",
+          "title": "设置 — BrikTools",
           "h1": "设置",
-          "description": "Jelly Tools 外观主题、多语言与本地 IndexedDB 存储管理。"
+          "description": "BrikTools 外观主题、多语言与本地 IndexedDB 存储管理。"
         },
         "recent": {
-          "title": "最近使用 — Jelly Tools",
+          "title": "最近使用 — BrikTools",
           "h1": "最近文件与工具",
           "description": "查看你在当前浏览器内最近使用过的工具与本地文件记录。"
         },
         "favorites": {
-          "title": "收藏夹 — Jelly Tools",
+          "title": "收藏夹 — BrikTools",
           "h1": "我的收藏",
-          "description": "保存在当前浏览器 IndexedDB 中的常用 Jelly Tools 工具列表。"
+          "description": "保存在当前浏览器 IndexedDB 中的常用 BrikTools 工具列表。"
         },
         "terms": {
-          "title": "服务条款 — Jelly Tools",
+          "title": "服务条款 — BrikTools",
           "h1": "服务条款",
-          "description": "Jelly Tools 纯本地浏览器工具箱及 @qiwihui/jellytools-mcp 服务的使用条款与 MIT 开源许可说明。"
+          "description": "BrikTools 纯本地浏览器工具箱及 @qiwihui/briktools-mcp 服务的使用条款与 MIT 开源许可说明。"
         },
         "pipelines": {
-          "title": "串联工作流 Pipelines — 多工具纯本地批处理 | Jelly Tools",
+          "title": "串联工作流 Pipelines — 多工具纯本地批处理 | BrikTools",
           "h1": "多工具串联工作流 Pipelines",
           "description": "在浏览器内存一键串联图片缩放去 EXIF 转 WebP、HTML 清洗去重统计，以及 JSON 键排序转 YAML/CSV，零上传运行。"
         }
@@ -281,42 +281,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP サーバー＆AIエージェント連携 — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "MCP サーバー＆AIエージェント連携 — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Claude Desktop、Cursor、ChatGPT、Manusから24個のローカルMCPツールを利用できます。"
         },
         "privacy": {
-          "title": "プライバシーセンター — Jelly Tools",
+          "title": "プライバシーセンター — BrikTools",
           "h1": "プライバシーセンター",
           "description": "546個の全ツールがブラウザタブ内のみで完結するゼロアップロード設計です。"
         },
         "contact": {
-          "title": "お問い合わせ・サポート — Jelly Tools",
+          "title": "お問い合わせ・サポート — BrikTools",
           "h1": "お問い合わせ・サポート",
           "description": "開発者 Qiwihui への連絡、不具合報告、新ツールのリクエストはこちら。"
         },
         "settings": {
-          "title": "設定 — Jelly Tools",
+          "title": "設定 — BrikTools",
           "h1": "設定",
           "description": "テーマ、言語、IndexedDBローカルストレージの設定管理。"
         },
         "recent": {
-          "title": "最近の履歴 — Jelly Tools",
+          "title": "最近の履歴 — BrikTools",
           "h1": "最近使ったファイルとツール",
           "description": "このブラウザで最近開いたツールとローカルファイル一覧。"
         },
         "favorites": {
-          "title": "お気に入り — Jelly Tools",
+          "title": "お気に入り — BrikTools",
           "h1": "お気に入り",
           "description": "ブラウザのIndexedDBに保存したスター済みツール。"
         },
         "terms": {
-          "title": "利用規約 — Jelly Tools",
+          "title": "利用規約 — BrikTools",
           "h1": "利用規約",
-          "description": "Jelly Tools ブラウザツールおよび @qiwihui/jellytools-mcp サーバーの利用規約。"
+          "description": "BrikTools ブラウザツールおよび @qiwihui/briktools-mcp サーバーの利用規約。"
         },
         "pipelines": {
-          "title": "ワークフロー Pipelines — ローカル複数ツール連携 | Jelly Tools",
+          "title": "ワークフロー Pipelines — ローカル複数ツール連携 | BrikTools",
           "h1": "マルチツール・ワークフロー Pipelines",
           "description": "画像リサイズ・EXIF削除・WebP変換、HTMLテキスト整形・重複削除、JSONソート・YAML/CSV変換をブラウザ内で1クリック実行。"
         }
@@ -388,42 +388,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "Servidor MCP e Integración IA — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "Servidor MCP e Integración IA — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Conecta Claude Desktop, Cursor, ChatGPT y Manus con 24 herramientas MCP sin subir datos."
         },
         "privacy": {
-          "title": "Centro de Privacidad — Jelly Tools",
+          "title": "Centro de Privacidad — BrikTools",
           "h1": "Centro de Privacidad",
           "description": "Arquitectura sin subidas: las 546 herramientas se ejecutan únicamente en tu pestaña."
         },
         "contact": {
-          "title": "Contacto y Soporte — Jelly Tools",
+          "title": "Contacto y Soporte — BrikTools",
           "h1": "Contacto y Soporte",
           "description": "Contacta con Qiwihui para reportar errores o sugerir nuevas herramientas locales."
         },
         "settings": {
-          "title": "Ajustes — Jelly Tools",
+          "title": "Ajustes — BrikTools",
           "h1": "Ajustes",
           "description": "Preferencias de tema, idioma y almacenamiento local en IndexedDB."
         },
         "recent": {
-          "title": "Recientes — Jelly Tools",
+          "title": "Recientes — BrikTools",
           "h1": "Archivos y herramientas recientes",
           "description": "Historial local reciente en tu navegador."
         },
         "favorites": {
-          "title": "Favoritos — Jelly Tools",
+          "title": "Favoritos — BrikTools",
           "h1": "Favoritos",
           "description": "Herramientas guardadas localmente en IndexedDB."
         },
         "terms": {
-          "title": "Términos de servicio — Jelly Tools",
+          "title": "Términos de servicio — BrikTools",
           "h1": "Términos de servicio",
-          "description": "Términos de servicio de las herramientas locales Jelly Tools y del servidor @qiwihui/jellytools-mcp."
+          "description": "Términos de servicio de las herramientas locales BrikTools y del servidor @qiwihui/briktools-mcp."
         },
         "pipelines": {
-          "title": "Flujos Pipelines — Cadenas de herramientas locales | Jelly Tools",
+          "title": "Flujos Pipelines — Cadenas de herramientas locales | BrikTools",
           "h1": "Flujos de Trabajo Pipelines",
           "description": "Encadena redimensión, borrado EXIF y WebP, limpieza HTML/texto y conversión JSON a YAML/CSV en un clic sin subir archivos."
         }
@@ -495,42 +495,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "Serveur MCP & Intégration Agents IA — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "Serveur MCP & Intégration Agents IA — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Connectez Claude Desktop, Cursor, ChatGPT et Manus à 24 outils MCP locaux sans transfert cloud."
         },
         "privacy": {
-          "title": "Centre de Confidentialité — Jelly Tools",
+          "title": "Centre de Confidentialité — BrikTools",
           "h1": "Centre de Confidentialité",
           "description": "Architecture zéro envoi : les 546 outils tournent strictement dans votre navigateur."
         },
         "contact": {
-          "title": "Contact & Support — Jelly Tools",
+          "title": "Contact & Support — BrikTools",
           "h1": "Contact & Support",
           "description": "Contacter Qiwihui, signaler un bug ou proposer un nouvel outil navigateur."
         },
         "settings": {
-          "title": "Paramètres — Jelly Tools",
+          "title": "Paramètres — BrikTools",
           "h1": "Paramètres",
           "description": "Préférences d'affichage, langue et gestion du stockage IndexedDB."
         },
         "recent": {
-          "title": "Récents — Jelly Tools",
+          "title": "Récents — BrikTools",
           "h1": "Fichiers et outils récents",
           "description": "Historique local stocké dans votre navigateur."
         },
         "favorites": {
-          "title": "Favoris — Jelly Tools",
+          "title": "Favoris — BrikTools",
           "h1": "Favoris",
           "description": "Outils favoris enregistrés localement dans IndexedDB."
         },
         "terms": {
-          "title": "Conditions d’utilisation — Jelly Tools",
+          "title": "Conditions d’utilisation — BrikTools",
           "h1": "Conditions d’utilisation",
-          "description": "Conditions d’utilisation des outils locaux Jelly Tools et du serveur @qiwihui/jellytools-mcp."
+          "description": "Conditions d’utilisation des outils locaux BrikTools et du serveur @qiwihui/briktools-mcp."
         },
         "pipelines": {
-          "title": "Pipelines multi-outils locaux — Sans téléversement | Jelly Tools",
+          "title": "Pipelines multi-outils locaux — Sans téléversement | BrikTools",
           "h1": "Pipelines multi-outils locaux",
           "description": "Enchaînez redimensionnement, suppression EXIF et WebP, nettoyage HTML/texte et conversion JSON vers YAML/CSV localement."
         }
@@ -602,42 +602,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP-Server & KI-Agenten-Integration — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "MCP-Server & KI-Agenten-Integration — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Verbinde Claude Desktop, Cursor, ChatGPT und Manus mit 24 lokalen MCP-Tools."
         },
         "privacy": {
-          "title": "Datenschutzzentrum — Jelly Tools",
+          "title": "Datenschutzzentrum — BrikTools",
           "h1": "Datenschutzzentrum",
           "description": "Zero-Upload-Architektur: Alle 546 Tools laufen lokal im Browser-Tab."
         },
         "contact": {
-          "title": "Kontakt & Support — Jelly Tools",
+          "title": "Kontakt & Support — BrikTools",
           "h1": "Kontakt & Support",
           "description": "Qiwihui kontaktieren, Fehler melden oder neue Browser-Tools vorschlagen."
         },
         "settings": {
-          "title": "Einstellungen — Jelly Tools",
+          "title": "Einstellungen — BrikTools",
           "h1": "Einstellungen",
           "description": "Design, Sprache und lokale IndexedDB-Speicherkontrolle."
         },
         "recent": {
-          "title": "Verlauf — Jelly Tools",
+          "title": "Verlauf — BrikTools",
           "h1": "Zuletzt verwendete Dateien & Tools",
           "description": "Lokal im Browser gespeicherter Verlauf."
         },
         "favorites": {
-          "title": "Favoriten — Jelly Tools",
+          "title": "Favoriten — BrikTools",
           "h1": "Favoriten",
           "description": "In IndexedDB gespeicherte Favoriten."
         },
         "terms": {
-          "title": "Nutzungsbedingungen — Jelly Tools",
+          "title": "Nutzungsbedingungen — BrikTools",
           "h1": "Nutzungsbedingungen",
-          "description": "Nutzungsbedingungen für die lokalen Browser-Tools von Jelly Tools und den @qiwihui/jellytools-mcp Server."
+          "description": "Nutzungsbedingungen für die lokalen Browser-Tools von BrikTools und den @qiwihui/briktools-mcp Server."
         },
         "pipelines": {
-          "title": "Workflow-Pipelines — Lokale Tool-Ketten | Jelly Tools",
+          "title": "Workflow-Pipelines — Lokale Tool-Ketten | BrikTools",
           "h1": "Multi-Tool-Workflow-Pipelines",
           "description": "Verbinden Sie Bildgröße + EXIF-Entfernung + WebP, HTML-/Textbereinigung und JSON-zu-YAML/CSV-Konvertierung lokal per Klick."
         }
@@ -709,42 +709,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP सर्वर और AI एजेंट इंटीग्रेशन — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "MCP सर्वर और AI एजेंट इंटीग्रेशन — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Claude Desktop, Cursor, ChatGPT और Manus को 24 ज़ीरो-अपलोड MCP टूल से जोड़ें।"
         },
         "privacy": {
-          "title": "गोपनीयता केंद्र — Jelly Tools",
+          "title": "गोपनीयता केंद्र — BrikTools",
           "h1": "गोपनीयता केंद्र",
           "description": "ज़ीरो-अपलोड ब्राउज़र आर्किटेक्चर: सभी 546 टूल केवल आपके ब्राउज़र टैब में चलते हैं।"
         },
         "contact": {
-          "title": "संपर्क और सहायता — Jelly Tools",
+          "title": "संपर्क और सहायता — BrikTools",
           "h1": "संपर्क और सहायता",
           "description": "Qiwihui से संपर्क करें या नए क्लाइंट-साइड ब्राउज़र टूल का सुझाव दें।"
         },
         "settings": {
-          "title": "सेटिंग्स — Jelly Tools",
+          "title": "सेटिंग्स — BrikTools",
           "h1": "सेटिंग्स",
           "description": "थीम, भाषा और स्थानीय IndexedDB संग्रहण नियंत्रण।"
         },
         "recent": {
-          "title": "हाल ही में — Jelly Tools",
+          "title": "हाल ही में — BrikTools",
           "h1": "हाल की फ़ाइलें और टूल",
           "description": "इस ब्राउज़र में हाल ही में उपयोग किए गए टूल और फ़ाइलें।"
         },
         "favorites": {
-          "title": "पसंदीदा — Jelly Tools",
+          "title": "पसंदीदा — BrikTools",
           "h1": "पसंदीदा",
           "description": "ब्राउज़र IndexedDB में सहेजे गए पसंदीदा टूल।"
         },
         "terms": {
-          "title": "सेवा की शर्तें — Jelly Tools",
+          "title": "सेवा की शर्तें — BrikTools",
           "h1": "सेवा की शर्तें",
-          "description": "Jelly Tools ब्राउज़र टूल और @qiwihui/jellytools-mcp सर्वर की सेवा की शर्तें।"
+          "description": "BrikTools ब्राउज़र टूल और @qiwihui/briktools-mcp सर्वर की सेवा की शर्तें।"
         },
         "pipelines": {
-          "title": "वर्कफ़्लो Pipelines — लोकल मल्टी-टूल चेन | Jelly Tools",
+          "title": "वर्कफ़्लो Pipelines — लोकल मल्टी-टूल चेन | BrikTools",
           "h1": "मल्टी-टूल वर्कफ़्लो Pipelines",
           "description": "बिना किसी अपलोड के ब्राउज़र में एक क्लिक से इमेज WebP, टेक्स्ट सफ़ाई और JSON से YAML/CSV रूपांतरण चलाएं।"
         }
@@ -816,42 +816,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "خادم MCP وتكامل وكلاء الذكاء الاصطناعي — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "خادم MCP وتكامل وكلاء الذكاء الاصطناعي — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "اربط Claude Desktop و Cursor و ChatGPT و Manus بـ 24 أداة MCP محلية دون رفع بيانات."
         },
         "privacy": {
-          "title": "مركز الخصوصية — Jelly Tools",
+          "title": "مركز الخصوصية — BrikTools",
           "h1": "مركز الخصوصية",
           "description": "بنية بدون رفع ملفات: تعمل جميع الأدوات الـ 546 حصراً داخل تبويب متصفحك."
         },
         "contact": {
-          "title": "التواصل والدعم — Jelly Tools",
+          "title": "التواصل والدعم — BrikTools",
           "h1": "التواصل والدعم",
           "description": "تواصل مع Qiwihui للإبلاغ عن الأخطاء أو اقتراح أدوات متصفح جديدة."
         },
         "settings": {
-          "title": "الإعدادات — Jelly Tools",
+          "title": "الإعدادات — BrikTools",
           "h1": "الإعدادات",
           "description": "تفضيلات المظهر واللغة وإدارة تخزين IndexedDB المحلي."
         },
         "recent": {
-          "title": "الأخيرة — Jelly Tools",
+          "title": "الأخيرة — BrikTools",
           "h1": "الملفات والأدوات الأخيرة",
           "description": "سجل الاستخدام المحلي الحديث في هذا المتصفح."
         },
         "favorites": {
-          "title": "المفضلة — Jelly Tools",
+          "title": "المفضلة — BrikTools",
           "h1": "المفضلة",
           "description": "الأدوات المميزة المحفوظة محلياً في IndexedDB."
         },
         "terms": {
-          "title": "شروط الخدمة — Jelly Tools",
+          "title": "شروط الخدمة — BrikTools",
           "h1": "شروط الخدمة",
-          "description": "شروط الخدمة لأدوات المتصفح المحلية Jelly Tools وخادم @qiwihui/jellytools-mcp."
+          "description": "شروط الخدمة لأدوات المتصفح المحلية BrikTools وخادم @qiwihui/briktools-mcp."
         },
         "pipelines": {
-          "title": "مسارات العمل Pipelines — سلاسل أدوات محلية | Jelly Tools",
+          "title": "مسارات العمل Pipelines — سلاسل أدوات محلية | BrikTools",
           "h1": "مسارات العمل المتسلسلة Pipelines",
           "description": "نفّذ تغيير حجم الصور وإزالة EXIF والتحويل إلى WebP أو تنظيف النصوص أو تحويل JSON إلى YAML وCSV بنقرة واحدة محلياً."
         }
@@ -923,42 +923,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "שרת MCP ואינטגרציית AI — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "שרת MCP ואינטגרציית AI — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "חבר את Claude Desktop, Cursor, ChatGPT או Manus ל-24 כלי MCP מקומיים ללא העלאת נתונים."
         },
         "privacy": {
-          "title": "מרכז פרטיות — Jelly Tools",
+          "title": "מרכז פרטיות — BrikTools",
           "h1": "מרכז פרטיות",
           "description": "ארכיטקטורה ללא העלאות: כל 546 הכלים רצים בלעדית בתוך לשונית הדפדפן."
         },
         "contact": {
-          "title": "יצירת קשר ותמיכה — Jelly Tools",
+          "title": "יצירת קשר ותמיכה — BrikTools",
           "h1": "יצירת קשר ותמיכה",
           "description": "צור קשר עם Qiwihui לדיווח על תקלות או בקשת כלי דפדפן חדשים."
         },
         "settings": {
-          "title": "הגדרות — Jelly Tools",
+          "title": "הגדרות — BrikTools",
           "h1": "הגדרות",
           "description": "העדפות מראה, שפה וניהול אחסון IndexedDB מקומי בדפדפן."
         },
         "recent": {
-          "title": "אחרונים — Jelly Tools",
+          "title": "אחרונים — BrikTools",
           "h1": "קבצים וכלים אחרונים",
           "description": "קבצים וכלים שהשתמשת בהם לאחרונה בדפדפן זה."
         },
         "favorites": {
-          "title": "מועדפים — Jelly Tools",
+          "title": "מועדפים — BrikTools",
           "h1": "מועדפים",
           "description": "כלים מועדפים השמורים מקומית ב-IndexedDB של הדפדפן."
         },
         "terms": {
-          "title": "תנאי שימוש — Jelly Tools",
+          "title": "תנאי שימוש — BrikTools",
           "h1": "תנאי שימוש",
-          "description": "תנאי שימוש עבור כלי הדפדפן של Jelly Tools ושרת @qiwihui/jellytools-mcp."
+          "description": "תנאי שימוש עבור כלי הדפדפן של BrikTools ושרת @qiwihui/briktools-mcp."
         },
         "pipelines": {
-          "title": "צינורות עבודה Pipelines — שרשראות כלים מקומיות | Jelly Tools",
+          "title": "צינורות עבודה Pipelines — שרשראות כלים מקומיות | BrikTools",
           "h1": "צינורות עבודה מרובי־כלים (Pipelines)",
           "description": "הרצת שרשור כיווץ תמונות WebP והסרת EXIF, ניקוי HTML וטקסט והמרות JSON ל-YAML/CSV בלחיצה אחת בדפדפן ללא העלאה."
         }
@@ -1030,42 +1030,42 @@
       },
       "staticPages": {
         "mcp": {
-          "title": "MCP Sunucusu ve Yapay Zekâ Entegrasyonu — Jelly Tools",
-          "h1": "Jelly Tools MCP Server",
+          "title": "MCP Sunucusu ve Yapay Zekâ Entegrasyonu — BrikTools",
+          "h1": "BrikTools MCP Server",
           "description": "Claude Desktop, Cursor, ChatGPT veya Manus’u yüklemesiz 24 yerel MCP aracına bağlayın."
         },
         "privacy": {
-          "title": "Gizlilik Merkezi — Jelly Tools",
+          "title": "Gizlilik Merkezi — BrikTools",
           "h1": "Gizlilik Merkezi",
-          "description": "Sıfır yükleme mimarisi: Jelly Tools’taki 546 aracın tamamı yalnızca tarayıcı sekmenizde çalışır."
+          "description": "Sıfır yükleme mimarisi: BrikTools’taki 546 aracın tamamı yalnızca tarayıcı sekmenizde çalışır."
         },
         "contact": {
-          "title": "İletişim ve Destek — Jelly Tools",
+          "title": "İletişim ve Destek — BrikTools",
           "h1": "İletişim ve Destek",
           "description": "Qiwihui ile iletişime geçin, hata bildirin veya yeni yerel tarayıcı araçları önerin."
         },
         "settings": {
-          "title": "Ayarlar — Jelly Tools",
+          "title": "Ayarlar — BrikTools",
           "h1": "Ayarlar",
-          "description": "Jelly Tools için tema, dil ve yerel IndexedDB depolama tercihleri."
+          "description": "BrikTools için tema, dil ve yerel IndexedDB depolama tercihleri."
         },
         "recent": {
-          "title": "Son Kullanılanlar — Jelly Tools",
+          "title": "Son Kullanılanlar — BrikTools",
           "h1": "Son Dosyalar ve Araçlar",
           "description": "Bu tarayıcıda yakın zamanda kullandığınız dosya ve araçlar."
         },
         "favorites": {
-          "title": "Favoriler — Jelly Tools",
+          "title": "Favoriler — BrikTools",
           "h1": "Favoriler",
           "description": "Tarayıcınızın IndexedDB alanında saklanan favori araçlarınız."
         },
         "terms": {
-          "title": "Kullanım Koşulları — Jelly Tools",
+          "title": "Kullanım Koşulları — BrikTools",
           "h1": "Kullanım Koşulları",
-          "description": "Jelly Tools tarayıcı araçları ve @qiwihui/jellytools-mcp sunucusu kullanım koşulları."
+          "description": "BrikTools tarayıcı araçları ve @qiwihui/briktools-mcp sunucusu kullanım koşulları."
         },
         "pipelines": {
-          "title": "İş Akışları Pipelines — Yerel Araç Zincirleri | Jelly Tools",
+          "title": "İş Akışları Pipelines — Yerel Araç Zincirleri | BrikTools",
           "h1": "Çoklu Araç İş Akışı Pipelines",
           "description": "Görsel boyutlandırma + EXIF silme + WebP, HTML/metin temizleme ve JSON-YAML/CSV dönüşümlerini tarayıcıda tek tıkla çalıştırın."
         }
@@ -1110,7 +1110,7 @@
       ],
       "faqs": [
         {
-          "q": "Do Jelly Tools image editors upload photos to a CDN or backend?",
+          "q": "Do BrikTools image editors upload photos to a CDN or backend?",
           "a": "No. Every pixel operation reads your local File into Canvas 2D memory and writes a browser Blob URL directly to your downloads folder."
         },
         {
@@ -1160,7 +1160,7 @@
       ],
       "faqs": [
         {
-          "q": "Is Jelly Tools safe for NDAs, tax returns, and legal PDFs?",
+          "q": "Is BrikTools safe for NDAs, tax returns, and legal PDFs?",
           "a": "Yes. Unlike cloud PDF sites, PDF.js and pdf-lib run inside your browser tab memory with zero network requests after page load."
         },
         {
@@ -1213,8 +1213,8 @@
       ],
       "faqs": [
         {
-          "q": "Can AI agents call Jelly Tools JSON and CSV transforms directly?",
-          "a": "Yes. Install @qiwihui/jellytools-mcp to expose json_transform and csv_transform over stdio or Streamable HTTP."
+          "q": "Can AI agents call BrikTools JSON and CSV transforms directly?",
+          "a": "Yes. Install @qiwihui/briktools-mcp to expose json_transform and csv_transform over stdio or Streamable HTTP."
         },
         {
           "q": "How large a CSV or JSON file can the browser workspace handle?",
@@ -1272,7 +1272,7 @@
           "a": "Never. Header/payload Base64Url decoding and HS256/384/512 verification run strictly inside browser Web Crypto or your local MCP process."
         },
         {
-          "q": "Which developer tools also exist in @qiwihui/jellytools-mcp?",
+          "q": "Which developer tools also exist in @qiwihui/briktools-mcp?",
           "a": "Encoding, regex, JWT, UUID/NanoID, subnet, chmod, cron, semver, SQL formatting, and diff tools are all available in MCP."
         },
         {
@@ -1486,7 +1486,7 @@
           "a": "Unit Converter distinguishes decimal SI prefixes (1 KB = 1,000 bytes) from binary IEC prefixes (1 KiB = 1,024 bytes)."
         },
         {
-          "q": "Can agents invoke Jelly Tools math formulas via MCP?",
+          "q": "Can agents invoke BrikTools math formulas via MCP?",
           "a": "Yes. finance_calculate and unit_convert execute exact deterministic formulas over stdio or Streamable HTTP."
         }
       ]
@@ -1596,7 +1596,7 @@
     },
     "security": {
       "summary": "Generate CSPRNG passwords, SSH/RSA key pairs, RFC 6238 TOTP codes, SHA digests, and authenticated AES-256-GCM encrypted payloads locally.",
-      "runtimeStack": "Browser Web Crypto CSPRNG (crypto.getRandomValues / SubtleCrypto), JTL1 envelope, plus 5 security MCP tools.",
+      "runtimeStack": "Browser Web Crypto CSPRNG (crypto.getRandomValues / SubtleCrypto), BKT1 envelope, plus 5 security MCP tools.",
       "comparisonRows": [
         {
           "task": "Generate high-entropy CSPRNG passwords & secrets",
@@ -1613,7 +1613,7 @@
           "mcpTool": "hash_compute"
         },
         {
-          "task": "Authenticated AES-256-GCM text encryption (JTL1)",
+          "task": "Authenticated AES-256-GCM text encryption (BKT1)",
           "toolSlug": "encrypt-text",
           "toolTitle": "Encrypt Text",
           "formats": "AES-GCM, Base64",
@@ -1639,12 +1639,12 @@
           "a": "Never. Both the browser UI and MCP server exclusively use CSPRNG entropy (Web Crypto getRandomValues and Node crypto.randomBytes)."
         },
         {
-          "q": "Is the JTL1 AES-GCM format compatible between the website and MCP server?",
-          "a": "Yes. Payloads encrypted on the website using Encrypt Text decrypt identically via crypto_aes_gcm in @qiwihui/jellytools-mcp."
+          "q": "Is the BKT1 AES-GCM format compatible between the website and MCP server?",
+          "a": "Yes. Payloads encrypted on the website using Encrypt Text decrypt identically via crypto_aes_gcm in @qiwihui/briktools-mcp."
         },
         {
           "q": "Should secrets ever touch a hosted remote MCP server?",
-          "a": "Use the browser tool locally or run npx -y @qiwihui/jellytools-mcp over local stdio so passphrases never cross a network."
+          "a": "Use the browser tool locally or run npx -y @qiwihui/briktools-mcp over local stdio so passphrases never cross a network."
         }
       ]
     },
@@ -1685,7 +1685,7 @@
       ],
       "faqs": [
         {
-          "q": "How does Jelly Tools trim video and audio without server FFmpeg?",
+          "q": "How does BrikTools trim video and audio without server FFmpeg?",
           "a": "Audio editing uses Web Audio API OfflineAudioContext to render clean PCM WAV buffers, while video tools decode local HTMLVideoElement streams through Canvas and MediaRecorder."
         },
         {
