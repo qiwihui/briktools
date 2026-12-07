@@ -87,8 +87,9 @@ export function trackVirtualPageView(pathname: string, title: string): void {
     page_title: title,
     site_locale: ctx.locale,
     page_type: ctx.pageType,
-    ...(ctx.toolSlug ? { tool_slug: ctx.toolSlug } : {}),
-    ...(ctx.category ? { tool_category: ctx.category } : {}),
+    tool_slug: ctx.toolSlug,
+    tool_category: ctx.category,
+    output_format: undefined,
   });
 }
 
@@ -109,8 +110,12 @@ export function trackToolEvent(
   pushDataLayer({
     event: action,
     site_locale: locale,
-    ...(slug ? { tool_slug: slug } : {}),
-    ...(category ? { tool_category: category } : {}),
-    ...(format ? { output_format: format } : {}),
+    tool_slug: slug,
+    tool_category: category,
+    output_format: format,
+    page_path: undefined,
+    page_location: undefined,
+    page_title: undefined,
+    page_type: undefined,
   });
 }
