@@ -16,6 +16,7 @@ import {
 import JSZip from 'jszip';
 import { PDFDocument, rgb } from 'pdf-lib';
 import type { ToolEngineProps } from '../../types/tool';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import { useApp } from '../../store/AppContext';
 import {
   BrutalButton,
@@ -124,6 +125,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
 }) => {
   const mode = String(tool.preset.mode ?? tool.slug);
   const { showToast, registerFile } = useApp();
+  const ui = useEngineUi();
 
   const [files, setFiles] = useState<LoadedPdfFile[]>([]);
   const [secondaryFile, setSecondaryFile] = useState<LoadedPdfFile | null>(null);
@@ -231,14 +233,14 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
 
   useEffect(() => {
     if (!primary) {
-      updateStatus('Drop a PDF file to configure and run');
+      updateStatus(ui.pdfStatusReady);
     } else if (isMultiFile) {
       const totalP = files.reduce((acc, f) => acc + f.pageCount, 0);
-      updateStatus(`${files.length} PDF files · ${totalP} total pages`);
+      updateStatus(`${files.length} PDF · ${totalP}p`);
     } else {
-      updateStatus(`${primary.name} · ${primary.pageCount} pages · ${formatBytes(primary.size)}`);
+      updateStatus(`${primary.name} · ${primary.pageCount}p · ${formatBytes(primary.size)}`);
     }
-  }, [files, isMultiFile, primary, updateStatus]);
+  }, [files, isMultiFile, primary, updateStatus, ui.pdfStatusReady]);
 
   const parseLoadedPdf = useCallback(async (file: File): Promise<LoadedPdfFile> => {
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -274,7 +276,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
         (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)
       );
       if (!pdfs.length) {
-        showToast('Please select valid PDF files');
+        showToast(ui.pdfSelectValidError);
         return;
       }
       setProcessing(true);
@@ -304,7 +306,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
         setProcessing(false);
       }
     },
-    [isMultiFile, parseLoadedPdf, registerFile, showToast]
+    [isMultiFile, parseLoadedPdf, registerFile, showToast, ui.pdfSelectValidError]
   );
 
   const ingestSecondaryFile = useCallback(
@@ -531,7 +533,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
       }
 
       if (mode === 'pdf-redact') {
-        if (!redactions.length) throw new Error('Draw or search at least one redaction box first');
+        if (!redactions.length) throw new Error(ui.pdfNoRedactError);
         const outDoc = await PDFDocument.create();
         const affectedPages = new Set(redactions.map((r) => r.pageIndex));
 
@@ -939,10 +941,10 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
 
       if (mode === 'pdf-protect' || mode === 'pdf-restrict') {
         if (mode === 'pdf-protect' && !userPassword && !ownerPassword) {
-          throw new Error('Enter a user password or owner password');
+          throw new Error(ui.pdfEnterPassError);
         }
         if (mode === 'pdf-restrict' && !ownerPassword) {
-          throw new Error('Enter an owner password to enforce permissions');
+          throw new Error(ui.pdfEnterPassError);
         }
         const encBytes = await encryptPdfBytes(primary.bytes, {
           userPassword: mode === 'pdf-protect' ? userPassword : '',
@@ -1033,9 +1035,9 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
         showToast(`Saved ${outName}`);
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Operation failed';
+      const msg = err instanceof Error ? err.message : ui.errorLabel;
       showToast(msg);
-      updateStatus(`Error: ${msg}`);
+      updateStatus(`${ui.errorLabel}: ${msg}`);
     } finally {
       setProcessing(false);
     }
@@ -1091,6 +1093,9 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
     stampMargin,
     stampRange,
     tool.title,
+    ui.errorLabel,
+    ui.pdfEnterPassError,
+    ui.pdfNoRedactError,
     updateStatus,
     userPassword,
     wmAngle,
@@ -1115,10 +1120,10 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
         onClick={() => void runOperation()}
       >
         <Download className="h-3.5 w-3.5" />
-        <span>{processing ? 'Working…' : 'Run & Download'}</span>
+        <span>{processing ? ui.pdfWorking : ui.pdfRunDownload}</span>
       </BrutalButton>
     );
-  }, [onRegisterActions, primary, processing, runOperation]);
+  }, [onRegisterActions, primary, processing, runOperation, ui.pdfRunDownload, ui.pdfWorking]);
 
   const meta = ASSEMBLY_LABELS[mode] ?? { badge: mode.toUpperCase(), desc: tool.description };
 
@@ -1158,7 +1163,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
           <div className="flex items-center gap-2">
             <BrutalButton size="sm" onClick={() => extraInputRef.current?.click()}>
               <FilePlus2 className="h-3.5 w-3.5" />
-              <span>{isMultiFile ? 'Add PDFs' : 'Replace PDF'}</span>
+              <span>{isMultiFile ? ui.pdfAddPdfs : ui.pdfReplacePdf}</span>
             </BrutalButton>
             <BrutalButton
               size="sm"
@@ -1167,7 +1172,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
               onClick={() => void runOperation()}
             >
               <Download className="h-3.5 w-3.5" />
-              <span>{processing ? 'Processing…' : 'Process & Download'}</span>
+              <span>{processing ? ui.processingLabel : ui.pdfProcessDownload}</span>
             </BrutalButton>
           </div>
         )}
@@ -1177,8 +1182,8 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
         <FileDropzone
           accept=".pdf,application/pdf"
           multiple={isMultiFile}
-          title={isMultiFile ? 'Drop PDF files to merge' : 'Drop your PDF file here'}
-          subtitle="Processed locally in your browser · nothing uploaded"
+          title={isMultiFile ? ui.pdfDropMerge : ui.pdfDropSingle}
+          subtitle={ui.dropFilesSubtitle}
           onFiles={(f) => void ingestPrimaryFiles(f)}
         />
       ) : (
@@ -1189,10 +1194,10 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
               {mode === 'pdf-merge' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="mono-label text-[var(--ink-2)]">PDF Queue ({files.length})</span>
+                    <span className="mono-label text-[var(--ink-2)]">{fmtUi(ui.pdfQueue, { count: files.length })}</span>
                     <BrutalButton size="sm" onClick={() => extraInputRef.current?.click()}>
                       <FilePlus2 className="h-3.5 w-3.5" />
-                      Add More PDFs
+                      {ui.pdfAddMorePdfs}
                     </BrutalButton>
                   </div>
                   <div className="space-y-2">
@@ -1207,7 +1212,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-sm font-bold">{f.name}</div>
                           <div className="font-mono text-[11px] text-[var(--ink-3)]">
-                            {f.pageCount} pages · {formatBytes(f.size)}
+                            {f.pageCount}p · {formatBytes(f.size)}
                           </div>
                         </div>
                         <input
@@ -1218,7 +1223,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                               prev.map((x) => (x.id === f.id ? { ...x, rangeSpec: e.target.value } : x))
                             )
                           }
-                          placeholder="All pages (e.g. 1-3,5)"
+                          placeholder={ui.pdfPageRangePlaceholder}
                           className="brutal-input w-36 text-xs"
                         />
                         <div className="flex items-center gap-1">
@@ -1265,17 +1270,17 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
               {mode === 'pdf-split' && (
                 <div className="space-y-3">
                   <BrutalSelect
-                    label="Split Strategy"
+                    label={ui.pdfSplitStrategy}
                     value={splitMethod}
                     onChange={(e) => setSplitMethod(e.target.value as 'ranges' | 'every' | 'each')}
                   >
-                    <option value="ranges">By page range groups (semicolon-separated)</option>
-                    <option value="every">Every N pages into chunks</option>
-                    <option value="each">Every single page into separate PDFs (ZIP)</option>
+                    <option value="ranges">{ui.pdfSplitRanges}</option>
+                    <option value="every">{ui.pdfSplitEvery}</option>
+                    <option value="each">{ui.pdfSplitEach}</option>
                   </BrutalSelect>
                   {splitMethod === 'ranges' && (
                     <BrutalInput
-                      label={`Range groups (1–${primary.pageCount}, separate output PDFs with ";")`}
+                      label={`${ui.pdfPageRangeLabel} (1–${primary.pageCount})`}
                       value={splitRanges}
                       onChange={(e) => setSplitRanges(e.target.value)}
                       placeholder="1-3; 4-6; 7"
@@ -1283,7 +1288,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                   )}
                   {splitMethod === 'every' && (
                     <BrutalSlider
-                      label="Pages per output file"
+                      label={ui.pdfPagesPerFile}
                       value={splitEveryN}
                       min={1}
                       max={Math.max(1, primary.pageCount)}
@@ -1296,17 +1301,17 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
               {mode === 'pdf-compress' && (
                 <div className="space-y-3">
                   <BrutalSelect
-                    label="Compression Mode"
+                    label={ui.pdfCompressMode}
                     value={compressMode}
                     onChange={(e) => setCompressMode(e.target.value as 'raster' | 'structural')}
                   >
-                    <option value="raster">Rasterize & Re-compress Images (Maximum size savings)</option>
-                    <option value="structural">Lossless Structural Clean + Object Streams (Preserves vectors)</option>
+                    <option value="raster">{ui.pdfCompressRaster}</option>
+                    <option value="structural">{ui.pdfCompressStructural}</option>
                   </BrutalSelect>
                   {compressMode === 'raster' && (
                     <div className="grid gap-3 sm:grid-cols-2">
                       <BrutalSlider
-                        label="Resolution Scale"
+                        label={ui.pdfResolutionScale}
                         value={compressScale}
                         min={0.5}
                         max={2.0}
@@ -1315,7 +1320,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                         onChange={setCompressScale}
                       />
                       <BrutalSlider
-                        label="JPEG Quality"
+                        label={ui.pdfJpegQuality}
                         value={compressQuality}
                         min={30}
                         max={95}
@@ -1332,26 +1337,26 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                   <div className="flex items-end gap-2">
                     <div className="flex-1">
                       <BrutalInput
-                        label="Search & Auto-Mark Text"
+                        label={ui.pdfSearchRedact}
                         value={redactSearch}
                         onChange={(e) => setRedactSearch(e.target.value)}
-                        placeholder="e.g. SSN, Confidential, email"
+                        placeholder={ui.pdfSearchRedactPh}
                       />
                     </div>
                     <BrutalButton size="md" onClick={() => void handleFindAndRedactText()}>
                       <Search className="h-4 w-4" />
-                      Find
+                      {ui.pdfFind}
                     </BrutalButton>
                   </div>
                   <BrutalToggle
-                    label="Flatten redacted pages to images"
-                    description="Destroys underlying text streams on redacted pages so text cannot be copied."
+                    label={ui.pdfFlattenRedact}
+                    description={ui.pdfFlattenRedactDesc}
                     checked={redactFlatten}
                     onChange={setRedactFlatten}
                   />
                   <div className="flex items-center justify-between border-t border-[var(--line-soft)] pt-2 text-xs">
                     <span className="font-mono font-bold">
-                      {redactions.length} redaction box{redactions.length === 1 ? '' : 'es'} total
+                      {redactions.length}
                     </span>
                     <BrutalButton
                       size="sm"
@@ -1359,7 +1364,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                       disabled={redactions.length === 0}
                       onClick={() => setRedactions([])}
                     >
-                      Clear Boxes
+                      {ui.pdfClearBoxes}
                     </BrutalButton>
                   </div>
                 </div>
@@ -1367,20 +1372,20 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
 
               {mode === 'pdf-watermark' && (
                 <div className="space-y-3">
-                  <BrutalInput label="Watermark Text" value={wmText} onChange={(e) => setWmText(e.target.value)} />
+                  <BrutalInput label={ui.pdfWatermarkText} value={wmText} onChange={(e) => setWmText(e.target.value)} />
                   <BrutalSlider
-                    label="Opacity"
+                    label={ui.pdfOpacity}
                     value={Math.round(wmOpacity * 100)}
                     min={5}
                     max={95}
                     unit="%"
                     onChange={(v) => setWmOpacity(v / 100)}
                   />
-                  <BrutalSlider label="Angle" value={wmAngle} min={-90} max={90} unit="°" onChange={setWmAngle} />
-                  <BrutalSlider label="Font Size" value={wmSize} min={14} max={120} unit="pt" onChange={setWmSize} />
+                  <BrutalSlider label={ui.pdfAngle} value={wmAngle} min={-90} max={90} unit="°" onChange={setWmAngle} />
+                  <BrutalSlider label={ui.pdfFontSize} value={wmSize} min={14} max={120} unit="pt" onChange={setWmSize} />
                   <div className="flex items-center justify-between gap-3">
                     <label className="flex items-center gap-2 text-xs font-bold">
-                      <span>Color</span>
+                      <span>{ui.colorLabel}</span>
                       <input
                         type="color"
                         value={wmColor}
@@ -1388,13 +1393,13 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                         className="h-8 w-10 cursor-pointer rounded border-[var(--bw)] border-[var(--ink)]"
                       />
                     </label>
-                    <BrutalToggle label="Tile across page" checked={wmTiled} onChange={setWmTiled} />
+                    <BrutalToggle label={ui.pdfTilePage} checked={wmTiled} onChange={setWmTiled} />
                   </div>
                   <BrutalInput
-                    label="Page Range (optional)"
+                    label={ui.pdfPageRangeLabel}
                     value={stampRange}
                     onChange={(e) => setStampRange(e.target.value)}
-                    placeholder="All pages (or e.g. 1-3, 5)"
+                    placeholder={ui.pdfPageRangePlaceholder}
                   />
                 </div>
               )}
@@ -1689,43 +1694,43 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                 <div className="space-y-3">
                   {(mode === 'pdf-unlock' || mode === 'pdf-change-password') && (
                     <BrutalInput
-                      label="Current Password (if document requires password to open)"
+                      label={ui.pdfCurrentPassword}
                       type="password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      placeholder="Leave blank if only owner-restricted"
+                      placeholder={ui.pdfCurrentPasswordPh}
                     />
                   )}
                   {(mode === 'pdf-protect' || mode === 'pdf-change-password') && (
                     <BrutalInput
-                      label={mode === 'pdf-change-password' ? 'New Open (User) Password' : 'Open (User) Password'}
+                      label={mode === 'pdf-change-password' ? ui.pdfNewOpenPassword : ui.pdfOpenPassword}
                       type="password"
                       value={userPassword}
                       onChange={(e) => setUserPassword(e.target.value)}
-                      placeholder="Password required to open PDF"
+                      placeholder={ui.pdfOpenPasswordPh}
                     />
                   )}
                   {mode !== 'pdf-unlock' && (
                     <>
                       <BrutalInput
-                        label={mode === 'pdf-change-password' ? 'New Owner (Permissions) Password' : 'Owner (Permissions) Password'}
+                        label={mode === 'pdf-change-password' ? ui.pdfNewOwnerPassword : ui.pdfOwnerPassword}
                         type="password"
                         value={ownerPassword}
                         onChange={(e) => setOwnerPassword(e.target.value)}
-                        placeholder={mode === 'pdf-restrict' ? 'Required to protect restrictions' : 'Optional (defaults to user password)'}
+                        placeholder={ui.pdfOwnerPassword}
                       />
                       <div className="space-y-2 rounded-[var(--r)] border-[1.5px] border-[var(--line-mid)] bg-[var(--field)] p-3">
                         <div className="mono-label text-[var(--ink-2)] flex items-center gap-1.5">
                           <ShieldCheck className="h-3.5 w-3.5" />
-                          Allowed Permissions
+                          {ui.pdfAllowedPerms}
                         </div>
                         <div className="grid gap-2 sm:grid-cols-2">
-                          <BrutalToggle label="Print" checked={perms.print} onChange={(v) => setPerms((p) => ({ ...p, print: v }))} />
-                          <BrutalToggle label="High-Res Print" checked={perms.printHighRes} onChange={(v) => setPerms((p) => ({ ...p, printHighRes: v }))} />
-                          <BrutalToggle label="Copy Text & Images" checked={perms.copy} onChange={(v) => setPerms((p) => ({ ...p, copy: v }))} />
-                          <BrutalToggle label="Modify Document" checked={perms.modify} onChange={(v) => setPerms((p) => ({ ...p, modify: v }))} />
-                          <BrutalToggle label="Annotate & Comment" checked={perms.annotate} onChange={(v) => setPerms((p) => ({ ...p, annotate: v }))} />
-                          <BrutalToggle label="Fill Form Fields" checked={perms.fillForms} onChange={(v) => setPerms((p) => ({ ...p, fillForms: v }))} />
+                          <BrutalToggle label={ui.pdfPermPrint} checked={perms.print} onChange={(v) => setPerms((p) => ({ ...p, print: v }))} />
+                          <BrutalToggle label={ui.pdfPermHighRes} checked={perms.printHighRes} onChange={(v) => setPerms((p) => ({ ...p, printHighRes: v }))} />
+                          <BrutalToggle label={ui.pdfPermCopy} checked={perms.copy} onChange={(v) => setPerms((p) => ({ ...p, copy: v }))} />
+                          <BrutalToggle label={ui.pdfPermModify} checked={perms.modify} onChange={(v) => setPerms((p) => ({ ...p, modify: v }))} />
+                          <BrutalToggle label={ui.pdfPermAnnotate} checked={perms.annotate} onChange={(v) => setPerms((p) => ({ ...p, annotate: v }))} />
+                          <BrutalToggle label={ui.pdfPermFillForms} checked={perms.fillForms} onChange={(v) => setPerms((p) => ({ ...p, fillForms: v }))} />
                         </div>
                       </div>
                     </>
@@ -1744,7 +1749,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                     setRedactions([]);
                   }}
                 >
-                  Reset
+                  {ui.reset}
                 </BrutalButton>
                 <BrutalButton variant="primary" disabled={processing} onClick={() => void runOperation()}>
                   {mode === 'pdf-protect' || mode === 'pdf-restrict' ? (
@@ -1754,17 +1759,17 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                   ) : (
                     <Download className="h-4 w-4" />
                   )}
-                  <span>{processing ? 'Processing…' : 'Process & Download'}</span>
+                  <span>{processing ? ui.processingLabel : ui.pdfProcessDownload}</span>
                 </BrutalButton>
               </div>
             </BrutalCard>
 
             {resultInfo && (
               <BrutalCard className="border-[var(--success)] bg-[var(--cat-tint)] p-3.5">
-                <div className="text-xs font-black uppercase text-[var(--success)]">Export Complete</div>
+                <div className="text-xs font-black uppercase text-[var(--success)]">{ui.pdfExportComplete}</div>
                 <div className="mt-1 font-mono text-xs font-bold">
                   {resultInfo.name} · {formatBytes(resultInfo.size)}
-                  {resultInfo.pages ? ` · ${resultInfo.pages} pages` : ''}
+                  {resultInfo.pages ? ` · ${resultInfo.pages}p` : ''}
                 </div>
                 {resultInfo.note && <div className="mt-0.5 text-xs text-[var(--ink-2)]">{resultInfo.note}</div>}
               </BrutalCard>
@@ -1779,7 +1784,7 @@ const PdfAssemblyEngine: React.FC<ToolEngineProps> = ({
                   <div className="flex items-center gap-2 text-xs font-bold">
                     <Eye className="h-4 w-4" />
                     <span>
-                      Live Preview · Page {previewPage} / {primary.pageCount}
+                      {ui.pdfLivePreview} · {fmtUi(ui.pdfPageOf, { page: previewPage, total: primary.pageCount })}
                     </span>
                   </div>
                   <div className="flex items-center gap-1">

@@ -16,7 +16,7 @@ BrikTools 的核心优势是 **546 个 100% 浏览器本地工具（零上传）
 | --- | --- | --- |
 | **SEO（传统搜索）与 PWA** | 5,670 个多语言静态 HTML；修复非英文首页本地化内链；`/recent/`、`/favorites/`、`/settings/` 加 `noindex, follow` 且移出站点地图（10 份地图各 564 个可索引 URL，含 `/terms/`）；`xhtml:link` 多语言矩阵 + `/sitemap.xml` 与 `/sitemap-index.xml`；14 张 `1200×630` PNG OG 图；4 张 PWA PNG 图标 + 合规 `manifest.webmanifest` + 构建期哈希版本化 `sw.js` 离线支持；`scripts/indexnow-ping.mjs`（支持 `--locales=`）；标准 GTM 容器启动与 SPA/工具 `dataLayer` 事件 | `briktools.com` 自定义域名 HTTPS 已生效；Google Search Console、Bing Webmaster Tools 已绑定并提交站点地图；IndexNow 已推送 |
 | **GEO（生成式搜索）** | 12 分类页前端 + 静态 HTML 增加对比表与 FAQ 矩阵；546 工具页增加 4 格技术规格条与增强版 `SoftwareApplication`（`isAccessibleForFree`、`browserRequirements`、`author`、`dateModified`）+ `HowTo` + `FAQPage` JSON-LD；`PrivacyPage` 补齐开源 E-E-A-T 与 DevTools 零上传校验；18 个主流搜索/AI 爬虫放行；`/llms.txt` 与 `/llms-full.txt` | 每周在 ChatGPT Search、Perplexity、Google AI Overviews、Claude 按核心任务词审计引用率并迭代文案与对比表 |
-| **AEO（Agent 生态）** | `@qiwihui/briktools-mcp`（1.0.1）提供 24 工具只读 `ToolAnnotations`、3 个 `Resources`、4 个 `Prompts`、本地 `stdio` 与 Cloudflare Workers 无状态 Streamable HTTP（`packages/mcp-server/src/worker.ts`）；产出 `/.well-known/mcp.json`、`/.well-known/agent-card.json`、`/openapi.json`、`server.json`、`glama.json`、`docker-compose.yml`、[`SKILL.md`](../packages/mcp-server/SKILL.md)（已移除已关停的 `smithery.yaml`） | npm `@qiwihui/briktools-mcp@1.0.0` 已发布；`https://mcp.briktools.com/mcp` 已上线；Official MCP Registry、Glama、MCPRush 已收录；`awesome-mcp-servers#21705` 待合并；PulseMCP/mcp.so/mcptop 待提交；Claude/ChatGPT/Manus/Composio 目录暂缓 |
+| **AEO（Agent 生态）** | `@qiwihui/briktools-mcp`（1.1.0）提供 24 个通用只读工具（`ToolAnnotations`）+ 6 个仅限本地 `stdio` 的磁盘批处理工具（`image_strip_exif`、`image_batch_inspect`、`pdf_merge_local`、`pdf_extract_pages_local`、`csv_clean_file`、`asset_generate_og`）、3 个 `Resources`、4 个 `Prompts`、Cloudflare Workers 无状态 HTTP（`packages/mcp-server/src/worker.ts`）以及根 [`Dockerfile`](../Dockerfile) + [`docker-compose.yml`](../docker-compose.yml) 单容器无遥测自托管 Web 版；产出 `/.well-known/mcp.json`、`/.well-known/agent-card.json`、`/openapi.json`、`server.json`、`glama.json`、[`SKILL.md`](../packages/mcp-server/SKILL.md) | npm `@qiwihui/briktools-mcp@1.0.0` 已发布（`1.1.0` 本地已验证，待 npm 2FA 发布）；`https://mcp.briktools.com/mcp` 已上线；Official MCP Registry `1.0.0` 已上架；`awesome-mcp-servers#21705` 待合并；Glama/MCPRush/PulseMCP/mcp.so/mcptop 按清单推进 |
 
 > 注意架构边界：Web 前端部署在 GitHub Pages，托管静态页面、PWA 离线资源（`sw.js`、`manifest.webmanifest`、`icons/*.png`）、OG 图、`/llms.txt` 与只读发现清单；`POST /mcp` 的远程 Streamable HTTP 独立托管在 Cloudflare Workers (`https://mcp.briktools.com/mcp`)，同时支持 Docker / `--http` 本地自托管。
 
@@ -89,7 +89,7 @@ AI 搜索引擎（Perplexity、ChatGPT Search、Claude Search、Google AI Overvi
 | 目标平台 / 目录 | 依赖文件或接入方式 | 提交状态 / 下一步动作 |
 | --- | --- | --- |
 | **npm Registry** | `packages/mcp-server/package.json`（`@qiwihui/briktools-mcp`） | `@qiwihui/briktools-mcp@1.0.0` 已发布 |
-| **Official MCP Registry** | [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) | 已发布 `io.github.qiwihui/briktools@1.0.1` |
+| **Official MCP Registry** | [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) | 已发布 `io.github.qiwihui/briktools@1.0.0`（`1.1.0` 待 npm 发包后同步） |
 | **Glama** | [`packages/mcp-server/glama.json`](../packages/mcp-server/glama.json) | 已通过审核（`glama.ai/mcp/servers/qiwihui/briktools`） |
 | **MCPRush** | GitHub 仓库 + npm 包 | 已收录（`待以 @qiwihui/briktools-mcp 重新提交 MCPRush`） |
 | **Smithery** | 原 `smithery.yaml` | 平台已关停，相关配置与引用已从仓库清理 |
@@ -104,7 +104,7 @@ AI 搜索引擎（Perplexity、ChatGPT Search、Claude Search、Google AI Overvi
 - 同时分发 [`packages/mcp-server/SKILL.md`](../packages/mcp-server/SKILL.md)，使 Codex / Antigravity / OpenClaw 类兼容 `SKILL.md` 的 Agent 直接读取并调用 BrikTools MCP。
 
 ### Step 4：The Self-Hosting Trick（自托管生态扩散）
-- 提供 [`packages/mcp-server/Dockerfile`](../packages/mcp-server/Dockerfile) 与 [`packages/mcp-server/docker-compose.yml`](../packages/mcp-server/docker-compose.yml)。
+- 提供完整站点的无遥测离线自托管 [`Dockerfile`](../Dockerfile) + [`docker-compose.yml`](../docker-compose.yml)（< 20 MB，支持 `docker compose up -d` 断网运行），以及独立 MCP [`packages/mcp-server/Dockerfile`](../packages/mcp-server/Dockerfile)（`--profile mcp`）。
 - CLI 现已支持 `npx -y @qiwihui/briktools-mcp --http --port 3333` 与 `SITE_URL` / `BRAND_NAME` 环境变量覆写，企业用户或其它开发者可在内网 VPC / Docker Compose 一键部署私有实例。
 
 ---

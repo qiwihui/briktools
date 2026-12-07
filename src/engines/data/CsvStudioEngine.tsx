@@ -17,6 +17,7 @@ import {
   CopyButton,
   DownloadButton,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import type { ToolEngineProps } from '../../types/tool';
 
 type CsvTab =
@@ -159,6 +160,7 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
   onRegisterActions,
 }) => {
   const mode = String(tool.preset?.mode ?? tool.slug);
+  const ui = useEngineUi();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeTab, setActiveTab] = useState<CsvTab>(() => modeToTab(mode));
@@ -282,16 +284,16 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
       <div className="flex items-center gap-1.5">
         <BrutalButton size="sm" onClick={() => fileInputRef.current?.click()}>
           <FileUp className="h-3.5 w-3.5" />
-          <span>Open</span>
+          <span>{ui.openFile}</span>
         </BrutalButton>
         <BrutalButton size="sm" onClick={handleLoadSample}>
           <Sparkles className="h-3.5 w-3.5" />
-          <span>Sample</span>
+          <span>{ui.loadSample}</span>
         </BrutalButton>
       </div>
     );
     return () => onRegisterActions?.(null);
-  }, [onRegisterActions, handleLoadSample]);
+  }, [onRegisterActions, handleLoadSample, ui.loadSample, ui.openFile]);
 
   // Column Profiler
   const columnProfiles = useMemo(() => {
@@ -558,15 +560,15 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
   }, [sqlSource, parsed, jsonInput, sqlTable, sqlDialect, sqlIncludeCreate, sqlBatchSize]);
 
   const tabs: { id: CsvTab; label: string }[] = [
-    { id: 'grid', label: 'Table & Clean' },
-    { id: 'profiler', label: 'Profiler' },
-    { id: 'chart', label: 'Chart' },
-    { id: 'duplicates', label: `Duplicates (${duplicateAnalysis.extraRows})` },
-    { id: 'missing', label: 'Missing Values' },
-    { id: 'columns', label: 'Split / Merge' },
-    { id: 'sortfilter', label: 'Sort & Filter' },
-    { id: 'convert', label: 'CSV ⇄ JSON / TSV' },
-    { id: 'sql', label: 'SQL Generator' },
+    { id: 'grid', label: ui.csvTabGrid },
+    { id: 'profiler', label: ui.csvTabProfiler },
+    { id: 'chart', label: ui.csvTabChart },
+    { id: 'duplicates', label: fmtUi(ui.csvTabDuplicates, { count: duplicateAnalysis.extraRows }) },
+    { id: 'missing', label: ui.csvTabMissing },
+    { id: 'columns', label: ui.csvTabColumns },
+    { id: 'sortfilter', label: ui.csvTabSortFilter },
+    { id: 'convert', label: ui.csvTabConvert },
+    { id: 'sql', label: ui.csvTabSql },
   ];
 
   const downloadSvg = () => {
@@ -609,20 +611,20 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
               onChange={(e) => setInputDelimiter(e.target.value)}
               className="w-auto py-1 text-xs"
             >
-              <option value="auto">Delimiter: Auto</option>
-              <option value=",">Comma (,)</option>
-              <option value="\t">Tab (\t)</option>
-              <option value=";">Semicolon (;)</option>
-              <option value="|">Pipe (|)</option>
+              <option value="auto">{ui.csvDelimAuto}</option>
+              <option value=",">{ui.csvDelimComma}</option>
+              <option value="\t">{ui.csvDelimTab}</option>
+              <option value=";">{ui.csvDelimSemi}</option>
+              <option value="|">{ui.csvDelimPipe}</option>
             </BrutalSelect>
-            <BrutalToggle label="Header row" checked={hasHeader} onChange={setHasHeader} />
+            <BrutalToggle label={ui.csvHeaderRow} checked={hasHeader} onChange={setHasHeader} />
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <CopyButton text={rawCsv} label="Copy CSV" />
+            <CopyButton text={rawCsv} label={ui.csvCopyCsv} />
             <DownloadButton
               filename="dataset.csv"
-              label="Export CSV"
+              label={ui.csvExportCsv}
               disabled={!rawCsv}
               getBlob={() =>
                 new Blob([serializeCsv(parsed.headers, parsed.rows, ',', hasHeader)], {
@@ -660,18 +662,18 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-center justify-between gap-3 p-3">
             <div className="flex flex-wrap items-center gap-4">
-              <BrutalToggle label="Trim whitespace" checked={trimCells} onChange={setTrimCells} />
-              <BrutalToggle label="Drop empty rows" checked={dropEmptyRows} onChange={setDropEmptyRows} />
+              <BrutalToggle label={ui.csvTrimWhitespace} checked={trimCells} onChange={setTrimCells} />
+              <BrutalToggle label={ui.csvDropEmptyRows} checked={dropEmptyRows} onChange={setDropEmptyRows} />
             </div>
             <BrutalButton size="sm" variant="accent" onClick={handleCleanApply}>
-              Clean & Format CSV
+              {ui.csvCleanFormat}
             </BrutalButton>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-12">
             <div className="brutal-card overflow-hidden lg:col-span-5">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Raw CSV / Delimited Input</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.csvRawInput}</span>
               </div>
               <textarea
                 value={rawCsv}
@@ -685,7 +687,7 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
             <div className="brutal-card overflow-hidden lg:col-span-7">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
                 <span className="mono-label text-[var(--ink-2)]">
-                  Preview Table ({parsed.rows.length} rows)
+                  {fmtUi(ui.csvPreviewTable, { count: parsed.rows.length })}
                 </span>
               </div>
               <div className="max-h-[400px] overflow-auto">
@@ -722,7 +724,7 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
       {activeTab === 'profiler' && (
         <div className="brutal-card overflow-hidden">
           <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-            <span className="mono-label text-[var(--ink-2)]">Column Profiler</span>
+            <span className="mono-label text-[var(--ink-2)]">{ui.csvColumnProfiler}</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left font-mono text-xs">
@@ -918,15 +920,15 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-end justify-between gap-3 p-3">
             <div className="flex flex-wrap items-end gap-3">
-              <BrutalSelect label="Deduplicate by column" value={dedupKeyCol} onChange={(e) => setDedupKeyCol(e.target.value)}>
-                <option value="__ALL__">All columns (exact row)</option>
+              <BrutalSelect label={ui.csvDedupByCol} value={dedupKeyCol} onChange={(e) => setDedupKeyCol(e.target.value)}>
+                <option value="__ALL__">{ui.csvAllCols}</option>
                 {parsed.headers.map((h, i) => (
                   <option key={i} value={String(i)}>{h}</option>
                 ))}
               </BrutalSelect>
-              <BrutalSelect label="Keep occurrence" value={dedupKeep} onChange={(e) => setDedupKeep(e.target.value as 'first' | 'last')}>
-                <option value="first">Keep First</option>
-                <option value="last">Keep Last</option>
+              <BrutalSelect label={ui.csvKeepOccurrence} value={dedupKeep} onChange={(e) => setDedupKeep(e.target.value as 'first' | 'last')}>
+                <option value="first">{ui.csvKeepFirst}</option>
+                <option value="last">{ui.csvKeepLast}</option>
               </BrutalSelect>
             </div>
             <BrutalButton
@@ -938,12 +940,12 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
               }
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>Remove {duplicateAnalysis.extraRows} duplicate row(s)</span>
+              <span>{fmtUi(ui.csvRemoveDups, { count: duplicateAnalysis.extraRows })}</span>
             </BrutalButton>
           </div>
 
           <CodeOutput
-            title={`Deduplicated Preview (${duplicateAnalysis.dedupedRows.length} rows)`}
+            title={`${ui.previewLabel} (${duplicateAnalysis.dedupedRows.length})`}
             code={serializeCsv(parsed.headers, duplicateAnalysis.dedupedRows, ',', hasHeader)}
             filename="deduped.csv"
           />
@@ -954,14 +956,14 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-end justify-between gap-3 p-3">
             <div className="flex flex-wrap items-end gap-3">
-              <BrutalSelect label="Target column" value={missingCol} onChange={(e) => setMissingCol(e.target.value)}>
-                <option value="__ALL__">All columns</option>
+              <BrutalSelect label={ui.csvTargetCol} value={missingCol} onChange={(e) => setMissingCol(e.target.value)}>
+                <option value="__ALL__">{ui.csvAllCols}</option>
                 {parsed.headers.map((h, i) => (
                   <option key={i} value={String(i)}>{h}</option>
                 ))}
               </BrutalSelect>
               <BrutalSelect
-                label="Strategy"
+                label={ui.csvStrategy}
                 value={missingStrategy}
                 onChange={(e) => setMissingStrategy(e.target.value as typeof missingStrategy)}
               >
@@ -973,7 +975,7 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
               </BrutalSelect>
               {missingStrategy === 'constant' && (
                 <BrutalInput
-                  label="Fill Value"
+                  label={ui.inputLabel}
                   value={missingConstant}
                   onChange={(e) => setMissingConstant(e.target.value)}
                   className="w-28"
@@ -987,11 +989,11 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
                 setRawCsv(serializeCsv(parsed.headers, missingFixedRows, parsed.detectedDelimiter, hasHeader))
               }
             >
-              Apply to Dataset
+              {ui.csvApplyDataset}
             </BrutalButton>
           </div>
           <CodeOutput
-            title="Preview After Missing Value Handling"
+            title={ui.previewLabel}
             code={serializeCsv(parsed.headers, missingFixedRows, ',', hasHeader)}
             filename="filled.csv"
           />
@@ -1198,8 +1200,8 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
                 active={sqlSource}
                 onChange={(id) => setSqlSource(id as 'csv' | 'json')}
               />
-              <BrutalInput label="Table name" value={sqlTable} onChange={(e) => setSqlTable(e.target.value)} className="w-36 font-mono" />
-              <BrutalSelect label="Dialect" value={sqlDialect} onChange={(e) => setSqlDialect(e.target.value as typeof sqlDialect)}>
+              <BrutalInput label={ui.csvTableName} value={sqlTable} onChange={(e) => setSqlTable(e.target.value)} className="w-36 font-mono" />
+              <BrutalSelect label={ui.csvDialect} value={sqlDialect} onChange={(e) => setSqlDialect(e.target.value as typeof sqlDialect)}>
                 <option value="postgres">PostgreSQL</option>
                 <option value="mysql">MySQL</option>
                 <option value="sqlite">SQLite</option>
@@ -1214,14 +1216,14 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
                 className="w-24 font-mono"
               />
             </div>
-            <BrutalToggle label="Include CREATE TABLE" checked={sqlIncludeCreate} onChange={setSqlIncludeCreate} />
+            <BrutalToggle label={ui.csvIncludeCreate} checked={sqlIncludeCreate} onChange={setSqlIncludeCreate} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
                 <span className="mono-label text-[var(--ink-2)]">
-                  {sqlSource === 'csv' ? 'Input CSV' : 'Input JSON'}
+                  {sqlSource === 'csv' ? 'CSV' : 'JSON'}
                 </span>
               </div>
               <textarea
@@ -1234,7 +1236,7 @@ export const CsvStudioEngine: React.FC<ToolEngineProps> = ({
                 className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs outline-none"
               />
             </div>
-            <CodeOutput title="Generated SQL" code={sqlOutput} filename={`${sqlTable || 'data'}.sql`} maxHeight="360px" />
+            <CodeOutput title={ui.csvGeneratedSql} code={sqlOutput} filename={`${sqlTable || 'data'}.sql`} maxHeight="360px" />
           </div>
         </div>
       )}

@@ -22,6 +22,7 @@ import {
   DownloadButton,
   FileDropzone,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import type { ToolEngineProps } from '../../types/tool';
 
 type QrRandomMode =
@@ -116,6 +117,7 @@ const QrPreviewCard: React.FC<{
   filenameBase: string;
   onStatus?: (s: string) => void;
 }> = ({ payload, filenameBase, onStatus }) => {
+  const ui = useEngineUi();
   const [size, setSize] = useState(280);
   const [margin, setMargin] = useState(2);
   const [ecl, setEcl] = useState<'L' | 'M' | 'Q' | 'H'>('M');
@@ -130,7 +132,7 @@ const QrPreviewCard: React.FC<{
     if (!payload) {
       setPngUrl('');
       setSvgText('');
-      setError('Enter content to generate a QR code.');
+      setError(ui.qrEmptyError);
       return;
     }
     const opts = {
@@ -159,15 +161,15 @@ const QrPreviewCard: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [payload, size, margin, ecl, darkColor, lightColor, onStatus]);
+  }, [payload, size, margin, ecl, darkColor, lightColor, onStatus, ui.qrEmptyError]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       <div className="brutal-card p-4 space-y-4 lg:col-span-5">
-        <BrutalSlider label="Size" value={size} min={128} max={512} step={8} unit="px" onChange={setSize} />
-        <BrutalSlider label="Quiet Margin" value={margin} min={0} max={8} step={1} onChange={setMargin} />
+        <BrutalSlider label={ui.qrSizePx} value={size} min={128} max={512} step={8} unit="px" onChange={setSize} />
+        <BrutalSlider label={ui.qrMargin} value={margin} min={0} max={8} step={1} onChange={setMargin} />
         <BrutalSelect
-          label="Error Correction"
+          label={ui.qrErrorCorrection}
           value={ecl}
           onChange={(e) => setEcl(e.target.value as 'L' | 'M' | 'Q' | 'H')}
         >
@@ -178,7 +180,7 @@ const QrPreviewCard: React.FC<{
         </BrutalSelect>
         <div className="grid grid-cols-2 gap-3">
           <label className="block space-y-1">
-            <span className="block text-xs font-bold text-[var(--ink-2)]">Foreground</span>
+            <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.foregroundLabel}</span>
             <input
               type="color"
               value={darkColor}
@@ -187,7 +189,7 @@ const QrPreviewCard: React.FC<{
             />
           </label>
           <label className="block space-y-1">
-            <span className="block text-xs font-bold text-[var(--ink-2)]">Background</span>
+            <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.backgroundLabel}</span>
             <input
               type="color"
               value={lightColor}
@@ -212,22 +214,22 @@ const QrPreviewCard: React.FC<{
         <div className="flex flex-wrap items-center justify-center gap-2">
           <DownloadButton
             filename={`${filenameBase}.png`}
-            label="Download PNG"
+            label={ui.qrDownloadPng}
             variant="primary"
             disabled={!pngUrl}
             getBlob={() => (pngUrl ? dataUrlToBlob(pngUrl) : null)}
           />
           <DownloadButton
             filename={`${filenameBase}.svg`}
-            label="Download SVG"
+            label={ui.qrDownloadSvg}
             variant="default"
             disabled={!svgText}
             getBlob={() =>
               svgText ? new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }) : null
             }
           />
-          <CopyButton text={svgText} label="Copy SVG" />
-          <CopyButton text={payload} label="Copy Payload" />
+          <CopyButton text={svgText} label={ui.qrCopySvg} />
+          <CopyButton text={payload} label={ui.qrCopyPayload} />
         </div>
       </div>
     </div>
@@ -242,20 +244,21 @@ const QrGeneratorPanel: React.FC<{ initialText?: string | null; onStatus?: (s: s
   initialText,
   onStatus,
 }) => {
+  const ui = useEngineUi();
   const [text, setText] = useState(() => initialText || 'https://briktools.com');
 
   return (
     <div className="space-y-4">
       <div className="brutal-card p-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="mono-label text-[var(--ink-2)]">QR Content (URL, Text, JSON...)</span>
-          <span className="font-mono text-xs text-[var(--ink-3)]">{text.length} chars</span>
+          <span className="mono-label text-[var(--ink-2)]">{ui.qrContentLabel}</span>
+          <span className="font-mono text-xs text-[var(--ink-3)]">{text.length}</span>
         </div>
         <textarea
           rows={3}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Enter URL or text to encode..."
+          placeholder={ui.qrContentPlaceholder}
           className="brutal-textarea w-full font-mono text-sm"
         />
       </div>
@@ -366,6 +369,7 @@ const QrScannerPanel: React.FC<{ initialFile?: File | null; onStatus?: (s: strin
   initialFile,
   onStatus,
 }) => {
+  const ui = useEngineUi();
   const [decoded, setDecoded] = useState('');
   const [error, setError] = useState('');
   const [previewSrc, setPreviewSrc] = useState('');
@@ -492,8 +496,8 @@ const QrScannerPanel: React.FC<{ initialFile?: File | null; onStatus?: (s: strin
         <div className="space-y-3 lg:col-span-7">
           <FileDropzone
             accept="image/*"
-            title="Drop a QR Code Image"
-            subtitle="PNG, JPG, WebP, or SVG · decoded locally with jsQR"
+            title={ui.qrDropScanTitle}
+            subtitle={ui.qrDropScanSub}
             initialFile={initialFile}
             onFiles={(files) => {
               if (files[0]) decodeImageFile(files[0]);
@@ -504,12 +508,12 @@ const QrScannerPanel: React.FC<{ initialFile?: File | null; onStatus?: (s: strin
             {camActive ? (
               <BrutalButton type="button" variant="danger" onClick={stopCamera}>
                 <CameraOff className="h-4 w-4" />
-                <span>Stop Webcam</span>
+                <span>{ui.qrStopWebcam}</span>
               </BrutalButton>
             ) : (
               <BrutalButton type="button" variant="accent" onClick={startCamera}>
                 <Camera className="h-4 w-4" />
-                <span>Scan with Webcam</span>
+                <span>{ui.qrScanWebcam}</span>
               </BrutalButton>
             )}
           </div>
@@ -546,7 +550,7 @@ const QrScannerPanel: React.FC<{ initialFile?: File | null; onStatus?: (s: strin
       {decoded && (
         <div className="brutal-card space-y-3 bg-[var(--cat-tint)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="mono-label text-[var(--ink-3)]">Decoded QR Payload</span>
+            <span className="mono-label text-[var(--ink-3)]">{ui.qrDecodedPayload}</span>
             <div className="flex items-center gap-2">
               {isUrl && (
                 <a
@@ -556,10 +560,10 @@ const QrScannerPanel: React.FC<{ initialFile?: File | null; onStatus?: (s: strin
                   className="brutal-btn px-2.5 py-1 text-xs"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  <span>Open URL</span>
+                  <span>{ui.openFile}</span>
                 </a>
               )}
-              <CopyButton text={decoded} variant="primary" />
+              <CopyButton text={decoded} label={ui.copy} variant="primary" />
             </div>
           </div>
           <pre className="m-0 max-h-48 overflow-auto whitespace-pre-wrap break-all rounded border border-[var(--line-mid)] bg-[var(--field)] p-3 font-mono text-xs text-[var(--ink)]">
@@ -603,6 +607,7 @@ const BarcodePanel: React.FC<{
   mode: 'barcode-generator' | 'ean-barcode' | 'upc-barcode';
   onStatus?: (s: string) => void;
 }> = ({ mode, onStatus }) => {
+  const ui = useEngineUi();
   const initialFormat: BarcodeFormat =
     mode === 'ean-barcode' ? 'EAN13' : mode === 'upc-barcode' ? 'UPC' : 'CODE128';
 
@@ -712,7 +717,7 @@ const BarcodePanel: React.FC<{
         <div className="grid gap-3 sm:grid-cols-12">
           <div className="sm:col-span-7">
             <BrutalInput
-              label={`Barcode Data (${format})`}
+              label={fmtUi(ui.qrBarcodeData, { format })}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               className="font-mono text-base font-bold"
@@ -720,7 +725,7 @@ const BarcodePanel: React.FC<{
           </div>
           <div className="sm:col-span-5">
             <BrutalSelect
-              label="Symbology / Format"
+              label={ui.qrSymbology}
               value={format}
               onChange={(e) => {
                 const next = e.target.value as BarcodeFormat;
@@ -758,10 +763,10 @@ const BarcodePanel: React.FC<{
         )}
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <BrutalSlider label="Bar Width" value={barWidth} min={1} max={5} step={0.5} unit="px" onChange={setBarWidth} />
-          <BrutalSlider label="Height" value={barHeight} min={40} max={180} step={5} unit="px" onChange={setBarHeight} />
+          <BrutalSlider label={ui.qrBarWidth} value={barWidth} min={1} max={5} step={0.5} unit="px" onChange={setBarWidth} />
+          <BrutalSlider label={ui.qrBarHeight} value={barHeight} min={40} max={180} step={5} unit="px" onChange={setBarHeight} />
           <label className="block space-y-1">
-            <span className="block text-xs font-bold text-[var(--ink-2)]">Bar Color</span>
+            <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.qrBarColor}</span>
             <input
               type="color"
               value={lineColor}
@@ -770,7 +775,7 @@ const BarcodePanel: React.FC<{
             />
           </label>
           <label className="block space-y-1">
-            <span className="block text-xs font-bold text-[var(--ink-2)]">Background</span>
+            <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.backgroundLabel}</span>
             <input
               type="color"
               value={bgColor}
@@ -779,7 +784,7 @@ const BarcodePanel: React.FC<{
             />
           </label>
         </div>
-        <BrutalToggle label="Display Human-Readable Text" checked={displayValue} onChange={setDisplayValue} />
+        <BrutalToggle label={ui.qrDisplayText} checked={displayValue} onChange={setDisplayValue} />
       </div>
 
       <div className="brutal-card flex flex-col items-center justify-center gap-4 p-5">
@@ -794,20 +799,20 @@ const BarcodePanel: React.FC<{
         <div className="flex flex-wrap items-center gap-2">
           <DownloadButton
             filename={`barcode-${format.toLowerCase()}.png`}
-            label="Download PNG"
+            label={ui.qrDownloadPng}
             variant="primary"
             disabled={!svgMarkup}
             getBlob={getPngBlob}
           />
           <DownloadButton
             filename={`barcode-${format.toLowerCase()}.svg`}
-            label="Download SVG"
+            label={ui.qrDownloadSvg}
             disabled={!svgMarkup}
             getBlob={() =>
               svgMarkup ? new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' }) : null
             }
           />
-          <CopyButton text={svgMarkup} label="Copy SVG" />
+          <CopyButton text={svgMarkup} label={ui.qrCopySvg} />
         </div>
       </div>
     </div>
@@ -1332,6 +1337,7 @@ const QrBarcodeRandomEngine: React.FC<ToolEngineProps> = ({
   initialText,
   onStatusChange,
 }) => {
+  const ui = useEngineUi();
   const [mode, setMode] = useState<QrRandomMode>(() =>
     resolveMode(tool.preset?.mode, tool.slug)
   );
@@ -1340,10 +1346,25 @@ const QrBarcodeRandomEngine: React.FC<ToolEngineProps> = ({
     setMode(resolveMode(tool.preset?.mode, tool.slug));
   }, [tool.slug, tool.preset?.mode]);
 
+  const localizedTabs: { id: QrRandomMode; label: string }[] = [
+    { id: 'qr-generator', label: ui.qrTabGen },
+    { id: 'wifi-qr', label: ui.qrTabWifi },
+    { id: 'vcard-qr', label: ui.qrTabVcard },
+    { id: 'qr-scanner', label: ui.qrTabScanner },
+    { id: 'barcode-generator', label: ui.qrTabBarcode },
+    { id: 'ean-barcode', label: ui.qrTabEan },
+    { id: 'upc-barcode', label: ui.qrTabUpc },
+    { id: 'random-number', label: ui.qrTabNumber },
+    { id: 'random-color', label: ui.qrTabColor },
+    { id: 'random-name', label: ui.qrTabName },
+    { id: 'random-picker', label: ui.qrTabPicker },
+    { id: 'dice-roller', label: ui.qrTabDice },
+  ];
+
   return (
     <div className="space-y-4">
       <BrutalTabs
-        tabs={MODE_TABS}
+        tabs={localizedTabs}
         active={mode}
         onChange={(id) => setMode(id as QrRandomMode)}
       />

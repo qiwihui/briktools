@@ -3,6 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { SERVER_NAME, SERVER_VERSION } from './config.js';
 import { resolvePort, startHttpServer } from './http.js';
 import { createMcpServer } from './server.js';
+import { registerLocalFileTools } from './tools/localFiles.js';
 
 function printUsage(): void {
   console.log(`Usage: briktools-mcp [options]
@@ -34,6 +35,7 @@ async function main(): Promise<void> {
   }
 
   const server = createMcpServer();
+  registerLocalFileTools(server);
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }

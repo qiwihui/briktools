@@ -5,8 +5,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "photo-editor",
     "title": "Photo Editor",
-    "description": "Crop, adjust, filter, annotate and layer photos",
-    "answerSummary": "Photo Editor is a free online tool that lets you retouch, adjust exposure, crop, draw, and export raster photos with photo editor controls. It supports PNG, JPG, WebP, AVIF, BMP inputs and outputs using HTML5 Canvas 2D and GPU-composited filters with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Retouch exposure, crop frames, apply filters, and annotate raster photos locally on an HTML5 canvas.",
+    "answerSummary": "BrikTools Photo Editor is a browser-based raster workstation for retouching photos without cloud uploads. Load PNG, JPG, WebP, AVIF, or BMP images from disk or your clipboard, then adjust brightness, contrast, saturation, crop bounds, and drawing annotations in real time. Full-resolution Canvas 2D rendering preserves image sharpness while letting you compare edits immediately. Export finished photos as PNG, JPG, or WebP directly to your device with zero account sign-up or server transfer.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -36,30 +36,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "photo-editor"
     },
     "howToSteps": [
-      "Drop a PNG, JPG, or WebP photo into Photo Editor or paste directly from your clipboard.",
-      "Fine-tune brightness, contrast, saturation, crop bounds, or annotation layers in the live canvas.",
-      "Export the edited photo in PNG, JPG, or WebP at your chosen quality without uploading."
+      "Drop a PNG, JPG, WebP, or AVIF photo onto the canvas or paste an image from your clipboard.",
+      "Dial in exposure, contrast, color adjustments, crop geometry, or freehand annotations with live preview.",
+      "Export the retouched image locally as PNG, JPG, or WebP at your chosen quality."
     ],
     "faqs": [
       {
-        "q": "Does Photo Editor preserve image resolution during editing?",
-        "a": "Yes. Editing operates on the full-resolution offscreen canvas and only downscales if you change output dimensions."
+        "q": "Does Photo Editor shrink my image resolution on export?",
+        "a": "No. Adjustments run at your original canvas pixel dimensions unless you explicitly crop or resize the output."
       },
       {
-        "q": "Which image formats can Photo Editor open and export?",
-        "a": "It opens PNG, JPEG, WebP, GIF, AVIF, and BMP images and exports clean PNG, JPG, or WebP files."
+        "q": "Can I paste screenshots or copied photos straight into the editor?",
+        "a": "Yes. Pressing Cmd+V or Ctrl+V loads clipboard image data directly into the workspace."
       },
       {
-        "q": "Are photos uploaded to any server for processing?",
-        "a": "No. Pixel adjustments and exports execute inside your browser tab via Canvas 2D and Blob URLs."
+        "q": "Are edited photos ever uploaded to a remote server?",
+        "a": "Never. Pixel operations and file exports execute strictly inside your browser tab via Canvas 2D."
       }
     ]
   },
   {
     "slug": "screenshot-studio",
     "title": "Screenshot Studio",
-    "description": "Frame screenshots with backgrounds, shadows and annotations",
-    "answerSummary": "Screenshot Studio is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Wrap product screenshots in macOS, Windows, browser, phone, or laptop frames with custom backdrops.",
+    "answerSummary": "Screenshot Studio turns raw product captures into presentation-ready mockups right inside your browser. Paste from your clipboard or drop a PNG, JPG, or WebP capture to place it inside macOS, Windows, browser, phone, or laptop frames. Customize outer padding, corner rounding, drop shadow depth, and solid or gradient backgrounds while watching the live canvas update. Download crisp retina-scale PNG or WebP images without watermarks, sign-ins, or external image hosting.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -87,30 +87,30 @@ export const TOOLS: ToolDefinition[] = [
       "frame": "macos"
     },
     "howToSteps": [
-      "Drop or paste a screenshot into Screenshot Studio to auto-fit it inside the device or window frame.",
-      "Pick padding, corner radius, shadow depth, and gradient or solid backdrop styling.",
-      "Download a retina-sharp PNG or WebP presentation asset ready for docs or social posts."
+      "Drop a screenshot file or press Cmd+V / Ctrl+V to paste a capture from your clipboard.",
+      "Choose a macOS, Windows, browser, phone, or laptop frame and tune padding, radius, shadows, and backdrop.",
+      "Export a watermark-free PNG or WebP mockup sized cleanly for changelogs, docs, or social posts."
     ],
     "faqs": [
       {
-        "q": "Can I switch between macOS, Windows, and mobile frames in Screenshot Studio?",
-        "a": "Yes. You can switch frame presets, adjust padding and shadows, and keep your current screenshot loaded."
+        "q": "Can I switch device frames without re-uploading my screenshot?",
+        "a": "Yes. Switching between macOS, Windows, browser, phone, and laptop chrome keeps your active screenshot loaded."
       },
       {
-        "q": "Does Screenshot Studio add any watermark to exported mockups?",
-        "a": "No. All exported PNG and WebP mockups are completely clean and watermark-free."
+        "q": "Does Screenshot Studio add any branding or watermarks?",
+        "a": "No. Every exported PNG and WebP asset is completely clean and free of watermarks."
       },
       {
-        "q": "Can I paste a screenshot directly from my clipboard?",
-        "a": "Yes. Press Cmd+V or Ctrl+V on the page to load a clipboard image immediately."
+        "q": "How do backgrounds and shadows affect file size?",
+        "a": "Complex gradients increase PNG size, so you can export as WebP when you want crisp text with smaller files."
       }
     ]
   },
   {
     "slug": "image-compress",
-    "title": "Image Compress",
-    "description": "Image Compress directly in your browser using Canvas 2D with zero uploads.",
-    "answerSummary": "Image Compress is a free online tool that performs fast image compress conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Image Compressor",
+    "description": "Shrink PNG, JPEG, and WebP file sizes in batches with live split comparison and ZIP export.",
+    "answerSummary": "Image Compressor reduces raster image weight in your browser with instant visual feedback and batch ZIP bundling. Drop one or dozens of PNG, JPEG, or WebP photos to inspect original dimensions alongside real-time compressed byte counts. Adjust the quality slider, switch output formats, or cap pixel dimensions while dragging the before-and-after split divider across the preview. Download optimized images individually or pack the entire compressed queue into a single ZIP archive offline.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -139,30 +139,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "image-compress"
     },
     "howToSteps": [
-      "Add one or multiple images into Image Compress to inspect original dimensions and byte sizes.",
-      "Choose the target format, compression quality, or pixel dimensions with instant size estimates.",
-      "Download converted files individually or bundle batch results into a single ZIP archive."
+      "Drop one or more images into the queue to inspect original pixel dimensions and file sizes.",
+      "Pick WebP, JPEG, or PNG output, tune the compression quality slider, and check the split preview.",
+      "Download compressed files one by one or export the full batch together as a ZIP archive."
     ],
     "faqs": [
       {
-        "q": "Does Image Compress support batch processing multiple images at once?",
-        "a": "Yes. You can drop multiple images, inspect savings per file, and download all outputs in a ZIP file."
+        "q": "How can I compare visual quality before downloading?",
+        "a": "Use the Split preview slider to drag between the original pixels and the re-encoded output side by side."
       },
       {
-        "q": "How is image quality controlled during compression?",
-        "a": "Lossy formats like JPG and WebP expose an interactive quality slider so you can balance file size against visual sharpness."
+        "q": "Which format gives the smallest file size for web photos?",
+        "a": "WebP typically produces the smallest files at comparable visual quality, followed by JPEG for photographs."
       },
       {
-        "q": "Are transparent backgrounds preserved when converting?",
-        "a": "PNG and WebP exports preserve alpha transparency; converting to JPG composites transparency onto a solid background."
+        "q": "What happens to transparent areas when compressing to JPEG?",
+        "a": "JPEG does not support alpha transparency, so transparent pixels composite onto your chosen matte background color."
       }
     ]
   },
   {
     "slug": "image-convert",
-    "title": "Image Convert",
-    "description": "Image Convert directly in your browser using Canvas 2D with zero uploads.",
-    "answerSummary": "Image Convert is a free online tool that performs fast image convert conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Image Converter",
+    "description": "Batch convert images between WebP, JPEG, and PNG with quality control and ZIP download.",
+    "answerSummary": "Image Converter transforms single photos or full folders between WebP, JPEG, and PNG directly in your browser. Drop multiple files, choose your target format, fine-tune lossy quality or JPEG matte background color for transparent PNGs, and inspect exact size changes in the queue. Preview output vs original pixels with the split slider, then download individual converted images or bundle the entire batch into a single ZIP file offline.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -191,30 +191,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "image-convert"
     },
     "howToSteps": [
-      "Add one or multiple images into Image Convert to inspect original dimensions and byte sizes.",
-      "Choose the target format, compression quality, or pixel dimensions with instant size estimates.",
-      "Download converted files individually or bundle batch results into a single ZIP archive."
+      "Drop one or more PNG, JPG, WebP, GIF, AVIF, or BMP images into the queue.",
+      "Pick your target output format (WebP, JPEG, or PNG) and adjust quality or matte color.",
+      "Download each converted image or export all converted files together in a ZIP archive."
     ],
     "faqs": [
       {
-        "q": "Does Image Convert support batch processing multiple images at once?",
-        "a": "Yes. You can drop multiple images, inspect savings per file, and download all outputs in a ZIP file."
+        "q": "Does converting PNG to WebP preserve transparency?",
+        "a": "Yes. Both PNG and WebP outputs keep alpha transparency; JPEG fills transparent pixels with your chosen matte color."
       },
       {
-        "q": "How is image quality controlled during compression?",
-        "a": "Lossy formats like JPG and WebP expose an interactive quality slider so you can balance file size against visual sharpness."
+        "q": "Can I convert dozens of images at once?",
+        "a": "Yes. Drop multiple images together and click Download ZIP to save the whole converted batch at once."
       },
       {
-        "q": "Are transparent backgrounds preserved when converting?",
-        "a": "PNG and WebP exports preserve alpha transparency; converting to JPG composites transparency onto a solid background."
+        "q": "Are converted files uploaded anywhere?",
+        "a": "No. Canvas encoding and JSZip packaging happen strictly inside your browser tab."
       }
     ]
   },
   {
     "slug": "image-resize",
-    "title": "Image Resize",
-    "description": "Image Resize directly in your browser using Canvas 2D with zero uploads.",
-    "answerSummary": "Image Resize is a free online tool that performs fast image resize conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Image Resizer",
+    "description": "Resize single or batch images by max dimension, exact pixels, or percentage with aspect lock.",
+    "answerSummary": "Image Resizer scales photos and UI assets accurately in batches without leaving your browser. Drop one or multiple images, then pick Max Width/Height, Exact Pixel Dimensions (with optional aspect-ratio lock), or Percentage scaling. High-quality Canvas resampling updates dimensions and live file-size estimates instantaneously, letting you inspect before-and-after results with the split preview before downloading individual files or a compressed ZIP archive.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -243,30 +243,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "image-resize"
     },
     "howToSteps": [
-      "Add one or multiple images into Image Resize to inspect original dimensions and byte sizes.",
-      "Choose the target format, compression quality, or pixel dimensions with instant size estimates.",
-      "Download converted files individually or bundle batch results into a single ZIP archive."
+      "Drop one or multiple images to view their original pixel widths and heights.",
+      "Pick Max Dimension, Exact Dimensions (with aspect lock), or Percentage scaling and choose output format.",
+      "Download resized images individually or click Download ZIP for multi-file batches."
     ],
     "faqs": [
       {
-        "q": "Does Image Resize support batch processing multiple images at once?",
-        "a": "Yes. You can drop multiple images, inspect savings per file, and download all outputs in a ZIP file."
+        "q": "How do I resize an image without distorting its proportions?",
+        "a": "Keep Aspect Ratio Locked enabled in Exact mode, or use Max Width/Height or Percentage scaling."
       },
       {
-        "q": "How is image quality controlled during compression?",
-        "a": "Lossy formats like JPG and WebP expose an interactive quality slider so you can balance file size against visual sharpness."
+        "q": "Can I resize and convert format in one pass?",
+        "a": "Yes. Combine any resize rule with WebP, JPEG, or PNG output and quality controls."
       },
       {
-        "q": "Are transparent backgrounds preserved when converting?",
-        "a": "PNG and WebP exports preserve alpha transparency; converting to JPG composites transparency onto a solid background."
+        "q": "Does Image Resizer upload images to resize them?",
+        "a": "No. All Canvas scaling and ZIP bundling run locally inside your browser."
       }
     ]
   },
   {
     "slug": "pdf-to-images",
     "title": "PDF to Images",
-    "description": "Render pages to PNG or JPEG at any DPI",
-    "answerSummary": "PDF to Images is a free online tool that handles pdf to images conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Render PDF pages to crisp PNG, JPG, or WebP images locally and bundle multi-page exports as ZIP.",
+    "answerSummary": "PDF to Images converts every page—or a selected page range—of a PDF document into clean PNG, JPG, or WebP images right inside your browser. Powered by PDF.js, it lets you control render scale and output format so slides, diagrams, and receipts look sharp at 1x, 2x, or higher DPI. Preview rendered thumbnails directly in the workspace and download individual page images or export the entire set in one ZIP file with zero server uploads.",
     "supportedFormats": [
       "PDF",
       "PNG",
@@ -298,30 +298,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-to-images"
     },
     "howToSteps": [
-      "Drop a PDF, image batch, DOCX, or text source into PDF to Images.",
-      "Inspect extracted text, structural metrics, or conversion settings like DPI and page size.",
-      "Copy extracted output or download the converted PDF, images, or ZIP archive locally."
+      "Drop a PDF file into the converter to load pages locally via PDF.js.",
+      "Choose PNG, JPG, or WebP output, adjust render scale or DPI, and set an optional page range.",
+      "Download individual page images or click to export every rendered page in a ZIP archive."
     ],
     "faqs": [
       {
-        "q": "What image formats can PDF to Images convert to or from PDF?",
-        "a": "You can export PDF pages to PNG, JPG, or WebP, or combine PNG/JPG images into a multi-page PDF."
+        "q": "Which image format works best for PDF diagrams vs scanned photos?",
+        "a": "Choose PNG for crisp text, charts, and screenshots, or JPG/WebP for smaller photo-heavy pages."
       },
       {
-        "q": "Can PDF to Images inspect PDF metadata, fonts, and page dimensions?",
-        "a": "Yes. Inspector modes decode document info dictionaries, page MediaBox sizes, and embedded font names locally."
+        "q": "Can I convert only specific pages from a long PDF?",
+        "a": "Yes. Specify a page range before rendering so you only export the pages you need."
       },
       {
-        "q": "Does DOCX or HTML conversion upload files to a cloud converter?",
-        "a": "No. Document parsing and PDF generation run inside your browser tab."
+        "q": "Are private PDFs uploaded to a conversion server?",
+        "a": "No. PDF.js rasterizes every page onto an offscreen HTML5 canvas directly in your browser."
       }
     ]
   },
   {
     "slug": "remove-metadata",
-    "title": "Remove Metadata",
-    "description": "Strip EXIF and GPS data without re-encoding",
-    "answerSummary": "Remove Metadata is a free online tool that provides remove metadata capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Remove Image Metadata",
+    "description": "Strip hidden EXIF camera details, timestamps, and GPS coordinates from photos before sharing.",
+    "answerSummary": "Remove Image Metadata scrubs hidden EXIF, IPTC, XMP, and GPS location tags from photos before you post or send them. Drop JPEG, PNG, or WebP images to inspect embedded camera model, lens, timestamp, and coordinate fields locally, then export clean re-encoded copies with zero identifying metadata attached. Because processing uses local browser APIs and Canvas pixel re-encoding, private photos never touch an external server before being sanitized.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -353,30 +353,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "remove-metadata"
     },
     "howToSteps": [
-      "Drop an image file into Remove Metadata (or enter text/colors for asset generators).",
-      "Inspect extracted EXIF fields, color swatches, animation frames, or icon sizes in real time.",
-      "Copy generated Base64/ASCII output or download ICO, PNG, or GIF assets locally."
+      "Drop a JPEG, PNG, or WebP photo to inspect any embedded EXIF and GPS metadata.",
+      "Choose your clean export format and review the stripped output preview.",
+      "Download the sanitized image with personal location and device tags removed."
     ],
     "faqs": [
       {
-        "q": "What metadata can Remove Metadata read or strip?",
-        "a": "EXIF tools parse camera make, model, exposure, dimensions, and GPS tags, and can strip them cleanly by re-encoding pixel data."
+        "q": "What hidden data can a photo contain?",
+        "a": "Phone and camera photos often embed GPS coordinates, capture timestamps, device serials, and camera settings."
       },
       {
-        "q": "Can favicon and app icon tools generate multiple sizes?",
-        "a": "Yes. Icon generators produce standard web and app dimensions ready for immediate download."
+        "q": "How does stripping metadata keep my photo looking identical?",
+        "a": "Pixel data is rendered onto a fresh canvas and re-encoded without copying over EXIF or GPS header segments."
       },
       {
-        "q": "Do GIF and sprite tools upload frames to a server?",
-        "a": "No. Frame encoding and sprite packing run in JavaScript inside your browser."
+        "q": "Is the original image on my disk overwritten?",
+        "a": "No. The browser reads a copy in memory and saves a brand-new clean file to your downloads."
       }
     ]
   },
   {
     "slug": "images-to-pdf",
     "title": "Images to PDF",
-    "description": "Combine images into a single PDF",
-    "answerSummary": "Images to PDF is a free online tool that handles images to pdf conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Combine PNG, JPG, and WebP images into a single ordered PDF with page size and margin controls.",
+    "answerSummary": "Images to PDF turns scanned receipts, photos, and exported slides into a neat multi-page PDF directly in your browser. Drop multiple PNG, JPG, or WebP files, reorder pages in your preferred sequence, and choose page sizing (A4, Letter, or auto-fit to image) plus margin spacing. Using pdf-lib, it embeds each image cleanly into a portable PDF ready for instant download—without watermarks, page caps, or remote server storage.",
     "supportedFormats": [
       "PDF",
       "PNG",
@@ -408,30 +408,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "images-to-pdf"
     },
     "howToSteps": [
-      "Drop a PDF, image batch, DOCX, or text source into Images to PDF.",
-      "Inspect extracted text, structural metrics, or conversion settings like DPI and page size.",
-      "Copy extracted output or download the converted PDF, images, or ZIP archive locally."
+      "Drop one or multiple PNG, JPG, or WebP images into the page list.",
+      "Reorder the image sequence and configure target page size, orientation, and margins.",
+      "Generate and download the combined PDF document locally in seconds."
     ],
     "faqs": [
       {
-        "q": "What image formats can Images to PDF convert to or from PDF?",
-        "a": "You can export PDF pages to PNG, JPG, or WebP, or combine PNG/JPG images into a multi-page PDF."
+        "q": "What image formats can be combined into a PDF?",
+        "a": "You can mix PNG, JPG/JPEG, and WebP images inside the same PDF export."
       },
       {
-        "q": "Can Images to PDF inspect PDF metadata, fonts, and page dimensions?",
-        "a": "Yes. Inspector modes decode document info dictionaries, page MediaBox sizes, and embedded font names locally."
+        "q": "Can I match each PDF page to the original image dimensions?",
+        "a": "Yes. Choose fit-to-image or standard A4/Letter sheet presets with configurable margins."
       },
       {
-        "q": "Does DOCX or HTML conversion upload files to a cloud converter?",
-        "a": "No. Document parsing and PDF generation run inside your browser tab."
+        "q": "Are personal scans or ID photos saved online?",
+        "a": "Never. PDF assembly executes locally in browser memory with zero network transfer."
       }
     ]
   },
   {
     "slug": "image-crop",
-    "title": "Image Crop",
-    "description": "Image Crop directly in your browser using Canvas 2D with zero uploads.",
-    "answerSummary": "Image Crop is a free online tool that executes pixel-accurate image crop operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Image Cropper",
+    "description": "Crop images to freeform bounds or preset aspect ratios like 1:1, 16:9, and 4:3 with pixel precision.",
+    "answerSummary": "Image Cropper trims PNG, JPG, and WebP graphics to exact pixel rectangles or standard aspect ratios right in your browser. Drag crop handles visually over the canvas or pick presets such as 1:1 square, 16:9 widescreen, 4:3, or 3:2 while keeping edge alignment sharp. You can also switch modes inside the geometry workspace to rotate, flip, round corners, or add borders before exporting a clean local file.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -459,22 +459,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "image-crop"
     },
     "howToSteps": [
-      "Upload one or more PNG, JPG, or WebP images into Image Crop.",
-      "Configure crop ratios, rotation angles, border widths, or stitching alignment in the controls.",
-      "Export the transformed image or sliced tiles directly to your downloads folder."
+      "Drop a PNG, JPG, or WebP image into the workspace or paste from your clipboard.",
+      "Choose a preset aspect ratio or drag the interactive crop bounds to frame your subject.",
+      "Download the cropped image locally in PNG, JPG, or WebP format."
     ],
     "faqs": [
       {
-        "q": "Does Image Crop keep exact pixel dimensions when cropping or stitching?",
-        "a": "Yes. Coordinates and canvas dimensions map 1:1 to output pixels so edges stay sharp without unintended resampling."
+        "q": "Does cropping re-sample or blur uncropped pixels?",
+        "a": "No. Cropping maps exact source coordinates 1:1 onto the output canvas so detail stays crisp."
       },
       {
-        "q": "Can I process transparent PNGs with rounded corners or borders?",
-        "a": "Yes. Exporting as PNG or WebP retains full alpha transparency around rounded corners and frames."
+        "q": "Are common social and video aspect ratios available?",
+        "a": "Yes. Quick aspect presets like 1:1, 16:9, and 4:3 snap your crop selection automatically."
       },
       {
-        "q": "Are my original files modified?",
-        "a": "Never. Browser tools always read a copy in memory and generate a new downloadable file."
+        "q": "Do transparent PNG backgrounds stay transparent after cropping?",
+        "a": "Yes. Exporting as PNG or WebP preserves full alpha transparency."
       }
     ]
   },
@@ -5152,8 +5152,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "pdf-studio",
     "title": "PDF Studio",
-    "description": "Organize, annotate, sign and watermark, all in one workspace",
-    "answerSummary": "PDF Studio is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf studio directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Inspect, reorder, rotate, extract, sign, and annotate PDF pages visually without uploading documents.",
+    "answerSummary": "PDF Studio gives you a visual page workspace to organize, rotate, delete, extract, annotate, and sign PDF documents entirely client-side. Built on PDF.js for sharp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when reordering or extracting pages. Whether you need to drop blank pages, apply a signature, or rearrange a contract deck, every byte stays in browser memory with no page limits or uploads.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5179,30 +5179,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-studio"
     },
     "howToSteps": [
-      "Drop a PDF file into PDF Studio to render page thumbnails locally via PDF.js.",
-      "Select, reorder, rotate, delete, or annotate pages directly in the visual workspace.",
-      "Export a clean, updated PDF assembled locally with pdf-lib and zero server uploads."
+      "Drop any local PDF onto the workspace to render interactive page thumbnails via PDF.js.",
+      "Select pages to reorder, rotate, duplicate, extract, delete, or add annotations and signatures.",
+      "Export the updated PDF assembled locally with pdf-lib directly to your downloads folder."
     ],
     "faqs": [
       {
-        "q": "Can PDF Studio handle confidential contracts or financial PDFs safely?",
-        "a": "Yes. PDF parsing and page rewriting happen strictly in browser memory with zero network transfer."
+        "q": "Does reordering or extracting pages turn PDF text into blurry images?",
+        "a": "No. Structural operations copy native PDF page objects using pdf-lib so vector text and links stay sharp."
       },
       {
-        "q": "Are vector text and bookmarks preserved on modified pages?",
-        "a": "Page reordering, extraction, and rotation copy native PDF page objects via pdf-lib without rasterizing text."
+        "q": "Is PDF Studio safe for confidential contracts or tax filings?",
+        "a": "Yes. Documents are parsed and rewritten strictly in local browser memory with zero network uploads."
       },
       {
-        "q": "Is there a page limit or file-size paywall?",
-        "a": "No. Limits depend only on your local device memory and browser tab."
+        "q": "Can I remove blank pages or extract only odd or even pages?",
+        "a": "Yes. Built-in page selectors let you filter odd, even, or blank pages before exporting."
       }
     ]
   },
   {
     "slug": "pdf-compress",
     "title": "PDF Compress",
-    "description": "PDF Compress locally in your browser. Your PDF documents stay on your device.",
-    "answerSummary": "PDF Compress is a free online tool that executes pdf compress workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Shrink PDF file sizes using lossless object-stream cleanup or adjustable raster image compression.",
+    "answerSummary": "PDF Compress reduces bloated PDF documents locally using two distinct compression modes. Choose Lossless Structural Clean to strip redundant metadata and repackage object streams while keeping vector text razor-sharp, or pick Rasterize & Re-compress Images with configurable resolution scale and JPEG quality sliders for maximum byte reduction on scan-heavy files. Compare original versus compressed byte sizes immediately after processing—with every document staying privately on your machine.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5228,30 +5228,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-compress"
     },
     "howToSteps": [
-      "Select one or multiple PDF files to load into PDF Compress.",
-      "Configure page ranges, watermark text, Bates/page numbers, margins, or N-up layout options.",
-      "Generate and download the assembled PDF file immediately from your browser."
+      "Drop a PDF file to view its current page count and baseline byte size.",
+      "Select either Rasterize & Re-compress (with scale and JPEG quality sliders) or Lossless Structural Clean.",
+      "Click Process & Download to save the compressed PDF and review exact percentage savings."
     ],
     "faqs": [
       {
-        "q": "Does PDF Compress merge or split PDFs without losing vector quality?",
-        "a": "Yes. Structural operations copy pages natively with pdf-lib so fonts and vectors stay crisp."
+        "q": "Which mode should I pick for text-heavy contracts vs scanned PDFs?",
+        "a": "Use Structural Clean to keep text selectable, and Rasterize mode for large image scans where smaller size matters most."
       },
       {
-        "q": "How does PDF compression work client-side?",
-        "a": "Compression tools optimize streams or re-render heavy pages at controllable DPI and JPEG quality."
+        "q": "Can I control the balance between clarity and file size?",
+        "a": "Yes. Rasterize mode exposes both a resolution scale slider (0.5x–2.0x) and a JPEG quality slider (30%–95%)."
       },
       {
-        "q": "Can I process multiple PDFs offline?",
-        "a": "Yes. Once the app loads, all PDF assembly runs offline in your browser."
+        "q": "Do confidential PDFs leave my computer during compression?",
+        "a": "No. Both structural optimization and canvas rasterization execute inside your browser tab."
       }
     ]
   },
   {
     "slug": "pdf-merge",
     "title": "PDF Merge",
-    "description": "PDF Merge locally in your browser. Your PDF documents stay on your device.",
-    "answerSummary": "PDF Merge is a free online tool that executes pdf merge workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Combine multiple PDF documents in custom order with per-file page ranges directly in your browser.",
+    "answerSummary": "PDF Merge joins multiple PDF files into a single clean document right inside your browser tab. Drop two or more PDFs, drag or reorder items in the queue with arrow controls, and optionally specify per-file page ranges such as 1-3, 5 so you only include the pages you need. Powered by pdf-lib, it copies native page objects and vector text without rasterizing pages or uploading sensitive files to any third-party cloud service.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5277,22 +5277,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-merge"
     },
     "howToSteps": [
-      "Select one or multiple PDF files to load into PDF Merge.",
-      "Configure page ranges, watermark text, Bates/page numbers, margins, or N-up layout options.",
-      "Generate and download the assembled PDF file immediately from your browser."
+      "Drop two or more PDF files into the merge queue and add extra files whenever needed.",
+      "Reorder files using the up/down buttons and enter optional page ranges per document.",
+      "Click Process & Download to assemble and save the merged PDF locally."
     ],
     "faqs": [
       {
-        "q": "Does PDF Merge merge or split PDFs without losing vector quality?",
-        "a": "Yes. Structural operations copy pages natively with pdf-lib so fonts and vectors stay crisp."
+        "q": "Can I merge only specific pages from each PDF?",
+        "a": "Yes. Type a page range like 1-4, 7 into any file's range input before merging."
       },
       {
-        "q": "How does PDF compression work client-side?",
-        "a": "Compression tools optimize streams or re-render heavy pages at controllable DPI and JPEG quality."
+        "q": "Does merging degrade text sharpness or selectable text?",
+        "a": "No. Pages are copied natively with pdf-lib, preserving crisp vectors, fonts, and selectable text."
       },
       {
-        "q": "Can I process multiple PDFs offline?",
-        "a": "Yes. Once the app loads, all PDF assembly runs offline in your browser."
+        "q": "Is there a file count or upload limit?",
+        "a": "There is no artificial server cap; capacity depends only on your device's available browser memory."
       }
     ]
   },
@@ -5348,8 +5348,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "pdf-split",
     "title": "PDF Split",
-    "description": "PDF Split locally in your browser. Your PDF documents stay on your device.",
-    "answerSummary": "PDF Split is a free online tool that executes pdf split workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Split a PDF by custom page groups, fixed chunk sizes, or single pages exported into a ZIP.",
+    "answerSummary": "PDF Split breaks large PDF files into smaller documents client-side without uploading a single page. Choose between semicolon-separated page range groups (such as 1-3; 4-8), fixed N-page chunks, or bursting every page into individual PDFs. Single-group splits download directly as a PDF, while multi-part splits bundle every generated document neatly into a ZIP archive via JSZip. Native pdf-lib page copying keeps original typography and vector quality intact.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5375,22 +5375,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-split"
     },
     "howToSteps": [
-      "Select one or multiple PDF files to load into PDF Split.",
-      "Configure page ranges, watermark text, Bates/page numbers, margins, or N-up layout options.",
-      "Generate and download the assembled PDF file immediately from your browser."
+      "Drop a PDF file into the workspace to inspect its total page count.",
+      "Choose a split strategy: custom range groups, every N pages, or every page individually.",
+      "Click Process & Download to save the resulting PDF or multi-part ZIP archive."
     ],
     "faqs": [
       {
-        "q": "Does PDF Split merge or split PDFs without losing vector quality?",
-        "a": "Yes. Structural operations copy pages natively with pdf-lib so fonts and vectors stay crisp."
+        "q": "How do I split a PDF into three custom sections?",
+        "a": "Select range groups and enter semicolon-separated ranges like 1-3; 4-10; 11-15 to get three separate PDFs."
       },
       {
-        "q": "How does PDF compression work client-side?",
-        "a": "Compression tools optimize streams or re-render heavy pages at controllable DPI and JPEG quality."
+        "q": "How are multiple split files delivered?",
+        "a": "When your split produces two or more PDFs, they are automatically packaged into a single ZIP download."
       },
       {
-        "q": "Can I process multiple PDFs offline?",
-        "a": "Yes. Once the app loads, all PDF assembly runs offline in your browser."
+        "q": "Are vector graphics preserved after splitting?",
+        "a": "Yes. Pages are copied structurally with pdf-lib rather than re-rendered as images."
       }
     ]
   },
@@ -5447,8 +5447,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "pdf-redact",
     "title": "PDF Redact",
-    "description": "PDF Redact locally in your browser. Your PDF documents stay on your device.",
-    "answerSummary": "PDF Redact is a free online tool that executes pdf redact workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Permanently black out sensitive PDF regions or search terms and flatten pages to unrecoverable images.",
+    "answerSummary": "PDF Redact lets you permanently sanitize sensitive names, account numbers, and paragraphs from PDF files before sharing. Drag across the live page preview to draw black redaction boxes or search for text across every page to auto-mark matching regions. With page flattening enabled by default, affected pages are rasterized with burned-in black boxes so underlying text streams are completely destroyed and cannot be copied or uncovered downstream.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5475,22 +5475,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "pdf-redact"
     },
     "howToSteps": [
-      "Select one or multiple PDF files to load into PDF Redact.",
-      "Configure page ranges, watermark text, Bates/page numbers, margins, or N-up layout options.",
-      "Generate and download the assembled PDF file immediately from your browser."
+      "Drop a PDF file to render an interactive live preview of each page.",
+      "Click and drag across sensitive content to place black redaction boxes, or use Search & Auto-Mark Text.",
+      "Keep page flattening enabled and click Process & Download to export the permanently redacted PDF."
     ],
     "faqs": [
       {
-        "q": "Does PDF Redact merge or split PDFs without losing vector quality?",
-        "a": "Yes. Structural operations copy pages natively with pdf-lib so fonts and vectors stay crisp."
+        "q": "Can someone highlight and copy text underneath a redaction box?",
+        "a": "Not when Flatten redacted pages is enabled—affected pages are burned into flat raster images with no underlying text layer."
       },
       {
-        "q": "How does PDF compression work client-side?",
-        "a": "Compression tools optimize streams or re-render heavy pages at controllable DPI and JPEG quality."
+        "q": "Can I remove a redaction box before exporting?",
+        "a": "Yes. Click any placed box in the preview to remove it, or click Clear Boxes to start over."
       },
       {
-        "q": "Can I process multiple PDFs offline?",
-        "a": "Yes. Once the app loads, all PDF assembly runs offline in your browser."
+        "q": "Is it safe to redact SSNs or legal filings here?",
+        "a": "Yes. All PDF rendering, text searching, and flattening happen strictly offline in your browser."
       }
     ]
   },
@@ -8111,8 +8111,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "json-formatter",
     "title": "JSON Formatter",
-    "description": "Beautify or minify JSON with your indentation",
-    "answerSummary": "JSON Formatter is a free online tool that performs json formatter validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Pretty-print or minify JSON with custom indentation, key sorting, and line/column error checks.",
+    "answerSummary": "JSON Formatter cleans up compressed or messy JSON payloads in your browser with instant syntax validation. Choose 2-space, 4-space, or tab indentation, optionally sort object keys alphabetically, or switch to NDJSON (JSON Lines) mode while spotting syntax errors with exact line and column numbers. One-click Beautify and Minify buttons update the output immediately for copying or saving as .json. Local agents can also format JSON using the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -8144,22 +8144,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "json-formatter"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Formatter.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste raw JSON text or open a local .json file in the input editor.",
+      "Select 2 spaces, 4 spaces, or tab indentation and toggle Sort keys if desired.",
+      "Click Beautify or Minify, then copy or export the validated JSON output."
     ],
     "faqs": [
       {
-        "q": "Does JSON Formatter pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Can JSON Formatter handle NDJSON / JSON Lines files?",
+        "a": "Yes. Toggle JSON Lines to validate and format newline-delimited JSON records cleanly."
       },
       {
-        "q": "Can JSON Formatter convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Does sorting keys alter array element order?",
+        "a": "No. Sort keys alphabetizes object property keys recursively while keeping array item order untouched."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can I format JSON from the command line or AI tools?",
+        "a": "Yes. Use the json_transform MCP tool to pretty-print, minify, or sort JSON payloads locally."
       }
     ]
   },
@@ -8219,8 +8219,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "csv-studio",
     "title": "CSV Studio",
-    "description": "Explore, profile, clean, chart and export tabular data",
-    "answerSummary": "CSV Studio is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv studio. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "description": "Clean, deduplicate, profile, chart, filter, and convert CSV or TSV tables to JSON and SQL locally.",
+    "answerSummary": "CSV Studio parses RFC 4180 delimited spreadsheets in browser memory for fast inspection, cleanup, and format conversion. Auto-detect comma, tab, semicolon, or pipe delimiters, spot ragged rows with mismatched column counts, and review per-column data types, missing counts, and numeric min/mean/median stats. Deduplicate rows, fill missing cells, split or merge columns, plot quick bar or line SVG charts, and export clean CSV, JSON, or SQL batches. Automation is also available via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -8251,30 +8251,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "csv-studio"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into CSV Studio.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Paste delimited text or open a local .csv, .tsv, or .json file with auto delimiter detection.",
+      "Clean whitespace, remove duplicate rows, handle missing values, profile columns, or build SVG charts.",
+      "Export the cleaned dataset as CSV, TSV, structured JSON arrays, or dialect-specific SQL INSERT statements."
     ],
     "faqs": [
       {
-        "q": "How does CSV Studio handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "How does CSV Studio handle quoted commas and embedded newlines?",
+        "a": "It uses PapaParse with RFC 4180 quoting rules so commas or line breaks inside quoted cells stay intact."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "Which SQL dialects are supported for table exports?",
+        "a": "The SQL Generator tab formats CREATE TABLE and batched INSERT statements for PostgreSQL, MySQL, and SQLite."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Can AI workflows run CSV conversions programmatically?",
+        "a": "Yes. The csv_transform MCP tool handles CSV parsing, cleaning, and JSON or SQL conversion locally."
       }
     ]
   },
   {
     "slug": "json-studio",
     "title": "JSON Studio",
-    "description": "Format, validate, explore and convert JSON",
-    "answerSummary": "JSON Studio is a free online tool that performs json studio validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Format, validate, inspect trees, run JSONPath queries, diff payloads, and convert to YAML or TypeScript.",
+    "answerSummary": "JSON Studio combines a strict validator, pretty-printer, minifier, collapsible tree viewer, table grid, structural diff, JSONPath evaluator, Schema checker, and YAML or TypeScript converter in one local workspace. Paste payloads or drop JSON, NDJSON, or YAML files to catch syntax errors with line and column coordinates. Sort keys alphabetically, flatten nested objects, or generate Draft 2020-12 schemas immediately. All transforms stay client-side and are also exposed to AI agents via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -8306,22 +8306,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "json-studio"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Studio.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste raw JSON or NDJSON text, load the sample payload, or open a local .json or .yaml file.",
+      "Switch tabs to format, minify, browse the tree, run JSONPath filters, diff objects, or generate TypeScript.",
+      "Copy the transformed output to your clipboard or export clean JSON, YAML, CSV, or TypeScript files."
     ],
     "faqs": [
       {
-        "q": "Does JSON Studio pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Does JSON Studio report exact error locations for broken payloads?",
+        "a": "Yes. Syntax errors include the line and column number so you can spot missing commas or quotes quickly."
       },
       {
-        "q": "Can JSON Studio convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Can I query nested arrays with JSONPath expressions?",
+        "a": "Yes. The JSONPath tab supports root, wildcard, recursive descent, slice, and comparison filter expressions."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Is JSON Studio available to local AI coding agents?",
+        "a": "Yes. The json_transform MCP tool exposes formatting, validation, key sorting, JSONPath, and YAML/TypeScript conversion."
       }
     ]
   },
@@ -8759,8 +8759,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "csv-to-json",
     "title": "CSV to JSON",
-    "description": "Turn CSV rows into a JSON array of objects",
-    "answerSummary": "CSV to JSON is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv to json. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "description": "Transform CSV or TSV rows into typed JSON arrays of objects with auto delimiter detection.",
+    "answerSummary": "CSV to JSON turns spreadsheet exports and delimited logs into clean JSON object arrays inside your browser. Using PapaParse RFC 4180 parsing, it detects comma, tab, semicolon, or pipe delimiters automatically, uses the header row as object keys, and infers numeric and boolean values instead of leaving everything as strings. Preview the formatted JSON immediately, copy or download converted.json, or run headless conversions via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -8791,22 +8791,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "csv-to-json"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into CSV to JSON.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Paste CSV/TSV text or open a local spreadsheet export file.",
+      "Confirm delimiter auto-detection and whether the first line is a header row.",
+      "Copy the generated JSON array or download it directly as converted.json."
     ],
     "faqs": [
       {
-        "q": "How does CSV to JSON handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "Are numbers and booleans converted to native JSON types?",
+        "a": "Yes. Numeric strings and true/false values convert to JSON numbers and booleans automatically."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "What if my file uses semicolons or tabs instead of commas?",
+        "a": "Delimiter auto-detection handles comma, tab, semicolon, and pipe inputs, or you can pick one manually."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Can I automate CSV-to-JSON conversion in AI workflows?",
+        "a": "Yes. The csv_transform MCP tool converts CSV/TSV datasets directly into JSON."
       }
     ]
   },
@@ -9513,9 +9513,9 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "yaml-json",
-    "title": "YAML ⇄ JSON",
-    "description": "Convert between YAML and JSON both ways",
-    "answerSummary": "YAML ⇄ JSON is a free online tool that performs yaml ⇄ json validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "title": "YAML ⇄ JSON Converter",
+    "description": "Convert bi-directionally between YAML and JSON with indentation, key sorting, and syntax checks.",
+    "answerSummary": "YAML ⇄ JSON Converter translates configuration files and API specs cleanly in both directions right in your browser. Powered by js-yaml, it converts JSON objects into readable 2-space or 4-space YAML—or parses YAML manifests back into strict, indented JSON—while flagging parse errors immediately. You can also drop local .yaml, .yml, or .json files directly into the editor, sort keys, and automate conversions through the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9547,22 +9547,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "yaml-json"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into YAML ⇄ JSON.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Select JSON → YAML or YAML → JSON direction at the top of the workspace.",
+      "Paste your source config or open a local .yaml, .yml, or .json file.",
+      "Adjust indentation or key sorting, then copy or download the converted file."
     ],
     "faqs": [
       {
-        "q": "Does YAML ⇄ JSON pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Can I convert Kubernetes or GitHub Actions YAML files to JSON?",
+        "a": "Yes. Switch to YAML → JSON and paste or drop any .yml or .yaml manifest to inspect it as JSON."
       },
       {
-        "q": "Can YAML ⇄ JSON convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Does YAML conversion preserve key order or sort keys?",
+        "a": "Original order is preserved by default, and toggling Sort keys alphabetizes keys cleanly in both directions."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Is YAML-to-JSON conversion supported by MCP?",
+        "a": "Yes. The json_transform MCP tool handles YAML ⇄ JSON conversion for local AI agents."
       }
     ]
   },
@@ -10228,8 +10228,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "base64",
     "title": "Base64 Encoder",
-    "description": "Encode text or files as Base64 and data URLs",
-    "answerSummary": "Base64 Encoder is a free online tool that encodes and decodes text or byte representations with base64 encoder using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
+    "description": "Encode UTF-8 text or binary files to standard or URL-safe Base64 and data URLs locally.",
+    "answerSummary": "Base64 Encoder converts UTF-8 strings, emojis, and local files into standard or URL-safe Base64 payloads and data URLs inside your browser. Unlike legacy ASCII-only encoders that fail on international text, it uses TextEncoder UTF-8 byte codecs so CJK characters and emojis encode reliably. Switch tabs to decode Base64, encode URLs, or convert Hex and Binary—plus run automated conversions via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
       "Base64",
@@ -10262,22 +10262,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "base64"
     },
     "howToSteps": [
-      "Paste text, encoded tokens, or numeric byte values into Base64 Encoder.",
-      "Switch encode/decode direction or radix options and view instant UTF-8 output.",
-      "Copy the converted string or inspect individual Unicode code points and byte lengths."
+      "Type or paste UTF-8 text into the input box (or load a local file for Base64 data).",
+      "Toggle URL-safe or padding options if you need JWT or query-string compatible Base64.",
+      "Copy the encoded Base64 string or data URL with one click."
     ],
     "faqs": [
       {
-        "q": "Does Base64 Encoder handle multi-byte UTF-8 characters and emojis properly?",
-        "a": "Yes. Encoding uses TextEncoder and TextDecoder rather than legacy ASCII-only functions so emojis and CJK characters round-trip cleanly."
+        "q": "Does Base64 Encoder support emojis and non-ASCII characters?",
+        "a": "Yes. TextEncoder converts all Unicode text to UTF-8 bytes before Base64 encoding so every character round-trips cleanly."
       },
       {
-        "q": "Can I decode malformed or URL-safe Base64 variants?",
-        "a": "Yes. Base64 modes normalize whitespace and support standard as well as URL-safe characters."
+        "q": "What is URL-safe Base64?",
+        "a": "URL-safe Base64 replaces + and / with - and _ and optionally omits trailing = padding for URLs and JWTs."
       },
       {
-        "q": "Is decoded token or string data ever logged?",
-        "a": "No. All encoding and decoding run in local browser memory."
+        "q": "Can I run Base64 encoding from an MCP client?",
+        "a": "Yes. The encoding_convert MCP tool encodes and decodes Base64, Base32, Hex, URL, and HTML entities."
       }
     ]
   },
@@ -10339,8 +10339,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "color-tools",
     "title": "Color Picker",
-    "description": "Pick and convert HEX, RGB, HSL, HSV and OKLCH",
-    "answerSummary": "Color Picker is a free online tool that provides color picker color conversions, harmonious palette generation, and WCAG AA/AAA contrast checking. It supports HEX, RGB, HSL, OKLCH, CSS inputs and outputs using sRGB/HSL/OKLCH color math and WCAG 2.1 luminance contrast with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the color_convert_contrast MCP tool.",
+    "description": "Convert colors across HEX, RGB, HSL, and OKLCH, build harmonies, and verify WCAG AA/AAA contrast.",
+    "answerSummary": "Color Picker converts colors accurately between HEX, RGB, HSL, and OKLCH while generating harmonious palettes and checking WCAG 2.1 contrast compliance. Pick any swatch or type CSS color values to inspect numeric channels, luminance scores, and pass/fail badges for normal and large text under AA and AAA thresholds. Copy CSS custom properties or full palette lists in one click. All calculations run client-side and connect to AI tools via the color_convert_contrast MCP tool.",
     "supportedFormats": [
       "HEX",
       "RGB",
@@ -10372,22 +10372,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "color-tools"
     },
     "howToSteps": [
-      "Pick a color or enter HEX, RGB, or HSL values into Color Picker.",
-      "Inspect converted color spaces, generated harmonies, or foreground/background contrast ratios.",
-      "Copy CSS variables, palette hex codes, or WCAG compliance results."
+      "Select a color visually or enter a HEX, RGB, HSL, or OKLCH value.",
+      "Review synchronized conversions, complementary or analogous harmonies, and foreground/background contrast ratios.",
+      "Copy formatted color codes or CSS custom properties directly into your stylesheet."
     ],
     "faqs": [
       {
-        "q": "How does Color Picker verify accessibility contrast?",
-        "a": "It computes relative luminance per WCAG 2.1 and reports exact contrast ratios against AA (4.5:1) and AAA (7:1) thresholds."
+        "q": "How is WCAG contrast calculated?",
+        "a": "Relative luminance is computed per WCAG 2.1 formulas and checked against 4.5:1 (AA) and 7:1 (AAA) thresholds."
       },
       {
-        "q": "Which color formats are converted automatically?",
-        "a": "Any valid HEX, RGB, or HSL input converts simultaneously to HEX, RGB, HSL, and CSS custom property formats."
+        "q": "Does Color Picker output modern OKLCH values?",
+        "a": "Yes. Every color updates in HEX, RGB, HSL, and OKLCH simultaneously so you can copy CSS-ready syntax."
       },
       {
-        "q": "Can I export palettes for CSS or Tailwind?",
-        "a": "Yes. Color palettes copy directly as HEX lists or CSS custom properties."
+        "q": "Can agents convert colors or test contrast via MCP?",
+        "a": "Yes. The color_convert_contrast MCP tool provides headless color conversion and contrast checks."
       }
     ]
   },
@@ -10504,8 +10504,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "regex-tester",
     "title": "Regex Tester",
-    "description": "Live matching, capture groups and replace",
-    "answerSummary": "Regex Tester is a free online tool that tests, highlights, escapes, splits, and extracts matches using regex tester in real time. It supports RegExp, Plain Text, JSON inputs and outputs using JavaScript RegExp engine with flag controls with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the regex_test MCP tool.",
+    "description": "Test JavaScript regular expressions with live match highlighting, capture groups, and flags.",
+    "answerSummary": "Regex Tester evaluates JavaScript regular expressions against sample text in real time, highlighting every match and listing numbered capture groups and character offsets. Toggle global (g), case-insensitive (i), multiline (m), dotAll (s), and Unicode (u) flags, test replacement templates, or switch tabs to browse common patterns, escape literals, split strings, and extract matches to JSON. Everything runs natively in your browser and connects to agents via the regex_test MCP tool.",
     "supportedFormats": [
       "RegExp",
       "Plain Text",
@@ -10534,22 +10534,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "regex-tester"
     },
     "howToSteps": [
-      "Enter a regular expression pattern, flags (g, i, m, s, u), and sample text into Regex Tester.",
-      "Inspect highlighted matches, capture groups, split tokens, or escaped literals live.",
+      "Enter a regular expression pattern and select g, i, m, s, or u flags.",
+      "Paste sample text or log lines to inspect highlighted matches, indices, and capture groups.",
       "Copy the verified pattern, extracted matches, or match JSON output."
     ],
     "faqs": [
       {
-        "q": "Which regex flags are supported in Regex Tester?",
-        "a": "It supports global (g), case-insensitive (i), multiline (m), dotAll (s), and Unicode (u) flags."
+        "q": "Which regex engine flavor does Regex Tester use?",
+        "a": "It evaluates patterns using your browser's native ECMAScript RegExp engine with full Unicode flag support."
       },
       {
-        "q": "Can I view numbered capture groups and match indices?",
-        "a": "Yes. Every match lists its full text, character offset, and individual capture groups."
+        "q": "Can I inspect individual capture groups for each match?",
+        "a": "Yes. Each match entry displays its full substring, start/end index, and numbered capture groups."
       },
       {
-        "q": "Are sample logs or strings kept private?",
-        "a": "Yes. Pattern evaluation uses your browser's native RegExp engine with zero server requests."
+        "q": "Is regex matching available through MCP?",
+        "a": "Yes. The regex_test MCP tool runs pattern matching, capture extraction, splitting, and replacement."
       }
     ]
   },
@@ -10608,8 +10608,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "diff-checker",
     "title": "Diff Checker",
-    "description": "Compare text, JSON or code side by side",
-    "answerSummary": "Diff Checker is a free online tool that provides diff checker formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_diff MCP tool.",
+    "description": "Compare two text, JSON, or code blocks side by side with clear added and removed line highlights.",
+    "answerSummary": "Diff Checker highlights line-by-line additions, deletions, and unchanged context between two versions of text, JSON, or source code directly in your browser. Paste original content on the left and modified content on the right to inspect color-coded diff hunks immediately without uploading proprietary code or configs to external paste sites. Line comparison powered by jsdiff runs locally and is also available to AI workflows via the text_diff MCP tool.",
     "supportedFormats": [
       "HTML",
       "CSS",
@@ -10641,30 +10641,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "diff-checker"
     },
     "howToSteps": [
-      "Paste source code, SQL queries, XML, or comparison snippets into Diff Checker.",
-      "Choose indentation, SQL dialect, minification, or live sandbox preview options.",
-      "Copy the formatted code, inspect line diffs, or download the result locally."
+      "Paste the original text or code snippet into the left pane.",
+      "Paste the updated version into the right pane to trigger instant comparison.",
+      "Review highlighted additions and deletions, then copy the diff summary."
     ],
     "faqs": [
       {
-        "q": "Which SQL dialects does Diff Checker support?",
-        "a": "SQL formatting powered by sql-formatter supports Standard SQL, PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL."
+        "q": "Is it safe to compare private source code or .env configs here?",
+        "a": "Yes. Diffing executes completely client-side in browser memory with zero network transfer."
       },
       {
-        "q": "Is the HTML/JS playground isolated safely?",
-        "a": "Yes. Live HTML/CSS/JS previews render inside a sandboxed iframe and HTML previews sanitize untrusted markup."
+        "q": "Can I compare formatted JSON objects structurally?",
+        "a": "Yes. Alongside plain text line diffs, JSON Studio also offers structural key-sorted JSON diffing."
       },
       {
-        "q": "Does proprietary source code leave my machine?",
-        "a": "No. Formatting, minifying, and diffing run 100% locally in your browser."
+        "q": "Does the MCP server expose text diffing?",
+        "a": "Yes. The text_diff MCP tool computes unified diffs between two strings locally."
       }
     ]
   },
   {
     "slug": "jwt-decoder",
     "title": "JWT Decoder",
-    "description": "Decode header and claims, verify HMAC signatures",
-    "answerSummary": "JWT Decoder is a free online tool that handles jwt decoder generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the jwt_inspect_sign MCP tool.",
+    "description": "Inspect JWT headers and claims, check exp/nbf timestamps, and verify or sign HS256/384/512 tokens.",
+    "answerSummary": "JWT Decoder parses JSON Web Tokens locally so you can inspect headers, payload claims, and human-readable exp, iat, and nbf timestamps without pasting production secrets into online debuggers. Enter an HMAC secret to verify HS256, HS384, or HS512 signatures via Web Crypto SubtleCrypto, or switch to generate and sign test tokens right inside the workspace. Everything executes in browser memory and connects to AI workflows via the jwt_inspect_sign MCP tool.",
     "supportedFormats": [
       "UUID",
       "NanoID",
@@ -10697,22 +10697,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "jwt-decoder"
     },
     "howToSteps": [
-      "Enter a JWT, timestamp, cron expression, or SemVer range into JWT Decoder (or click generate).",
-      "Inspect decoded headers/claims, human-readable schedule breakdowns, or version comparisons.",
-      "Copy generated IDs, tokens, or reference commands with a single click."
+      "Paste a three-part JWT token into the input box to decode its Base64URL header and payload.",
+      "Review formatted JSON claims along with expiration countdowns and issued-at timestamps.",
+      "Optionally enter your HMAC secret to verify the signature or generate a newly signed test token."
     ],
     "faqs": [
       {
-        "q": "Are UUIDs and NanoIDs generated cryptographically in JWT Decoder?",
-        "a": "Yes. ID generators use Web Crypto crypto.randomUUID() and crypto.getRandomValues() for unbiased randomness."
+        "q": "Is it safe to paste production JWTs here?",
+        "a": "Yes. Decoding and HMAC signature checks run inside browser memory with zero outbound network requests."
       },
       {
-        "q": "Is it safe to paste production JWTs into JWT Decoder?",
-        "a": "Yes. JWT decoding and HS256 signing run strictly in browser memory with zero external requests."
+        "q": "Which signature algorithms can be verified and signed?",
+        "a": "HMAC-SHA algorithms HS256, HS384, and HS512 are verified and signed directly using SubtleCrypto."
       },
       {
-        "q": "Can Cron Helper explain non-standard or 5-field expressions?",
-        "a": "Yes. It parses minute, hour, day-of-month, month, and weekday fields into plain-English descriptions and next run times."
+        "q": "Can AI agents inspect or sign JWTs via MCP?",
+        "a": "Yes. The jwt_inspect_sign MCP tool decodes claims, inspects timestamps, and signs or verifies HS tokens."
       }
     ]
   },
@@ -10994,8 +10994,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "hash-generator",
     "title": "Hash Generator",
-    "description": "Hash Generator client-side with instant live output and one-click copy.",
-    "answerSummary": "Hash Generator is a free online tool that executes hash generator cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the hash_compute MCP tool.",
+    "description": "Compute MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests or keyed HMACs and verify checksums.",
+    "answerSummary": "Hash Generator calculates MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests simultaneously as you type or paste UTF-8 text. Switch output encoding between lowercase hex, uppercase hex, and Base64, enable keyed HMAC authentication with your secret key, or paste an expected checksum to automatically highlight which algorithm matches. Powered by Web Crypto SubtleCrypto (plus RFC 1321 MD5), all hashing stays offline in memory and is exposed via the hash_compute MCP tool.",
     "supportedFormats": [
       "SHA-256/512",
       "AES-GCM",
@@ -11026,22 +11026,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "hash-generator"
     },
     "howToSteps": [
-      "Provide text, a file, a Base32 TOTP secret, or passphrase into Hash Generator.",
-      "Select the digest algorithm, key size, or encryption/decryption mode.",
-      "Copy the resulting hash, ciphertext, 6-digit TOTP code, or PEM keypair locally."
+      "Type or paste UTF-8 text (or switch to the File Hash tab to drop a local file).",
+      "Pick Hex lowercase, Hex uppercase, or Base64 encoding and optionally enable HMAC secret mode.",
+      "Copy any generated digest or paste an expected checksum to verify a match instantly."
     ],
     "faqs": [
       {
-        "q": "What encryption standard does Hash Generator use for text and files?",
-        "a": "Encryption uses authenticated AES-256-GCM with PBKDF2-SHA256 key derivation and a fresh random salt and IV per operation."
+        "q": "Can I compute HMAC signatures as well as plain hashes?",
+        "a": "Yes. Toggle HMAC Keyed Mode and enter your secret key to compute HMAC-MD5 and HMAC-SHA digests."
       },
       {
-        "q": "Do file hashes upload large files to compute SHA-256?",
-        "a": "No. Files are read locally via ArrayBuffer and hashed via SubtleCrypto.digest() in your browser."
+        "q": "How do I verify a checksum against all five algorithms?",
+        "a": "Paste the expected hash into Verify Against Expected Checksum and any matching algorithm lights up immediately."
       },
       {
-        "q": "Are generated SSH/RSA private keys ever exposed to a server?",
-        "a": "No. Keypairs are synthesized inside SubtleCrypto in memory and downloaded directly to your device."
+        "q": "Is hashing available through the MCP server?",
+        "a": "Yes. The hash_compute MCP tool supports text and file hashing across MD5 and SHA algorithms."
       }
     ]
   },
@@ -15792,9 +15792,9 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "totp-generator",
-    "title": "TOTP Generator",
-    "description": "TOTP Generator client-side with instant live output and one-click copy.",
-    "answerSummary": "TOTP Generator is a free online tool that executes totp generator cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the totp_generate MCP tool.",
+    "title": "TOTP 2FA Generator",
+    "description": "Generate RFC 6238 2FA codes, otpauth:// QR codes, and verify 6 or 8-digit tokens offline.",
+    "answerSummary": "TOTP 2FA Generator computes live RFC 6238 one-time passwords from any Base32 secret directly in your browser using SubtleCrypto HMAC. Customize issuer and account labels, switch hash algorithms (SHA-1, SHA-256, SHA-512), toggle 6 or 8 digits, and adjust 15s, 30s, or 60s periods while viewing previous, current, and next drift windows alongside a scannable otpauth:// QR code. You can also test verification codes or call the totp_generate MCP tool.",
     "supportedFormats": [
       "SHA-256/512",
       "AES-GCM",
@@ -15825,22 +15825,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "totp-generator"
     },
     "howToSteps": [
-      "Provide text, a file, a Base32 TOTP secret, or passphrase into TOTP Generator.",
-      "Select the digest algorithm, key size, or encryption/decryption mode.",
-      "Copy the resulting hash, ciphertext, 6-digit TOTP code, or PEM keypair locally."
+      "Paste an existing Base32 secret key or click Random to generate a fresh 20-byte secret.",
+      "Configure issuer, account name, HMAC algorithm, digit length, and refresh period if needed.",
+      "Copy the live 2FA code, scan the otpauth:// QR code, or verify a test code across drift windows."
     ],
     "faqs": [
       {
-        "q": "What encryption standard does TOTP Generator use for text and files?",
-        "a": "Encryption uses authenticated AES-256-GCM with PBKDF2-SHA256 key derivation and a fresh random salt and IV per operation."
+        "q": "Does TOTP 2FA Generator match Google Authenticator and 1Password?",
+        "a": "Yes. Standard SHA-1, 6-digit, 30-second settings follow RFC 6238 and generate standard otpauth:// QR codes."
       },
       {
-        "q": "Do file hashes upload large files to compute SHA-256?",
-        "a": "No. Files are read locally via ArrayBuffer and hashed via SubtleCrypto.digest() in your browser."
+        "q": "Why are previous and next codes displayed?",
+        "a": "Seeing the -1 and +1 time windows helps debug clock drift when verifying 2FA integrations."
       },
       {
-        "q": "Are generated SSH/RSA private keys ever exposed to a server?",
-        "a": "No. Keypairs are synthesized inside SubtleCrypto in memory and downloaded directly to your device."
+        "q": "Is TOTP generation available via MCP?",
+        "a": "Yes. The totp_generate MCP tool computes current and adjacent TOTP codes for local testing."
       }
     ]
   },
@@ -16058,8 +16058,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "markdown-editor",
     "title": "Markdown Editor",
-    "description": "Write Markdown with a live, sanitized preview",
-    "answerSummary": "Markdown Editor is a free online tool that provides markdown editor editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the markdown_convert MCP tool.",
+    "description": "Write and preview Markdown side by side with XSS-sanitized HTML output, metrics, and export.",
+    "answerSummary": "Markdown Editor provides a split writing and live preview workspace powered by marked and DOMPurify. Draft headings, tables, fenced code blocks, task lists, and links while seeing rendered HTML update immediately alongside live word, character, and reading-time counters. Untrusted HTML inside Markdown is sanitized before rendering to keep previews safe. Copy clean HTML or Markdown with one click, or automate Markdown-to-HTML conversions via the markdown_convert MCP tool.",
     "supportedFormats": [
       "Markdown",
       "HTML",
@@ -16088,30 +16088,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "markdown-editor"
     },
     "howToSteps": [
-      "Paste Markdown, HTML, or prose into Markdown Editor (two panes for diff tools).",
-      "Inspect live word/character counts, sanitized HTML preview, or inline diff highlights.",
-      "Copy the converted Markdown/HTML or download the document locally."
+      "Type or paste Markdown into the left editor pane or load a local document.",
+      "Inspect the live DOMPurify-sanitized HTML preview, word count, and estimated reading time.",
+      "Copy the raw Markdown or rendered HTML, or download the finished file locally."
     ],
     "faqs": [
       {
-        "q": "Is rendered Markdown HTML sanitized against XSS?",
-        "a": "Yes. All Markdown-to-HTML previews pass through DOMPurify before rendering."
+        "q": "Does Markdown Editor sanitize inline HTML in previews?",
+        "a": "Yes. Rendered HTML passes through DOMPurify before mounting in the preview pane to prevent XSS."
       },
       {
-        "q": "How is reading time estimated in Markdown Editor?",
-        "a": "Reading time divides total word count by standard average reading speed (~200–225 WPM) alongside sentence and paragraph metrics."
+        "q": "Are GitHub-flavored tables and fenced code blocks supported?",
+        "a": "Yes. Marked renders GFM tables, strikethrough, task lists, and fenced code blocks cleanly."
       },
       {
-        "q": "Are drafts or diff comparisons uploaded anywhere?",
-        "a": "No. Markdown parsing, Turndown HTML conversion, and diffing run locally in JavaScript."
+        "q": "Can I convert Markdown to HTML from an MCP client?",
+        "a": "Yes. The markdown_convert MCP tool converts between Markdown and HTML and extracts links or outlines."
       }
     ]
   },
   {
     "slug": "text-cleaner",
     "title": "Text Cleaner",
-    "description": "Trim, dedupe, sort and clean up messy text",
-    "answerSummary": "Text Cleaner is a free online tool that executes text cleaner transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
+    "description": "Trim whitespace, collapse spaces, strip HTML tags, dedupe or sort lines, and extract tokens.",
+    "answerSummary": "Text Cleaner untangles messy pasted text, logs, and lists in milliseconds using deterministic browser string pipelines. Trim leading and trailing whitespace, collapse repeated spaces, strip empty lines or HTML tags, convert between straight and smart quotes, or switch tabs to deduplicate, sort, number, find-and-replace, and extract URLs, emails, hashtags, or phone numbers. Nothing leaves your browser, and automated cleaning is exposed via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
       "Lines",
@@ -16140,30 +16140,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "text-cleaner"
     },
     "howToSteps": [
-      "Paste raw text, logs, or lists into Text Cleaner (or load a text file).",
-      "Toggle cleaning, deduplication, sorting, or extraction rules and review live match counts.",
-      "Copy the cleaned output or download it as a plain text file."
+      "Paste messy text, HTML snippets, or line lists into the input pane.",
+      "Toggle Trim lines, Collapse spaces, Remove empty lines, Strip HTML tags, or quote normalization.",
+      "Copy the cleaned result or export it locally as a plain text file."
     ],
     "faqs": [
       {
-        "q": "Can Text Cleaner process thousands of lines smoothly?",
-        "a": "Yes. Line sorting, deduplication, and regex extraction run in milliseconds using Set and Array pipelines."
+        "q": "Does stripping HTML tags keep the readable text inside them?",
+        "a": "Yes. HTML parsing extracts visible text content cleanly while removing markup tags."
       },
       {
-        "q": "Does deduplication preserve original line order?",
-        "a": "Yes. Unique-line filtering keeps the first occurrence of each line in its original order."
+        "q": "Can I also remove duplicate lines or extract emails from the same text?",
+        "a": "Yes. Use the Line Tools and Extractors tabs in the same workspace without re-pasting your text."
       },
       {
-        "q": "Are extracted emails, URLs, or phone numbers sent anywhere?",
-        "a": "No. All extraction and text normalization happen locally in your browser."
+        "q": "Is Text Cleaner available as an MCP tool?",
+        "a": "Yes. The text_clean_extract MCP tool provides cleaning, line deduplication, sorting, and token extraction."
       }
     ]
   },
   {
     "slug": "word-counter",
     "title": "Word Counter",
-    "description": "Count words as you type or paste",
-    "answerSummary": "Word Counter is a free online tool that provides word counter editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
+    "description": "Count words, characters, sentences, paragraphs, lines, and estimated reading time in real time.",
+    "answerSummary": "Word Counter analyzes prose, essays, scripts, and social copy instantaneously as you type or paste. Track exact word counts, characters with and without spaces, sentence and paragraph totals, line counts, and estimated reading and speaking times in a single glance. All metrics run locally in JavaScript with zero draft uploads or word limits—ideal for confidential writing and editorial checks, and backed by the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
       "HTML",
@@ -16192,22 +16192,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "word-counter"
     },
     "howToSteps": [
-      "Paste Markdown, HTML, or prose into Word Counter (two panes for diff tools).",
-      "Inspect live word/character counts, sanitized HTML preview, or inline diff highlights.",
-      "Copy the converted Markdown/HTML or download the document locally."
+      "Type directly or paste an article, essay, or transcript into the text area.",
+      "Review real-time counters for words, characters, sentences, paragraphs, lines, and reading time.",
+      "Edit until your target length is reached, then copy or export the finished text."
     ],
     "faqs": [
       {
-        "q": "Is rendered Markdown HTML sanitized against XSS?",
-        "a": "Yes. All Markdown-to-HTML previews pass through DOMPurify before rendering."
+        "q": "How is reading time calculated?",
+        "a": "Reading time divides total word count by standard average adult reading speed (~200–225 words per minute)."
       },
       {
-        "q": "How is reading time estimated in Word Counter?",
-        "a": "Reading time divides total word count by standard average reading speed (~200–225 WPM) alongside sentence and paragraph metrics."
+        "q": "Does Word Counter show character counts both with and without spaces?",
+        "a": "Yes. Both total characters and non-whitespace character counts update on every keystroke."
       },
       {
-        "q": "Are drafts or diff comparisons uploaded anywhere?",
-        "a": "No. Markdown parsing, Turndown HTML conversion, and diffing run locally in JavaScript."
+        "q": "Are unpublished drafts saved on any server?",
+        "a": "No. Text stays strictly inside your browser tab memory."
       }
     ]
   },
@@ -18555,8 +18555,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "encrypt-text",
     "title": "Encrypt Text",
-    "description": "Turn a message into password-protected Base64",
-    "answerSummary": "Encrypt Text is a free online tool that executes encrypt text cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the crypto_aes_gcm MCP tool.",
+    "description": "Encrypt messages with AES-256-GCM and PBKDF2-SHA256 into compact Base64 or JSON envelopes.",
+    "answerSummary": "Encrypt Text protects sensitive notes, credentials, and messages using authenticated AES-256-GCM encryption via your browser's Web Crypto SubtleCrypto API. Each encryption derives a 256-bit key from your passphrase using 100,000 PBKDF2-SHA256 iterations paired with a fresh random 16-byte salt and 12-byte IV. Export either a compact BKT1 Base64 string or a structured JSON envelope—zero server transmission, and also accessible via the crypto_aes_gcm MCP tool.",
     "supportedFormats": [
       "SHA-256/512",
       "AES-GCM",
@@ -18587,30 +18587,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "encrypt-text"
     },
     "howToSteps": [
-      "Provide text, a file, a Base32 TOTP secret, or passphrase into Encrypt Text.",
-      "Select the digest algorithm, key size, or encryption/decryption mode.",
-      "Copy the resulting hash, ciphertext, 6-digit TOTP code, or PEM keypair locally."
+      "Paste or type the plaintext message you want to protect.",
+      "Enter a strong passphrase and choose Compact Base64 (BKT1) or JSON Envelope output.",
+      "Click Encrypt Text and copy or save the authenticated ciphertext."
     ],
     "faqs": [
       {
-        "q": "What encryption standard does Encrypt Text use for text and files?",
-        "a": "Encryption uses authenticated AES-256-GCM with PBKDF2-SHA256 key derivation and a fresh random salt and IV per operation."
+        "q": "What happens if I lose my encryption passphrase?",
+        "a": "There is no backdoor or server recovery. Store your passphrase safely because decryption requires the exact string."
       },
       {
-        "q": "Do file hashes upload large files to compute SHA-256?",
-        "a": "No. Files are read locally via ArrayBuffer and hashed via SubtleCrypto.digest() in your browser."
+        "q": "Is the same message encrypted identically every time?",
+        "a": "No. Every run generates a fresh 16-byte salt and 12-byte IV, producing distinct ciphertext each time."
       },
       {
-        "q": "Are generated SSH/RSA private keys ever exposed to a server?",
-        "a": "No. Keypairs are synthesized inside SubtleCrypto in memory and downloaded directly to your device."
+        "q": "Can I encrypt or decrypt BKT1 payloads from an MCP client?",
+        "a": "Yes. The crypto_aes_gcm MCP tool implements the exact same PBKDF2 + AES-256-GCM format."
       }
     ]
   },
   {
     "slug": "decrypt-text",
     "title": "Decrypt Text",
-    "description": "Read a message encrypted with Encrypt Text",
-    "answerSummary": "Decrypt Text is a free online tool that executes decrypt text cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the crypto_aes_gcm MCP tool.",
+    "description": "Decrypt BKT1 Base64 ciphertexts or JSON AES-256-GCM envelopes locally with your passphrase.",
+    "answerSummary": "Decrypt Text unlocks password-protected messages created with Encrypt Text or the crypto_aes_gcm MCP tool directly inside your browser. Paste either a compact BKT1 Base64 payload or a JSON AES-256-GCM envelope, enter the passphrase, and SubtleCrypto derives the PBKDF2-SHA256 key to verify authentication tags and restore UTF-8 plaintext. Wrong passphrases or modified bytes fail verification immediately, with zero network calls or key logging.",
     "supportedFormats": [
       "SHA-256/512",
       "AES-GCM",
@@ -18641,30 +18641,30 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "decrypt-text"
     },
     "howToSteps": [
-      "Provide text, a file, a Base32 TOTP secret, or passphrase into Decrypt Text.",
-      "Select the digest algorithm, key size, or encryption/decryption mode.",
-      "Copy the resulting hash, ciphertext, 6-digit TOTP code, or PEM keypair locally."
+      "Paste the encrypted BKT1 Base64 string or JSON envelope into the ciphertext field.",
+      "Enter the passphrase that was used to encrypt the message.",
+      "Click Decrypt Text to verify integrity and copy or save the restored plaintext."
     ],
     "faqs": [
       {
-        "q": "What encryption standard does Decrypt Text use for text and files?",
-        "a": "Encryption uses authenticated AES-256-GCM with PBKDF2-SHA256 key derivation and a fresh random salt and IV per operation."
+        "q": "How does Decrypt Text detect Base64 vs JSON envelopes?",
+        "a": "It checks whether the trimmed payload starts with '{' for JSON envelopes or decodes the BKT1 binary header automatically."
       },
       {
-        "q": "Do file hashes upload large files to compute SHA-256?",
-        "a": "No. Files are read locally via ArrayBuffer and hashed via SubtleCrypto.digest() in your browser."
+        "q": "Why do I get a wrong passphrase or corrupted ciphertext error?",
+        "a": "AES-GCM is authenticated encryption, so even a one-character typo in the passphrase or ciphertext fails tag verification."
       },
       {
-        "q": "Are generated SSH/RSA private keys ever exposed to a server?",
-        "a": "No. Keypairs are synthesized inside SubtleCrypto in memory and downloaded directly to your device."
+        "q": "Can agents decrypt BKT1 payloads locally?",
+        "a": "Yes. The crypto_aes_gcm MCP tool supports both encrypting and decrypting BKT1 payloads."
       }
     ]
   },
   {
     "slug": "gradient-generator",
     "title": "Gradient Generator",
-    "description": "Linear, radial and conic CSS gradients",
-    "answerSummary": "Gradient Generator is a free online tool that builds customizable gradient generator backdrops with multi-stop controls and copyable CSS or PNG/SVG export. It supports CSS, SVG, PNG inputs and outputs using live CSS gradient/pattern rendering and Canvas/SVG export with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Design linear, radial, and conic CSS gradients with multi-stop controls and PNG or SVG export.",
+    "answerSummary": "Gradient Generator lets you craft linear, radial, and conic CSS backgrounds with interactive color stops, angles, and live full-bleed previews. Add or reorder stops, adjust stop percentages, switch gradient geometry, or sample curated presets until transitions look smooth without muddy midpoints. Once your backdrop looks right, copy clean vendor-free CSS background rules or render a crisp raster PNG or vector SVG directly in your browser without design software or accounts.",
     "supportedFormats": [
       "CSS",
       "SVG",
@@ -18693,22 +18693,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "gradient-generator"
     },
     "howToSteps": [
-      "Select colors, stops, angle, pattern density, or noise grain in Gradient Generator.",
-      "Preview the background live at full scale and tweak parameters until balanced.",
-      "Copy production CSS rules or export a high-resolution PNG/SVG tile."
+      "Choose linear, radial, or conic gradient mode and adjust angle or focal position.",
+      "Add, remove, and drag color stops to fine-tune hue transitions in the live preview.",
+      "Copy the generated CSS rule or download a PNG or SVG asset locally."
     ],
     "faqs": [
       {
-        "q": "Can I export both CSS code and raster PNG images from Gradient Generator?",
-        "a": "Yes. Copy clean cross-browser CSS gradients or render the backdrop to a downloadable PNG or SVG."
+        "q": "Can I export a gradient as an image instead of CSS?",
+        "a": "Yes. Besides copying CSS code, you can download the rendered backdrop as PNG or SVG."
       },
       {
-        "q": "Are generated SVG patterns and noise textures tileable?",
-        "a": "Yes. Pattern and noise generators produce repeatable CSS backgrounds and SVG tiles."
+        "q": "How many color stops can a gradient include?",
+        "a": "You can add multiple stops with individual hex colors and percentage positions to build multi-tone blends."
       },
       {
-        "q": "Do I need any design account to use these generators?",
-        "a": "No. Everything renders and exports locally in your browser."
+        "q": "Is the generated CSS compatible with Tailwind and modern browsers?",
+        "a": "Yes. It outputs standard CSS linear-gradient, radial-gradient, and conic-gradient syntax without obsolete prefixes."
       }
     ]
   },
@@ -19862,8 +19862,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "zip-create",
     "title": "Create ZIP Archive",
-    "description": "Create ZIP Archive locally in your browser without uploading files to any server.",
-    "answerSummary": "Create ZIP Archive is a free online tool that handles create zip archive tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Bundle multiple local files into a compressed .zip archive directly in your browser using JSZip.",
+    "answerSummary": "Create ZIP Archive packages multiple local documents, images, or project assets into a standard .zip archive inside your browser without uploading files to a cloud compressor. Drop files into the queue, inspect individual sizes and file types, remove anything unwanted, and generate a compressed archive via JSZip for instant download. Everything executes in browser memory so sensitive folders stay strictly on your own device.",
     "supportedFormats": [
       "ZIP",
       "Binary",
@@ -19892,22 +19892,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "zip-create"
     },
     "howToSteps": [
-      "Drop files, folders, or a .zip archive into Create ZIP Archive.",
-      "Browse archive contents, inspect hex offsets and magic bytes, or compare file sizes and hashes.",
-      "Extract individual files or download a newly compressed ZIP archive locally."
+      "Drop two or more files into the archive dropzone or select them from disk.",
+      "Review the queued file list, check sizes, and remove or add files as needed.",
+      "Click to build and download the compressed .zip archive directly to your device."
     ],
     "faqs": [
       {
-        "q": "How does Create ZIP Archive detect true file types?",
-        "a": "File type detectors inspect leading magic bytes in the ArrayBuffer rather than trusting filename extensions alone."
+        "q": "Do files get uploaded to a server to build the ZIP?",
+        "a": "No. JSZip reads selected files from local memory and creates the .zip Blob directly in your browser."
       },
       {
-        "q": "Can I extract a single file from a multi-file ZIP without extracting everything?",
-        "a": "Yes. The ZIP browser lists every entry with compressed/uncompressed sizes and lets you download individual files."
+        "q": "Can recipients open the generated ZIP on macOS, Windows, and Linux?",
+        "a": "Yes. Output archives follow the standard PKZIP specification supported natively by every operating system."
       },
       {
-        "q": "Are large local archives ever uploaded?",
-        "a": "No. JSZip and ArrayBuffer inspection run strictly in browser memory."
+        "q": "Can I also inspect or extract an existing ZIP file?",
+        "a": "Yes. Switch to ZIP Browser in the file tools workspace to inspect entries and extract individual files."
       }
     ]
   },
@@ -20272,8 +20272,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "encrypt-file",
     "title": "Encrypt File",
-    "description": "Lock any file with a password (AES-256-GCM)",
-    "answerSummary": "Encrypt File is a free online tool that executes encrypt file cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the crypto_aes_gcm MCP tool.",
+    "description": "Lock any local file with AES-256-GCM password encryption and authenticated filename metadata.",
+    "answerSummary": "Encrypt File seals any document, archive, or photo inside an authenticated BKTF1 binary container encrypted with AES-256-GCM in your browser. It derives a key from your passphrase via 100,000 PBKDF2-SHA256 iterations with a random 16-byte salt and 12-byte IV, protecting both file contents and original filename/MIME metadata against tampering. Your file never leaves local memory before downloading as a .enc file, and compatible CLI/agent automation is available via crypto_aes_gcm.",
     "supportedFormats": [
       "SHA-256/512",
       "AES-GCM",
@@ -20304,22 +20304,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "encrypt-file"
     },
     "howToSteps": [
-      "Provide text, a file, a Base32 TOTP secret, or passphrase into Encrypt File.",
-      "Select the digest algorithm, key size, or encryption/decryption mode.",
-      "Copy the resulting hash, ciphertext, 6-digit TOTP code, or PEM keypair locally."
+      "Drop any local file onto the encryption dropzone.",
+      "Enter a strong encryption passphrase you can share separately with the recipient.",
+      "Click Encrypt & Download .enc to save the AES-256-GCM encrypted container."
     ],
     "faqs": [
       {
-        "q": "What encryption standard does Encrypt File use for text and files?",
-        "a": "Encryption uses authenticated AES-256-GCM with PBKDF2-SHA256 key derivation and a fresh random salt and IV per operation."
+        "q": "Does the .enc file remember the original filename and extension?",
+        "a": "Yes. Original filename and MIME metadata are encrypted inside the authenticated payload and restored on decryption."
       },
       {
-        "q": "Do file hashes upload large files to compute SHA-256?",
-        "a": "No. Files are read locally via ArrayBuffer and hashed via SubtleCrypto.digest() in your browser."
+        "q": "Which tool decrypts a .enc file later?",
+        "a": "Open Decrypt File in the same workspace (or use the crypto_aes_gcm MCP tool) with the original passphrase."
       },
       {
-        "q": "Are generated SSH/RSA private keys ever exposed to a server?",
-        "a": "No. Keypairs are synthesized inside SubtleCrypto in memory and downloaded directly to your device."
+        "q": "Are large files uploaded to encrypt them?",
+        "a": "Never. Encryption reads your file via ArrayBuffer and runs SubtleCrypto locally in memory."
       }
     ]
   },
@@ -20380,8 +20380,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "unit-converter",
     "title": "Unit Converter",
-    "description": "Length, mass, temperature, data, speed and more",
-    "answerSummary": "Unit Converter is a free online tool that converts measurements accurately across metric, imperial, scientific, and digital unit converter units. It supports Numeric, Metric, Imperial, SI/IEC inputs and outputs using high-precision JavaScript conversion tables with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the unit_convert MCP tool.",
+    "description": "Convert length, mass, temperature, area, volume, speed, and SI/IEC data bytes with precision.",
+    "answerSummary": "Unit Converter translates measurements across metric, imperial, scientific, and digital storage scales in real time. Switch between length, mass, temperature, speed, area, volume, and data categories, type any number, and compare simultaneous conversions across every unit in that group without intermediate rounding loss. Data conversions distinguish decimal SI units (KB/MB) from binary IEC units (KiB/MiB). Offline conversion tables run locally and are exposed to agents via the unit_convert MCP tool.",
     "supportedFormats": [
       "Numeric",
       "Metric",
@@ -20412,22 +20412,22 @@ export const TOOLS: ToolDefinition[] = [
       "category": "Length"
     },
     "howToSteps": [
-      "Enter a numeric value in Unit Converter and pick your source unit.",
-      "Compare simultaneous conversions across all related units or pick a specific target unit.",
-      "Copy any converted value with full precision in one click."
+      "Pick a measurement category such as Length, Mass, Temperature, Speed, Area, Volume, or Data.",
+      "Type your input value and choose the source unit.",
+      "Compare simultaneous conversions across all target units and copy any exact value in one click."
     ],
     "faqs": [
       {
-        "q": "Does Bytes Converter support both decimal (KB/MB) and binary (KiB/MiB) units?",
-        "a": "Yes. Data size conversions distinguish base-1000 SI prefixes from base-1024 IEC prefixes."
+        "q": "Does Data conversion separate KB from KiB?",
+        "a": "Yes. Digital storage distinguishes base-1000 SI prefixes (KB, MB, GB) from base-1024 IEC prefixes (KiB, MiB, GiB)."
       },
       {
-        "q": "How accurate are temperature and scientific conversions?",
-        "a": "Conversions apply exact affine and SI definitions without rounding intermediate steps."
+        "q": "How accurate are temperature conversions?",
+        "a": "Celsius, Fahrenheit, and Kelvin conversions use exact affine offsets without rounding intermediate steps."
       },
       {
-        "q": "Does Unit Converter work offline?",
-        "a": "Yes. All conversion factors are bundled locally with zero API lookups."
+        "q": "Can I run unit conversions via MCP?",
+        "a": "Yes. The unit_convert MCP tool converts values programmatically across all supported categories."
       }
     ]
   },
@@ -22651,9 +22651,9 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "qr-generator",
-    "title": "QR Generator",
-    "description": "QR Generator with accurate real-time browser calculations and copyable results.",
-    "answerSummary": "QR Generator is a free online tool that generates or scans qr generator outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the qr_generate MCP tool.",
+    "title": "QR Code Generator",
+    "description": "Create custom QR codes for URLs, text, Wi-Fi, and vCards with PNG and vector SVG download.",
+    "answerSummary": "QR Code Generator encodes URLs, plain text, Wi-Fi credentials, and vCard contact cards into crisp QR graphics directly inside your browser. Configure pixel size, quiet zone margin, error correction level (L, M, Q, or H), and custom foreground and background colors with instant live rendering. Export razor-sharp vector SVG files for print or high-resolution PNG images for screens, or copy SVG markup directly. Headless generation is also available through the qr_generate MCP tool.",
     "supportedFormats": [
       "PNG",
       "SVG",
@@ -22686,22 +22686,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "qr-generator"
     },
     "howToSteps": [
-      "Enter text, Wi-Fi credentials, vCard fields, barcode digits, or random bounds into QR Generator.",
-      "Customize size, error correction level, colors, or barcode symbology live.",
-      "Copy the generated value or download crisp SVG and PNG graphics locally."
+      "Enter a URL or text payload, or switch tabs to build a Wi-Fi or vCard QR code.",
+      "Tune pixel dimensions, quiet margin, error correction level, and foreground/background colors.",
+      "Download the QR code as PNG or scalable SVG, or copy the SVG markup and payload."
     ],
     "faqs": [
       {
-        "q": "Can QR Generator export scalable SVG QR codes and barcodes?",
-        "a": "Yes. Both vector SVG and high-DPI PNG downloads are generated directly in your browser."
+        "q": "Which error correction level should I choose?",
+        "a": "Use Medium (15%) for clean digital screens, or Quartile/High (25%–30%) for printed labels that may get scuffed."
       },
       {
-        "q": "Does QR Scanner work without uploading photos?",
-        "a": "Yes. jsQR decodes QR payloads from local image files or Canvas frames entirely client-side."
+        "q": "Are SVG QR downloads truly vector?",
+        "a": "Yes. SVG exports contain crisp vector paths that scale cleanly to posters or packaging at any print DPI."
       },
       {
-        "q": "Are random draws and dice rolls unbiased?",
-        "a": "Yes. Randomizers use crypto.getRandomValues() rather than weak linear generators."
+        "q": "Does QR Code Generator support programmatic MCP calls?",
+        "a": "Yes. The qr_generate MCP tool builds SVG or data-URI QR payloads from local AI agents."
       }
     ]
   },
@@ -24283,8 +24283,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "tone-generator",
     "title": "Tone Generator",
-    "description": "Sine, square, saw and triangle tones at any frequency",
-    "answerSummary": "Tone Generator is a free online tool that synthesizes accurate tone generator audio signals, noise colors, binaural frequencies, or tempo clicks in real time. It supports Web Audio, WAV, Hz/BPM inputs and outputs using Web Audio API oscillators and AudioWorklet/Script nodes with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Synthesize sample-accurate sine, square, sawtooth, and triangle audio tones at any frequency.",
+    "answerSummary": "Tone Generator synthesizes continuous test tones using the Web Audio API OscillatorNode locked to your audio device's sample clock. Dial in exact frequencies in Hertz, choose sine, square, triangle, or sawtooth waveforms, adjust output gain, and mute or play instantaneously with zero audio file downloads. Switch tabs in the same audio workspace to generate white/pink/brown noise, frequency sweeps, binaural beats, DTMF touch tones, or metronome clicks offline.",
     "supportedFormats": [
       "Web Audio",
       "WAV",
@@ -24314,22 +24314,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "tone-generator"
     },
     "howToSteps": [
-      "Set frequency in Hz, waveform shape, noise color, or BPM tempo in Tone Generator.",
-      "Press Play to listen with real-time volume and stereo balance controls.",
-      "Adjust parameters live without latency or external audio downloads."
+      "Set your target frequency in Hertz or pick a standard musical pitch.",
+      "Select sine, square, triangle, or sawtooth waveform and set a comfortable volume level.",
+      "Click Play to audition the synthesized audio tone live from your browser."
     ],
     "faqs": [
       {
-        "q": "How accurate are oscillator frequencies in Tone Generator?",
-        "a": "Web Audio OscillatorNode runs on your audio hardware clock at 44.1 kHz or 48 kHz for sample-accurate pitch."
+        "q": "How accurate is the frequency pitch?",
+        "a": "Web Audio OscillatorNode synthesizes waveforms mathematically at your hardware's 44.1 kHz or 48 kHz sample rate."
       },
       {
-        "q": "What waveforms and noise types are supported?",
-        "a": "Synthesizers support sine, square, triangle, and sawtooth oscillators plus white, pink, and brown noise."
+        "q": "Which waveform is safest for speaker or hearing tests?",
+        "a": "Start with a Sine wave at low volume; square and sawtooth waves contain strong upper harmonics."
       },
       {
-        "q": "Does Tone Generator work offline?",
-        "a": "Yes. All audio is synthesized mathematically in your browser with zero audio file streaming."
+        "q": "Does Tone Generator work without internet access?",
+        "a": "Yes. Sound is generated procedurally in JavaScript via Web Audio API with zero network streaming."
       }
     ]
   },
@@ -24604,8 +24604,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "invoice-generator",
     "title": "Invoice Generator",
-    "description": "Professional invoices with line items, tax and discounts, saved as PDF",
-    "answerSummary": "Invoice Generator is a free online tool that creates itemized invoice generator documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Build itemized invoices with tax, discounts, multi-currency totals, and clean PDF print output.",
+    "answerSummary": "Invoice Generator helps freelancers and small teams assemble itemized business invoices without cloud accounting logins. Fill in sender and client details, invoice number, issue and due dates, currency symbol, line items, discounts, and tax rates while watching subtotals and balances calculate automatically. Drafts stay saved in local browser storage on your machine so sensitive client rates never cross a server. Print directly or save a clean, navigation-free PDF copy.",
     "supportedFormats": [
       "PDF",
       "Print",
@@ -24634,22 +24634,22 @@ export const TOOLS: ToolDefinition[] = [
       "docType": "invoice-generator"
     },
     "howToSteps": [
-      "Fill in sender, client, invoice/document number, currency, and due date in Invoice Generator.",
-      "Add line items with quantities, rates, discounts, and tax percentages to compute totals live.",
-      "Print or save a clean PDF copy directly from your browser with local draft persistence."
+      "Enter your business details, client contact info, invoice number, currency, and payment due date.",
+      "Add itemized rows with quantities, unit rates, discounts, and tax percentages for automatic totals.",
+      "Print or save the formatted invoice as a clean PDF directly from your browser."
     ],
     "faqs": [
       {
-        "q": "Which currencies and tax structures does Invoice Generator support?",
-        "a": "It supports major currency symbols (USD, EUR, GBP, JPY, INR, and more) with configurable tax and discount lines."
+        "q": "Are my client names and invoice totals uploaded anywhere?",
+        "a": "No. Drafts remain solely in your browser's local storage and are never transmitted to an external server."
       },
       {
-        "q": "Are my client names and billing amounts stored on a server?",
-        "a": "No. Document drafts stay in your browser's local storage and are never transmitted externally."
+        "q": "Does printing hide website sidebars and toolbars?",
+        "a": "Yes. Dedicated print CSS strips navigation chrome so only the clean invoice document appears in your PDF."
       },
       {
-        "q": "Can I export a clean PDF without browser UI chrome?",
-        "a": "Yes. Print styles hide navigation chrome so only the formatted business document prints or saves to PDF."
+        "q": "Can I switch currencies or add custom notes?",
+        "a": "Yes. Choose from major global currencies and include payment terms or bank notes at the bottom."
       }
     ]
   },
@@ -25654,8 +25654,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "social-image-maker",
     "title": "Social Image Maker",
-    "description": "Post images for every platform, photo, background, headline",
-    "answerSummary": "Social Image Maker is a free online tool that creates properly sized social image maker graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Resize and frame graphics for Instagram, X, LinkedIn, YouTube, and Open Graph exact pixel specs.",
+    "answerSummary": "Social Image Maker formats photos and promo graphics to exact platform pixel dimensions without cloud design tools. Choose presets for Instagram posts and stories, X/Twitter posts and headers, LinkedIn banners, YouTube thumbnails, profile avatars, or 1200×630 Open Graph cards. Drop an image, switch between cover fill and padded contain framing, pick solid or gradient backgrounds, and optionally layer headline text. Export crisp PNG, JPG, or WebP graphics directly from Canvas 2D.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -25683,22 +25683,22 @@ export const TOOLS: ToolDefinition[] = [
       "presetSlug": "social-image-maker"
     },
     "howToSteps": [
-      "Drop a source photo or graphic into Social Image Maker, or start with a solid or gradient canvas.",
-      "Adjust framing, fit mode (cover or contain), and optional title/overlay styling.",
-      "Download the platform-ready PNG or JPG at exact recommended pixel dimensions."
+      "Select a target platform preset such as YouTube Thumbnail, Instagram Story, X Header, or Open Graph.",
+      "Drop a source photo or pick a backdrop color/gradient, then adjust cover or contain fit and text overlays.",
+      "Download the finished platform-sized PNG, JPG, or WebP asset locally."
     ],
     "faqs": [
       {
-        "q": "Are the output dimensions in Social Image Maker tailored to current social specs?",
-        "a": "Yes. Each preset targets standard aspect ratios and pixel sizes for X, Instagram, LinkedIn, YouTube, or Open Graph cards."
+        "q": "How do I keep important edges from getting cropped off?",
+        "a": "Switch fit mode from Cover to Contain so the full image fits inside the canvas with a matching backdrop."
       },
       {
-        "q": "Can I prevent awkward cropping on uploaded photos?",
-        "a": "Yes. Toggle between cover fill and padded fit modes and reposition focal framing live."
+        "q": "Can I export Open Graph social preview cards?",
+        "a": "Yes. The Open Graph preset renders exact 1200×630 social share cards ready for meta tags."
       },
       {
-        "q": "Are my brand graphics stored anywhere?",
-        "a": "No. Rendering happens locally in Canvas 2D with zero cloud storage."
+        "q": "Are uploaded brand assets stored remotely?",
+        "a": "No. Canvas compositing and image export stay completely local inside your browser tab."
       }
     ]
   },
@@ -26470,8 +26470,8 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "password-generator",
     "title": "Password Generator",
-    "description": "Strong random passwords with entropy estimate",
-    "answerSummary": "Password Generator is a free online tool that generates cryptographically strong password generator credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
+    "description": "Generate unbiased random passwords, passphrases, API secrets, hex, Base64, and PINs with Web Crypto.",
+    "answerSummary": "Password Generator creates cryptographically strong credentials using your browser's Web Crypto crypto.getRandomValues() CSPRNG with rejection sampling to avoid modulo bias. Customize password length from 4 to 128 characters, toggle uppercase, lowercase, digits, and symbols, exclude lookalike characters like 0/O and 1/l/I, or switch tabs for Diceware passphrases, API secrets, hex keys, Base64 tokens, and PINs. Live entropy meters score strength in bits. Also exposed via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
       "Hex",
@@ -26501,22 +26501,22 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "password-generator"
     },
     "howToSteps": [
-      "Choose length, character sets, word count, or encoding format in Password Generator.",
-      "Inspect the calculated entropy bits and strength indicator in real time.",
-      "Copy the generated secret to your clipboard locally with zero network transmission."
+      "Set password length and toggle uppercase, lowercase, digit, symbol, or ambiguous-character rules.",
+      "Check the real-time bit entropy meter and adjust batch count to generate multiple options.",
+      "Click any generated password to copy it or save the batch locally as a .txt file."
     ],
     "faqs": [
       {
-        "q": "Why is Web Crypto getRandomValues() required for Password Generator?",
-        "a": "Unlike Math.random(), crypto.getRandomValues() pulls from your OS entropy pool and avoids modulo bias via rejection sampling."
+        "q": "Why does this generator use crypto.getRandomValues() instead of Math.random()?",
+        "a": "Web Crypto pulls from your OS hardware entropy pool and uses rejection sampling so character selection is uniform and unpredictable."
       },
       {
-        "q": "Are generated passwords or API secrets ever logged or sent over the network?",
-        "a": "Never. Generation occurs strictly inside browser memory and disappears when you close the tab."
+        "q": "Are generated passwords ever logged or transmitted?",
+        "a": "Never. Credentials exist only in volatile browser memory and vanish when you close or reload the tab."
       },
       {
-        "q": "Can I generate batch secrets or hex/Base64 keys?",
-        "a": "Yes. You can adjust bit lengths and generate multiple cryptographically random tokens at once."
+        "q": "Can AI scripts generate random secrets through MCP?",
+        "a": "Yes. The password_generate MCP tool produces CSPRNG passwords, passphrases, hex, and Base64 strings locally."
       }
     ]
   },

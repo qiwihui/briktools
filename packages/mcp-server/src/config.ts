@@ -3,21 +3,26 @@ import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 export const BRAND_NAME = process.env.BRAND_NAME?.trim() || 'BrikTools';
 export const SITE_URL = (process.env.SITE_URL?.trim() || 'https://briktools.com').replace(/\/+$/, '');
 export const SERVER_NAME = process.env.MCP_SERVER_NAME?.trim() || '@qiwihui/briktools-mcp';
-export const SERVER_VERSION = '1.0.0';
+export const SERVER_VERSION = '1.1.0';
 
 export type McpToolAnnotationSpec = ToolAnnotations & {
   title: string;
-  readOnlyHint: true;
-  destructiveHint: false;
+  readOnlyHint: boolean;
+  destructiveHint: boolean;
   idempotentHint: boolean;
   openWorldHint: false;
 };
 
-function makeAnnotations(title: string, idempotentHint = true): McpToolAnnotationSpec {
+function makeAnnotations(
+  title: string,
+  idempotentHint = true,
+  readOnlyHint = true,
+  destructiveHint = false
+): McpToolAnnotationSpec {
   return {
     title,
-    readOnlyHint: true,
-    destructiveHint: false,
+    readOnlyHint,
+    destructiveHint,
     idempotentHint,
     openWorldHint: false,
   };
@@ -48,6 +53,12 @@ export const TOOL_ANNOTATIONS: Record<string, ToolAnnotations> = {
   markdown_convert: makeAnnotations('Markdown Converter', true),
   text_diff: makeAnnotations('Text Diff', true),
   sql_format: makeAnnotations('SQL Formatter & Minifier', true),
+  image_strip_exif: makeAnnotations('Strip Image EXIF & Metadata', true, false, true),
+  image_batch_inspect: makeAnnotations('Batch Inspect Local Images', true, true, false),
+  pdf_merge_local: makeAnnotations('Merge Local PDFs', true, false, false),
+  pdf_extract_pages_local: makeAnnotations('Inspect & Extract Local PDF Pages', true, false, false),
+  csv_clean_file: makeAnnotations('Clean Local CSV/TSV File', true, false, false),
+  asset_generate_og: makeAnnotations('Generate Open Graph SVG Card', true, false, false),
 };
 
 export function getToolAnnotations(name: string): ToolAnnotations {

@@ -1,12 +1,12 @@
 # BrikTools 外部分发与上线操作套件
 
-配合 [`docs/SEO-GEO-AEO-STRATEGY.md`](./SEO-GEO-AEO-STRATEGY.md) 使用。仓库内置文件与 npm 包 `@qiwihui/briktools-mcp@1.0.0` 均已就绪，下方提供可直接复制提交的全部命令、清单条目与发布文案。
+配合 [`docs/SEO-GEO-AEO-STRATEGY.md`](./SEO-GEO-AEO-STRATEGY.md) 使用。仓库内置文件、单容器离线自托管 Docker 与 `@qiwihui/briktools-mcp@1.1.0` 已就绪，下方提供可直接复制提交的全部命令、清单条目与发布文案。
 
 ---
 
 ## 一、Official MCP Registry 提交命令
 
-仓库根目录的 [`server.json`](../server.json) 与包目录的 [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) 已按官方 schema（`2025-12-11`）修正：描述长度 96 字符（限制 ≤ 100），带 `"subfolder": "packages/mcp-server"`，并与已发布的 `@qiwihui/briktools-mcp@1.0.0` 对齐。
+仓库根目录的 [`server.json`](../server.json) 与包目录的 [`packages/mcp-server/server.json`](../packages/mcp-server/server.json) 已按官方 schema（`2025-12-11`）配置：描述长度 89 字符（限制 ≤ 100），带 `"subfolder": "packages/mcp-server"`，并与 `@qiwihui/briktools-mcp@1.1.0` 对齐。
 
 ```bash
 # 1. 安装官方 CLI（macOS）
@@ -29,7 +29,7 @@ mcp-publisher publish
 | --- | --- | --- |
 | **Glama** | `https://glama.ai/mcp/servers/qiwihui/briktools` | 已通过审核。仓库已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`）与 MIT `LICENSE` |
 | **MCPRush** | `待以 @qiwihui/briktools-mcp 重新提交 MCPRush` | 已收录 |
-| **Official MCP Registry** | `io.github.qiwihui/briktools` | 已发布 `1.0.1` |
+| **Official MCP Registry** | `io.github.qiwihui/briktools` | 已发布 `1.0.0`（`1.1.0` 待 npm 2FA 后同步） |
 | **Smithery** | 已关停 | 原 Smithery 平台已关停，对应配置已移除 |
 | **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | 待提交：Package `@qiwihui/briktools-mcp`，Homepage `https://briktools.com/mcp/`，HTTP `https://mcp.briktools.com/mcp` |
 | **mcp.so** | `https://mcp.so/submit` | 待提交：GitHub `https://github.com/qiwihui/briktools`，npm `@qiwihui/briktools-mcp` |
@@ -69,16 +69,18 @@ mcp-publisher publish
 
 - **插入 `README.md` (`### 💻 <a name="developer-tools"></a>Developer Tools`) 的条目**  
   ```markdown
-  - [qiwihui/briktools](https://github.com/qiwihui/briktools) [![qiwihui/briktools MCP server](https://glama.ai/mcp/servers/qiwihui/briktools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/briktools) 📇 🏠 🍎 🪟 🐧 - Deterministic local utility MCP server (`@qiwihui/briktools-mcp`) exposing 24 read-only tools (JSON/CSV/YAML/SQL transforms, AES-GCM, JWT, TOTP, subnets, cron, semver, color contrast, QR codes, diffs, unit & finance math), 3 Resources, and 4 Prompts alongside 546 zero-upload browser tools.
+  - [qiwihui/briktools](https://github.com/qiwihui/briktools) [![qiwihui/briktools MCP server](https://glama.ai/mcp/servers/qiwihui/briktools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/briktools) 📇 ☁️ 🏠 🍎 🪟 🐧 - Deterministic local & hosted utility MCP server (`@qiwihui/briktools-mcp`) exposing 24 universal read-only tools + 6 stdio-only local-disk batch tools (`image_strip_exif`, `image_batch_inspect`, `pdf_merge_local`, `pdf_extract_pages_local`, `csv_clean_file`, `asset_generate_og`), 3 Resources, and 4 Prompts alongside 546 zero-upload browser tools. `npx -y @qiwihui/briktools-mcp` · Remote: `https://mcp.briktools.com/mcp`
   ```
 
 - **PR 说明正文**  
   ```markdown
   Adds **BrikTools MCP** (`@qiwihui/briktools-mcp`) under **Developer Tools**.
 
-  - **npm:** `https://www.npmjs.com/package/@qiwihui/briktools-mcp` (`npx -y @qiwihui/briktools-mcp`)
-  - **Discovery & Docs:** `https://briktools.com/mcp/` & `/.well-known/mcp.json`
-  - **Capabilities:** 24 deterministic read-only tools (`ToolAnnotations` verified), 3 Resources (`briktools://catalog`, `briktools://categories`, `briktools://tool/{slug}`), 4 Prompts, and dual `stdio` + self-hostable Streamable HTTP (`--http --port 3333`) transports.
+  - **Glama listing:** [`glama.ai/mcp/servers/qiwihui/briktools`](https://glama.ai/mcp/servers/qiwihui/briktools) with MIT [`LICENSE`](https://github.com/qiwihui/briktools/blob/main/LICENSE) and `glama.json` in repository and package roots.
+  - **npm package:** [`@qiwihui/briktools-mcp`](https://www.npmjs.com/package/@qiwihui/briktools-mcp) (`npx -y @qiwihui/briktools-mcp`)
+  - **Hosted Streamable HTTP:** `https://mcp.briktools.com/mcp` (Cloudflare Workers, `/health`, `/.well-known/mcp.json`), alongside local `stdio` and self-hostable `--http --port 3333`.
+  - **Capabilities:** 24 universal deterministic read-only tools (`ToolAnnotations` verified) + 6 stdio-only local-disk batch tools (`image_strip_exif`, `image_batch_inspect`, `pdf_merge_local`, `pdf_extract_pages_local`, `csv_clean_file`, `asset_generate_og`), 3 MCP Resources (`briktools://catalog`, `briktools://categories`, `briktools://tool/{slug}`), 4 Prompts, and search across 546 zero-upload client-side browser tools.
+  - **Discovery & Docs:** `https://briktools.com/mcp/` and `https://briktools.com/.well-known/mcp.json`
   ```
 
 ---

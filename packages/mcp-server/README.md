@@ -1,10 +1,10 @@
 # @qiwihui/briktools-mcp
 
-Standard **Model Context Protocol (MCP)** server exposing 24 local developer, security, data, text, design, and utility tools plus build-time indexed search over BrikTools's 546-tool catalog.
+Standard **Model Context Protocol (MCP)** server exposing 24 universal read-only developer, security, data, text, design, and utility tools (both **stdio** and **Streamable HTTP** / Cloudflare Workers) plus 6 **stdio-only** local-disk batch tools and build-time indexed search over BrikTools's 546-tool catalog.
 
-- Zero external API calls: all 24 tools execute locally in Node.js (`>=20`).
-- Dual transports: **Stdio** (`briktools-mcp`) and **Streamable HTTP** (`briktools-mcp --http --port 3333` exposing `/mcp`, `/health`, `/.well-known/mcp.json`).
-- Full MCP primitives: **24 Tools** (with `ToolAnnotations`), **3 Resources**, and **4 Prompts**.
+- Zero external API calls: all 30 tools execute locally in Node.js (`>=20`).
+- Dual transports: **Stdio** (`briktools-mcp`, all 30 tools) and **Streamable HTTP** (`briktools-mcp --http --port 3333`, 24 universal read-only tools across `/mcp`, `/health`, `/.well-known/mcp.json`).
+- Full MCP primitives: **24 Universal Tools + 6 Stdio Local-Disk Tools** (with `ToolAnnotations`), **3 Resources**, and **4 Prompts**.
 - Rebrand-friendly: override `SITE_URL` and `BRAND_NAME` via environment variables.
 
 ## Quick Start
@@ -135,9 +135,9 @@ curl http://localhost:3333/.well-known/mcp.json
 
 ## MCP Capabilities
 
-### 24 Included Tools
+### 24 Universal Read-Only Tools (Stdio + Streamable HTTP)
 
-All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`, and `idempotentHint: true` (or `false` for non-deterministic generators/encryption: `crypto_aes_gcm`, `password_generate`, `totp_generate`, `uuid_nanoid_generate`).
+All 24 universal tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`, and `idempotentHint: true` (or `false` for non-deterministic generators/encryption: `crypto_aes_gcm`, `password_generate`, `totp_generate`, `uuid_nanoid_generate`).
 
 1. `catalog_search` — Search all 546 tools by keyword/category with web URL & matching `mcpTool`
 2. `json_transform` — `format`, `minify`, `validate`, `sort_keys`, `flatten`, `unflatten`, `to_typescript`, `to_yaml`, `from_yaml`, `jsonpath`
@@ -164,6 +164,17 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 23. `text_diff` — unified patch or line/word/char diff
 24. `sql_format` — format or minify SQL across multiple dialects
 
+### 6 Stdio-Only Local-Disk Batch Tools
+
+Registered only in `stdio` mode (excluded from `--http` and Cloudflare Workers so HTTP deployments remain strictly stateless and read-only). Write tools default to `overwrite: false` and write to `outputPath` or generated sidecars so input files are never clobbered silently.
+
+25. `image_strip_exif` — losslessly strip JPEG `APP1`-`APP15` / `COM` segments and PNG `tEXt` / `zTXt` / `iTXt` / `eXIf` / `tIME` chunks from a file or directory (`readOnlyHint: false`, `destructiveHint: true`, `idempotentHint: true`)
+26. `image_batch_inspect` — inspect local PNG, JPEG, WebP, GIF, and SVG dimensions, byte size, and metadata chunks, flagging files over `maxWidth` or `maxBytes` (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`)
+27. `pdf_merge_local` — merge 2+ local PDFs via `pdf-lib` with optional per-input `pageRanges` and `stripMetadata` (`readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: true`)
+28. `pdf_extract_pages_local` — inspect local PDF page count, page sizes, and title, and optionally write selected `pageRanges` with optional `stripMetadata` (`readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: true`)
+29. `csv_clean_file` — parse local CSV/TSV, trim whitespace, normalize headers (`snake_case`, `camelCase`, `keep`), drop empty rows, deduplicate, and write `csv`, `json`, or `sql` (`INSERT INTO`) (`readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: true`)
+30. `asset_generate_og` — write a deterministic `1200x630` Open Graph SVG card (`light`, `dark`, `blueprint`) with strict XML escaping to `outputPath` (`readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: true`)
+
 ### 3 MCP Resources
 
 - `briktools://catalog` (`application/json`) — Complete 546-tool catalog snapshot with URLs and `mcpTool` mappings
@@ -185,7 +196,7 @@ All 24 tools publish MCP `ToolAnnotations` with `readOnlyHint: true`, `destructi
 - **Docker Compose**: `docker-compose.yml` (port `3333`, `/health` check)
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries
-- **Verification**: run `npm run build && npm run test:mcp` before tagging a release to confirm all 24 tools, 3 resources, 4 prompts, tool annotations, and Streamable HTTP endpoints pass end-to-end.
+- **Verification**: run `npm run build && npm run test:mcp` before tagging a release to confirm all 30 stdio tools (24 universal + 6 local-disk), 24 HTTP tools, 3 resources, 4 prompts, tool annotations, and Streamable HTTP endpoints pass end-to-end.
 
 ## Glama MCP Server Listing
 

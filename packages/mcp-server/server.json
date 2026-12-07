@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qiwihui/briktools",
   "title": "BrikTools MCP",
-  "description": "24 local dev, data, security, text & utility MCP tools plus search across 546 zero-upload tools.",
-  "version": "1.0.0",
+  "description": "24 universal + 6 local-disk MCP tools (image, PDF, CSV, OG) plus 546-tool catalog search.",
+  "version": "1.1.0",
   "repository": {
     "url": "https://github.com/qiwihui/briktools",
     "source": "github",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@qiwihui/briktools-mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },

@@ -4,7 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
+const OVERRIDES_FILE = path.join(DATA_DIR, 'english-overrides.json');
 const OUT_FILE = path.join(__dirname, '..', 'src', 'registry', 'tools.generated.ts');
+
+const ENGLISH_OVERRIDES = fs.existsSync(OVERRIDES_FILE)
+  ? JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'))
+  : {};
 
 // Load captured category lists (694 listings = 546 unique slugs)
 const categoryFiles = ['step_87.json', 'step_91.json', 'step_96.json', 'step_98.json'];
@@ -1260,12 +1265,35 @@ function defaultDescription(slug, title, primaryCategory) {
 
 const tools = [];
 let matchedSearchMeta = 0;
+let appliedOverrides = 0;
+
+for (const [slug, ov] of Object.entries(ENGLISH_OVERRIDES)) {
+  if (!slugMap.has(slug)) {
+    console.error(`Unknown slug in english-overrides.json: ${slug}`);
+    process.exit(1);
+  }
+  const wc = String(ov.answerSummary || '').trim().split(/\s+/).filter(Boolean).length;
+  if (wc < 60 || wc > 90) {
+    console.error(`english-overrides.json "${slug}" answerSummary must be 60-90 words, got ${wc}`);
+    process.exit(1);
+  }
+  if (!Array.isArray(ov.howToSteps) || ov.howToSteps.length !== 3) {
+    console.error(`english-overrides.json "${slug}" howToSteps must have 3 steps`);
+    process.exit(1);
+  }
+  if (!Array.isArray(ov.faqs) || ov.faqs.length !== 3) {
+    console.error(`english-overrides.json "${slug}" faqs must have 3 items`);
+    process.exit(1);
+  }
+}
 
 for (const rec of slugMap.values()) {
+  const override = ENGLISH_OVERRIDES[rec.slug];
+  if (override) appliedOverrides++;
   const captured = findCapturedMeta(rec.slug);
   if (captured) matchedSearchMeta++;
-  const title = captured?.title || slugToTitle(rec.slug);
-  const description = captured?.description || defaultDescription(rec.slug, title, rec.primaryCategory);
+  const title = override?.title || captured?.title || slugToTitle(rec.slug);
+  const description = override?.description || captured?.description || defaultDescription(rec.slug, title, rec.primaryCategory);
   const { engineId, preset } = ASSIGNMENTS[rec.slug];
   const inputTypes = inferInputTypes(rec.slug, rec.primaryCategory, engineId);
   const popIdx = MOST_USED_SLUGS.indexOf(rec.slug);
@@ -1276,7 +1304,7 @@ for (const rec of slugMap.values()) {
 
   const mcpTool = MCP_TOOL_BY_SLUG[rec.slug];
   const profile = ENGINE_SEO[engineId];
-  const { summary: answerSummary, formats: supportedFormats } = buildAnswerSummary(
+  const { summary: builtSummary, formats: supportedFormats } = buildAnswerSummary(
     title,
     description,
     engineId,
@@ -1288,7 +1316,7 @@ for (const rec of slugMap.values()) {
     slug: rec.slug,
     title,
     description,
-    answerSummary,
+    answerSummary: override?.answerSummary || builtSummary,
     supportedFormats,
     ...(mcpTool ? { mcpTool } : {}),
     primaryCategory: rec.primaryCategory,
@@ -1299,8 +1327,8 @@ for (const rec of slugMap.values()) {
     relatedSlugs,
     engineId,
     preset,
-    howToSteps: profile.steps(title),
-    faqs: profile.faqs(title),
+    howToSteps: override?.howToSteps || profile.steps(title),
+    faqs: override?.faqs || profile.faqs(title),
   };
 
   tools.push(toolObj);
@@ -1322,4 +1350,4 @@ export const MOST_USED_SLUGS: string[] = ${JSON.stringify(MOST_USED_SLUGS, null,
 `;
 
 fs.writeFileSync(OUT_FILE, output, 'utf8');
-console.log(`Generated ${tools.length} unique tools (${Object.values(categoryListingsMap).reduce((a, b) => a + b.length, 0)} category listings). Matched ${matchedSearchMeta} captured titles/descriptions.`);
+console.log(`Generated ${tools.length} unique tools (${Object.values(categoryListingsMap).reduce((a, b) => a + b.length, 0)} category listings). Matched ${matchedSearchMeta} captured titles/descriptions; applied ${appliedOverrides} English overrides.`);

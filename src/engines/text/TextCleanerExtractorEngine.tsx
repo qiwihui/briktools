@@ -8,6 +8,7 @@ import {
   BrutalToggle,
   CodeOutput,
 } from '../../components/ui';
+import { useEngineUi } from '../../i18n/engineUi';
 import type { ToolEngineProps } from '../../types/tool';
 
 type CleanerTab =
@@ -90,6 +91,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
   onRegisterActions,
 }) => {
   const mode = String(tool.preset?.mode ?? tool.slug);
+  const ui = useEngineUi();
   const init = useMemo(() => modeToState(mode), [mode]);
 
   const [activeTab, setActiveTab] = useState<CleanerTab>(init.tab);
@@ -263,23 +265,23 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
     onRegisterActions?.(
       <BrutalButton size="sm" onClick={handleSample}>
         <Sparkles className="h-3.5 w-3.5" />
-        <span>Sample</span>
+        <span>{ui.loadSample}</span>
       </BrutalButton>
     );
     return () => onRegisterActions?.(null);
-  }, [onRegisterActions, handleSample]);
+  }, [onRegisterActions, handleSample, ui.loadSample]);
 
   return (
     <div className="space-y-4">
       <div className="brutal-card p-3">
         <BrutalTabs
           tabs={[
-            { id: 'clean', label: 'Clean & Strip' },
-            { id: 'lines', label: 'Line Tools' },
-            { id: 'extract', label: 'Extractors' },
-            { id: 'findreplace', label: 'Find & Replace' },
-            { id: 'duplicates', label: 'Repeated Words' },
-            { id: 'whitespace', label: 'Whitespace Map' },
+            { id: 'clean', label: ui.txtTabClean },
+            { id: 'lines', label: ui.txtTabLines },
+            { id: 'extract', label: ui.txtTabExtract },
+            { id: 'findreplace', label: ui.txtTabFindReplace },
+            { id: 'duplicates', label: ui.txtTabDuplicates },
+            { id: 'whitespace', label: ui.txtTabWhitespace },
           ]}
           active={activeTab}
           onChange={(id) => setActiveTab(id as CleanerTab)}
@@ -289,24 +291,24 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
       {activeTab === 'clean' && (
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-center gap-5 p-3">
-            <BrutalToggle label="Trim lines" checked={optTrim} onChange={setOptTrim} />
-            <BrutalToggle label="Collapse spaces" checked={optExtraSpaces} onChange={setOptExtraSpaces} />
-            <BrutalToggle label="Remove empty lines" checked={optEmptyLines} onChange={setOptEmptyLines} />
-            <BrutalToggle label="Strip HTML tags" checked={optStripHtml} onChange={setOptStripHtml} />
+            <BrutalToggle label={ui.txtTrimLines} checked={optTrim} onChange={setOptTrim} />
+            <BrutalToggle label={ui.txtCollapseSpaces} checked={optExtraSpaces} onChange={setOptExtraSpaces} />
+            <BrutalToggle label={ui.txtRemoveEmptyLines} checked={optEmptyLines} onChange={setOptEmptyLines} />
+            <BrutalToggle label={ui.txtStripHtml} checked={optStripHtml} onChange={setOptStripHtml} />
             <BrutalSelect
               value={quoteMode}
               onChange={(e) => setQuoteMode(e.target.value as typeof quoteMode)}
               className="w-44 py-1 text-xs"
             >
-              <option value="none">Quotes: Keep as-is</option>
-              <option value="smart">Straight → Smart (“ ”)</option>
-              <option value="straight">Smart → Straight (" ')</option>
+              <option value="none">{ui.txtQuotesKeep}</option>
+              <option value="smart">{ui.txtQuotesSmart}</option>
+              <option value="straight">{ui.txtQuotesStraight}</option>
             </BrutalSelect>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -315,7 +317,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
                 className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs outline-none"
               />
             </div>
-            <CodeOutput title="Cleaned Output" code={cleanedOutput} filename="cleaned.txt" maxHeight="340px" />
+            <CodeOutput title={ui.txtCleanedOutput} code={cleanedOutput} filename="cleaned.txt" maxHeight="340px" />
           </div>
         </div>
       )}
@@ -325,12 +327,12 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="brutal-card flex flex-wrap items-end justify-between gap-3 p-3">
             <BrutalTabs
               tabs={[
-                { id: 'dedupe', label: 'Deduplicate' },
-                { id: 'sort', label: 'Sort' },
-                { id: 'reverse', label: 'Reverse' },
-                { id: 'shuffle', label: 'Shuffle' },
-                { id: 'numbers', label: 'Line Numbers' },
-                { id: 'empty', label: 'Drop Empty' },
+                { id: 'dedupe', label: ui.txtOpDedupe },
+                { id: 'sort', label: ui.txtOpSort },
+                { id: 'reverse', label: ui.txtOpReverse },
+                { id: 'shuffle', label: ui.txtOpShuffle },
+                { id: 'numbers', label: ui.txtOpNumbers },
+                { id: 'empty', label: ui.txtOpDropEmpty },
               ]}
               active={lineOp}
               onChange={(id) => setLineOp(id as LineOp)}
@@ -341,11 +343,11 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
                   <option value="alpha">A → Z</option>
                   <option value="alpha-desc">Z → A</option>
                   <option value="numeric">Numeric</option>
-                  <option value="length">By Length</option>
+                  <option value="length">Length</option>
                 </BrutalSelect>
               )}
               {(lineOp === 'dedupe' || lineOp === 'sort') && (
-                <BrutalToggle label="Case-sensitive" checked={caseSensitive} onChange={setCaseSensitive} />
+                <BrutalToggle label={ui.txtCaseSensitive} checked={caseSensitive} onChange={setCaseSensitive} />
               )}
               {lineOp === 'numbers' && (
                 <>
@@ -356,7 +358,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
               {lineOp === 'shuffle' && (
                 <BrutalButton size="sm" variant="accent" onClick={() => setShuffleSeed((s) => s + 1)}>
                   <Shuffle className="h-3.5 w-3.5" />
-                  <span>Reshuffle</span>
+                  <span>{ui.txtReshuffle}</span>
                 </BrutalButton>
               )}
             </div>
@@ -364,7 +366,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input Lines</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -373,7 +375,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
                 className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs outline-none"
               />
             </div>
-            <CodeOutput title="Result Lines" code={linesOutput} filename="lines.txt" maxHeight="340px" />
+            <CodeOutput title={ui.txtResultLines} code={linesOutput} filename="lines.txt" maxHeight="340px" />
           </div>
         </div>
       )}
@@ -383,18 +385,18 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="brutal-card flex flex-wrap items-center justify-between gap-3 p-3">
             <BrutalTabs
               tabs={[
-                { id: 'urls', label: 'URLs' },
-                { id: 'emails', label: 'Emails' },
-                { id: 'hashtags', label: '#Hashtags' },
-                { id: 'mentions', label: '@Mentions' },
-                { id: 'numbers', label: 'Numbers' },
-                { id: 'phones', label: 'Phones' },
+                { id: 'urls', label: ui.txtExtUrls },
+                { id: 'emails', label: ui.txtExtEmails },
+                { id: 'hashtags', label: ui.txtExtHashtags },
+                { id: 'mentions', label: ui.txtExtMentions },
+                { id: 'numbers', label: ui.txtExtNumbers },
+                { id: 'phones', label: ui.txtExtPhones },
               ]}
               active={extractKind}
               onChange={(id) => setExtractKind(id as ExtractKind)}
             />
             <div className="flex flex-wrap items-center gap-3">
-              <BrutalToggle label="Unique only" checked={extractUnique} onChange={setExtractUnique} />
+              <BrutalToggle label={ui.txtUniqueOnly} checked={extractUnique} onChange={setExtractUnique} />
               <BrutalSelect value={extractFormat} onChange={(e) => setExtractFormat(e.target.value as typeof extractFormat)} className="w-28 py-1 text-xs">
                 <option value="lines">Lines</option>
                 <option value="json">JSON</option>
@@ -405,7 +407,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Source Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -415,7 +417,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title={`Extracted ${extractKind} (${extractedItems.length})`}
+              title={`${ui.resultLabel} (${extractedItems.length})`}
               code={extractedOutput}
               filename={`extracted-${extractKind}.${extractFormat === 'json' ? 'json' : 'txt'}`}
               maxHeight="340px"
@@ -428,19 +430,19 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-end justify-between gap-3 p-3">
             <div className="flex flex-wrap items-end gap-3 flex-1">
-              <BrutalInput label="Find" value={findQuery} onChange={(e) => setFindQuery(e.target.value)} className="w-56 font-mono" />
-              <BrutalInput label="Replace with" value={replaceQuery} onChange={(e) => setReplaceQuery(e.target.value)} className="w-56 font-mono" />
+              <BrutalInput label={ui.txtFind} value={findQuery} onChange={(e) => setFindQuery(e.target.value)} className="w-56 font-mono" />
+              <BrutalInput label={ui.txtReplaceWith} value={replaceQuery} onChange={(e) => setReplaceQuery(e.target.value)} className="w-56 font-mono" />
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <BrutalToggle label="Regex" checked={findRegex} onChange={setFindRegex} />
-              <BrutalToggle label="Case-sensitive" checked={findCase} onChange={setFindCase} />
-              <span className="font-mono text-xs font-bold">{findReplaceResult.count} match(es)</span>
+              <BrutalToggle label={ui.txtRegex} checked={findRegex} onChange={setFindRegex} />
+              <BrutalToggle label={ui.txtCaseSensitive} checked={findCase} onChange={setFindCase} />
+              <span className="font-mono text-xs font-bold">{findReplaceResult.count}</span>
             </div>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -450,7 +452,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title="Replaced Text"
+              title={ui.txtReplacedText}
               code={findReplaceResult.ok ? findReplaceResult.output : `// ${findReplaceResult.error}`}
               filename="replaced.txt"
               maxHeight="340px"
@@ -462,14 +464,14 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
       {activeTab === 'duplicates' && (
         <div className="space-y-4">
           <div className="brutal-card flex flex-wrap items-end gap-4 p-3">
-            <BrutalSelect label="Phrase length (words)" value={ngramSize} onChange={(e) => setNgramSize(Number(e.target.value))}>
-              <option value={1}>1 word (Duplicate Words)</option>
-              <option value={2}>2 words (Bigrams)</option>
-              <option value={3}>3 words (Trigrams)</option>
-              <option value={4}>4 words</option>
+            <BrutalSelect label={ui.txtPhraseLength} value={ngramSize} onChange={(e) => setNgramSize(Number(e.target.value))}>
+              <option value={1}>1</option>
+              <option value={2}>2</option>
+              <option value={3}>3</option>
+              <option value={4}>4</option>
             </BrutalSelect>
             <BrutalInput
-              label="Min occurrences"
+              label={ui.txtMinOccurrences}
               type="number"
               min={2}
               max={50}
@@ -481,7 +483,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Source Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -492,7 +494,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
             </div>
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Repeated Items ({repeatedNgrams.length})</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtTabDuplicates} ({repeatedNgrams.length})</span>
               </div>
               <div className="max-h-[320px] overflow-auto p-3 space-y-1.5 font-mono text-xs">
                 {repeatedNgrams.length === 0 ? (
@@ -530,7 +532,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.txtInputText}</span>
               </div>
               <textarea
                 value={input}
@@ -539,7 +541,7 @@ export const TextCleanerExtractorEngine: React.FC<ToolEngineProps> = ({
                 className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs outline-none"
               />
             </div>
-            <CodeOutput title="Visualized Whitespace" code={visualizedWhitespace} maxHeight="320px" />
+            <CodeOutput title={ui.txtVisualizedWs} code={visualizedWhitespace} maxHeight="320px" />
           </div>
         </div>
       )}

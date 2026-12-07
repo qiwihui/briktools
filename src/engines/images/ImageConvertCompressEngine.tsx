@@ -19,6 +19,7 @@ import {
   FileDropzone,
   triggerBlobDownload,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import { useApp } from '../../store/AppContext';
 import type { ToolEngineProps } from '../../types/tool';
 import {
@@ -76,6 +77,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
   onStatusChange,
 }) => {
   const { showToast } = useApp();
+  const ui = useEngineUi();
   const modeStr = String(tool.preset?.mode ?? tool.slug);
   const defaults = useMemo(() => getPresetDefaults(modeStr), [modeStr]);
 
@@ -258,13 +260,13 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
 
   useEffect(() => {
     if (!queue.length) {
-      onStatusChange?.('Ready · Drop images to convert, compress, or resize');
+      onStatusChange?.(ui.imgStatusReady);
       return;
     }
     onStatusChange?.(
       `${queue.length} file${queue.length === 1 ? '' : 's'} · ${formatBytes(totals.orig)} → ${formatBytes(totals.out)} (${totals.saved >= 0 ? `-${totals.saved}%` : `+${Math.abs(totals.saved)}%`})`
     );
-  }, [queue.length, totals, onStatusChange]);
+  }, [queue.length, totals, onStatusChange, ui.imgStatusReady]);
 
   const removeItem = (id: string) => {
     setQueue((prev) => {
@@ -317,8 +319,8 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
         accept="image/*"
         multiple
         initialFile={initialFile}
-        title="Drop one or multiple images"
-        subtitle="Batch compress, convert (PNG / JPEG / WebP), and resize locally in your browser"
+        title={ui.imgDropTitle}
+        subtitle={ui.imgDropSubtitle}
         onFiles={addFiles}
       />
     );
@@ -332,18 +334,18 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
       <div className="space-y-3 lg:col-span-4">
         <div className="brutal-card p-3.5 space-y-3">
           <BrutalSelect
-            label="Output format"
+            label={ui.imgOutputFormat}
             value={outputMime}
             onChange={(e) => setOutputMime(e.target.value as OutputMime)}
           >
-            <option value="image/webp">WebP (Smallest modern web)</option>
-            <option value="image/jpeg">JPEG (Photos & small size)</option>
-            <option value="image/png">PNG (Lossless & transparency)</option>
+            <option value="image/webp">{ui.imgFmtWebp}</option>
+            <option value="image/jpeg">{ui.imgFmtJpeg}</option>
+            <option value="image/png">{ui.imgFmtPng}</option>
           </BrutalSelect>
 
           {outputMime !== 'image/png' && (
             <BrutalSlider
-              label="Compression quality"
+              label={ui.imgQuality}
               value={quality}
               min={10}
               max={100}
@@ -355,7 +357,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
 
           {outputMime === 'image/jpeg' && (
             <label className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--ink-2)]">
-              <span>JPEG matte background</span>
+              <span>{ui.imgJpegBg}</span>
               <input
                 type="color"
                 value={jpegBg}
@@ -368,19 +370,19 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
 
         <div className="brutal-card p-3.5 space-y-3">
           <BrutalSelect
-            label="Resize mode"
+            label={ui.imgResizeMode}
             value={resizeMode}
             onChange={(e) => setResizeMode(e.target.value as ResizeMode)}
           >
-            <option value="original">Keep original dimensions</option>
-            <option value="max-dim">Max width / height (px)</option>
-            <option value="exact">Exact pixel dimensions</option>
-            <option value="percent">Scale by percentage (%)</option>
+            <option value="original">{ui.imgResizeOriginal}</option>
+            <option value="max-dim">{ui.imgResizeMaxDim}</option>
+            <option value="exact">{ui.imgResizeExact}</option>
+            <option value="percent">{ui.imgResizePercent}</option>
           </BrutalSelect>
 
           {resizeMode === 'max-dim' && (
             <BrutalInput
-              label="Max dimension (px)"
+              label={ui.imgMaxDim}
               type="number"
               min={16}
               max={8000}
@@ -393,7 +395,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
                 <BrutalInput
-                  label="Width (px)"
+                  label={ui.imgWidthPx}
                   type="number"
                   min={1}
                   max={8000}
@@ -409,7 +411,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                   }}
                 />
                 <BrutalInput
-                  label="Height (px)"
+                  label={ui.imgHeightPx}
                   type="number"
                   min={1}
                   max={8000}
@@ -423,14 +425,14 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => setLockAspect((v) => !v)}
               >
                 {lockAspect ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
-                {lockAspect ? 'Aspect ratio locked' : 'Aspect ratio unlocked'}
+                {lockAspect ? ui.imgAspectLocked : ui.imgAspectUnlocked}
               </BrutalButton>
             </div>
           )}
 
           {resizeMode === 'percent' && (
             <BrutalSlider
-              label="Scale percentage"
+              label={ui.imgScalePct}
               value={percent}
               min={10}
               max={200}
@@ -444,13 +446,13 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
         {/* Batch Summary */}
         <div className="brutal-card p-3.5 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="mono-label text-[var(--ink-2)]">Batch Totals</span>
+            <span className="mono-label text-[var(--ink-2)]">{ui.imgBatchTotals}</span>
             <span
               className={`font-mono text-xs font-black ${
                 totals.saved >= 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'
               }`}
             >
-              {totals.saved >= 0 ? `-${totals.saved}% saved` : `+${Math.abs(totals.saved)}%`}
+              {totals.saved >= 0 ? `-${totals.saved}% ${ui.imgSavedPct}` : `+${Math.abs(totals.saved)}%`}
             </span>
           </div>
           <div className="flex items-center justify-between font-mono text-xs text-[var(--ink-2)]">
@@ -462,7 +464,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
             {queue.length > 1 ? (
               <BrutalButton size="sm" variant="primary" onClick={() => void downloadZip()}>
                 <Archive className="h-3.5 w-3.5" />
-                Download ZIP ({queue.length})
+                {fmtUi(ui.imgDownloadZip, { count: queue.length })}
               </BrutalButton>
             ) : selectedItem?.outBlob ? (
               <BrutalButton
@@ -477,12 +479,12 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                 }}
               >
                 <Download className="h-3.5 w-3.5" />
-                Download .{ext}
+                {fmtUi(ui.imgDownloadExt, { ext })}
               </BrutalButton>
             ) : null}
             <label className="brutal-btn px-2.5 py-1 text-xs cursor-pointer">
               <Plus className="h-3.5 w-3.5" />
-              Add files
+              {ui.imgAddFiles}
               <input
                 type="file"
                 accept="image/*"
@@ -494,7 +496,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
               />
             </label>
             <BrutalButton size="sm" variant="ghost" onClick={clearAll}>
-              Clear
+              {ui.clear}
             </BrutalButton>
           </div>
         </div>
@@ -520,7 +522,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                     onClick={() => setCompareView(m)}
                   >
                     <Eye className="h-3 w-3" />
-                    {m === 'split' ? 'Split' : m === 'output' ? 'Output' : 'Original'}
+                    {m === 'split' ? ui.imgSplitView : m === 'output' ? ui.outputLabel : ui.originalLabel}
                   </BrutalButton>
                 ))}
               </div>
@@ -528,7 +530,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
 
             {compareView === 'split' && (
               <BrutalSlider
-                label="Original / Output divider"
+                label={ui.imgSplitDivider}
                 value={splitPos}
                 min={0}
                 max={100}
@@ -550,7 +552,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                     <>
                       <img
                         src={selectedItem.origUrl}
-                        alt="Original"
+                        alt={ui.originalLabel}
                         className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                         style={{ clipPath: `inset(0 ${100 - splitPos}% 0 0)` }}
                       />
@@ -562,7 +564,7 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="text-xs font-bold text-[var(--ink-2)]">Encoding…</div>
+                <div className="text-xs font-bold text-[var(--ink-2)]">{ui.imgEncoding}</div>
               )}
             </div>
           </div>
@@ -571,11 +573,11 @@ const ImageConvertCompressEngine: React.FC<ToolEngineProps> = ({
         {/* Queue list */}
         <div className="brutal-card overflow-hidden">
           <div className="flex items-center justify-between border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-            <span className="mono-label text-[var(--ink-2)]">Queue ({queue.length})</span>
+            <span className="mono-label text-[var(--ink-2)]">{fmtUi(ui.imgQueue, { count: queue.length })}</span>
             {queue.length > 1 && (
               <BrutalButton size="sm" onClick={() => void downloadZip()}>
                 <Archive className="h-3.5 w-3.5" />
-                ZIP All
+                {ui.imgZipAll}
               </BrutalButton>
             )}
           </div>

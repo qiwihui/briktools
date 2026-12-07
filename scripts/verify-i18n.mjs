@@ -186,6 +186,128 @@ for (const file of fs.readdirSync(i18nDir)) {
   }
 }
 
+// 6. Check src/i18n/engineUi.ts completeness & non-EN localization
+const engineUiSrc = readRel('src/i18n/engineUi.ts');
+if (/Partial<\s*EngineUiDict\s*>/.test(engineUiSrc)) {
+  fail('src/i18n/engineUi.ts must not use Partial<EngineUiDict>');
+}
+if (!/export\s+const\s+ENGINE_UI_DICT:\s*Record<\s*LocaleCode\s*,\s*EngineUiDict\s*>/.test(engineUiSrc)) {
+  fail('src/i18n/engineUi.ts must declare export const ENGINE_UI_DICT: Record<LocaleCode, EngineUiDict>');
+}
+if (!/export\s+function\s+useEngineUi\s*\(/.test(engineUiSrc)) {
+  fail('src/i18n/engineUi.ts must export useEngineUi()');
+}
+const engineDictMatch = engineUiSrc.match(
+  /export\s+const\s+ENGINE_UI_DICT:\s*Record<\s*LocaleCode\s*,\s*EngineUiDict\s*>\s*=\s*\{([\s\S]*?)\n\};/
+);
+if (!engineDictMatch) {
+  fail('src/i18n/engineUi.ts: could not parse ENGINE_UI_DICT object');
+}
+for (const locale of LOCALES) {
+  const re = new RegExp(`\\b${locale}\\s*:\\s*${locale.toUpperCase()}\\b`);
+  if (!re.test(engineDictMatch[1])) {
+    fail(`src/i18n/engineUi.ts: ENGINE_UI_DICT is missing locale "${locale}: ${locale.toUpperCase()}"`);
+  }
+}
+
+const ENGINE_CORE_KEYS = [
+  'dropFilesTitle',
+  'dropFilesSubtitle',
+  'chooseFile',
+  'chooseFiles',
+  'copy',
+  'copied',
+  'download',
+  'clear',
+  'reset',
+  'apply',
+  'process',
+  'exportResult',
+  'inputLabel',
+  'outputLabel',
+  'previewLabel',
+  'originalLabel',
+  'resultLabel',
+  'errorLabel',
+  'processingLabel',
+  'imgOutputFormat',
+  'pdfAddPdfs',
+  'cryptoPassphrase',
+  'pwLength',
+  'jsonBeautify',
+  'csvCleanFormat',
+  'qrDownloadPng',
+  'txtTrimLines',
+];
+
+function parseEngineUiBlock(src, constName) {
+  const blockMatch = src.match(
+    new RegExp(`const\\s+${constName}:\\s*EngineUiDict\\s*=\\s*\\{([\\s\\S]*?)\\n\\};`)
+  );
+  if (!blockMatch) {
+    fail(`src/i18n/engineUi.ts: missing typed \`const ${constName}: EngineUiDict = { ... }\``);
+  }
+  const body = blockMatch[1];
+  const entries = {};
+  for (const key of ENGINE_CORE_KEYS) {
+    const m = body.match(
+      new RegExp(`\\b${key}:\\s*(?:\\n\\s*)?(['"])((?:\\\\.|(?!\\1).)*)\\1`)
+    );
+    if (!m) {
+      fail(`src/i18n/engineUi.ts: ${constName} is missing key "${key}"`);
+    }
+    entries[key] = m[2].trim();
+  }
+  return entries;
+}
+
+const enEngineUi = parseEngineUiBlock(engineUiSrc, 'EN');
+for (const key of ENGINE_CORE_KEYS) {
+  if (!enEngineUi[key]) {
+    fail(`src/i18n/engineUi.ts: EN.${key} must be non-empty`);
+  }
+}
+const ENGINE_LOCALE_COGNATES = {
+  es: new Set(['errorLabel']),
+};
+for (const locale of LOCALES) {
+  if (locale === 'en') continue;
+  const locEngineUi = parseEngineUiBlock(engineUiSrc, locale.toUpperCase());
+  const allowedCognates = ENGINE_LOCALE_COGNATES[locale];
+  for (const key of ENGINE_CORE_KEYS) {
+    if (!locEngineUi[key]) {
+      fail(`src/i18n/engineUi.ts: ${locale.toUpperCase()}.${key} is empty`);
+    }
+    if (!allowedCognates?.has(key) && locEngineUi[key] === enEngineUi[key]) {
+      fail(
+        `src/i18n/engineUi.ts: ${locale.toUpperCase()}.${key} equals EN ("${enEngineUi[key]}")`
+      );
+    }
+  }
+}
+
+const dropzoneSrc = readRel('src/components/ui/FileDropzone.tsx');
+if (!dropzoneSrc.includes('useEngineUi')) {
+  fail('src/components/ui/FileDropzone.tsx must wire useEngineUi()');
+}
+
+const LOCALIZED_ENGINES = [
+  'src/engines/images/ImageConvertCompressEngine.tsx',
+  'src/engines/pdf/PdfAssemblyEngine.tsx',
+  'src/engines/security/CryptoHashAuthEngine.tsx',
+  'src/engines/security/PasswordSecretEngine.tsx',
+  'src/engines/data/JsonStudioEngine.tsx',
+  'src/engines/data/CsvStudioEngine.tsx',
+  'src/engines/utilities/QrBarcodeRandomEngine.tsx',
+  'src/engines/text/TextCleanerExtractorEngine.tsx',
+];
+for (const engPath of LOCALIZED_ENGINES) {
+  const engSrc = readRel(engPath);
+  if (!engSrc.includes('useEngineUi')) {
+    fail(`${engPath} must wire useEngineUi()`);
+  }
+}
+
 console.log(
-  `PASS: i18n verified (${LOCALES.length} locales, ${CATEGORIES.length} categories, ${CORE_KEYS.length} core keys, ToolPage/AppLayout wiring, brand hygiene).`
+  `PASS: i18n verified (${LOCALES.length} locales, ${CATEGORIES.length} categories, ${CORE_KEYS.length} shell keys, ${ENGINE_CORE_KEYS.length} engine UI keys, ToolPage/AppLayout/FileDropzone + ${LOCALIZED_ENGINES.length} engines wired, brand hygiene).`
 );

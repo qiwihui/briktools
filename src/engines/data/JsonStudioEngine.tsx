@@ -20,6 +20,7 @@ import {
   CopyButton,
   DownloadButton,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import type { ToolEngineProps } from '../../types/tool';
 
 type JsonViewTab =
@@ -676,6 +677,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
   onRegisterActions,
 }) => {
   const mode = String(tool.preset?.mode ?? tool.slug);
+  const ui = useEngineUi();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeTab, setActiveTab] = useState<JsonViewTab>(() => modeToInitialTab(mode));
@@ -786,12 +788,12 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
     }
     if (parsedState.valid && parsedState.stats) {
       onStatusChange?.(
-        `Valid JSON · ${parsedState.stats.keys} keys · depth ${parsedState.stats.depth} · ${bytes} B`
+        `${ui.jsonValid} · ${parsedState.stats.keys} · ${parsedState.stats.depth} · ${bytes} B`
       );
     } else {
-      onStatusChange?.(`Invalid JSON · ${bytes} B`);
+      onStatusChange?.(`${ui.jsonInvalid} · ${bytes} B`);
     }
-  }, [rawText, parsedState, activeTab, escapeDirection, onStatusChange]);
+  }, [rawText, parsedState, activeTab, escapeDirection, onStatusChange, ui.jsonInvalid, ui.jsonValid]);
 
   const handleLoadSample = useCallback(() => {
     if (activeTab === 'yaml' && yamlDirection === 'yaml-to-json') {
@@ -841,16 +843,16 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
       <div className="flex items-center gap-1.5">
         <BrutalButton size="sm" onClick={() => fileInputRef.current?.click()}>
           <FileUp className="h-3.5 w-3.5" />
-          <span>Open</span>
+          <span>{ui.openFile}</span>
         </BrutalButton>
         <BrutalButton size="sm" onClick={handleLoadSample}>
           <Sparkles className="h-3.5 w-3.5" />
-          <span>Sample</span>
+          <span>{ui.loadSample}</span>
         </BrutalButton>
       </div>
     );
     return () => onRegisterActions?.(null);
-  }, [onRegisterActions, handleLoadSample]);
+  }, [onRegisterActions, handleLoadSample, ui.loadSample, ui.openFile]);
 
   // Derived outputs per tab
   const generatedSchema = useMemo(() => {
@@ -969,17 +971,17 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
   }, [parsedState]);
 
   const tabs: { id: JsonViewTab; label: string }[] = [
-    { id: 'raw', label: mode === 'json-minifier' ? 'Minify / Format' : 'Raw' },
-    { id: 'tree', label: 'Tree' },
-    { id: 'table', label: 'Table' },
-    { id: 'schema', label: 'Schema' },
-    { id: 'yaml', label: 'YAML ⇄ JSON' },
-    { id: 'csv', label: 'CSV' },
-    { id: 'diff', label: 'Diff' },
-    { id: 'jsonpath', label: 'JSONPath' },
-    { id: 'typescript', label: 'JSON → TS' },
-    { id: 'flatten', label: 'Flatten' },
-    { id: 'escape', label: 'Escape' },
+    { id: 'raw', label: mode === 'json-minifier' ? ui.jsonTabMinifyFormat : ui.jsonTabRaw },
+    { id: 'tree', label: ui.jsonTabTree },
+    { id: 'table', label: ui.jsonTabTable },
+    { id: 'schema', label: ui.jsonTabSchema },
+    { id: 'yaml', label: ui.jsonTabYaml },
+    { id: 'csv', label: ui.jsonTabCsv },
+    { id: 'diff', label: ui.jsonTabDiff },
+    { id: 'jsonpath', label: ui.jsonTabJsonPath },
+    { id: 'typescript', label: ui.jsonTabTs },
+    { id: 'flatten', label: ui.jsonTabFlatten },
+    { id: 'escape', label: ui.jsonTabEscape },
   ];
 
   // Primary export payload for raw tab
@@ -1018,34 +1020,34 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-soft)] pt-2.5">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="mono-label text-[var(--ink-3)]">Indent</span>
+              <span className="mono-label text-[var(--ink-3)]">{ui.jsonIndent}</span>
               <select
-                aria-label="Indentation"
+                aria-label={ui.jsonIndent}
                 value={indent}
                 onChange={(e) => setIndent(e.target.value as IndentOption)}
                 className="brutal-select py-1 text-xs"
               >
-                <option value="2">2 spaces</option>
-                <option value="4">4 spaces</option>
-                <option value="tab">Tab</option>
+                <option value="2">{ui.jsonSpaces2}</option>
+                <option value="4">{ui.jsonSpaces4}</option>
+                <option value="tab">{ui.jsonTabIndent}</option>
               </select>
             </div>
-            <BrutalToggle label="Sort keys" checked={sortKeys} onChange={setSortKeys} />
-            <BrutalToggle label="JSON Lines" checked={jsonLines} onChange={setJsonLines} />
+            <BrutalToggle label={ui.jsonSortKeys} checked={sortKeys} onChange={setSortKeys} />
+            <BrutalToggle label={ui.jsonLines} checked={jsonLines} onChange={setJsonLines} />
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
             <BrutalButton size="sm" variant="accent" onClick={handleBeautify} disabled={!parsedState.valid}>
-              Beautify
+              {ui.jsonBeautify}
             </BrutalButton>
             <BrutalButton size="sm" onClick={handleMinify} disabled={!parsedState.valid}>
               <Minimize2 className="h-3.5 w-3.5" />
-              <span>Minify</span>
+              <span>{ui.jsonMinify}</span>
             </BrutalButton>
-            <CopyButton text={primaryOutputText} />
+            <CopyButton text={primaryOutputText} label={ui.copy} />
             <DownloadButton
               filename="data.json"
-              label="Export"
+              label={ui.exportResult}
               disabled={!rawText}
               getBlob={() => new Blob([primaryOutputText], { type: 'application/json;charset=utf-8' })}
             />
@@ -1064,7 +1066,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
             <div className="flex items-center gap-2">
               {parsedState.valid ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
               <span className="font-bold">
-                {parsedState.valid ? 'Valid JSON' : parsedState.error}
+                {parsedState.valid ? ui.jsonValid : parsedState.error}
               </span>
             </div>
             {parsedState.valid && parsedState.stats && (
@@ -1083,8 +1085,8 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="brutal-card overflow-hidden">
             <div className="flex items-center justify-between border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-              <span className="mono-label text-[var(--ink-2)]">Input JSON</span>
-              <span className="font-mono text-[11px] text-[var(--ink-3)]">{rawText.split('\n').length} lines</span>
+              <span className="mono-label text-[var(--ink-2)]">{ui.jsonInput}</span>
+              <span className="font-mono text-[11px] text-[var(--ink-3)]">{rawText.split('\n').length}</span>
             </div>
             <textarea
               value={rawText}
@@ -1092,17 +1094,17 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
               spellCheck={false}
               rows={18}
               className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs leading-relaxed outline-none"
-              placeholder="Paste JSON or drop a .json file..."
+              placeholder={ui.jsonPlaceholder}
             />
           </div>
           <CodeOutput
-            title={mode === 'json-minifier' ? 'Minified Output' : 'Formatted Output'}
+            title={mode === 'json-minifier' ? ui.jsonMinifiedOutput : ui.jsonFormattedOutput}
             code={
               parsedState.valid
                 ? mode === 'json-minifier'
                   ? minifiedJson
                   : formattedJson
-                : `// ${parsedState.error ?? 'Invalid JSON'}`
+                : `// ${parsedState.error ?? ui.jsonInvalid}`
             }
             filename={mode === 'json-minifier' ? 'minified.json' : 'formatted.json'}
             maxHeight="420px"
@@ -1114,7 +1116,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="brutal-card overflow-hidden lg:col-span-5">
             <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-              <span className="mono-label text-[var(--ink-2)]">Source JSON</span>
+              <span className="mono-label text-[var(--ink-2)]">{ui.jsonInput}</span>
             </div>
             <textarea
               value={rawText}
@@ -1126,11 +1128,11 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           </div>
           <div className="brutal-card flex flex-col overflow-hidden lg:col-span-7">
             <div className="flex items-center justify-between border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-              <span className="mono-label text-[var(--ink-2)]">Interactive Tree</span>
+              <span className="mono-label text-[var(--ink-2)]">{ui.jsonInteractiveTree}</span>
               {selectedTreeInfo && (
                 <div className="flex items-center gap-2">
                   <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px]">{selectedTreeInfo.path}</code>
-                  <CopyButton text={selectedTreeInfo.path} label="Copy Path" />
+                  <CopyButton text={selectedTreeInfo.path} label={ui.jsonCopyPath} />
                 </div>
               )}
             </div>
@@ -1154,11 +1156,11 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
       {activeTab === 'table' && (
         <div className="brutal-card overflow-hidden">
           <div className="flex items-center justify-between border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-            <span className="mono-label text-[var(--ink-2)]">Table View</span>
+            <span className="mono-label text-[var(--ink-2)]">{ui.jsonTableView}</span>
             {csvOutput && (
               <DownloadButton
                 filename="table.csv"
-                label="Export CSV"
+                label={ui.jsonExportCsv}
                 getBlob={() => new Blob([csvOutput], { type: 'text/csv;charset=utf-8' })}
               />
             )}
@@ -1224,12 +1226,12 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
             </div>
             <div className="brutal-card overflow-hidden">
               <div className="flex items-center justify-between border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">JSON Schema (Editable)</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.jsonSchemaEditable}</span>
                 <div className="flex items-center gap-2">
                   <BrutalButton size="sm" onClick={() => setSchemaText(generatedSchema)}>
-                    Regenerate
+                    {ui.regenerate}
                   </BrutalButton>
-                  <CopyButton text={activeSchemaString} />
+                  <CopyButton text={activeSchemaString} label={ui.copy} />
                 </div>
               </div>
               <textarea
@@ -1242,11 +1244,11 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
             </div>
           </div>
           <div className="brutal-card p-3">
-            <div className="mono-label text-[var(--ink-2)]">Schema Validation Result</div>
+            <div className="mono-label text-[var(--ink-2)]">{ui.jsonSchemaResult}</div>
             {schemaValidationErrors.length === 0 ? (
               <div className="mt-2 flex items-center gap-2 text-xs font-bold text-[var(--success)]">
                 <CheckCircle2 className="h-4 w-4" />
-                <span>Data conforms to schema (0 errors)</span>
+                <span>{ui.jsonSchemaValid}</span>
               </div>
             ) : (
               <ul className="mt-2 space-y-1 font-mono text-xs text-[var(--danger)]">
@@ -1390,7 +1392,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card p-3 space-y-2">
             <BrutalInput
-              label="JSONPath Expression (supports $, .key, [idx], [*], ..key, [start:end], [?(@.field > val)])"
+              label={ui.jsonPathLabel}
               value={jsonPathExpr}
               onChange={(e) => setJsonPathExpr(e.target.value)}
               className="font-mono"
@@ -1411,7 +1413,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input JSON</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.jsonInput}</span>
               </div>
               <textarea
                 value={rawText}
@@ -1422,7 +1424,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title={`Matches (${jsonPathResult.matches.length})`}
+              title={fmtUi(ui.jsonPathMatches, { count: jsonPathResult.matches.length })}
               code={
                 jsonPathResult.ok
                   ? JSON.stringify(
@@ -1443,7 +1445,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
         <div className="space-y-4">
           <div className="brutal-card p-3">
             <BrutalInput
-              label="Root Type / Interface Name"
+              label={ui.jsonTsRootName}
               value={tsRootName}
               onChange={(e) => setTsRootName(e.target.value)}
               className="max-w-xs font-mono"
@@ -1452,7 +1454,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input JSON</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.jsonInput}</span>
               </div>
               <textarea
                 value={rawText}
@@ -1463,7 +1465,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title="TypeScript Interfaces"
+              title={ui.jsonTsInterfaces}
               code={parsedState.valid ? tsOutput : `// ${parsedState.error}`}
               filename="types.ts"
               maxHeight="380px"
@@ -1477,14 +1479,14 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="brutal-card flex flex-wrap items-end gap-4 p-3">
             <BrutalTabs
               tabs={[
-                { id: 'flatten', label: 'Flatten' },
-                { id: 'unflatten', label: 'Unflatten' },
+                { id: 'flatten', label: ui.jsonFlatten },
+                { id: 'unflatten', label: ui.jsonUnflatten },
               ]}
               active={flattenMode}
               onChange={(id) => setFlattenMode(id as 'flatten' | 'unflatten')}
             />
             <BrutalInput
-              label="Separator"
+              label={ui.jsonSeparator}
               value={flattenSep}
               onChange={(e) => setFlattenSep(e.target.value)}
               className="w-24 font-mono"
@@ -1493,7 +1495,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input JSON</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.jsonInput}</span>
               </div>
               <textarea
                 value={rawText}
@@ -1504,7 +1506,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title={flattenMode === 'flatten' ? 'Flattened JSON' : 'Unflattened JSON'}
+              title={flattenMode === 'flatten' ? ui.jsonFlatten : ui.jsonUnflatten}
               code={parsedState.valid ? flattenOutput : `// ${parsedState.error}`}
               filename={`${flattenMode}.json`}
               maxHeight="360px"
@@ -1518,8 +1520,8 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="brutal-card p-3">
             <BrutalTabs
               tabs={[
-                { id: 'escape', label: 'Escape for JSON String' },
-                { id: 'unescape', label: 'Unescape JSON String' },
+                { id: 'escape', label: ui.jsonEscapeStr },
+                { id: 'unescape', label: ui.jsonUnescapeStr },
               ]}
               active={escapeDirection}
               onChange={(id) => setEscapeDirection(id as 'escape' | 'unescape')}
@@ -1528,7 +1530,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="brutal-card overflow-hidden">
               <div className="border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
-                <span className="mono-label text-[var(--ink-2)]">Input Text</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.inputLabel}</span>
               </div>
               <textarea
                 value={rawText}
@@ -1539,7 +1541,7 @@ export const JsonStudioEngine: React.FC<ToolEngineProps> = ({
               />
             </div>
             <CodeOutput
-              title={escapeDirection === 'escape' ? 'Escaped String' : 'Unescaped String'}
+              title={escapeDirection === 'escape' ? ui.jsonEscapeStr : ui.jsonUnescapeStr}
               code={escapeOutput}
               filename="string.txt"
               maxHeight="340px"

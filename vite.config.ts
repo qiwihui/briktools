@@ -1,9 +1,26 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+function stripTelemetryPlugin(): Plugin {
+  return {
+    name: 'strip-telemetry',
+    apply: () =>
+      process.env.VITE_DISABLE_TELEMETRY === '1' ||
+      process.env.DISABLE_TELEMETRY === '1',
+    transformIndexHtml(html) {
+      return html
+        .replace(/\s*<!-- Google Tag Manager -->[\s\S]*?<!-- End Google Tag Manager -->/g, '')
+        .replace(
+          /\s*<!-- Google Tag Manager \(noscript\) -->[\s\S]*?<!-- End Google Tag Manager \(noscript\) -->/g,
+          ''
+        );
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), stripTelemetryPlugin()],
   optimizeDeps: {
     exclude: ['pdfjs-dist'],
   },

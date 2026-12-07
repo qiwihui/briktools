@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
+import { useEngineUi } from '../../i18n/engineUi';
 import { useApp } from '../../store/AppContext';
 import { BrutalButton } from './BrutalControls';
 
@@ -15,14 +16,17 @@ export const FileDropzone: React.FC<{
 }> = ({
   accept,
   multiple = false,
-  title = 'Drop files here',
-  subtitle = 'Processed locally in your browser · nothing uploaded',
+  title,
+  subtitle,
   initialFile,
   onFiles,
   compact = false,
   className = '',
 }) => {
   const { registerFile } = useApp();
+  const ui = useEngineUi();
+  const resolvedTitle = title ?? ui.dropFilesTitle;
+  const resolvedSubtitle = subtitle ?? ui.dropFilesSubtitle;
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const consumedRef = useRef<File | null>(null);
@@ -76,11 +80,11 @@ export const FileDropzone: React.FC<{
       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[14px] border border-[var(--line-mid)] bg-[var(--surface)] text-[var(--accent)] shadow-[var(--sh-sm)]">
         <Upload className="h-5 w-5" />
       </div>
-      <div className="text-base font-bold text-[var(--ink)]">{title}</div>
-      <div className="mt-1 text-xs text-[var(--ink-2)]">{subtitle}</div>
+      <div className="text-base font-bold text-[var(--ink)]">{resolvedTitle}</div>
+      <div className="mt-1 text-xs text-[var(--ink-2)]">{resolvedSubtitle}</div>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         <BrutalButton type="button" variant="primary" onClick={() => inputRef.current?.click()}>
-          {multiple ? 'Choose files' : 'Choose file'}
+          {multiple ? ui.chooseFiles : ui.chooseFile}
         </BrutalButton>
       </div>
     </div>

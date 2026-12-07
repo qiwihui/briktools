@@ -31,6 +31,20 @@ cd packages/mcp-server
 npm run build && npm run test:mcp
 ```
 
+## Self-Hosted Offline Docker
+
+Run a telemetry-free, offline-capable single-container edition of BrikTools locally via Docker Compose (default port `8080`, override with `BRIKTOOLS_PORT`):
+
+```bash
+docker compose up -d
+```
+
+Optionally include the companion MCP HTTP server (default port `3333`, override with `MCP_PORT`):
+
+```bash
+docker compose --profile mcp up -d
+```
+
 ## Glama MCP Server Listing
 
 [![qiwihui/briktools MCP server](https://glama.ai/mcp/servers/qiwihui/briktools/badges/score.svg)](https://glama.ai/mcp/servers/qiwihui/briktools)

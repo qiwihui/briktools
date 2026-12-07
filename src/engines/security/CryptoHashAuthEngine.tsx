@@ -26,6 +26,7 @@ import {
   FileDropzone,
   triggerBlobDownload,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import { formatBytes } from '../../store/fileDetector';
 import type { ToolEngineProps } from '../../types/tool';
 
@@ -494,6 +495,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
   onStatusChange,
   onRegisterActions,
 }) => {
+  const ui = useEngineUi();
   const initialMode = useMemo(() => resolveMode(tool), [tool]);
   const [mode, setMode] = useState<CryptoMode>(initialMode);
 
@@ -595,7 +597,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
   const handleEncryptText = useCallback(async () => {
     setEncTextError(null);
     if (!encPassphrase) {
-      setEncTextError('Please enter a passphrase.');
+      setEncTextError(ui.cryptoErrNeedPass);
       return;
     }
     setEncTextBusy(true);
@@ -635,7 +637,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
     } finally {
       setEncTextBusy(false);
     }
-  }, [encPassphrase, encTextInput, encFormat]);
+  }, [encPassphrase, encTextInput, encFormat, ui.cryptoErrNeedPass]);
 
   /* ---- 4. Decrypt Text ---- */
   const [decTextInput, setDecTextInput] = useState(initialText ?? '');
@@ -653,7 +655,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
       return;
     }
     if (!decPassphrase) {
-      setDecTextError('Enter the passphrase used during encryption.');
+      setDecTextError(ui.cryptoErrNeedPass);
       return;
     }
     setDecTextBusy(true);
@@ -707,15 +709,15 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
       setDecTextOutput(textDecoder.decode(new Uint8Array(plainBuf)));
     } catch (err) {
       const msg = err instanceof DOMException
-        ? 'Wrong passphrase or corrupted ciphertext.'
+        ? ui.cryptoErrWrongPass
         : err instanceof Error
         ? err.message
-        : 'Decryption failed.';
+        : ui.errorLabel;
       setDecTextError(msg);
     } finally {
       setDecTextBusy(false);
     }
-  }, [decTextInput, decPassphrase]);
+  }, [decTextInput, decPassphrase, ui.cryptoErrWrongPass, ui.errorLabel]);
 
   /* ---- 5. Encrypt File ---- */
   const [encFile, setEncFile] = useState<File | null>(null);
@@ -731,7 +733,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
       return;
     }
     if (!encFilePass) {
-      setEncFileError('Enter an encryption passphrase.');
+      setEncFileError(ui.cryptoErrNeedPass);
       return;
     }
     setEncFileBusy(true);
@@ -764,7 +766,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
     } finally {
       setEncFileBusy(false);
     }
-  }, [encFile, encFilePass]);
+  }, [encFile, encFilePass, ui.cryptoErrNeedPass]);
 
   /* ---- 6. Decrypt File ---- */
   const [decFile, setDecFile] = useState<File | null>(null);
@@ -781,7 +783,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
       return;
     }
     if (!decFilePass) {
-      setDecFileError('Enter the passphrase used to encrypt this file.');
+      setDecFileError(ui.cryptoErrNeedPass);
       return;
     }
     setDecFileBusy(true);
@@ -822,15 +824,15 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
       triggerBlobDownload(blob, origName);
     } catch (err) {
       const msg = err instanceof DOMException
-        ? 'Wrong passphrase or corrupted encrypted file.'
+        ? ui.cryptoErrWrongPass
         : err instanceof Error
         ? err.message
-        : 'File decryption failed.';
+        : ui.errorLabel;
       setDecFileError(msg);
     } finally {
       setDecFileBusy(false);
     }
-  }, [decFile, decFilePass]);
+  }, [decFile, decFilePass, ui.cryptoErrWrongPass, ui.errorLabel]);
 
   /* ---- 7. TOTP Generator ---- */
   const [totpSecret, setTotpSecret] = useState(() => generateRandomBase32Secret(20));
@@ -1309,7 +1311,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           onClick={() => void generateKeyPair(kpAlg)}
         >
           <RefreshCw className={`h-3.5 w-3.5 ${kpBusy ? 'animate-spin' : ''}`} />
-          <span>New Key Pair</span>
+          <span>{ui.cryptoGenerateKeyPair}</span>
         </BrutalButton>
       );
     } else if (mode === 'ssh-key-generator') {
@@ -1322,7 +1324,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           onClick={() => void generateSshKey(sshAlg, sshComment)}
         >
           <RefreshCw className={`h-3.5 w-3.5 ${sshBusy ? 'animate-spin' : ''}`} />
-          <span>New SSH Key</span>
+          <span>{ui.generate}</span>
         </BrutalButton>
       );
     } else if (mode === 'rsa-key-generator') {
@@ -1335,7 +1337,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           onClick={() => void generateRsaKey(rsaAlg, rsaBits)}
         >
           <RefreshCw className={`h-3.5 w-3.5 ${rsaBusy ? 'animate-spin' : ''}`} />
-          <span>New RSA Key</span>
+          <span>{ui.cryptoGenerateRsa}</span>
         </BrutalButton>
       );
     } else if (mode === 'totp-generator') {
@@ -1347,7 +1349,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           onClick={() => setTotpSecret(generateRandomBase32Secret(20))}
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          <span>New Secret</span>
+          <span>{ui.cryptoNewSecret}</span>
         </BrutalButton>
       );
     } else {
@@ -1368,12 +1370,29 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
     rsaAlg,
     rsaBits,
     generateRsaKey,
+    ui.cryptoGenerateKeyPair,
+    ui.cryptoGenerateRsa,
+    ui.cryptoNewSecret,
+    ui.generate,
   ]);
+
+  const localizedTabs: { id: CryptoMode; label: string }[] = [
+    { id: 'hash-generator', label: ui.cryptoTabTextHash },
+    { id: 'file-hash', label: ui.cryptoTabFileHash },
+    { id: 'encrypt-text', label: ui.cryptoTabEncText },
+    { id: 'decrypt-text', label: ui.cryptoTabDecText },
+    { id: 'encrypt-file', label: ui.cryptoTabEncFile },
+    { id: 'decrypt-file', label: ui.cryptoTabDecFile },
+    { id: 'totp-generator', label: ui.cryptoTabTotp },
+    { id: 'key-pair-generator', label: ui.cryptoTabKeyPair },
+    { id: 'ssh-key-generator', label: ui.cryptoTabSshKey },
+    { id: 'rsa-key-generator', label: ui.cryptoTabRsaKey },
+  ];
 
   return (
     <div className="space-y-4">
       <BrutalTabs
-        tabs={MODE_TABS}
+        tabs={localizedTabs.length ? localizedTabs : MODE_TABS}
         active={mode}
         onChange={(id) => setMode(id as CryptoMode)}
       />
@@ -1384,40 +1403,40 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           <BrutalCard className="space-y-4 p-4 lg:col-span-5">
             <div className="flex items-center gap-2 border-b border-[var(--line-soft)] pb-2.5">
               <Hash className="h-4 w-4" />
-              <span className="mono-label">Input & Options</span>
+              <span className="mono-label">{ui.cryptoInputOptions}</span>
             </div>
 
             <label className="block space-y-1">
-              <span className="block text-xs font-bold text-[var(--ink-2)]">Input Text (UTF-8)</span>
+              <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.cryptoInputTextUtf8}</span>
               <textarea
                 rows={6}
                 className="brutal-textarea w-full font-mono text-xs"
                 value={hashText}
                 onChange={(e) => setHashText(e.target.value)}
-                placeholder="Type or paste text to hash…"
+                placeholder={ui.cryptoTextHashPh}
               />
             </label>
 
             <BrutalSelect
-              label="Output Format"
+              label={ui.cryptoOutputFormat}
               value={hashEncoding}
               onChange={(e) => setHashEncoding(e.target.value as typeof hashEncoding)}
             >
-              <option value="hex-lower">Hex (lowercase)</option>
-              <option value="hex-upper">Hex (UPPERCASE)</option>
+              <option value="hex-lower">{ui.cryptoHexLower}</option>
+              <option value="hex-upper">{ui.cryptoHexUpper}</option>
               <option value="base64">Base64</option>
             </BrutalSelect>
 
             <BrutalToggle
-              label="HMAC Keyed Mode"
-              description="Authenticate message with a secret key"
+              label={ui.cryptoHmacMode}
+              description={ui.cryptoHmacDesc}
               checked={hmacEnabled}
               onChange={setHmacEnabled}
             />
 
             {hmacEnabled && (
               <BrutalInput
-                label="HMAC Secret Key"
+                label={ui.cryptoHmacSecret}
                 value={hmacKey}
                 onChange={(e) => setHmacKey(e.target.value)}
                 className="font-mono text-xs"
@@ -1426,10 +1445,10 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
 
             <div className="space-y-1.5 border-t border-[var(--line-soft)] pt-3">
               <BrutalInput
-                label="Verify Against Expected Checksum"
+                label={ui.cryptoVerifyChecksum}
                 value={hashVerifyInput}
                 onChange={(e) => setHashVerifyInput(e.target.value)}
-                placeholder="Paste checksum to compare…"
+                placeholder={ui.cryptoVerifyChecksumPh}
                 className="font-mono text-xs"
               />
               {textVerifyMatch && (
@@ -1443,12 +1462,12 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                   {textVerifyMatch === 'none' ? (
                     <>
                       <ShieldAlert className="h-3.5 w-3.5" />
-                      <span>No algorithm matches this checksum</span>
+                      <span>{ui.cryptoNoMatch}</span>
                     </>
                   ) : (
                     <>
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>Matches {hmacEnabled ? `HMAC-${textVerifyMatch}` : textVerifyMatch}</span>
+                      <span>{fmtUi(ui.cryptoMatchesAlg, { alg: hmacEnabled ? `HMAC-${textVerifyMatch}` : textVerifyMatch })}</span>
                     </>
                   )}
                 </div>
@@ -1472,11 +1491,11 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                       </span>
                       {isMatch && (
                         <span className="rounded border border-[var(--ink)] bg-[var(--mint)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#15241c]">
-                          MATCH
+                          {ui.cryptoMatchBadge}
                         </span>
                       )}
                     </div>
-                    <CopyButton text={value} />
+                    <CopyButton text={value} label={ui.copy} />
                   </div>
                   <div className="rounded-[var(--r-sm)] border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-2 font-mono text-xs break-all text-[var(--ink)] select-all">
                     {value}
@@ -1494,8 +1513,8 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           <FileDropzone
             compact={Boolean(hashFile)}
             initialFile={initialFile}
-            title={hashFile ? `${hashFile.name} (${formatBytes(hashFile.size)})` : 'Drop any file to compute hashes'}
-            subtitle="MD5, SHA-1, SHA-256, SHA-384, and SHA-512 computed locally in your browser"
+            title={hashFile ? `${hashFile.name} (${formatBytes(hashFile.size)})` : ui.cryptoDropFileHash}
+            subtitle={ui.cryptoFileHashSub}
             onFiles={(files) => {
               if (files[0]) setHashFile(files[0]);
             }}
@@ -1525,20 +1544,20 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 </div>
 
                 <BrutalSelect
-                  label="Encoding"
+                  label={ui.cryptoOutputFormat}
                   value={fileEncoding}
                   onChange={(e) => setFileEncoding(e.target.value as typeof fileEncoding)}
                 >
-                  <option value="hex-lower">Hex (lowercase)</option>
-                  <option value="hex-upper">Hex (UPPERCASE)</option>
+                  <option value="hex-lower">{ui.cryptoHexLower}</option>
+                  <option value="hex-upper">{ui.cryptoHexUpper}</option>
                   <option value="base64">Base64</option>
                 </BrutalSelect>
 
                 <BrutalInput
-                  label="Expected Checksum"
+                  label={ui.cryptoVerifyChecksum}
                   value={fileVerifyInput}
                   onChange={(e) => setFileVerifyInput(e.target.value)}
-                  placeholder="Paste expected SHA-256 / MD5…"
+                  placeholder={ui.cryptoVerifyChecksumPh}
                   className="font-mono text-xs"
                 />
 
@@ -1553,12 +1572,12 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                     {fileVerifyMatch === 'none' ? (
                       <>
                         <ShieldAlert className="h-4 w-4 shrink-0" />
-                        <span>Mismatch: no digest matches expected checksum</span>
+                        <span>{ui.cryptoNoMatch}</span>
                       </>
                     ) : (
                       <>
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        <span>Verified: matches {fileVerifyMatch}</span>
+                        <span>{fmtUi(ui.cryptoMatchesAlg, { alg: fileVerifyMatch })}</span>
                       </>
                     )}
                   </div>
@@ -1579,11 +1598,11 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                           <span className="mono-label">{alg.id}</span>
                           {isMatch && (
                             <span className="rounded border border-[var(--ink)] bg-[var(--mint)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#15241c]">
-                              VERIFIED
+                              {ui.cryptoVerifiedBadge}
                             </span>
                           )}
                         </div>
-                        <CopyButton text={value} />
+                        <CopyButton text={value} label={ui.copy} />
                       </div>
                       <div className="rounded-[var(--r-sm)] border border-[var(--line-mid)] bg-[var(--field)] px-2.5 py-2 font-mono text-xs break-all text-[var(--ink)] select-all">
                         {fileHashing ? 'Computing…' : value}
@@ -1604,7 +1623,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4" />
-                <span className="mono-label">Plaintext & Key</span>
+                <span className="mono-label">{ui.cryptoPlaintextKey}</span>
               </div>
               <span className="font-mono text-[10px] font-bold text-[var(--ink-3)]">
                 AES-256-GCM · PBKDF2 100k
@@ -1612,31 +1631,31 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             </div>
 
             <label className="block space-y-1">
-              <span className="block text-xs font-bold text-[var(--ink-2)]">Plaintext Message</span>
+              <span className="block text-xs font-bold text-[var(--ink-2)]">{ui.cryptoPlaintextMsg}</span>
               <textarea
                 rows={7}
                 className="brutal-textarea w-full font-mono text-xs"
                 value={encTextInput}
                 onChange={(e) => setEncTextInput(e.target.value)}
-                placeholder="Enter text to encrypt…"
+                placeholder={ui.cryptoEncTextPh}
               />
             </label>
 
             <BrutalInput
               type="password"
-              label="Passphrase"
+              label={ui.cryptoPassphrase}
               value={encPassphrase}
               onChange={(e) => setEncPassphrase(e.target.value)}
-              placeholder="Enter a strong passphrase"
+              placeholder={ui.cryptoPassphrasePh}
             />
 
             <BrutalSelect
-              label="Output Envelope"
+              label={ui.cryptoOutputEnvelope}
               value={encFormat}
               onChange={(e) => setEncFormat(e.target.value as 'compact' | 'json')}
             >
               <option value="compact">Compact Base64 (BKT1 + Salt + IV + Ciphertext)</option>
-              <option value="json">JSON Envelope (with metadata)</option>
+              <option value="json">JSON Envelope</option>
             </BrutalSelect>
 
             {encTextError && (
@@ -1653,20 +1672,19 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
               onClick={() => void handleEncryptText()}
             >
               <Lock className="h-4 w-4" />
-              <span>{encTextBusy ? 'Deriving Key & Encrypting…' : 'Encrypt Text'}</span>
+              <span>{encTextBusy ? ui.cryptoEncrypting : ui.cryptoEncryptText}</span>
             </BrutalButton>
           </BrutalCard>
 
           <div className="space-y-3 lg:col-span-6">
             <CodeOutput
-              title={encFormat === 'json' ? 'Encrypted JSON Envelope' : 'Encrypted Compact Base64'}
+              title={ui.outputLabel}
               code={encTextOutput}
               filename={encFormat === 'json' ? 'encrypted.json' : 'encrypted.txt'}
               maxHeight="340px"
             />
             <BrutalCard className="p-3 text-xs text-[var(--ink-2)]">
-              Uses a fresh random 16-byte salt and 12-byte IV per encryption via{' '}
-              <code className="font-mono font-bold text-[var(--ink)]">crypto.subtle</code>. Keep your passphrase safe — there is no recovery.
+              AES-256-GCM · PBKDF2-SHA256 · <code className="font-mono font-bold text-[var(--ink)]">crypto.subtle</code>
             </BrutalCard>
           </div>
         </div>
@@ -1679,32 +1697,32 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Unlock className="h-4 w-4" />
-                <span className="mono-label">Ciphertext & Passphrase</span>
+                <span className="mono-label">{ui.cryptoCiphertextPass}</span>
               </div>
               <span className="font-mono text-[10px] font-bold text-[var(--ink-3)]">
-                Auto-detects Base64 / JSON
+                BKT1 Base64 / JSON
               </span>
             </div>
 
             <label className="block space-y-1">
               <span className="block text-xs font-bold text-[var(--ink-2)]">
-                Encrypted Payload (Compact Base64 or JSON Envelope)
+                {ui.cryptoEncryptedPayload}
               </span>
               <textarea
                 rows={7}
                 className="brutal-textarea w-full font-mono text-xs"
                 value={decTextInput}
                 onChange={(e) => setDecTextInput(e.target.value)}
-                placeholder="Paste BKT1 Base64 ciphertext or JSON envelope…"
+                placeholder={ui.cryptoDecTextPh}
               />
             </label>
 
             <BrutalInput
               type="password"
-              label="Passphrase"
+              label={ui.cryptoPassphrase}
               value={decPassphrase}
               onChange={(e) => setDecPassphrase(e.target.value)}
-              placeholder="Enter passphrase"
+              placeholder={ui.cryptoPassphrasePh}
             />
 
             {decTextError && (
@@ -1722,13 +1740,13 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
               onClick={() => void handleDecryptText()}
             >
               <Unlock className="h-4 w-4" />
-              <span>{decTextBusy ? 'Deriving Key & Decrypting…' : 'Decrypt Text'}</span>
+              <span>{decTextBusy ? ui.cryptoDecrypting : ui.cryptoDecryptText}</span>
             </BrutalButton>
           </BrutalCard>
 
           <div className="lg:col-span-6">
             <CodeOutput
-              title="Decrypted Plaintext"
+              title={ui.cryptoDecryptedTitle}
               code={decTextOutput}
               filename="decrypted.txt"
               maxHeight="340px"
@@ -1743,8 +1761,8 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           <FileDropzone
             compact={Boolean(encFile)}
             initialFile={initialFile}
-            title={encFile ? `${encFile.name} (${formatBytes(encFile.size)})` : 'Drop any file to encrypt'}
-            subtitle="Encrypted locally with AES-256-GCM (BKTF1 + 16B salt + 12B IV + authenticated metadata)"
+            title={encFile ? `${encFile.name} (${formatBytes(encFile.size)})` : ui.cryptoDropFileEnc}
+            subtitle="AES-256-GCM (BKTF1)"
             onFiles={(files) => {
               if (files[0]) {
                 setEncFile(files[0]);
@@ -1758,10 +1776,10 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             <div className="grid gap-4 md:grid-cols-2 md:items-end">
               <BrutalInput
                 type="password"
-                label="Encryption Passphrase"
+                label={ui.cryptoEncPass}
                 value={encFilePass}
                 onChange={(e) => setEncFilePass(e.target.value)}
-                placeholder="Enter a strong passphrase"
+                placeholder={ui.cryptoPassphrasePh}
               />
               <BrutalButton
                 type="button"
@@ -1770,7 +1788,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => void handleEncryptFile()}
               >
                 <Lock className="h-4 w-4" />
-                <span>{encFileBusy ? 'Encrypting…' : 'Encrypt & Download .enc'}</span>
+                <span>{encFileBusy ? ui.cryptoEncrypting : ui.cryptoEncryptFileBtn}</span>
               </BrutalButton>
             </div>
 
@@ -1784,11 +1802,11 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             {encFileResult && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r)] border border-[var(--ink)] bg-[var(--mint)] px-3.5 py-2.5 text-[#15241c]">
                 <div className="text-xs font-bold">
-                  Encrypted ready: <span className="font-mono">{encFileResult.filename}</span> ({formatBytes(encFileResult.size)})
+                  <span className="font-mono">{encFileResult.filename}</span> ({formatBytes(encFileResult.size)})
                 </div>
                 <DownloadButton
                   filename={encFileResult.filename}
-                  label="Download .enc"
+                  label={ui.download}
                   getBlob={() => encFileResult.blob}
                 />
               </div>
@@ -1803,8 +1821,8 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
           <FileDropzone
             compact={Boolean(decFile)}
             initialFile={initialFile}
-            title={decFile ? `${decFile.name} (${formatBytes(decFile.size)})` : 'Drop a .enc file to decrypt'}
-            subtitle="Expects BKTF1 AES-256-GCM binary format created by BrikTools"
+            title={decFile ? `${decFile.name} (${formatBytes(decFile.size)})` : ui.cryptoDropFileDec}
+            subtitle="BKTF1 AES-256-GCM"
             onFiles={(files) => {
               if (files[0]) {
                 setDecFile(files[0]);
@@ -1818,10 +1836,10 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             <div className="grid gap-4 md:grid-cols-2 md:items-end">
               <BrutalInput
                 type="password"
-                label="Decryption Passphrase"
+                label={ui.cryptoDecPass}
                 value={decFilePass}
                 onChange={(e) => setDecFilePass(e.target.value)}
-                placeholder="Enter passphrase"
+                placeholder={ui.cryptoPassphrasePh}
               />
               <BrutalButton
                 type="button"
@@ -1830,7 +1848,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => void handleDecryptFile()}
               >
                 <Unlock className="h-4 w-4" />
-                <span>{decFileBusy ? 'Decrypting…' : 'Decrypt & Download Original'}</span>
+                <span>{decFileBusy ? ui.cryptoDecrypting : ui.cryptoDecryptFileBtn}</span>
               </BrutalButton>
             </div>
 
@@ -1844,11 +1862,11 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             {decFileResult && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r)] border border-[var(--ink)] bg-[var(--mint)] px-3.5 py-2.5 text-[#15241c]">
                 <div className="text-xs font-bold">
-                  Decrypted: <span className="font-mono">{decFileResult.filename}</span> ({formatBytes(decFileResult.size)})
+                  <span className="font-mono">{decFileResult.filename}</span> ({formatBytes(decFileResult.size)})
                 </div>
                 <DownloadButton
                   filename={decFileResult.filename}
-                  label="Download Original"
+                  label={ui.download}
                   getBlob={() => decFileResult.blob}
                 />
               </div>
@@ -1864,7 +1882,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
             <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2.5">
               <div className="flex items-center gap-2">
                 <Shield className="h-4 w-4" />
-                <span className="mono-label">TOTP Configuration</span>
+                <span className="mono-label">{ui.cryptoTotpConfig}</span>
               </div>
               <BrutalButton
                 type="button"
@@ -1872,12 +1890,12 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => setTotpSecret(generateRandomBase32Secret(20))}
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                <span>Random</span>
+                <span>{ui.regenerate}</span>
               </BrutalButton>
             </div>
 
             <BrutalInput
-              label="Base32 Secret Key"
+              label={ui.cryptoTotpSecret}
               value={totpSecret}
               onChange={(e) => setTotpSecret(e.target.value)}
               placeholder="JBSWY3DPEHPK3PXP"
@@ -1886,13 +1904,13 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <BrutalInput
-                label="Issuer"
+                label={ui.cryptoTotpIssuer}
                 value={totpIssuer}
                 onChange={(e) => setTotpIssuer(e.target.value)}
                 placeholder="BrikTools"
               />
               <BrutalInput
-                label="Account"
+                label={ui.cryptoTotpAccount}
                 value={totpAccount}
                 onChange={(e) => setTotpAccount(e.target.value)}
                 placeholder="user@example.com"
@@ -1901,7 +1919,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
 
             <div className="grid grid-cols-3 gap-2">
               <BrutalSelect
-                label="Algorithm"
+                label={ui.cryptoAlgorithm}
                 value={totpAlg}
                 onChange={(e) => setTotpAlg(e.target.value as typeof totpAlg)}
               >
@@ -1910,15 +1928,15 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 <option value="SHA-512">SHA-512</option>
               </BrutalSelect>
               <BrutalSelect
-                label="Digits"
+                label={ui.cryptoDigits}
                 value={String(totpDigits)}
                 onChange={(e) => setTotpDigits(Number(e.target.value) as 6 | 8)}
               >
-                <option value="6">6 digits</option>
-                <option value="8">8 digits</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
               </BrutalSelect>
               <BrutalSelect
-                label="Period"
+                label={ui.cryptoPeriod}
                 value={String(totpPeriod)}
                 onChange={(e) => setTotpPeriod(Number(e.target.value) as 15 | 30 | 60)}
               >
@@ -1930,10 +1948,10 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
 
             <div className="space-y-1.5 border-t border-[var(--line-soft)] pt-3">
               <BrutalInput
-                label="Verify 2FA Code"
+                label={ui.cryptoVerify2fa}
                 value={totpVerifyCode}
                 onChange={(e) => setTotpVerifyCode(e.target.value)}
-                placeholder={`Enter ${totpDigits}-digit code to test`}
+                placeholder={fmtUi(ui.cryptoVerify2faPh, { digits: totpDigits })}
                 className="font-mono text-sm tracking-widest"
               />
               {totpVerifyStatus && (
@@ -1947,12 +1965,12 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                   {totpVerifyStatus === 'invalid' ? (
                     <>
                       <ShieldAlert className="h-3.5 w-3.5" />
-                      <span>Invalid code (checked -1, 0, +1 windows)</span>
+                      <span>{ui.cryptoInvalidCode}</span>
                     </>
                   ) : (
                     <>
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>{totpVerifyStatus}</span>
+                      <span>{ui.cryptoValidCode}</span>
                     </>
                   )}
                 </div>
@@ -1970,7 +1988,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="mono-label text-[var(--ink-3)]">Current Code</div>
+                      <div className="mono-label text-[var(--ink-3)]">{ui.cryptoCurrentCode}</div>
                       <div className="mt-1 font-mono text-4xl font-black tracking-[0.18em] text-[var(--ink)]">
                         {totpCodes?.curr ?? '------'}
                       </div>
@@ -1979,7 +1997,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                       <span className="rounded-[var(--r)] border-[var(--bw)] border-[var(--ink)] bg-[var(--cat-tint)] px-2.5 py-1 font-mono text-sm font-black">
                         {secondsRemaining}s
                       </span>
-                      <CopyButton text={totpCodes?.curr ?? ''} size="md" variant="primary" />
+                      <CopyButton text={totpCodes?.curr ?? ''} label={ui.copy} size="md" variant="primary" />
                     </div>
                   </div>
 
@@ -2074,7 +2092,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
               onClick={() => void generateKeyPair(kpAlg)}
             >
               <Key className="h-4 w-4" />
-              <span>{kpBusy ? 'Generating…' : 'Generate Key Pair'}</span>
+              <span>{kpBusy ? ui.processingLabel : ui.cryptoGenerateKeyPair}</span>
             </BrutalButton>
           </BrutalCard>
 
@@ -2162,7 +2180,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => void generateSshKey(sshAlg, sshComment)}
               >
                 <FileKey2 className="h-4 w-4" />
-                <span>{sshBusy ? 'Generating…' : 'Generate'}</span>
+                <span>{sshBusy ? ui.processingLabel : ui.generate}</span>
               </BrutalButton>
             </div>
           </BrutalCard>
@@ -2249,7 +2267,7 @@ const CryptoHashAuthEngine: React.FC<ToolEngineProps> = ({
                 onClick={() => void generateRsaKey(rsaAlg, rsaBits)}
               >
                 <Key className="h-4 w-4" />
-                <span>{rsaBusy ? 'Generating…' : 'Generate RSA Keys'}</span>
+                <span>{rsaBusy ? ui.processingLabel : ui.cryptoGenerateRsa}</span>
               </BrutalButton>
             </div>
           </BrutalCard>

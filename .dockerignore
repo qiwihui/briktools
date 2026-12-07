@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+packages
+prototypes
+docs
+.DS_Store
+**/.DS_Store
+*.log
+tsconfig.tsbuildinfo

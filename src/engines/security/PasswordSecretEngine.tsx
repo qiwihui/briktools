@@ -18,6 +18,7 @@ import {
   CopyButton,
   DownloadButton,
 } from '../../components/ui';
+import { fmtUi, useEngineUi } from '../../i18n/engineUi';
 import { useApp } from '../../store/AppContext';
 import type { ToolEngineProps } from '../../types/tool';
 
@@ -213,10 +214,10 @@ interface StrengthInfo {
   badgeCls: string;
 }
 
-function assessEntropy(bits: number): StrengthInfo {
+function assessEntropy(bits: number, ui: ReturnType<typeof useEngineUi>): StrengthInfo {
   if (bits < 36) {
     return {
-      label: 'Weak',
+      label: ui.pwStrengthWeak,
       percent: Math.max(12, Math.round((bits / 128) * 100)),
       barColor: 'bg-[var(--danger)]',
       badgeCls: 'bg-[var(--danger)] text-white',
@@ -224,7 +225,7 @@ function assessEntropy(bits: number): StrengthInfo {
   }
   if (bits < 60) {
     return {
-      label: 'Fair',
+      label: ui.pwStrengthFair,
       percent: Math.round((bits / 128) * 100),
       barColor: 'bg-[var(--warning)]',
       badgeCls: 'bg-[var(--yellow)] text-[#1c1b18]',
@@ -232,14 +233,14 @@ function assessEntropy(bits: number): StrengthInfo {
   }
   if (bits < 80) {
     return {
-      label: 'Strong',
+      label: ui.pwStrengthStrong,
       percent: Math.round((bits / 128) * 100),
       barColor: 'bg-[var(--success)]',
       badgeCls: 'bg-[var(--mint)] text-[#15241c]',
     };
   }
   return {
-    label: 'Very Strong',
+    label: ui.pwStrengthVeryStrong,
     percent: Math.min(100, Math.round((bits / 128) * 100)),
     barColor: 'bg-[var(--success)]',
     badgeCls: 'bg-[var(--acid)] text-[#1c1b18]',
@@ -256,6 +257,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
   onRegisterActions,
 }) => {
   const { showToast } = useApp();
+  const ui = useEngineUi();
   const initialMode = useMemo(() => resolveMode(tool), [tool]);
   const [mode, setMode] = useState<PasswordMode>(initialMode);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -400,7 +402,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
     if (mode === 'password-generator') {
       if (pwPools.combined.length === 0) {
         setResults([]);
-        setValidationError('Enable at least one character set (or provide custom symbols).');
+        setValidationError(ui.pwCharsetError);
         return;
       }
       const list: string[] = [];
@@ -550,17 +552,18 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
     pinCount,
     pinLength,
     pinAvoidSeqRepeat,
+    ui.pwCharsetError,
   ]);
 
   useEffect(() => {
     generate();
   }, [generate]);
 
-  const strength = useMemo(() => assessEntropy(entropyBits), [entropyBits]);
+  const strength = useMemo(() => assessEntropy(entropyBits, ui), [entropyBits, ui]);
 
   useEffect(() => {
     const bitsRounded = Math.round(entropyBits * 10) / 10;
-    onStatusChange?.(`${results.length} generated · ${bitsRounded} bits entropy (${strength.label}) · CSPRNG`);
+    onStatusChange?.(`${results.length} · ${bitsRounded} bits (${strength.label}) · CSPRNG`);
   }, [results.length, entropyBits, strength.label, onStatusChange]);
 
   useEffect(() => {
@@ -568,11 +571,11 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
     onRegisterActions(
       <BrutalButton type="button" size="sm" variant="accent" onClick={generate}>
         <RefreshCw className="h-3.5 w-3.5" />
-        <span>Regenerate</span>
+        <span>{ui.regenerate}</span>
       </BrutalButton>
     );
     return () => onRegisterActions(null);
-  }, [onRegisterActions, generate]);
+  }, [onRegisterActions, generate, ui.regenerate]);
 
   const copySingle = async (text: string, idx: number) => {
     try {
@@ -588,12 +591,21 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
   };
 
   const allText = results.join('\n');
+  const localizedTabs: { id: PasswordMode; label: string }[] = [
+    { id: 'password-generator', label: ui.pwTabPassword },
+    { id: 'passphrase-generator', label: ui.pwTabPassphrase },
+    { id: 'random-string', label: ui.pwTabRandomString },
+    { id: 'secret-generator', label: ui.pwTabSecret },
+    { id: 'random-hex', label: ui.pwTabHex },
+    { id: 'random-base64', label: ui.pwTabBase64 },
+    { id: 'pin-generator', label: ui.pwTabPin },
+  ];
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <BrutalTabs
-          tabs={MODE_TABS}
+          tabs={localizedTabs.length ? localizedTabs : MODE_TABS}
           active={mode}
           onChange={(id) => setMode(id as PasswordMode)}
         />
@@ -605,7 +617,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-2.5">
             <div className="flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-[var(--ink)]" />
-              <span className="mono-label text-[var(--ink)]">Generator Settings</span>
+              <span className="mono-label text-[var(--ink)]">{ui.pwSettings}</span>
             </div>
             <span className="rounded border border-[var(--ink)] bg-[var(--cat-tint)] px-2 py-0.5 font-mono text-[10px] font-bold">
               crypto.getRandomValues
@@ -615,7 +627,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'password-generator' && (
             <div className="space-y-4">
               <BrutalSlider
-                label="Length"
+                label={ui.pwLength}
                 value={pwLength}
                 min={4}
                 max={128}
@@ -641,13 +653,13 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               </div>
 
               <div className="space-y-2.5 border-t border-[var(--line-soft)] pt-3">
-                <BrutalToggle label="Uppercase (A–Z)" checked={pwUpper} onChange={setPwUpper} />
-                <BrutalToggle label="Lowercase (a–z)" checked={pwLower} onChange={setPwLower} />
-                <BrutalToggle label="Digits (0–9)" checked={pwDigits} onChange={setPwDigits} />
-                <BrutalToggle label="Symbols" checked={pwSymbols} onChange={setPwSymbols} />
+                <BrutalToggle label={ui.pwUppercase} checked={pwUpper} onChange={setPwUpper} />
+                <BrutalToggle label={ui.pwLowercase} checked={pwLower} onChange={setPwLower} />
+                <BrutalToggle label={ui.pwDigits} checked={pwDigits} onChange={setPwDigits} />
+                <BrutalToggle label={ui.pwSymbols} checked={pwSymbols} onChange={setPwSymbols} />
                 <BrutalToggle
-                  label="Exclude ambiguous (0 O 1 l I)"
-                  description="Avoids visually similar characters"
+                  label={ui.pwExcludeAmbiguous}
+                  description={ui.pwExcludeAmbiguousDesc}
                   checked={pwExcludeAmbiguous}
                   onChange={setPwExcludeAmbiguous}
                 />
@@ -655,7 +667,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
 
               {pwSymbols && (
                 <BrutalInput
-                  label="Symbol Set"
+                  label={ui.pwSymbolSet}
                   value={pwCustomSymbols}
                   onChange={(e) => setPwCustomSymbols(e.target.value)}
                   className="font-mono text-xs"
@@ -663,7 +675,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               )}
 
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={pwCount}
                 min={1}
                 max={20}
@@ -676,7 +688,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'passphrase-generator' && (
             <div className="space-y-4">
               <BrutalSlider
-                label="Word Count"
+                label={ui.pwWordCount}
                 value={ppWordCount}
                 min={3}
                 max={12}
@@ -685,7 +697,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 onChange={setPpWordCount}
               />
               <BrutalSelect
-                label="Word Separator"
+                label={ui.pwWordSeparator}
                 value={ppSeparator}
                 onChange={(e) => setPpSeparator(e.target.value)}
               >
@@ -696,18 +708,18 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 <option value="">None</option>
               </BrutalSelect>
               <BrutalToggle
-                label="Capitalize words"
+                label={ui.pwCapitalize}
                 checked={ppCapitalize}
                 onChange={setPpCapitalize}
               />
               <BrutalToggle
-                label="Append random 2-digit number"
-                description="Adds +6.6 bits of entropy"
+                label={ui.pwAppendNumber}
+                description="+6.6 bits"
                 checked={ppAppendNumber}
                 onChange={setPpAppendNumber}
               />
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={ppCount}
                 min={1}
                 max={20}
@@ -715,7 +727,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 onChange={setPpCount}
               />
               <div className="rounded-[var(--r)] border border-[var(--line-mid)] bg-[var(--field)] px-3 py-2 text-xs text-[var(--ink-2)]">
-                Embedded local wordlist: <span className="font-mono font-bold text-[var(--ink)]">{WORDLIST.length}</span> distinct English words (zero network).
+                Wordlist: <span className="font-mono font-bold text-[var(--ink)]">{WORDLIST.length}</span>
               </div>
             </div>
           )}
@@ -723,7 +735,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'random-string' && (
             <div className="space-y-4">
               <BrutalSelect
-                label="Character Set Preset"
+                label={ui.pwCharsetPreset}
                 value={rsPreset}
                 onChange={(e) => setRsPreset(e.target.value as typeof rsPreset)}
               >
@@ -732,12 +744,12 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 <option value="lower">Lowercase (a-z)</option>
                 <option value="upper">Uppercase (A-Z)</option>
                 <option value="urlsafe">URL-Safe (A-Z, a-z, 0-9, -_)</option>
-                <option value="custom">Custom Characters</option>
+                <option value="custom">Custom</option>
               </BrutalSelect>
 
               {rsPreset === 'custom' && (
                 <BrutalInput
-                  label="Custom Charset"
+                  label={ui.pwCharsetPreset}
                   value={rsCustomCharset}
                   onChange={(e) => setRsCustomCharset(e.target.value)}
                   placeholder="Enter allowed characters"
@@ -746,7 +758,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               )}
 
               <BrutalSlider
-                label="Length"
+                label={ui.pwLength}
                 value={rsLength}
                 min={1}
                 max={256}
@@ -755,7 +767,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 onChange={setRsLength}
               />
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={rsCount}
                 min={1}
                 max={25}
@@ -768,7 +780,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'secret-generator' && (
             <div className="space-y-4">
               <div>
-                <div className="mb-1.5 text-xs font-bold text-[var(--ink-2)]">Bit Strength</div>
+                <div className="mb-1.5 text-xs font-bold text-[var(--ink-2)]">{ui.pwBitStrength}</div>
                 <div className="grid grid-cols-3 gap-2">
                   {([128, 256, 512] as const).map((bits) => (
                     <button
@@ -789,7 +801,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               </div>
 
               <BrutalSelect
-                label="Encoding Format"
+                label={ui.pwEncodingFormat}
                 value={secFormat}
                 onChange={(e) => setSecFormat(e.target.value as typeof secFormat)}
               >
@@ -801,7 +813,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
 
               <div className="space-y-2">
                 <BrutalInput
-                  label="Optional Prefix"
+                  label={ui.pwOptionalPrefix}
                   value={secPrefix}
                   onChange={(e) => setSecPrefix(e.target.value)}
                   placeholder="e.g. sk_live_, whsec_"
@@ -819,14 +831,14 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                           : 'border-[var(--line-mid)] bg-[var(--field)] hover:border-[var(--ink)]'
                       }`}
                     >
-                      {p || 'No prefix'}
+                      {p || '—'}
                     </button>
                   ))}
                 </div>
               </div>
 
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={secCount}
                 min={1}
                 max={20}
@@ -839,7 +851,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'random-hex' && (
             <div className="space-y-4">
               <BrutalSlider
-                label="Byte Count"
+                label={ui.pwLength}
                 value={hexBytes}
                 min={4}
                 max={128}
@@ -847,11 +859,11 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                 unit=" bytes"
                 onChange={setHexBytes}
               />
-              <BrutalToggle label="Uppercase (A–F)" checked={hexUppercase} onChange={setHexUppercase} />
+              <BrutalToggle label={ui.pwUppercase} checked={hexUppercase} onChange={setHexUppercase} />
               <BrutalToggle label="0x Prefix" checked={hexPrefix} onChange={setHexPrefix} />
               <BrutalToggle label="Colon-separated (aa:bb:cc)" checked={hexColon} onChange={setHexColon} />
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={hexCount}
                 min={1}
                 max={20}
@@ -864,7 +876,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'random-base64' && (
             <div className="space-y-4">
               <BrutalSlider
-                label="Byte Count"
+                label={ui.pwLength}
                 value={b64Bytes}
                 min={4}
                 max={128}
@@ -874,12 +886,12 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               />
               <BrutalToggle
                 label="Base64URL (URL-safe, unpadded)"
-                description="Replaces +/ with -_ and strips trailing ="
+                description="+/ → -_"
                 checked={b64UrlSafe}
                 onChange={setB64UrlSafe}
               />
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={b64Count}
                 min={1}
                 max={20}
@@ -892,7 +904,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           {mode === 'pin-generator' && (
             <div className="space-y-4">
               <BrutalSlider
-                label="PIN Length"
+                label={ui.pwLength}
                 value={pinLength}
                 min={4}
                 max={12}
@@ -902,12 +914,12 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
               />
               <BrutalToggle
                 label="Avoid repeating & sequential digits"
-                description="Prevents adjacent duplicates (11) or steps (12, 43)"
+                description="11 / 12 / 43"
                 checked={pinAvoidSeqRepeat}
                 onChange={setPinAvoidSeqRepeat}
               />
               <BrutalSlider
-                label="Batch Count"
+                label={ui.pwBatchCount}
                 value={pinCount}
                 min={1}
                 max={20}
@@ -919,7 +931,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
 
           <BrutalButton type="button" variant="primary" className="w-full" onClick={generate}>
             <Sparkles className="h-4 w-4" />
-            <span>Generate New</span>
+            <span>{ui.pwGenerateNew}</span>
           </BrutalButton>
         </BrutalCard>
 
@@ -930,7 +942,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[var(--ink)]" />
-                <span className="mono-label text-[var(--ink-2)]">Entropy & Strength</span>
+                <span className="mono-label text-[var(--ink-2)]">{ui.pwEntropyStrength}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-mono text-sm font-black text-[var(--ink)]">
@@ -955,13 +967,13 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
           <BrutalCard className="overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-4 py-2.5">
               <span className="mono-label text-[var(--ink-2)]">
-                Generated Output ({results.length})
+                {fmtUi(ui.pwGeneratedOutput, { count: results.length })}
               </span>
               <div className="flex items-center gap-2">
-                <CopyButton text={allText} label="Copy all" />
+                <CopyButton text={allText} label={ui.copyAll} />
                 <DownloadButton
                   filename={`${mode}.txt`}
-                  label="Save .txt"
+                  label={ui.pwSaveTxt}
                   variant="default"
                   disabled={!results.length}
                   getBlob={() => new Blob([allText], { type: 'text/plain;charset=utf-8' })}
@@ -983,7 +995,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                     <button
                       type="button"
                       onClick={() => void copySingle(item, idx)}
-                      title="Click to copy"
+                      title={ui.copy}
                       className="min-w-0 flex-1 text-left font-mono text-sm font-semibold break-all text-[var(--ink)] cursor-pointer"
                     >
                       {item}
@@ -999,7 +1011,7 @@ const PasswordSecretEngine: React.FC<ToolEngineProps> = ({
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
-                      <span>{copiedIndex === idx ? 'Copied' : 'Copy'}</span>
+                      <span>{copiedIndex === idx ? ui.copied : ui.copy}</span>
                     </BrutalButton>
                   </div>
                 ))}

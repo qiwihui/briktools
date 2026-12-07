@@ -1,7 +1,7 @@
 {
   "name": "@qiwihui/briktools-mcp",
-  "version": "1.0.0",
-  "description": "Standard MCP (Model Context Protocol) server for BrikTools exposing 24 local developer, data, security, text, design, and utility tools plus full 546-tool catalog search.",
+  "version": "1.1.0",
+  "description": "Standard MCP (Model Context Protocol) server for BrikTools exposing 24 universal read-only tools plus 6 stdio local-disk batch tools and full 546-tool catalog search.",
   "type": "module",
   "license": "MIT",
   "author": "Qiwihui",
@@ -47,6 +47,7 @@
     "js-yaml": "^4.1.0",
     "marked": "^15.0.12",
     "papaparse": "^5.5.2",
+    "pdf-lib": "^1.17.1",
     "qrcode": "^1.5.4",
     "sql-formatter": "^15.6.0",
     "zod": "^3.25.0"
