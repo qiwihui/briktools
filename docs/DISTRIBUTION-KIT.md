@@ -27,9 +27,9 @@ mcp-publisher publish
 
 | 目录站 | 提交入口 | 当前状态与核心配置 |
 | --- | --- | --- |
-| **Glama** | `https://glama.ai/mcp/servers/qiwihui/briktools` | 已通过审核。仓库已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`）与 MIT `LICENSE` |
-| **MCPRush** | `待以 @qiwihui/briktools-mcp 重新提交 MCPRush` | 已收录 |
-| **Official MCP Registry** | `io.github.qiwihui/briktools` | 已发布 `1.0.0`（`1.1.0` 待 npm 2FA 后同步） |
+| **Glama** | `https://glama.ai/mcp/servers/qiwihui/briktools` | 已上线（可在 `/admin` 绑定 GitHub 认领以触发能力检测）。仓库已备 [`glama.json`](../glama.json)（maintainer: `qiwihui`）与 MIT `LICENSE` |
+| **MCPRush** | `https://mcprush.com/qiwihui/briktools-mcp` | 已上线并更新为 `BrikTools MCP`（`24` 通用 + `6` 本地工具、`briktools.com`、`mcp.briktools.com/mcp`） |
+| **Official MCP Registry** | `io.github.qiwihui/briktools` | 已发布 `1.1.0`（`isLatest: true`） |
 | **Smithery** | 已关停 | 原 Smithery 平台已关停，对应配置已移除 |
 | **PulseMCP** | `https://www.pulsemcp.com/servers`（Submit） | 待提交：Package `@qiwihui/briktools-mcp`，Homepage `https://briktools.com/mcp/`，HTTP `https://mcp.briktools.com/mcp` |
 | **mcp.so** | `https://mcp.so/submit` | 待提交：GitHub `https://github.com/qiwihui/briktools`，npm `@qiwihui/briktools-mcp` |

@@ -192,7 +192,7 @@ Registered only in `stdio` mode (excluded from `--http` and Cloudflare Workers s
 
 - **Official MCP Registry**: `server.json` (`io.github.qiwihui/briktools`)
 - **Glama**: `glama.json` (`maintainers: ["qiwihui"]`)
-- **MCPRush**: Listed at `Pending submission under @qiwihui/briktools-mcp`
+- **MCPRush**: Listed at `https://mcprush.com/qiwihui/briktools-mcp`
 - **Docker Compose**: `docker-compose.yml` (port `3333`, `/health` check)
 - **Discovery Manifest**: deploy HTTP server and expose `GET /.well-known/mcp.json` and `GET /health`
 - **Skill Discovery**: bundle `SKILL.md` at the package root for agent skill registries
