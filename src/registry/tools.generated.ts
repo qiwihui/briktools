@@ -8153,8 +8153,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "json-formatter",
     "title": "JSON Formatter",
-    "description": "Pretty-print or minify JSON with custom indentation, key sorting, and line/column error checks.",
-    "answerSummary": "JSON Formatter cleans up compressed or messy JSON payloads in your browser with instant syntax validation. Choose 2-space, 4-space, or tab indentation, optionally sort object keys alphabetically, or switch to NDJSON (JSON Lines) mode while spotting syntax errors with exact line and column numbers. One-click Beautify and Minify buttons update the output immediately for copying or saving as .json. Local agents can also format JSON using the json_transform MCP tool.",
+    "description": "Pretty-print or minify JSON with key sorting, flatten/unflatten modes, mock JSON, and line/column syntax checks.",
+    "seoTitle": "JSON Formatter — Format, Sort Keys & Flatten JSON | BrikTools",
+    "seoDescription": "Format, minify, sort keys alphabetically, flatten or unflatten nested objects, and generate mock JSON locally in your browser with line/column error checks.",
+    "answerSummary": "JSON Formatter beautifies, validates, minifies, sorts keys, and flattens nested JSON payloads directly inside your browser with zero uploads. Switch between 2-space, 4-space, or tab indentation, enable deep alphabetical key sorting, flatten or unflatten nested paths into dot-notation records, generate sample mock JSON data, or switch to NDJSON (JSON Lines) mode. Syntax errors pinpoint exact line and column coordinates immediately. Automated formatting, key sorting, and flattening are also exposed to local agents via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -8176,32 +8178,32 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates",
-      "csv-missing"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv",
+      "json-validator"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-formatter"
     },
     "howToSteps": [
-      "Paste raw JSON text or open a local .json file in the input editor.",
-      "Select 2 spaces, 4 spaces, or tab indentation and toggle Sort keys if desired.",
-      "Click Beautify or Minify, then copy or export the validated JSON output."
+      "Paste raw JSON or NDJSON text, generate sample mock JSON, or open a local .json file.",
+      "Choose 2-space, 4-space, or tab indentation, or toggle Sort Keys and Flatten / Unflatten modes.",
+      "Click Beautify or Minify, verify syntax diagnostics, and copy or save the validated .json output."
     ],
     "faqs": [
       {
-        "q": "Can JSON Formatter handle NDJSON / JSON Lines files?",
-        "a": "Yes. Toggle JSON Lines to validate and format newline-delimited JSON records cleanly."
+        "q": "Can JSON Formatter sort object keys and flatten nested JSON in one place?",
+        "a": "Yes. You can toggle deep key sorting or switch directly into Flatten and Unflatten modes inside JSON Formatter without visiting separate pages."
       },
       {
         "q": "Does sorting keys alter array element order?",
         "a": "No. Sort keys alphabetizes object property keys recursively while keeping array item order untouched."
       },
       {
-        "q": "Can I format JSON from the command line or AI tools?",
-        "a": "Yes. Use the json_transform MCP tool to pretty-print, minify, or sort JSON payloads locally."
+        "q": "Can I format or flatten JSON via MCP from an AI coding agent?",
+        "a": "Yes. Use the json_transform MCP tool to pretty-print, minify, sort keys, or flatten JSON payloads locally."
       }
     ]
   },
@@ -8229,10 +8231,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates",
-      "csv-missing"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv",
+      "json-validator"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -8262,7 +8264,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-studio",
     "title": "CSV Studio",
     "description": "Clean, deduplicate, profile, chart, filter, and convert CSV or TSV tables to JSON and SQL locally.",
-    "canonicalSlug": "csv-cleaner",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Studio parses RFC 4180 delimited spreadsheets in browser memory for fast inspection, cleanup, and format conversion. Auto-detect comma, tab, semicolon, or pipe delimiters, spot ragged rows with mismatched column counts, and review per-column data types, missing counts, and numeric min/mean/median stats. Deduplicate rows, fill missing cells, split or merge columns, plot quick bar or line SVG charts, and export clean CSV, JSON, or SQL batches. Automation is also available via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8285,9 +8287,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8341,9 +8343,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8371,63 +8373,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "csv-analyzer",
-    "title": "CSV Analyzer",
-    "description": "Column types, statistics, distributions and outliers",
-    "answerSummary": "CSV Analyzer is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv analyzer. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
-    "supportedFormats": [
-      "CSV",
-      "TSV",
-      "JSON",
-      "SQL"
-    ],
-    "mcpTool": "csv_transform",
-    "primaryCategory": "data",
-    "categories": [
-      "data"
-    ],
-    "inputTypes": [
-      "csv",
-      "text"
-    ],
-    "popularRank": 182,
-    "recommendedRank": 162,
-    "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates",
-      "csv-missing"
-    ],
-    "engineId": "csv-studio",
-    "preset": {
-      "mode": "csv-analyzer"
-    },
-    "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into CSV Analyzer.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
-    ],
-    "faqs": [
-      {
-        "q": "How does CSV Analyzer handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
-      },
-      {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
-      },
-      {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
-      }
-    ]
-  },
-  {
-    "slug": "csv-cleaner",
-    "title": "CSV Cleaner",
-    "description": "Trim, dedupe, rename, split and convert columns",
-    "answerSummary": "CSV Cleaner is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv cleaner. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "title": "CSV Analyzer & Cleaner",
+    "description": "Analyze column stats, clean whitespace and duplicates, split or merge columns, plot charts, and export CSV/JSON/SQL.",
+    "seoTitle": "CSV Analyzer & Cleaner — Clean, Dedupe & Chart CSV | BrikTools",
+    "seoDescription": "Analyze CSV column types and stats, remove duplicates, clean blank rows, split or merge columns, plot SVG charts, and export CSV, JSON, or SQL locally.",
+    "answerSummary": "CSV Analyzer & Cleaner is an all-in-one browser spreadsheet workbench built on RFC 4180 PapaParse parsing. Inspect column data types, missing counts, and numeric min/mean/median stats, or switch directly to Clean, Deduplicate, Missing Values, Split/Merge Columns, Chart, and Mock CSV modes without switching URLs. Plot bar, line, or pie SVG charts from table columns and export cleaned CSV, JSON, or SQL locally. Every byte stays in browser memory and connects to agents via csv_transform.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -8444,14 +8394,69 @@ export const TOOLS: ToolDefinition[] = [
       "text"
     ],
     "popularRank": 6,
+    "recommendedRank": 162,
+    "relatedSlugs": [
+      "json-formatter",
+      "mock-data-generator",
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv",
+      "json-validator"
+    ],
+    "engineId": "csv-studio",
+    "preset": {
+      "mode": "csv-analyzer"
+    },
+    "howToSteps": [
+      "Paste CSV text, load a local .csv file, or generate mock CSV rows inside the workspace.",
+      "Inspect column distributions, clean whitespace, remove duplicates, split/merge columns, or plot charts.",
+      "Copy the cleaned dataset or download updated CSV, TSV, JSON, or SQL files locally."
+    ],
+    "faqs": [
+      {
+        "q": "Where did CSV Cleaner, Deduplicate, Split/Merge Columns, and CSV Chart go?",
+        "a": "All of those workflows are built directly into CSV Analyzer & Cleaner tabs so you can profile, clean, dedupe, split columns, and chart CSV in one page."
+      },
+      {
+        "q": "How are quoted commas and newlines inside CSV cells handled?",
+        "a": "PapaParse follows RFC 4180 quoting rules so embedded commas and line breaks inside quoted fields stay intact."
+      },
+      {
+        "q": "Can AI agents clean or summarize CSV files programmatically?",
+        "a": "Yes. The csv_transform MCP tool performs parsing, cleaning, deduplication, stats, and conversion locally."
+      }
+    ]
+  },
+  {
+    "slug": "csv-cleaner",
+    "title": "CSV Cleaner",
+    "description": "Trim, dedupe, rename, split and convert columns",
+    "canonicalSlug": "csv-analyzer",
+    "answerSummary": "CSV Cleaner is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv cleaner. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "supportedFormats": [
+      "CSV",
+      "TSV",
+      "JSON",
+      "SQL"
+    ],
+    "mcpTool": "csv_transform",
+    "primaryCategory": "data",
+    "categories": [
+      "data"
+    ],
+    "inputTypes": [
+      "csv",
+      "text"
+    ],
+    "popularRank": 183,
     "recommendedRank": 163,
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-chart",
-      "csv-duplicates",
-      "csv-missing"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8481,6 +8486,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-chart",
     "title": "CSV Chart",
     "description": "CSV Chart offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Chart is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv chart. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSV",
@@ -8502,9 +8508,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-duplicates",
-      "csv-missing"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8534,6 +8540,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-duplicates",
     "title": "CSV Duplicates",
     "description": "CSV Duplicates offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Duplicates is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv duplicates. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8556,9 +8563,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-missing"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8588,6 +8595,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-missing",
     "title": "CSV Missing",
     "description": "CSV Missing offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Missing is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv missing. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8610,9 +8618,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8642,6 +8650,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-split-column",
     "title": "CSV Split Column",
     "description": "CSV Split Column offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Split Column is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv split column. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8664,9 +8673,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8696,6 +8705,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-merge-columns",
     "title": "CSV Merge Columns",
     "description": "CSV Merge Columns offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "CSV Merge Columns is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv merge columns. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8718,9 +8728,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8772,9 +8782,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-to-json",
+      "json-to-csv",
+      "json-validator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8802,9 +8812,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "csv-to-json",
-    "title": "CSV to JSON",
+    "title": "CSV to JSON Converter",
     "description": "Transform CSV or TSV rows into typed JSON arrays of objects with auto delimiter detection.",
-    "answerSummary": "CSV to JSON turns spreadsheet exports and delimited logs into clean JSON object arrays inside your browser. Using PapaParse RFC 4180 parsing, it detects comma, tab, semicolon, or pipe delimiters automatically, uses the header row as object keys, and infers numeric and boolean values instead of leaving everything as strings. Preview the formatted JSON immediately, copy or download converted.json, or run headless conversions via the csv_transform MCP tool.",
+    "seoTitle": "CSV to JSON Converter — Parse Delimited Tables Locally | BrikTools",
+    "seoDescription": "Convert CSV or TSV spreadsheets into typed JSON arrays in your browser with automatic comma, tab, semicolon, and pipe delimiter detection.",
+    "answerSummary": "CSV to JSON Converter turns spreadsheet exports and delimited logs into clean JSON object arrays inside your browser. Using PapaParse RFC 4180 parsing, it detects comma, tab, semicolon, or pipe delimiters automatically, uses the header row as object keys, and infers numeric and boolean values instead of leaving everything as strings. Preview formatted JSON arrays immediately, copy or download converted.json without server limits, or run automated batch conversions locally via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -8826,16 +8838,16 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "json-to-csv",
+      "json-validator"
     ],
     "engineId": "csv-studio",
     "preset": {
       "mode": "csv-to-json"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or open a local spreadsheet export file.",
+      "Paste CSV or TSV text or open a local spreadsheet export file.",
       "Confirm delimiter auto-detection and whether the first line is a header row.",
       "Copy the generated JSON array or download it directly as converted.json."
     ],
@@ -8856,9 +8868,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "json-to-csv",
-    "title": "JSON to CSV",
-    "description": "Flatten JSON arrays into a spreadsheet",
-    "answerSummary": "JSON to CSV is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via json to csv. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "title": "JSON to CSV Converter",
+    "description": "Flatten JSON arrays and nested objects into downloadable RFC 4180 CSV tables locally.",
+    "seoTitle": "JSON to CSV Converter — Flatten Arrays to Spreadsheets | BrikTools",
+    "seoDescription": "Convert JSON arrays and nested objects into RFC 4180 CSV or TSV spreadsheets in your browser with automatic column header extraction and instant download.",
+    "answerSummary": "JSON to CSV Converter transforms nested JSON arrays and API exports into flat, spreadsheet-ready CSV files directly in your browser. It automatically extracts union headers across heterogeneous objects, flattens nested keys cleanly, quotes commas and embedded newlines per RFC 4180, and previews rows as an interactive table before download. Export converted.csv or copy delimited output for Excel and Google Sheets with zero server uploads, or automate via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -8880,39 +8894,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-validator"
     ],
     "engineId": "csv-studio",
     "preset": {
       "mode": "json-to-csv"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into JSON to CSV.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Paste a JSON array of objects or load a local .json export file.",
+      "Review flattened column headers and preview the generated spreadsheet rows.",
+      "Copy the CSV text or download the finished .csv spreadsheet locally."
     ],
     "faqs": [
       {
-        "q": "How does JSON to CSV handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "How are nested objects inside JSON arrays exported to CSV?",
+        "a": "Nested object fields flatten into dot-notation or serialized column values so tabular exports preserve every field."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "What if different JSON items have optional or missing keys?",
+        "a": "Union header collection discovers keys across all array records and fills missing cells cleanly."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Can I convert JSON back to CSV from an AI workflow?",
+        "a": "Yes. Both csv_transform and json_transform MCP tools support local structured data workflows."
       }
     ]
   },
   {
     "slug": "json-validator",
     "title": "JSON Validator",
-    "description": "Find syntax errors with exact line and column",
-    "answerSummary": "JSON Validator is a free online tool that performs json validator validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Validate JSON syntax strictly with exact line and column diagnostics in your browser.",
+    "seoTitle": "JSON Validator — Check Syntax & Line Errors Online | BrikTools",
+    "seoDescription": "Validate JSON payloads instantly in your browser with exact line and column error coordinates, trailing comma checks, and RFC 8259 strict parsing.",
+    "answerSummary": "JSON Validator checks API responses, config files, and NDJSON logs against strict RFC 8259 JSON rules right inside your browser tab. Paste broken JSON or open a local .json file to pinpoint missing commas, unquoted keys, trailing commas, or unclosed brackets with exact line and column coordinates. Once valid, switch tabs to inspect payload size, format indentation, or minify output without uploading sensitive tokens or proprietary schemas. Also available to coding agents via json_transform.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -8935,39 +8951,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-validator"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Validator.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste raw JSON text or drop a local .json file into the validator editor.",
+      "Review immediate pass/fail status and exact line and column error diagnostics.",
+      "Fix syntax errors inline, then format, minify, or copy the verified JSON payload."
     ],
     "faqs": [
       {
-        "q": "Does JSON Validator pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Does JSON Validator reject trailing commas and single-quoted keys?",
+        "a": "Yes. Standard JSON (RFC 8259) forbids trailing commas, comments, and single quotes, and the validator flags their exact line and column."
       },
       {
-        "q": "Can JSON Validator convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Can I validate large API payloads without server limits?",
+        "a": "Yes. Parsing runs strictly in your browser JavaScript engine with zero upload caps or external requests."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Is JSON validation exposed via MCP?",
+        "a": "Yes. The json_transform MCP tool supports strict JSON validation alongside formatting and conversion."
       }
     ]
   },
   {
     "slug": "json-viewer",
-    "title": "JSON Viewer",
-    "description": "Collapsible tree view for large documents",
-    "answerSummary": "JSON Viewer is a free online tool that performs json viewer validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "title": "JSON Viewer Online",
+    "description": "Explore nested JSON payloads in a collapsible interactive tree viewer and table grid locally.",
+    "seoTitle": "JSON Viewer Online — Collapsible Tree & Table Inspector | BrikTools",
+    "seoDescription": "Browse nested JSON objects and arrays as a collapsible interactive tree or table grid locally in your browser with node counts and path copying.",
+    "answerSummary": "JSON Viewer Online renders deeply nested JSON responses and configuration files as a fast, collapsible tree and structured grid directly in your browser. Expand or collapse individual branches, check array item counts and primitive value types at a glance, copy node paths or subtrees, and switch seamlessly between raw text and visual inspection. Private API payloads, webhooks, and customer exports remain completely inside local browser memory with zero network transfer.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -8990,39 +9008,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-viewer"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Viewer.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste a JSON payload or drop a local .json file into the viewer input.",
+      "Expand or collapse nested object and array nodes in the interactive tree or table grid.",
+      "Inspect primitive types and copy formatted subtrees or full JSON output locally."
     ],
     "faqs": [
       {
-        "q": "Does JSON Viewer pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Can JSON Viewer Online open large deeply nested API responses?",
+        "a": "Yes. Collapsible tree nodes keep large nested objects readable so you only expand the branches you need."
       },
       {
-        "q": "Can JSON Viewer convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Are private API payloads uploaded when browsing the JSON tree?",
+        "a": "Never. Tree construction and rendering happen entirely inside your local browser tab."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can I edit or reformat the JSON while viewing it?",
+        "a": "Yes. Switch tabs within the same JSON workspace to format, validate, query JSONPath, or diff payloads."
       }
     ]
   },
   {
     "slug": "json-schema",
-    "title": "JSON Schema",
-    "description": "JSON Schema offline in your browser with instant preview and export.",
-    "answerSummary": "JSON Schema is a free online tool that performs json schema validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "title": "JSON Schema Generator & Validator",
+    "description": "Infer JSON Schema definitions from sample JSON or validate payloads against schemas locally.",
+    "seoTitle": "JSON Schema Validator — Generate & Validate Draft 2020-12 | BrikTools",
+    "seoDescription": "Infer Draft 2020-12 JSON Schemas from sample payloads or validate JSON instances against schema rules locally in your browser with zero uploads.",
+    "answerSummary": "JSON Schema Validator infers Draft 2020-12 schemas from example JSON payloads and validates API data against custom schema rules directly in your browser. Paste a sample JSON response to generate typed properties, required arrays, and nested array item definitions in one click, or supply your own schema to verify types, enums, formats, and bounds immediately. Keep internal API contracts and proprietary schemas off third-party servers, with MCP access via json_transform.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9045,39 +9065,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-schema"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Schema.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste sample JSON data to infer a Draft 2020-12 schema, or paste your existing schema definition.",
+      "Provide the candidate JSON payload to test required properties, value types, and constraints.",
+      "Review validation matches or path-level errors and copy the generated JSON Schema."
     ],
     "faqs": [
       {
-        "q": "Does JSON Schema pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Which JSON Schema draft version does the generator emit?",
+        "a": "Generated schemas target modern JSON Schema Draft 2020-12 with explicit type, properties, items, and required fields."
       },
       {
-        "q": "Can JSON Schema convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Can I generate a schema from nested arrays of objects?",
+        "a": "Yes. Array item structures and nested child objects are traversed recursively to infer complete property definitions."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Are private API schemas transmitted anywhere during validation?",
+        "a": "No. Schema inference and instance validation execute strictly inside local browser JavaScript memory."
       }
     ]
   },
   {
     "slug": "json-diff",
     "title": "JSON Diff",
-    "description": "Compare two JSON documents, key order ignored",
-    "answerSummary": "JSON Diff is a free online tool that performs json diff validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_diff MCP tool.",
+    "description": "Compare two JSON documents structurally with key-order-insensitive diff highlights.",
+    "seoTitle": "JSON Diff — Compare & Highlight JSON Differences | BrikTools",
+    "seoDescription": "Compare two JSON objects or arrays structurally in your browser, ignore key order or whitespace differences, and inspect added, removed, or modified fields.",
+    "answerSummary": "JSON Diff compares two JSON objects or arrays structurally inside your browser, catching added, deleted, and modified keys while ignoring formatting whitespace or object property ordering differences. Paste an original baseline on the left and an updated payload on the right to isolate API contract regressions, config drift, or webhook changes in seconds. Because diffing runs strictly in client-side memory, production payloads and .env-derived JSON stay completely private. Also available via text_diff MCP.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9100,39 +9122,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-diff"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Diff.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste the baseline JSON payload into the Left (Original) pane.",
+      "Paste the modified JSON payload into the Right (Changed) pane.",
+      "Review highlighted key additions, deletions, and value changes with key order normalized."
     ],
     "faqs": [
       {
-        "q": "Does JSON Diff pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Does JSON Diff report false changes when object keys are in a different order?",
+        "a": "No. Structural comparison normalizes object key order so identical key-value pairs match cleanly."
       },
       {
-        "q": "Can JSON Diff convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Can I compare minified JSON against pretty-printed JSON?",
+        "a": "Yes. JSON parsing ignores indentation and whitespace differences before computing the diff."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Does the MCP server support JSON and text diffing?",
+        "a": "Yes. The text_diff MCP tool computes structural JSON and line-by-line diffs locally."
       }
     ]
   },
   {
     "slug": "tsv-to-csv",
-    "title": "TSV to CSV",
-    "description": "Tab-separated to comma-separated, with correct quoting",
-    "answerSummary": "TSV to CSV is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via tsv to csv. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "title": "TSV to CSV Converter",
+    "description": "Convert bi-directionally between TSV and CSV with proper RFC 4180 cell quoting locally.",
+    "seoTitle": "TSV to CSV Converter — Bidirectional TSV & CSV Online | BrikTools",
+    "seoDescription": "Convert between TSV (tab-separated) and CSV (comma-separated) files bi-directionally in your browser with RFC 4180 quoting and custom delimiters.",
+    "answerSummary": "TSV to CSV Converter translates between tab-separated values (TSV) and comma-separated values (CSV) bi-directionally right inside your browser tab. Switch between TSV -> CSV and CSV -> TSV in one click while PapaParse handles RFC 4180 quoting automatically whenever cell values contain commas, tabs, double quotes, or embedded line breaks. Paste copied Google Sheets or database query grids directly and export clean spreadsheets locally without uploads. Also exposed via csv_transform MCP.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -9154,31 +9178,31 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
       "mode": "tsv-to-csv"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into TSV to CSV.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Paste TSV or CSV text or drop a local .tsv or .csv export file.",
+      "Choose TSV -> CSV or CSV -> TSV direction (both directions run in this same workspace).",
+      "Copy the converted table text or download the finished .csv or .tsv file."
     ],
     "faqs": [
       {
-        "q": "How does TSV to CSV handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "Can I also convert CSV back to TSV on this page?",
+        "a": "Yes. Switch the output delimiter between Comma (CSV) and Tab (TSV) to convert bi-directionally in one place."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "What happens when a TSV cell contains commas inside text?",
+        "a": "RFC 4180 serialization automatically wraps cells containing commas or quotes in double quotes so columns never shift."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Are pasted spreadsheet tabs sent to an external backend?",
+        "a": "Never. Parsing and re-delimiting run completely in browser memory."
       }
     ]
   },
@@ -9186,6 +9210,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-to-tsv",
     "title": "CSV to TSV",
     "description": "Comma-separated to tab-separated",
+    "canonicalSlug": "tsv-to-csv",
     "answerSummary": "CSV to TSV is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv to tsv. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -9208,9 +9233,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9262,9 +9287,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9293,8 +9318,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "csv-validator",
     "title": "CSV Validator",
-    "description": "Find ragged rows, duplicate headers and parse errors",
-    "answerSummary": "CSV Validator is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv validator. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "description": "Detect ragged CSV rows, duplicate column headers, and RFC 4180 quote errors locally.",
+    "seoTitle": "CSV Validator — Check Malformed Rows & Headers Online | BrikTools",
+    "seoDescription": "Validate CSV and TSV files against RFC 4180 rules in your browser to catch ragged rows, mismatched column counts, duplicate headers, and unclosed quotes.",
+    "answerSummary": "CSV Validator audits CSV and TSV files against RFC 4180 syntax rules directly inside your browser before broken imports break database pipelines. Inspect every row for mismatched column counts (ragged rows), unclosed double quotes, duplicate or empty header names, and inconsistent delimiters, with row numbers flagged immediately. Fix or clean issues directly in the connected workspace without uploading sensitive customer or financial spreadsheets. Also available programmatically via csv_transform MCP.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -9316,31 +9343,31 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
       "mode": "csv-validator"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into CSV Validator.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Paste delimited text or load a local .csv or .tsv file into the validator.",
+      "Review immediate RFC 4180 diagnostics for ragged row widths, unclosed quotes, and duplicate headers.",
+      "Jump directly to flagged row numbers or switch tabs to clean and re-export valid CSV."
     ],
     "faqs": [
       {
-        "q": "How does CSV Validator handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "What is a ragged row in a CSV file?",
+        "a": "A ragged row has more or fewer columns than the header row, usually caused by unescaped commas inside a cell or truncated exports."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "Does CSV Validator check for duplicate header column names?",
+        "a": "Yes. Duplicate or blank header columns are highlighted automatically so SQL and JSON imports do not overwrite fields."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Can sensitive payroll or CRM CSV exports be validated offline?",
+        "a": "Yes. All validation runs 100% locally in your browser tab with zero server uploads."
       }
     ]
   },
@@ -9370,9 +9397,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9423,9 +9450,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9475,9 +9502,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9527,9 +9554,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9557,9 +9584,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "yaml-json",
-    "title": "YAML ⇄ JSON Converter",
+    "title": "YAML to JSON Converter",
     "description": "Convert bi-directionally between YAML and JSON with indentation, key sorting, and syntax checks.",
-    "answerSummary": "YAML ⇄ JSON Converter translates configuration files and API specs cleanly in both directions right in your browser. Powered by js-yaml, it converts JSON objects into readable 2-space or 4-space YAML—or parses YAML manifests back into strict, indented JSON—while flagging parse errors immediately. You can also drop local .yaml, .yml, or .json files directly into the editor, sort keys, and automate conversions through the json_transform MCP tool.",
+    "seoTitle": "YAML to JSON Converter — Bidirectional YAML & JSON | BrikTools",
+    "seoDescription": "Convert YAML manifests to strict JSON or format JSON back into clean 2-space or 4-space YAML in your browser with key sorting and zero file uploads.",
+    "answerSummary": "YAML to JSON Converter translates Kubernetes manifests, GitHub Actions workflows, and OpenAPI configs cleanly in both directions right inside your browser. Powered by js-yaml, it converts JSON objects into readable 2-space or 4-space YAML or parses YAML documents back into strict indented JSON while catching syntax mistakes immediately. Drop local .yaml, .yml, or .json files directly into the workspace, sort keys alphabetically, or run automated bidirectional conversions locally through the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9582,23 +9611,23 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "yaml-json"
     },
     "howToSteps": [
-      "Select JSON → YAML or YAML → JSON direction at the top of the workspace.",
+      "Select YAML -> JSON or JSON -> YAML direction at the top of the converter.",
       "Paste your source config or open a local .yaml, .yml, or .json file.",
       "Adjust indentation or key sorting, then copy or download the converted file."
     ],
     "faqs": [
       {
         "q": "Can I convert Kubernetes or GitHub Actions YAML files to JSON?",
-        "a": "Yes. Switch to YAML → JSON and paste or drop any .yml or .yaml manifest to inspect it as JSON."
+        "a": "Yes. Switch to YAML -> JSON and paste or drop any .yml or .yaml manifest to inspect it as strict JSON."
       },
       {
         "q": "Does YAML conversion preserve key order or sort keys?",
@@ -9606,15 +9635,17 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         "q": "Is YAML-to-JSON conversion supported by MCP?",
-        "a": "Yes. The json_transform MCP tool handles YAML ⇄ JSON conversion for local AI agents."
+        "a": "Yes. The json_transform MCP tool handles bidirectional YAML and JSON conversion for local AI agents."
       }
     ]
   },
   {
     "slug": "json-minifier",
     "title": "JSON Minifier",
-    "description": "Remove whitespace and see the size saved",
-    "answerSummary": "JSON Minifier is a free online tool that performs json minifier validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Remove JSON whitespace and line breaks locally while measuring exact payload byte savings.",
+    "seoTitle": "JSON Minifier — Compress & Strip Whitespace Locally | BrikTools",
+    "seoDescription": "Minify JSON payloads by stripping indentation, spaces, and line breaks in your browser while validating syntax and measuring exact byte savings.",
+    "answerSummary": "JSON Minifier strips unnecessary spaces, tabs, and line breaks from formatted JSON files directly inside your browser, producing compact single-line output ready for HTTP payloads, environment variables, or local storage. Before minifying, it validates JSON syntax strictly so stray trailing commas or broken quotes are caught immediately, while displaying original byte size, minified byte size, and percentage reduction side by side. Local automation is also available through the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9637,31 +9668,31 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-minifier"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Minifier.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste formatted JSON or open a local .json file in the input pane.",
+      "Review automatic syntax validation along with original vs. minified byte savings.",
+      "Copy the single-line compressed JSON or download the compact .json file."
     ],
     "faqs": [
       {
-        "q": "Does JSON Minifier pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Does minifying JSON change string values or spaces inside strings?",
+        "a": "No. Only structural whitespace outside quoted keys and string values is stripped; string contents stay identical."
       },
       {
-        "q": "Can JSON Minifier convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "What happens if my input JSON has a syntax error?",
+        "a": "The parser prevents silent corruption and reports the exact line and column of the syntax error first."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can I put minified JSON directly into a single-line .env variable?",
+        "a": "Yes. Compact single-line output is ideal for environment variables, Kubernetes config maps, and compact REST bodies."
       }
     ]
   },
@@ -9669,6 +9700,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "json-sort-keys",
     "title": "JSON Sort Keys",
     "description": "Alphabetize keys at every level",
+    "canonicalSlug": "json-formatter",
     "answerSummary": "JSON Sort Keys is a free online tool that performs json sort keys validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
@@ -9692,9 +9724,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9724,6 +9756,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "json-flatten",
     "title": "JSON Flatten",
     "description": "Nested objects to dot-path keys",
+    "canonicalSlug": "json-formatter",
     "answerSummary": "JSON Flatten is a free online tool that performs json flatten validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
@@ -9747,9 +9780,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9779,6 +9812,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "json-unflatten",
     "title": "JSON Unflatten",
     "description": "Dot-path keys back to nested JSON",
+    "canonicalSlug": "json-formatter",
     "answerSummary": "JSON Unflatten is a free online tool that performs json unflatten validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
@@ -9802,9 +9836,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9833,8 +9867,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "json-escape",
     "title": "JSON Escape",
-    "description": "Turn text into a JSON string literal",
-    "answerSummary": "JSON Escape is a free online tool that performs json escape validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Escape multiline text, quotes, and special characters into valid JSON string literals locally.",
+    "seoTitle": "JSON Escape — Escape Text & Quotes for JSON Strings | BrikTools",
+    "seoDescription": "Escape quotes, backslashes, newlines, tabs, and control characters into valid JSON-safe string literals instantly inside your browser.",
+    "answerSummary": "JSON Escape safely encodes raw multiline text, HTML markup, SQL queries, or regex patterns into valid JSON-escaped string literals directly inside your browser. Special characters including double quotes (\"), backslashes (\\), newlines (\\n), tabs (\\t), and control bytes are escaped strictly per RFC 8259 so pasted strings never break API request bodies or test fixtures. Toggle outer quotes as needed, copy in one click, or run locally via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9857,39 +9893,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-escape"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Escape.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste plain text, code snippets, HTML, or multiline templates into the input pane.",
+      "Inspect the live RFC 8259 escaped JSON string output with quotes and newlines handled.",
+      "Copy the escaped literal cleanly into your JSON payload, code, or API test."
     ],
     "faqs": [
       {
-        "q": "Does JSON Escape pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Which characters does JSON Escape convert?",
+        "a": "Double quotes, backslashes, newlines, carriage returns, tabs, backspace, form feed, and ASCII control characters are escaped per RFC 8259."
       },
       {
-        "q": "Can JSON Escape convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Why use JSON Escape before pasting SQL or HTML into a JSON request?",
+        "a": "Raw newlines and unescaped double quotes inside SQL or HTML break JSON parsers; escaping ensures valid single-line JSON strings."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can I reverse an escaped JSON string back to readable text?",
+        "a": "Yes. Use JSON Unescape in the same JSON workspace to restore escaped strings to readable text."
       }
     ]
   },
   {
     "slug": "json-unescape",
     "title": "JSON Unescape",
-    "description": "Turn a JSON string literal back into text",
-    "answerSummary": "JSON Unescape is a free online tool that performs json unescape validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "description": "Unescape JSON string literals with \\n, \\\", and Unicode sequences back to clean text.",
+    "seoTitle": "JSON Unescape — Unescape JSON String Literals Online | BrikTools",
+    "seoDescription": "Convert escaped JSON string literals (\\n, \\\", \\\\, \\uXXXX) back into readable text or formatted JSON objects locally in your browser.",
+    "answerSummary": "JSON Unescape strips backslashes, escaped quotes, newline tokens (\\n, \\r, \\t), and \\uXXXX Unicode escapes from stringified JSON payloads inside your browser. Paste double-encoded log lines, serialized API strings, or string-wrapped JSON from databases and debuggers to restore readable text or valid JSON objects in one click. All string decoding runs client-side with UTF-16 surrogate pair support and zero telemetry. Also accessible to local AI coding tools through json_transform.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9912,39 +9950,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-unescape"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Unescape.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste an escaped JSON string literal or double-serialized log snippet into the input editor.",
+      "Run Unescape to decode \\\", \\\\, \\n, \\t, and \\uXXXX sequences cleanly.",
+      "Copy the restored text or switch to Format to pretty-print nested JSON objects."
     ],
     "faqs": [
       {
-        "q": "Does JSON Unescape pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Can JSON Unescape fix double-encoded JSON strings from logs?",
+        "a": "Yes. Unescaping removes the outer escaping layer so serialized JSON strings turn back into parseable objects."
       },
       {
-        "q": "Can JSON Unescape convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Are Unicode escape sequences like \\u003c and emojis decoded?",
+        "a": "Yes. Standard \\uXXXX escapes and UTF-16 surrogate pairs decode into their native characters."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Does unescaping send sensitive log snippets to a server?",
+        "a": "Never. Decoding uses local browser JavaScript string and JSON parsing with zero network calls."
       }
     ]
   },
   {
     "slug": "json-path",
-    "title": "JSON Path",
-    "description": "JSON Path offline in your browser with instant preview and export.",
-    "answerSummary": "JSON Path is a free online tool that performs json path validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "title": "JSONPath Evaluator",
+    "description": "Test JSONPath queries, wildcards, slices, and filters against JSON documents locally.",
+    "seoTitle": "JSONPath Evaluator — Query & Filter Nested JSON Online | BrikTools",
+    "seoDescription": "Run JSONPath expressions ($.store.book[*], recursive descent .., slices, and filter predicates) against JSON payloads locally in your browser.",
+    "answerSummary": "JSONPath Evaluator lets you query, extract, and filter values from complex JSON structures interactively right inside your browser. Test root ($), child dot and bracket notation, wildcard (*), recursive descent (..), array slices ([0:3]), and filter predicates like $[?(@.price < 20)] against real API responses with live matched output. Copy extracted arrays or values immediately without uploading private tokens or logs, or automate queries via json_transform MCP.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -9967,39 +10007,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-path"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON Path.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste a JSON payload or load sample data into the JSON input editor.",
+      "Type a JSONPath query such as $.items[*].name or $..id into the expression bar.",
+      "Inspect matched nodes immediately and copy the extracted JSON result locally."
     ],
     "faqs": [
       {
-        "q": "Does JSON Path pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "Which JSONPath operators are supported?",
+        "a": "Root ($), child properties, bracket subscripts, wildcards (*), recursive descent (..), array slices, and comparison filter predicates are supported."
       },
       {
-        "q": "Can JSON Path convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Is JSONPath execution safe for sensitive webhook or customer payloads?",
+        "a": "Yes. Evaluation happens completely in browser JavaScript with zero server transmission."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can local AI agents run JSONPath queries with MCP?",
+        "a": "Yes. Pass operation=\"path\" and a path expression to the json_transform MCP tool."
       }
     ]
   },
   {
     "slug": "json-to-typescript",
-    "title": "JSON to Typescript",
-    "description": "JSON to Typescript offline in your browser with instant preview and export.",
-    "answerSummary": "JSON to Typescript is a free online tool that performs json to typescript validation, formatting, key sorting, flattening, path querying, and YAML/TypeScript conversion. It supports JSON, YAML, TypeScript, JSON Schema inputs and outputs using native JSON parser, js-yaml, and recursive AST transforms with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
+    "title": "JSON to TypeScript Converter",
+    "description": "Generate clean TypeScript interfaces from JSON payloads with nested and optional type inference.",
+    "seoTitle": "JSON to TypeScript Converter — Generate Interfaces Online | BrikTools",
+    "seoDescription": "Infer clean TypeScript interfaces and type aliases from JSON payloads in your browser with nested objects, optional fields, and union types.",
+    "answerSummary": "JSON to TypeScript Converter inspects sample JSON payloads and generates strongly typed TypeScript interfaces directly inside your browser. Recursive AST inference detects primitive types, nullable values, homogeneous or mixed arrays, nested sub-interfaces, and optional properties across arrays of varied objects—producing readable PascalCase type definitions you can drop straight into frontend or Node.js projects. No API schemas ever leave your device, and local agents can call json_transform MCP.",
     "supportedFormats": [
       "JSON",
       "YAML",
@@ -10022,39 +10064,41 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "json-studio",
     "preset": {
       "mode": "json-to-typescript"
     },
     "howToSteps": [
-      "Paste JSON/YAML text or drop a .json file into JSON to Typescript.",
-      "Select indentation, key sorting, JSONPath query, or target output format and inspect live diagnostics.",
-      "Copy the formatted result or download the transformed file locally."
+      "Paste an example JSON object or API response payload into the editor.",
+      "Customize the root interface name and review inferred nested interfaces and optional keys.",
+      "Copy the generated TypeScript definitions directly into your .ts or .tsx file."
     ],
     "faqs": [
       {
-        "q": "Does JSON to Typescript pinpoint syntax errors with line or character context?",
-        "a": "Yes. Invalid JSON triggers an immediate parse diagnostic so you can locate missing commas or quotes fast."
+        "q": "How are arrays of objects with inconsistent properties typed?",
+        "a": "Array elements are merged across records so fields missing on some objects become optional properties (field?: type)."
       },
       {
-        "q": "Can JSON to Typescript convert between JSON, YAML, and TypeScript interfaces?",
-        "a": "Yes. It converts cleanly between JSON and YAML and infers nested TypeScript type definitions."
+        "q": "Does JSON to TypeScript handle null values and nested arrays?",
+        "a": "Yes. Nullable properties emit union types like string | null, and nested object arrays extract clean named child interfaces."
       },
       {
-        "q": "Is API payload data sent to any server?",
-        "a": "No. All parsing, formatting, and schema inference happen locally in JavaScript (and via local MCP when connected)."
+        "q": "Can AI agents generate TypeScript types from JSON via MCP?",
+        "a": "Yes. The json_transform MCP tool infers TypeScript interfaces deterministically."
       }
     ]
   },
   {
     "slug": "csv-to-sql",
-    "title": "CSV to SQL",
-    "description": "CSV to SQL offline in your browser with instant preview and export.",
-    "answerSummary": "CSV to SQL is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via csv to sql. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the csv_transform MCP tool.",
+    "title": "CSV to SQL Converter",
+    "description": "Generate SQL CREATE TABLE and escaped INSERT statements from CSV, TSV, or JSON locally.",
+    "seoTitle": "CSV to SQL Converter — Generate SQL INSERT from CSV & JSON | BrikTools",
+    "seoDescription": "Convert CSV, TSV, or JSON arrays into escaped CREATE TABLE and batched SQL INSERT statements for PostgreSQL, MySQL, and SQLite locally.",
+    "answerSummary": "CSV to SQL Converter transforms CSV, TSV, or JSON array records into ready-to-run CREATE TABLE schemas and batched SQL INSERT statements directly in your browser. Pick CSV or JSON input mode, customize the target table name and SQL dialect (PostgreSQL, MySQL, or SQLite), and watch column types (INTEGER, NUMERIC, BOOLEAN, TEXT) and single-quote escaping update automatically. Keep internal database seeds completely offline, or generate SQL statements locally via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
       "TSV",
@@ -10077,31 +10121,31 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
       "mode": "csv-to-sql"
     },
     "howToSteps": [
-      "Paste CSV/TSV text or drop a spreadsheet export into CSV to SQL.",
-      "Review column stats, filter or clean rows, or map delimiters and target export formats.",
-      "Copy or download the cleaned CSV, TSV, JSON, or SQL INSERT output locally."
+      "Choose CSV or JSON input source and paste your rows or load a local .csv / .json file.",
+      "Set your SQL table name, dialect (PostgreSQL, MySQL, SQLite), and optional CREATE TABLE toggle.",
+      "Copy the generated SQL INSERT batch or download the .sql script locally."
     ],
     "faqs": [
       {
-        "q": "How does CSV to SQL handle quoted commas and custom delimiters?",
-        "a": "It uses RFC 4180-compliant PapaParse parsing with auto-detection for comma, tab, semicolon, and pipe delimiters."
+        "q": "Can I generate SQL INSERT statements from JSON arrays here too?",
+        "a": "Yes. Toggle the input source between CSV and JSON directly inside CSV to SQL Converter."
       },
       {
-        "q": "Can I convert CSV rows directly into JSON or SQL INSERT statements?",
-        "a": "Yes. One-click conversion modes generate structured JSON arrays or escaped SQL INSERT batches."
+        "q": "How are single quotes and NULL values handled in generated SQL?",
+        "a": "Embedded single quotes are safely doubled per ANSI SQL rules and empty cells can emit clean NULL literals."
       },
       {
-        "q": "Are sensitive customer or analytics spreadsheets uploaded?",
-        "a": "Never. Even multi-megabyte CSV files are parsed entirely in browser memory."
+        "q": "Does CSV to SQL transmit proprietary schema or table rows anywhere?",
+        "a": "Never. Schema type inference and SQL script generation happen completely inside browser memory."
       }
     ]
   },
@@ -10109,6 +10153,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "json-to-sql",
     "title": "JSON to SQL",
     "description": "JSON to SQL offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-to-sql",
     "answerSummary": "JSON to SQL is a free online tool that parses, cleans, filters, deduplicates, analyzes, and converts tabular datasets via json to sql. It supports CSV, TSV, JSON, SQL inputs and outputs using PapaParse RFC 4180 parser and Canvas charting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the json_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -10132,9 +10177,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -10164,6 +10209,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "mock-csv",
     "title": "Mock CSV",
     "description": "Mock CSV offline in your browser with instant preview and export.",
+    "canonicalSlug": "csv-analyzer",
     "answerSummary": "Mock CSV is a free online tool that computes descriptive statistics or generates structured mock csv datasets in JSON and CSV. It supports JSON, CSV, Numbers inputs and outputs using deterministic client-side math and seeded/random generators with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "JSON",
@@ -10185,9 +10231,9 @@ export const TOOLS: ToolDefinition[] = [
       "json-formatter",
       "mock-data-generator",
       "csv-analyzer",
-      "csv-cleaner",
-      "csv-chart",
-      "csv-duplicates"
+      "csv-sort-filter",
+      "csv-to-json",
+      "json-to-csv"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -13733,6 +13779,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "mock-json",
     "title": "Mock JSON",
     "description": "Mock JSON client-side with instant live output and one-click copy.",
+    "canonicalSlug": "json-formatter",
     "answerSummary": "Mock JSON is a free online tool that computes descriptive statistics or generates structured mock json datasets in JSON and CSV. It supports JSON, CSV, Numbers inputs and outputs using deterministic client-side math and seeded/random generators with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "JSON",
@@ -29939,7 +29986,7 @@ export const MOST_USED_SLUGS: string[] = [
   "pdf-studio",
   "image-compress",
   "json-formatter",
-  "csv-cleaner",
+  "csv-analyzer",
   "color-tools",
   "gradient-generator",
   "qr-generator",

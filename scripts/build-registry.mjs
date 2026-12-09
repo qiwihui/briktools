@@ -8,8 +8,25 @@ const OVERRIDES_FILE = path.join(__dirname, 'tool-seo-overrides.json');
 const OUT_FILE = path.join(__dirname, '..', 'src', 'registry', 'tools.generated.ts');
 
 const CANONICAL_SLUG_MAP = {
+  // JSON -> json-formatter
   'json-studio': 'json-formatter',
-  'csv-studio': 'csv-cleaner',
+  'json-sort-keys': 'json-formatter',
+  'json-flatten': 'json-formatter',
+  'json-unflatten': 'json-formatter',
+  'mock-json': 'json-formatter',
+  // JSON/CSV -> csv-to-sql
+  'json-to-sql': 'csv-to-sql',
+  // CSV -> csv-analyzer
+  'csv-studio': 'csv-analyzer',
+  'csv-cleaner': 'csv-analyzer',
+  'csv-chart': 'csv-analyzer',
+  'csv-duplicates': 'csv-analyzer',
+  'csv-split-column': 'csv-analyzer',
+  'csv-merge-columns': 'csv-analyzer',
+  'csv-missing': 'csv-analyzer',
+  'mock-csv': 'csv-analyzer',
+  // CSV <-> TSV -> tsv-to-csv
+  'csv-to-tsv': 'tsv-to-csv',
 };
 
 const ENGLISH_OVERRIDES = fs.existsSync(OVERRIDES_FILE)
@@ -542,7 +559,7 @@ if (slugMap.size !== 546) {
 
 const MOST_USED_SLUGS = [
   'photo-editor', 'screenshot-studio', 'pdf-studio', 'image-compress',
-  'json-formatter', 'csv-cleaner', 'color-tools', 'gradient-generator',
+  'json-formatter', 'csv-analyzer', 'color-tools', 'gradient-generator',
   'qr-generator', 'invoice-generator', 'password-generator', 'markdown-editor',
   'regex-tester', 'unit-converter', 'social-image-maker', 'tone-generator',
 ];

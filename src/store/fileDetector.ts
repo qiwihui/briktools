@@ -60,7 +60,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'json',
       label: 'JSON detected',
       ext: 'JSON',
-      suggestedSlugs: ['json-studio', 'json-formatter', 'json-to-csv', 'json-to-typescript', 'yaml-json', 'json-schema'],
+      suggestedSlugs: ['json-formatter', 'json-validator', 'json-to-csv', 'json-to-typescript', 'yaml-json', 'json-schema'],
     };
   }
   if (name.endsWith('.csv') || name.endsWith('.tsv') || mime === 'text/csv') {
@@ -68,7 +68,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'csv',
       label: name.endsWith('.tsv') ? 'TSV detected' : 'CSV detected',
       ext,
-      suggestedSlugs: ['csv-studio', 'csv-analyzer', 'csv-to-json', 'csv-cleaner', 'csv-chart', 'csv-to-sql'],
+      suggestedSlugs: ['csv-analyzer', 'csv-to-json', 'csv-validator', 'tsv-to-csv', 'csv-to-sql', 'csv-formatter'],
     };
   }
   if (name.endsWith('.zip') || mime.includes('zip')) {

@@ -42,7 +42,7 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
     category: 'Data',
     description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.',
     params: 'input, operation (parse|clean|stats|dedupe|to_json|to_tsv|to_sql), delimiter?',
-    exampleSlug: 'csv-cleaner',
+    exampleSlug: 'csv-analyzer',
   },
   {
     name: 'text_clean_extract',

@@ -5,7 +5,7 @@
       "ogLocale": "en_US",
       "tagline": "546 Free Online Tools, No Upload",
       "siteDescription": "Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.",
-      "toolTitleSuffix": "Free Online Tool, No Upload",
+      "toolTitleSuffix": "Online Tool",
       "toolDescSuffix": "Runs 100% locally in your browser with zero file uploads.",
       "categoryToolsLabel": "Tools",
       "howToHeading": "How to use",
@@ -1185,17 +1185,18 @@
           "mcpTool": "json_transform"
         },
         {
-          "task": "Clean rows, dedupe, trim whitespace & convert CSV",
-          "toolSlug": "csv-cleaner",
-          "toolTitle": "CSV Cleaner",
+          "task": "Analyze, clean, dedupe, split columns & chart CSV",
+          "toolSlug": "csv-analyzer",
+          "toolTitle": "CSV Analyzer",
           "formats": "CSV, TSV, JSON, SQL",
           "mcpTool": "csv_transform"
         },
         {
-          "task": "Plot bar/line/pie charts directly from CSV tables",
-          "toolSlug": "csv-chart",
-          "toolTitle": "CSV Chart",
-          "formats": "CSV, TSV, JSON"
+          "task": "Convert between CSV, TSV, and structured JSON",
+          "toolSlug": "csv-to-json",
+          "toolTitle": "CSV to JSON",
+          "formats": "CSV, TSV, JSON",
+          "mcpTool": "csv_transform"
         },
         {
           "task": "Generate realistic mock JSON and CSV datasets",

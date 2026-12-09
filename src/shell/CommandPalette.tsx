@@ -40,10 +40,14 @@ export const CommandPalette: React.FC = () => {
     const ql = q.toLowerCase();
     const list: PaletteOption[] = [];
 
+    const resolveCanonicalTool = (tool: ToolDefinition): ToolDefinition =>
+      tool.canonicalSlug ? TOOL_BY_SLUG[tool.canonicalSlug] ?? tool : tool;
+
     if (!q) {
       for (const r of recentTools.slice(0, 4)) {
-        const tool = TOOL_BY_SLUG[r.slug];
-        if (tool) {
+        const rawTool = TOOL_BY_SLUG[r.slug];
+        const tool = rawTool ? resolveCanonicalTool(rawTool) : undefined;
+        if (tool && !list.some((x) => x.path === `/tools/${tool.slug}/`)) {
           list.push({
             id: `recent-${tool.slug}`,
             label: getToolTitle(tool, locale),
@@ -56,19 +60,18 @@ export const CommandPalette: React.FC = () => {
         }
       }
       for (const slug of favorites.slice(0, 4)) {
-        if (list.some((x) => x.path === `/tools/${slug}/`)) continue;
-        const tool = TOOL_BY_SLUG[slug];
-        if (tool) {
-          list.push({
-            id: `fav-${tool.slug}`,
-            label: getToolTitle(tool, locale),
-            subtitle: `${getCategoryMeta(locale, tool.primaryCategory).name} · ${t(locale, 'favoritesHeading')}`,
-            path: `/tools/${tool.slug}/`,
-            kind: 'tool',
-            catId: tool.primaryCategory,
-            tool,
-          });
-        }
+        const rawTool = TOOL_BY_SLUG[slug];
+        const tool = rawTool ? resolveCanonicalTool(rawTool) : undefined;
+        if (!tool || list.some((x) => x.path === `/tools/${tool.slug}/`)) continue;
+        list.push({
+          id: `fav-${tool.slug}`,
+          label: getToolTitle(tool, locale),
+          subtitle: `${getCategoryMeta(locale, tool.primaryCategory).name} · ${t(locale, 'favoritesHeading')}`,
+          path: `/tools/${tool.slug}/`,
+          kind: 'tool',
+          catId: tool.primaryCategory,
+          tool,
+        });
       }
     }
 
@@ -85,9 +88,14 @@ export const CommandPalette: React.FC = () => {
             else score = 15;
             return { tool, score };
           })
-          .sort((a, b) => b.score - a.score || a.tool.popularRank - b.tool.popularRank)
+          .sort(
+            (a, b) =>
+              b.score - a.score ||
+              (a.tool.canonicalSlug ? 1 : 0) - (b.tool.canonicalSlug ? 1 : 0) ||
+              a.tool.popularRank - b.tool.popularRank
+          )
           .slice(0, 28)
-          .map((x) => x.tool)
+          .map((x) => resolveCanonicalTool(x.tool))
       : getMostUsedTools().slice(0, 16);
 
     for (const tool of matchedTools) {

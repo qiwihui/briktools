@@ -7,7 +7,6 @@ import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
 import { getCategoryMeta, localePath, t, type TranslationDict } from '../i18n/translations';
 import {
   CATEGORIES,
-  CATEGORY_LISTINGS,
   getMostUsedTools,
   getToolsForCategory,
   TOOL_BY_SLUG,
@@ -26,7 +25,7 @@ const QUICK_ACTIONS: { slug: string; key: keyof TranslationDict }[] = [
   { slug: 'pdf-studio', key: 'qaEditPdf' },
   { slug: 'pdf-merge', key: 'qaMergePdfs' },
   { slug: 'json-formatter', key: 'qaJsonStudio' },
-  { slug: 'csv-cleaner', key: 'qaCsvStudio' },
+  { slug: 'csv-analyzer', key: 'qaCsvStudio' },
   { slug: 'color-tools', key: 'qaPickColors' },
   { slug: 'gradient-generator', key: 'qaGradientCss' },
   { slug: 'qr-generator', key: 'qaQrCode' },
@@ -315,7 +314,7 @@ export const DashboardPage: React.FC = () => {
         </div>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat) => {
-            const count = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+            const count = getToolsForCategory(cat.id).length;
             const catMeta = getCategoryMeta(locale, cat.id);
             return (
               <Link
@@ -346,7 +345,7 @@ export const DashboardPage: React.FC = () => {
       <section className="space-y-6">
         {CATEGORIES.map((cat) => {
           const tools = getToolsForCategory(cat.id).slice(0, 4);
-          const total = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+          const total = getToolsForCategory(cat.id).length;
           const catMeta = getCategoryMeta(locale, cat.id);
           return (
             <div key={cat.id} data-cat={cat.id} className="space-y-3">

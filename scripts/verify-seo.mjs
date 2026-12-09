@@ -388,15 +388,16 @@ for (const loc of LOCALES) {
 }
 
 const sitemapEn = fs.readFileSync(path.join(DIST, 'sitemap-en.xml'), 'utf8');
+const canonicalTools = tools.filter((t) => !t.canonicalSlug);
 for (const tool of tools) {
   const hasSlug = sitemapEn.includes(`/tools/${tool.slug}/`);
+  const inLlmsFull = llmsFull.includes(`/tools/${tool.slug}/`);
   if (tool.canonicalSlug) {
     if (hasSlug) fail(`sitemap-en.xml must exclude canonicalized slug ${tool.slug}`);
-  } else if (!hasSlug) {
-    fail(`sitemap-en.xml missing slug ${tool.slug}`);
-  }
-  if (!llmsFull.includes(`/tools/${tool.slug}/`)) {
-    fail(`llms-full.txt missing slug ${tool.slug}`);
+    if (inLlmsFull) fail(`llms-full.txt must exclude canonicalized slug ${tool.slug}`);
+  } else {
+    if (!hasSlug) fail(`sitemap-en.xml missing slug ${tool.slug}`);
+    if (!inLlmsFull) fail(`llms-full.txt missing slug ${tool.slug}`);
   }
 }
 
@@ -423,11 +424,16 @@ const samples = [
   ['de/pdf/index.html', { expectedLang: 'de', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/de/pdf/`, expectedOgImage: '/og/pdf.png', requireCategorySchema: true }],
   ['developer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/developer/`, expectedOgImage: '/og/developer.png', requireCategorySchema: true }],
   ['tools/photo-editor/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/photo-editor/`, expectedOgImage: '/og/images.png', requireToolSchema: true }],
-  ['tools/json-formatter/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
-  ['tools/csv-cleaner/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-cleaner/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/json-formatter/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedOgImage: '/og/data.png', requireToolSchema: true, requiredTitleIncludes: 'JSON Formatter — Format, Sort Keys & Flatten JSON', forbiddenTitleIncludes: 'Free Online Tool, No Upload' }],
+  ['tools/csv-analyzer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-analyzer/`, expectedOgImage: '/og/data.png', requireToolSchema: true, requiredTitleIncludes: 'CSV Analyzer & Cleaner — Clean, Dedupe & Chart CSV', forbiddenTitleIncludes: 'Free Online Tool, No Upload' }],
   ['tools/json-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
-  ['tools/csv-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-cleaner/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
-  ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
+  ['tools/json-sort-keys/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-analyzer/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-cleaner/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-analyzer/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-chart/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-analyzer/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-to-tsv/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/tsv-to-csv/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/json-to-sql/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-to-sql/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'Online Tool | BrikTools', forbiddenTitleIncludes: 'Free Online Tool, No Upload' }],
   ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, expectedOgImage: '/og/security.png', requireToolSchema: true }],
   ['tools/cron-helper/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/cron-helper/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Cron Expression Generator — Build & Explain Cron Schedules', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Cron Expression Generator</h1>', '<table>'] }],
   ['tools/css-shadow/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/css-shadow/`, expectedOgImage: '/og/design.png', requireToolSchema: true, requiredTitleIncludes: 'Box Shadow Generator — Layered CSS Shadow Builder', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Box Shadow Generator</h1>', '<table>'] }],
@@ -453,5 +459,5 @@ for (const [relPath, opts] of samples) {
 }
 
 console.log(
-  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, ${LOCALES.length} locale sitemaps (${expectedSitemapCount} URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar/he pages, localized tool titles, and JSON-LD schemas.`
+  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, ${LOCALES.length} locale sitemaps (${expectedSitemapCount} URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (${canonicalTools.length} canonical slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar/he pages, localized tool titles, and JSON-LD schemas.`
 );

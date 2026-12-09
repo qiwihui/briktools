@@ -1557,6 +1557,44 @@
         "title": "CSV Temizleyici",
         "description": "Boş ve yinelenen satırları temizleyip CSV, JSON veya SQL olarak dışa aktarın"
       }
+    },
+    "csv-analyzer": {
+      "zh": {
+        "title": "CSV 分析与清洗器",
+        "description": "在浏览器内分析列分布、清理空行与重复项、拆分合并列并绘制图表或导出 JSON/SQL"
+      },
+      "ja": {
+        "title": "CSV アナライザー・クリーナー",
+        "description": "CSV の列型・統計分析、重複削除、空白行整理、グラフ作成、JSON・SQL 変換をブラウザ内で完結"
+      },
+      "es": {
+        "title": "Analizador y Limpiador CSV",
+        "description": "Analiza columnas, elimina duplicados, limpia filas vacías, grafica y exporta CSV, JSON o SQL"
+      },
+      "fr": {
+        "title": "Analyseur et Nettoyeur CSV",
+        "description": "Analysez les colonnes, dédupliquez, nettoyez, tracez des graphiques et exportez en CSV, JSON ou SQL"
+      },
+      "de": {
+        "title": "CSV-Analyzer & Bereiniger",
+        "description": "Spaltenstatistik prüfen, Duplikate entfernen, bereinigen, Diagramme erstellen und als JSON/SQL exportieren"
+      },
+      "hi": {
+        "title": "CSV विश्लेषक व क्लीनर",
+        "description": "CSV कॉलम आँकड़े देखें, डुप्लिकेट व खाली पंक्तियाँ हटाएँ, चार्ट बनाएँ और JSON/SQL एक्सपोर्ट करें"
+      },
+      "ar": {
+        "title": "محلل ومنظف ملفات CSV",
+        "description": "تحليل الأعمدة وحذف التكرار وتنظيف الجداول ورسم المخططات وتصدير CSV أو JSON أو SQL محلياً"
+      },
+      "he": {
+        "title": "מנתח ומנקה קובצי CSV",
+        "description": "ניתוח עמודות, ניקוי כפילויות ושורות ריקות, גרפים וייצוא לקובץ CSV, JSON או SQL"
+      },
+      "tr": {
+        "title": "CSV Analiz ve Temizleyici",
+        "description": "Sütunları analiz edin, yinelenen satırları temizleyin, grafik çizin ve CSV, JSON veya SQL olarak dışa aktarın"
+      }
     }
   },
   "descTailTemplates": [

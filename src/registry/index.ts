@@ -26,7 +26,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Data',
     description: 'Explore, clean, chart and convert CSV and JSON.',
     colorVar: '--acid',
-    featuredSlugs: ['json-studio', 'csv-studio', 'json-formatter'],
+    featuredSlugs: ['json-formatter', 'csv-analyzer', 'json-to-csv'],
   },
   {
     id: 'developer',
@@ -112,11 +112,15 @@ export const TOOL_BY_SLUG: Record<string, ToolDefinition> = Object.fromEntries(
 
 export function getToolsForCategory(catId: CategoryId): ToolDefinition[] {
   const slugs = CATEGORY_LISTINGS[catId] ?? [];
-  return slugs.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  return slugs
+    .map((s) => TOOL_BY_SLUG[s])
+    .filter((t): t is ToolDefinition => Boolean(t && !t.canonicalSlug));
 }
 
 export function getMostUsedTools(): ToolDefinition[] {
-  return MOST_USED_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(Boolean);
+  return MOST_USED_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(
+    (t): t is ToolDefinition => Boolean(t && !t.canonicalSlug)
+  );
 }
 
 export function getRelatedTools(tool: ToolDefinition): ToolDefinition[] {

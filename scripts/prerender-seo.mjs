@@ -130,7 +130,7 @@ const BOT_USER_AGENTS = [
 
 const MCP_TOOLS = [
   { name: 'json_transform', category: 'Data', description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML/JSON, and infer TypeScript types.', exampleSlug: 'json-formatter', parameters: ['input', 'operation', 'path'], idempotentHint: true },
-  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-cleaner', parameters: ['input', 'operation', 'delimiter'], idempotentHint: true },
+  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-analyzer', parameters: ['input', 'operation', 'delimiter'], idempotentHint: true },
   { name: 'text_clean_extract', category: 'Text', description: 'Trim whitespace, deduplicate or sort lines, strip HTML, extract URLs/emails/numbers, and compute word stats.', exampleSlug: 'text-cleaner', parameters: ['text', 'operation'], idempotentHint: true },
   { name: 'case_convert', category: 'Text', description: 'Convert strings across camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and URL slugs.', exampleSlug: 'case-converter', parameters: ['text', 'targetCase'], idempotentHint: true },
   { name: 'encoding_convert', category: 'Developer', description: 'UTF-8 safe encode/decode for Base64, Base32, URL percent-encoding, HTML entities, Hex, Binary, Octal, and ROT13.', exampleSlug: 'base64', parameters: ['input', 'codec', 'direction'], idempotentHint: true },
@@ -386,7 +386,8 @@ async function main() {
     // Localized home links (fixes cross-locale links bug)
     const homeCatLinks = CATEGORIES.map((c) => {
       const locCat = locCategories[c.id] || c;
-      return `<li><a href="${prefix}/${c.id}/">${escHtml(locCat.name)} (${(listings[c.id] || []).length})</a>: ${escHtml(locCat.description)}</li>`;
+      const catCount = (listings[c.id] || []).filter((s) => !toolBySlug.get(s)?.canonicalSlug).length;
+      return `<li><a href="${prefix}/${c.id}/">${escHtml(locCat.name)} (${catCount})</a>: ${escHtml(locCat.description)}</li>`;
     }).join('');
     const homeFeaturedLinks = mostUsedSlugs
       .map((s) => toolBySlug.get(s))
@@ -452,7 +453,7 @@ async function main() {
     // 12 Categories
     for (const cat of CATEGORIES) {
       const locCat = locCategories[cat.id] || cat;
-      const catSlugs = listings[cat.id] || [];
+      const catSlugs = (listings[cat.id] || []).filter((s) => !toolBySlug.get(s)?.canonicalSlug);
       const catTitle =
         locale.code === 'en'
           ? `${locCat.name} ${locContent.categoryToolsLabel} (${catSlugs.length}) — ${BRAND.name}`
@@ -946,14 +947,15 @@ async function main() {
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
 
-  // 7. Write llms-full.txt (complete index of all 546 tools)
+  // 7. Write llms-full.txt (complete index of canonical indexed tools)
+  const canonicalTools = tools.filter((t) => !t.canonicalSlug);
   const llmsFullHeader = [
-    `# ${BRAND.name} — Complete Tool Directory (546 Tools)`,
+    `# ${BRAND.name} — Complete Tool Directory (${canonicalTools.length} Canonical Tools)`,
     '',
     `> Zero-upload browser tools & MCP server. Base URL: ${SITE_URL}`,
     '',
   ];
-  const llmsFullEntries = tools.map((t) => {
+  const llmsFullEntries = canonicalTools.map((t) => {
     const formats = t.supportedFormats?.length ? t.supportedFormats.join(', ') : 'Browser';
     const mcp = t.mcpTool ? ` | MCP: \`${t.mcpTool}\`` : '';
     return [

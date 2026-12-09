@@ -1,5 +1,5 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, Copy, GitFork, Loader2, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
@@ -116,7 +116,7 @@ export const ToolPage: React.FC = () => {
     setHeaderActions(null);
     setRelatedOpen(false);
     setLocalOpen(false);
-    if (tool) {
+    if (tool && !tool.canonicalSlug) {
       void markToolUsed(tool.slug);
       if (lastOpenedSlugRef.current !== tool.slug) {
         lastOpenedSlugRef.current = tool.slug;
@@ -142,6 +142,10 @@ export const ToolPage: React.FC = () => {
     if (!tool) return null;
     return React.lazy(() => loadToolEngine(tool.engineId));
   }, [tool?.engineId]);
+
+  if (tool?.canonicalSlug) {
+    return <Navigate to={localePath(locale, `/tools/${tool.canonicalSlug}/`)} replace />;
+  }
 
   if (!tool || !LazyEngine) {
     return (

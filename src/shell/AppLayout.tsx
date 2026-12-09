@@ -19,7 +19,7 @@ import {
 import { BRAND } from '../config/brand';
 import { getToolTitle } from '../i18n/toolsI18n';
 import { getCategoryMeta, localePath, stripLocalePrefix, t } from '../i18n/translations';
-import { CATEGORIES, CATEGORY_LISTINGS, TOOL_BY_SLUG } from '../registry';
+import { CATEGORIES, getToolsForCategory, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
 import { detectFileKind } from '../store/fileDetector';
 import type { CategoryId } from '../types/tool';
@@ -111,7 +111,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
             navigate(localePath(locale, '/tools/json-formatter/'));
           } else if (trimmed.includes(',') && trimmed.includes('\n')) {
-            navigate(localePath(locale, '/tools/csv-cleaner/'));
+            navigate(localePath(locale, '/tools/csv-analyzer/'));
           } else {
             navigate(localePath(locale, '/tools/word-counter/'));
           }
@@ -264,7 +264,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           {CATEGORIES.map((cat) => {
             const catActive = routePath === `/${cat.id}/`;
             const isExpanded = expandedCat === cat.id && !collapsed;
-            const totalInCat = CATEGORY_LISTINGS[cat.id]?.length ?? 0;
+            const totalInCat = getToolsForCategory(cat.id).length;
             const catMeta = getCategoryMeta(locale, cat.id);
 
             return (
