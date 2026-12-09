@@ -587,6 +587,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-optimizer",
     "title": "Image Optimizer",
     "description": "One-click WebP optimization for the web",
+    "canonicalSlug": "image-compress",
     "answerSummary": "Image Optimizer is a free online tool that performs fast image optimizer conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -639,6 +640,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-resize",
     "title": "Batch Resize",
     "description": "Resize dozens of images at once",
+    "canonicalSlug": "image-resize",
     "answerSummary": "Batch Resize is a free online tool that performs fast batch resize conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -691,6 +693,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-convert",
     "title": "Batch Convert",
     "description": "Batch Convert directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-convert",
     "answerSummary": "Batch Convert is a free online tool that performs fast batch convert conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -743,6 +746,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-compress",
     "title": "Batch Compress",
     "description": "Batch Compress directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-compress",
     "answerSummary": "Batch Compress is a free online tool that performs fast batch compress conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -795,6 +799,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-redact",
     "title": "Image Redact",
     "description": "Image Redact directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-pixelate",
     "answerSummary": "Image Redact is a free online tool that handles image redact tasks such as redaction, watermarking, caption overlays, and background removal locally. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D compositing and chroma/luminance masking with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -898,6 +903,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-split",
     "title": "Image Split",
     "description": "Image Split directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-crop",
     "answerSummary": "Image Split is a free online tool that executes pixel-accurate image split operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -1000,6 +1006,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "contact-sheet",
     "title": "Contact Sheet",
     "description": "Lay out many images in a captioned grid",
+    "canonicalSlug": "image-combine",
     "answerSummary": "Contact Sheet is a free online tool that executes pixel-accurate contact sheet operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -1106,6 +1113,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-palette",
     "title": "Image Palette",
     "description": "Image Palette directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "color-extractor",
     "answerSummary": "Image Palette is a free online tool that provides image palette capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -1160,6 +1168,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-dimensions",
     "title": "Image Dimensions",
     "description": "Width, height, aspect ratio and megapixels",
+    "canonicalSlug": "image-metadata",
     "answerSummary": "Image Dimensions is a free online tool that provides image dimensions capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -1368,6 +1377,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-effects",
     "title": "Image Effects",
     "description": "Image Effects directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Image Effects is a free online tool that applies real-time image effects color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1470,6 +1480,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sepia-filter",
     "title": "Sepia Filter",
     "description": "Warm vintage brown tones",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Sepia Filter is a free online tool that applies real-time sepia filter color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1521,6 +1532,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "invert-image",
     "title": "Invert Image",
     "description": "Invert Image directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Invert Image is a free online tool that applies real-time invert image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1572,6 +1584,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "duotone-generator",
     "title": "Duotone Generator",
     "description": "Duotone Generator directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Duotone Generator is a free online tool that applies real-time duotone generator color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1623,6 +1636,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "posterize-image",
     "title": "Posterize Image",
     "description": "Reduce to a few color levels",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Posterize Image is a free online tool that applies real-time posterize image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1674,6 +1688,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "threshold-image",
     "title": "Threshold Image",
     "description": "Threshold Image directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Threshold Image is a free online tool that applies real-time threshold image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1725,6 +1740,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "emboss-image",
     "title": "Emboss Image",
     "description": "Emboss Image directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Emboss Image is a free online tool that applies real-time emboss image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1776,6 +1792,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "edge-detection",
     "title": "Edge Detection",
     "description": "Sobel edges: outlines of an image",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Edge Detection is a free online tool that applies real-time edge detection color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1827,6 +1844,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "photo-to-sketch",
     "title": "Photo to Sketch",
     "description": "Photo to Sketch directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Photo to Sketch is a free online tool that applies real-time photo to sketch color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -1878,6 +1896,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "halftone-generator",
     "title": "Halftone Generator",
     "description": "Comic-style dot screens",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Halftone Generator is a free online tool that applies real-time halftone generator color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -1980,6 +1999,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "colorize-image",
     "title": "Colorize Image",
     "description": "Tint a whole image with one color",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Colorize Image is a free online tool that applies real-time colorize image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2031,6 +2051,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "vignette-effect",
     "title": "Vignette Effect",
     "description": "Vignette Effect directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Vignette Effect is a free online tool that applies real-time vignette effect color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2082,6 +2103,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "film-grain",
     "title": "Film Grain",
     "description": "Add analog grain and noise",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Film Grain is a free online tool that applies real-time film grain color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2184,6 +2206,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sharpen-image",
     "title": "Sharpen Image",
     "description": "Crisper detail",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Sharpen Image is a free online tool that applies real-time sharpen image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2235,6 +2258,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "gamma-correction",
     "title": "Gamma Correction",
     "description": "Brighten or darken midtones",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Gamma Correction is a free online tool that applies real-time gamma correction color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2286,6 +2310,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "hue-shift",
     "title": "Hue Shift",
     "description": "Rotate every color around the color wheel",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Hue Shift is a free online tool that applies real-time hue shift color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2337,6 +2362,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "solarize-image",
     "title": "Solarize Image",
     "description": "Solarize Image directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-filters",
     "answerSummary": "Solarize Image is a free online tool that applies real-time solarize image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PNG",
@@ -2388,6 +2414,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-color-blindness",
     "title": "Image Color Blindness",
     "description": "Image Color Blindness directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "color-blindness-simulator",
     "answerSummary": "Image Color Blindness is a free online tool that applies real-time image color blindness color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2439,6 +2466,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-viewer",
     "title": "Image Viewer",
     "description": "Zoom, pan and flip through images with the keyboard",
+    "canonicalSlug": "image-metadata",
     "answerSummary": "Image Viewer is a free online tool that provides image viewer capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2492,6 +2520,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-transform",
     "title": "Image Transform",
     "description": "Image Transform directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-rotate",
     "answerSummary": "Image Transform is a free online tool that executes pixel-accurate image transform operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2543,6 +2572,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-flip",
     "title": "Image Flip",
     "description": "Image Flip directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-rotate",
     "answerSummary": "Image Flip is a free online tool that executes pixel-accurate image flip operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2594,6 +2624,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-rotate",
     "title": "Batch Rotate",
     "description": "Rotate or flip many images at once",
+    "canonicalSlug": "image-rotate",
     "answerSummary": "Batch Rotate is a free online tool that executes pixel-accurate batch rotate operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2645,6 +2676,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-crop",
     "title": "Batch Crop",
     "description": "Batch Crop directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-crop",
     "answerSummary": "Batch Crop is a free online tool that executes pixel-accurate batch crop operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2696,6 +2728,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "image-border",
     "title": "Image Border",
     "description": "Image Border directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "rounded-corners",
     "answerSummary": "Image Border is a free online tool that executes pixel-accurate image border operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2798,6 +2831,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "circle-crop",
     "title": "Circle Crop",
     "description": "Crop to a circle, for avatars and profile photos",
+    "canonicalSlug": "image-crop",
     "answerSummary": "Circle Crop is a free online tool that executes pixel-accurate circle crop operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2849,6 +2883,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "screenshot-stitch-vertical",
     "title": "Screenshot Stitch Vertical",
     "description": "Screenshot Stitch Vertical directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-combine",
     "answerSummary": "Screenshot Stitch Vertical is a free online tool that executes pixel-accurate screenshot stitch vertical operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2900,6 +2935,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "screenshot-stitch-horizontal",
     "title": "Screenshot Stitch Horizontal",
     "description": "Screenshot Stitch Horizontal directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-combine",
     "answerSummary": "Screenshot Stitch Horizontal is a free online tool that executes pixel-accurate screenshot stitch horizontal operations including cropping, rotation, stitching, borders, and tile splitting. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D affine transforms and grid slicing with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -2951,6 +2987,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "browser-mockup",
     "title": "Browser Mockup",
     "description": "Put a screenshot in a browser window",
+    "canonicalSlug": "screenshot-studio",
     "answerSummary": "Browser Mockup is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -3002,6 +3039,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "macos-window-frame",
     "title": "macOS Window Frame",
     "description": "Screenshot in a macOS window with traffic lights",
+    "canonicalSlug": "screenshot-studio",
     "answerSummary": "macOS Window Frame is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -3053,6 +3091,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "windows-window-frame",
     "title": "Windows Window Frame",
     "description": "Screenshot in a Windows-style title bar",
+    "canonicalSlug": "screenshot-studio",
     "answerSummary": "Windows Window Frame is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -3104,6 +3143,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "phone-mockup",
     "title": "Phone Mockup",
     "description": "Screenshot inside a modern phone frame",
+    "canonicalSlug": "screenshot-studio",
     "answerSummary": "Phone Mockup is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -3155,6 +3195,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "laptop-mockup",
     "title": "Laptop Mockup",
     "description": "Screenshot on a laptop screen",
+    "canonicalSlug": "screenshot-studio",
     "answerSummary": "Laptop Mockup is a free online tool that wraps product screenshots inside crisp macOS, Windows, browser, phone, or laptop frames with custom backgrounds. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D window chrome rendering with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -3560,6 +3601,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "avif-to-jpg",
     "title": "AVIF to JPG",
     "description": "Convert AVIF images to JPG, one or many",
+    "canonicalSlug": "image-convert",
     "answerSummary": "AVIF to JPG is a free online tool that performs fast avif to jpg conversions, quality compression, and batch resizing across single files or folders. It supports AVIF, JPG, PNG, WebP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "AVIF",
@@ -3612,6 +3654,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "avif-to-png",
     "title": "AVIF to PNG",
     "description": "Convert AVIF images to PNG, one or many",
+    "canonicalSlug": "image-convert",
     "answerSummary": "AVIF to PNG is a free online tool that performs fast avif to png conversions, quality compression, and batch resizing across single files or folders. It supports AVIF, JPG, PNG, WebP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "AVIF",
@@ -3664,6 +3707,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "bmp-to-png",
     "title": "BMP to PNG",
     "description": "Convert BMP images to PNG, one or many",
+    "canonicalSlug": "image-convert",
     "answerSummary": "BMP to PNG is a free online tool that performs fast bmp to png conversions, quality compression, and batch resizing across single files or folders. It supports BMP, PNG, JPG, WebP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "BMP",
@@ -3716,6 +3760,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "gif-to-png",
     "title": "GIF to PNG",
     "description": "Convert GIF images to PNG, one or many",
+    "canonicalSlug": "image-convert",
     "answerSummary": "GIF to PNG is a free online tool that performs fast gif to png conversions, quality compression, and batch resizing across single files or folders. It supports GIF, PNG, WebP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "GIF",
@@ -3874,6 +3919,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "text-favicon",
     "title": "Text Favicon",
     "description": "Text Favicon directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "favicon-generator",
     "answerSummary": "Text Favicon is a free online tool that provides text favicon capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports ICO, PNG, SVG inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ICO",
@@ -3978,6 +4024,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "app-icon-generator",
     "title": "App Icon Generator",
     "description": "Every iOS and Android launcher icon size from one image",
+    "canonicalSlug": "favicon-generator",
     "answerSummary": "App Icon Generator is a free online tool that provides app icon generator capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports ICO, PNG, SVG inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ICO",
@@ -4082,6 +4129,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "remove-white-background",
     "title": "Remove White Background",
     "description": "Turn white pixels transparent, including inside letters",
+    "canonicalSlug": "remove-background",
     "answerSummary": "Remove White Background is a free online tool that handles remove white background tasks such as redaction, watermarking, caption overlays, and background removal locally. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D compositing and chroma/luminance masking with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4133,6 +4181,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "signature-extractor",
     "title": "Signature Extractor",
     "description": "Lift a handwritten signature off paper as a transparent PNG",
+    "canonicalSlug": "remove-background",
     "answerSummary": "Signature Extractor is a free online tool that handles signature extractor tasks such as redaction, watermarking, caption overlays, and background removal locally. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D compositing and chroma/luminance masking with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4185,6 +4234,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "green-screen-remover",
     "title": "Green Screen Remover",
     "description": "Chroma-key green or blue backgrounds with spill suppression",
+    "canonicalSlug": "remove-background",
     "answerSummary": "Green Screen Remover is a free online tool that handles green screen remover tasks such as redaction, watermarking, caption overlays, and background removal locally. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D compositing and chroma/luminance masking with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4288,6 +4338,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "add-caption",
     "title": "Add Caption",
     "description": "Add Caption directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "add-text-to-image",
     "answerSummary": "Add Caption is a free online tool that handles add caption tasks such as redaction, watermarking, caption overlays, and background removal locally. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D compositing and chroma/luminance masking with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4445,6 +4496,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sprite-sheet-generator",
     "title": "Sprite Sheet Generator",
     "description": "Pack icons or frames into one PNG with CSS and JSON",
+    "canonicalSlug": "image-combine",
     "answerSummary": "Sprite Sheet Generator is a free online tool that provides sprite sheet generator capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4610,6 +4662,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "batch-images",
     "title": "Batch Images",
     "description": "Batch Images directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "image-convert",
     "answerSummary": "Batch Images is a free online tool that performs fast batch images conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -4663,6 +4716,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-images",
     "title": "PDF Images",
     "description": "PDF Images directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "pdf-to-images",
     "answerSummary": "PDF Images is a free online tool that handles pdf images conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -4824,6 +4878,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "background-generator",
     "title": "Background Generator",
     "description": "Wallpapers: mesh, gradients, noise and patterns at any size",
+    "canonicalSlug": "gradient-generator",
     "answerSummary": "Background Generator is a free online tool that builds customizable background generator backdrops with multi-stop controls and copyable CSS or PNG/SVG export. It supports CSS, SVG, PNG inputs and outputs using live CSS gradient/pattern rendering and Canvas/SVG export with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -4877,6 +4932,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "mesh-gradient-generator",
     "title": "Mesh Gradient Generator",
     "description": "Soft, blended multi-color gradients",
+    "canonicalSlug": "gradient-generator",
     "answerSummary": "Mesh Gradient Generator is a free online tool that builds customizable mesh gradient generator backdrops with multi-stop controls and copyable CSS or PNG/SVG export. It supports CSS, SVG, PNG inputs and outputs using live CSS gradient/pattern rendering and Canvas/SVG export with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -5036,6 +5092,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "css-pattern-generator",
     "title": "CSS Pattern Generator",
     "description": "Patterns you can copy as pure CSS backgrounds",
+    "canonicalSlug": "pattern-generator",
     "answerSummary": "CSS Pattern Generator is a free online tool that builds customizable css pattern generator backdrops with multi-stop controls and copyable CSS or PNG/SVG export. It supports CSS, SVG, PNG inputs and outputs using live CSS gradient/pattern rendering and Canvas/SVG export with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -5089,6 +5146,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "gif-frames",
     "title": "GIF Frames",
     "description": "GIF Frames directly in your browser using Canvas 2D with zero uploads.",
+    "canonicalSlug": "gif-maker",
     "answerSummary": "GIF Frames is a free online tool that provides gif frames capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports GIF, PNG, WebP inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "GIF",
@@ -5195,6 +5253,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-studio",
     "title": "PDF Studio",
     "description": "Inspect, reorder, rotate, extract, sign, and annotate PDF pages visually without uploading documents.",
+    "canonicalSlug": "pdf-editor",
     "answerSummary": "PDF Studio gives you a visual page workspace to organize, rotate, delete, extract, annotate, and sign PDF documents entirely client-side. Built on PDF.js for sharp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when reordering or extracting pages. Whether you need to drop blank pages, apply a signature, or rearrange a contract deck, every byte stays in browser memory with no page limits or uploads.",
     "supportedFormats": [
       "PDF"
@@ -5206,7 +5265,7 @@ export const TOOLS: ToolDefinition[] = [
     "inputTypes": [
       "pdf"
     ],
-    "popularRank": 3,
+    "popularRank": 120,
     "recommendedRank": 100,
     "relatedSlugs": [
       "pdf-compress",
@@ -5258,12 +5317,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 121,
     "recommendedRank": 101,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
       "pdf-unlock",
-      "pdf-to-images"
+      "pdf-to-images",
+      "pdf-redact"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5307,12 +5366,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 122,
     "recommendedRank": 102,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-editor",
       "pdf-split",
       "pdf-unlock",
-      "pdf-to-images"
+      "pdf-to-images",
+      "pdf-redact"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5341,8 +5400,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "pdf-editor",
     "title": "PDF Editor",
-    "description": "Add text, images and signatures, fill forms, organize pages and redact PDFs",
-    "answerSummary": "PDF Editor is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf editor directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Inspect, reorder, rotate, extract, annotate, and sign PDF pages visually in your browser without uploading documents.",
+    "seoTitle": "PDF Editor — Organize, Rotate, Annotate & Sign PDFs | BrikTools",
+    "answerSummary": "PDF Editor gives you a visual page workspace to organize, rotate, duplicate, reverse, extract, annotate, and sign PDF documents completely client-side. Built on PDF.js for crisp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when rearranging or extracting pages. Whether you need to drop blank pages, apply a signature, or reorder a contract deck, every byte stays in browser memory with zero uploads.",
     "supportedFormats": [
       "PDF"
     ],
@@ -5353,37 +5413,37 @@ export const TOOLS: ToolDefinition[] = [
     "inputTypes": [
       "pdf"
     ],
-    "popularRank": 123,
+    "popularRank": 3,
     "recommendedRank": 103,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-split",
       "pdf-unlock",
-      "pdf-to-images"
+      "pdf-to-images",
+      "pdf-redact"
     ],
     "engineId": "pdf-studio",
     "preset": {
       "mode": "pdf-editor"
     },
     "howToSteps": [
-      "Drop a PDF file into PDF Editor to render page thumbnails locally via PDF.js.",
-      "Select, reorder, rotate, delete, or annotate pages directly in the visual workspace.",
-      "Export a clean, updated PDF assembled locally with pdf-lib and zero server uploads."
+      "Drop any local PDF onto the workspace to render interactive page thumbnails via PDF.js.",
+      "Reorder, rotate, duplicate, reverse, extract, delete, annotate, or sign pages visually.",
+      "Export the updated PDF assembled locally with pdf-lib directly to your downloads folder."
     ],
     "faqs": [
       {
-        "q": "Can PDF Editor handle confidential contracts or financial PDFs safely?",
-        "a": "Yes. PDF parsing and page rewriting happen strictly in browser memory with zero network transfer."
+        "q": "Does reordering or extracting pages turn PDF text into blurry images?",
+        "a": "No. Structural operations copy native PDF page objects using pdf-lib so vector text, fonts, and links stay sharp."
       },
       {
-        "q": "Are vector text and bookmarks preserved on modified pages?",
-        "a": "Page reordering, extraction, and rotation copy native PDF page objects via pdf-lib without rasterizing text."
+        "q": "Is PDF Editor safe for confidential contracts or tax filings?",
+        "a": "Yes. Documents are parsed and rewritten strictly inside local browser memory with zero network uploads."
       },
       {
-        "q": "Is there a page limit or file-size paywall?",
-        "a": "No. Limits depend only on your local device memory and browser tab."
+        "q": "Can I duplicate or reverse PDF page order inside PDF Editor?",
+        "a": "Yes. Built-in page controls let you duplicate, reverse, rotate, extract, or drop pages before exporting."
       }
     ]
   },
@@ -5405,12 +5465,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 124,
     "recommendedRank": 104,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-unlock",
-      "pdf-to-images"
+      "pdf-to-images",
+      "pdf-redact"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5455,12 +5515,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 125,
     "recommendedRank": 105,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-to-images"
+      "pdf-to-images",
+      "pdf-redact"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5505,12 +5565,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 126,
     "recommendedRank": 106,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5554,12 +5614,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 127,
     "recommendedRank": 107,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5603,12 +5663,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 128,
     "recommendedRank": 108,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5652,12 +5712,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 129,
     "recommendedRank": 109,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5701,12 +5761,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 130,
     "recommendedRank": 110,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5750,12 +5810,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 131,
     "recommendedRank": 111,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5785,6 +5845,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-duplicate",
     "title": "PDF Duplicate",
     "description": "PDF Duplicate locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-editor",
     "answerSummary": "PDF Duplicate is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf duplicate directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -5799,12 +5860,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 132,
     "recommendedRank": 112,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5834,6 +5895,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-reverse",
     "title": "PDF Reverse",
     "description": "PDF Reverse locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-editor",
     "answerSummary": "PDF Reverse is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf reverse directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -5848,12 +5910,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 133,
     "recommendedRank": 113,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5883,6 +5945,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-organizer",
     "title": "PDF Organizer",
     "description": "PDF Organizer locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-editor",
     "answerSummary": "PDF Organizer is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf organizer directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -5897,12 +5960,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 134,
     "recommendedRank": 114,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5946,12 +6009,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 135,
     "recommendedRank": 115,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5995,12 +6058,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 136,
     "recommendedRank": 116,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6050,12 +6113,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 137,
     "recommendedRank": 117,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6104,12 +6167,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 138,
     "recommendedRank": 118,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6159,12 +6222,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 139,
     "recommendedRank": 119,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6194,6 +6257,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-size-analyzer",
     "title": "PDF Size Analyzer",
     "description": "See what makes a PDF large: images, fonts, pages",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Size Analyzer is a free online tool that handles pdf size analyzer conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6213,12 +6277,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 140,
     "recommendedRank": 120,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6262,12 +6326,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 141,
     "recommendedRank": 121,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6311,12 +6375,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 142,
     "recommendedRank": 122,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6346,6 +6410,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-screenshot",
     "title": "PDF Screenshot",
     "description": "Capture a region of a page as a crisp PNG",
+    "canonicalSlug": "pdf-to-images",
     "answerSummary": "PDF Screenshot is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf screenshot directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -6360,12 +6425,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 143,
     "recommendedRank": 123,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6395,6 +6460,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-delete-blank",
     "title": "PDF Delete Blank",
     "description": "PDF Delete Blank locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-delete-pages",
     "answerSummary": "PDF Delete Blank is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf delete blank directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -6409,12 +6475,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 144,
     "recommendedRank": 124,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6463,12 +6529,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 145,
     "recommendedRank": 125,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6498,6 +6564,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-header-footer",
     "title": "PDF Header & Footer",
     "description": "Add file name, dates and page numbers to the top and bottom",
+    "canonicalSlug": "pdf-page-numbers",
     "answerSummary": "PDF Header & Footer is a free online tool that executes pdf header & footer workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -6512,12 +6579,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 146,
     "recommendedRank": 126,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6547,6 +6614,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-add-date",
     "title": "PDF Add Date",
     "description": "PDF Add Date locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-page-numbers",
     "answerSummary": "PDF Add Date is a free online tool that executes pdf add date workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -6561,12 +6629,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 147,
     "recommendedRank": 127,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6596,6 +6664,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-bates",
     "title": "PDF Bates",
     "description": "PDF Bates locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-page-numbers",
     "answerSummary": "PDF Bates is a free online tool that executes pdf bates workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PDF"
@@ -6610,12 +6679,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 148,
     "recommendedRank": 128,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6659,12 +6728,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 149,
     "recommendedRank": 129,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6694,6 +6763,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-structure",
     "title": "PDF Structure",
     "description": "PDF Structure locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Structure is a free online tool that handles pdf structure conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6713,12 +6783,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 150,
     "recommendedRank": 130,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6748,6 +6818,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-page-counter",
     "title": "PDF Page Counter",
     "description": "How many pages: plus paper sizes and orientation",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Page Counter is a free online tool that handles pdf page counter conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6767,12 +6838,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 151,
     "recommendedRank": 131,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6802,6 +6873,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-page-dimensions",
     "title": "PDF Page Dimensions",
     "description": "PDF Page Dimensions locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Page Dimensions is a free online tool that handles pdf page dimensions conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6821,12 +6893,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 152,
     "recommendedRank": 132,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6856,6 +6928,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-version",
     "title": "PDF Version",
     "description": "PDF Version locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Version is a free online tool that handles pdf version conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6875,12 +6948,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 153,
     "recommendedRank": 133,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6910,6 +6983,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-fonts",
     "title": "PDF Fonts",
     "description": "PDF Fonts locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Fonts is a free online tool that handles pdf fonts conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6929,12 +7003,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 154,
     "recommendedRank": 134,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6964,6 +7038,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-attachments",
     "title": "PDF Attachments",
     "description": "PDF Attachments locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Attachments is a free online tool that handles pdf attachments conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -6983,12 +7058,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 155,
     "recommendedRank": 135,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7018,6 +7093,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-color-space",
     "title": "PDF Color Space",
     "description": "PDF Color Space locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-inspector",
     "answerSummary": "PDF Color Space is a free online tool that handles pdf color space conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -7037,12 +7113,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 156,
     "recommendedRank": 136,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7093,12 +7169,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 157,
     "recommendedRank": 137,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7145,12 +7221,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 158,
     "recommendedRank": 138,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7196,12 +7272,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 159,
     "recommendedRank": 139,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7251,12 +7327,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 160,
     "recommendedRank": 140,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7307,12 +7383,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 161,
     "recommendedRank": 141,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7342,6 +7418,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-word-counter",
     "title": "PDF Word Counter",
     "description": "Words, characters, reading time and per-page counts",
+    "canonicalSlug": "pdf-to-text",
     "answerSummary": "PDF Word Counter is a free online tool that handles pdf word counter conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -7361,12 +7438,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 162,
     "recommendedRank": 142,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7415,12 +7492,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 163,
     "recommendedRank": 143,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7450,6 +7527,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-presentation",
     "title": "PDF Presentation",
     "description": "PDF Presentation locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-viewer",
     "answerSummary": "PDF Presentation is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf presentation directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -7464,12 +7542,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 164,
     "recommendedRank": 144,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -7499,6 +7577,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-to-webp",
     "title": "PDF to WebP",
     "description": "PDF to WebP locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-to-images",
     "answerSummary": "PDF to WebP is a free online tool that handles pdf to webp conversions and deep PDF inspection for fonts, metadata, text, images, and page geometry. It supports PDF, PNG, JPG, WebP, Text, HTML inputs and outputs using PDF.js text/canvas extraction, pdf-lib, and Mammoth with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -7518,12 +7597,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 165,
     "recommendedRank": 145,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7572,12 +7651,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 166,
     "recommendedRank": 146,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7626,12 +7705,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 167,
     "recommendedRank": 147,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7661,6 +7740,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-extract-odd-even",
     "title": "PDF Extract Odd Even",
     "description": "PDF Extract Odd Even locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-extract",
     "answerSummary": "PDF Extract Odd Even is a free online tool that lets you inspect, organize, rotate, extract, sign, or annotate pages with pdf extract odd even directly in-browser. It supports PDF inputs and outputs using PDF.js page rendering and pdf-lib manipulation with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -7675,12 +7755,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 168,
     "recommendedRank": 148,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -7725,12 +7805,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 169,
     "recommendedRank": 149,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7760,6 +7840,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-change-password",
     "title": "PDF Change Password",
     "description": "PDF Change Password locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-protect",
     "answerSummary": "PDF Change Password is a free online tool that executes pdf change password workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -7775,12 +7856,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 170,
     "recommendedRank": 150,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7810,6 +7891,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-restrict",
     "title": "PDF Restrict",
     "description": "PDF Restrict locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-protect",
     "answerSummary": "PDF Restrict is a free online tool that executes pdf restrict workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PDF"
@@ -7825,12 +7907,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 171,
     "recommendedRank": 151,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7860,6 +7942,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-n-up",
     "title": "PDF N-Up Layout",
     "description": "PDF N-Up Layout locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-booklet",
     "answerSummary": "PDF N-Up Layout is a free online tool that executes pdf n-up layout workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF"
@@ -7874,12 +7957,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 172,
     "recommendedRank": 152,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7923,12 +8006,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 173,
     "recommendedRank": 153,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7972,12 +8055,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 174,
     "recommendedRank": 154,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8021,12 +8104,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 175,
     "recommendedRank": 155,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8056,6 +8139,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-margins",
     "title": "PDF Margins",
     "description": "PDF Margins locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-resize",
     "answerSummary": "PDF Margins is a free online tool that executes pdf margins workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PDF"
@@ -8070,12 +8154,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 176,
     "recommendedRank": 156,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8105,6 +8189,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-interleave",
     "title": "PDF Interleave",
     "description": "PDF Interleave locally in your browser. Your PDF documents stay on your device.",
+    "canonicalSlug": "pdf-merge",
     "answerSummary": "PDF Interleave is a free online tool that executes pdf interleave workflows including merging, splitting, watermarking, numbering, cropping, and security controls. It supports PDF inputs and outputs using pdf-lib document assembly and PDF.js rasterization with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "PDF"
@@ -8119,12 +8204,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 177,
     "recommendedRank": 157,
     "relatedSlugs": [
-      "pdf-studio",
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
       "pdf-split",
-      "pdf-unlock"
+      "pdf-unlock",
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -10647,6 +10732,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "regex-library",
     "title": "Regex Library",
     "description": "Regex Library client-side with instant live output and one-click copy.",
+    "canonicalSlug": "regex-tester",
     "answerSummary": "Regex Library is a free online tool that tests, highlights, escapes, splits, and extracts matches using regex library in real time. It supports RegExp, Plain Text, JSON inputs and outputs using JavaScript RegExp engine with flag controls with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the regex_test MCP tool.",
     "supportedFormats": [
       "RegExp",
@@ -11024,6 +11110,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "url-decoder",
     "title": "URL Decoder",
     "description": "Decode percent-encoded URLs and parameters",
+    "canonicalSlug": "url-encoder",
     "answerSummary": "URL Decoder is a free online tool that encodes and decodes text or byte representations with url decoder using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -11134,6 +11221,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "html-decode",
     "title": "HTML Entities Decoder",
     "description": "HTML Entities Decoder client-side with instant live output and one-click copy.",
+    "canonicalSlug": "html-entities",
     "answerSummary": "HTML Entities Decoder is a free online tool that encodes and decodes text or byte representations with html entities decoder using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -11353,6 +11441,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sql-minifier",
     "title": "SQL Minifier",
     "description": "Collapse SQL onto a single line",
+    "canonicalSlug": "sql-formatter",
     "answerSummary": "SQL Minifier is a free online tool that provides sql minifier formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the sql_format MCP tool.",
     "supportedFormats": [
       "HTML",
@@ -11517,6 +11606,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "xml-validator",
     "title": "XML Validator",
     "description": "Check that XML is well-formed",
+    "canonicalSlug": "xml-formatter",
     "answerSummary": "XML Validator is a free online tool that provides xml validator formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "HTML",
@@ -11883,6 +11973,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "browser-info",
     "title": "Browser Info",
     "description": "Screen, features and capabilities of this browser",
+    "canonicalSlug": "user-agent",
     "answerSummary": "Browser Info is a free online tool that handles browser info generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "UUID",
@@ -12046,6 +12137,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "hex-decoder",
     "title": "Hex Decoder",
     "description": "Hexadecimal bytes back to text",
+    "canonicalSlug": "hex-encoder",
     "answerSummary": "Hex Decoder is a free online tool that encodes and decodes text or byte representations with hex decoder using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -12211,6 +12303,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "octal-converter",
     "title": "Octal Converter",
     "description": "Octal Converter client-side with instant live output and one-click copy.",
+    "canonicalSlug": "binary-converter",
     "answerSummary": "Octal Converter is a free online tool that encodes and decodes text or byte representations with octal converter using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -12321,6 +12414,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "code-point-converter",
     "title": "Code Point Converter",
     "description": "Code Point Converter client-side with instant live output and one-click copy.",
+    "canonicalSlug": "unicode-converter",
     "answerSummary": "Code Point Converter is a free online tool that encodes and decodes text or byte representations with code point converter using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -12541,6 +12635,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "unicode-inspector",
     "title": "Unicode Inspector",
     "description": "Unicode Inspector client-side with instant live output and one-click copy.",
+    "canonicalSlug": "unicode-converter",
     "answerSummary": "Unicode Inspector is a free online tool that encodes and decodes text or byte representations with unicode inspector using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
     "supportedFormats": [
       "UTF-8",
@@ -12650,6 +12745,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "utm-cleaner",
     "title": "UTM Cleaner",
     "description": "Remove UTM campaign parameters from a link",
+    "canonicalSlug": "url-cleaner",
     "answerSummary": "UTM Cleaner is a free online tool that handles utm cleaner parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -12703,6 +12799,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "query-string-builder",
     "title": "Query String Builder",
     "description": "Build properly encoded ?key=value strings",
+    "canonicalSlug": "url-parser",
     "answerSummary": "Query String Builder is a free online tool that handles query string builder parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -12756,6 +12853,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "query-string-parser",
     "title": "Query String Parser",
     "description": "See every parameter in a URL, decoded",
+    "canonicalSlug": "url-parser",
     "answerSummary": "Query String Parser is a free online tool that handles query string parser parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -12970,6 +13068,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "curl-generator",
     "title": "cURL Generator",
     "description": "Build a cURL command from a request form",
+    "canonicalSlug": "curl-converter",
     "answerSummary": "cURL Generator is a free online tool that handles curl generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -13023,6 +13122,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "fetch-generator",
     "title": "Fetch Generator",
     "description": "Fetch Generator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "curl-converter",
     "answerSummary": "Fetch Generator is a free online tool that handles fetch generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -13076,6 +13176,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "axios-generator",
     "title": "Axios Generator",
     "description": "Axios Generator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "curl-converter",
     "answerSummary": "Axios Generator is a free online tool that handles axios generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -13129,6 +13230,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "httpie-generator",
     "title": "Httpie Generator",
     "description": "Httpie Generator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "curl-converter",
     "answerSummary": "Httpie Generator is a free online tool that handles httpie generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -13182,6 +13284,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "http-headers-reference",
     "title": "HTTP Headers Reference",
     "description": "What every common request and response header does",
+    "canonicalSlug": "http-status",
     "answerSummary": "HTTP Headers Reference is a free online tool that handles http headers reference parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "URL",
@@ -13397,6 +13500,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "conventional-commit",
     "title": "Conventional Commit",
     "description": "Conventional Commit client-side with instant live output and one-click copy.",
+    "canonicalSlug": "git-commands",
     "answerSummary": "Conventional Commit is a free online tool that handles conventional commit generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "UUID",
@@ -13451,6 +13555,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "git-branch-name",
     "title": "Git Branch Name",
     "description": "Git Branch Name client-side with instant live output and one-click copy.",
+    "canonicalSlug": "git-commands",
     "answerSummary": "Git Branch Name is a free online tool that handles git branch name generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "UUID",
@@ -13560,6 +13665,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "semver-parser",
     "title": "Semver Parser",
     "description": "Semver Parser client-side with instant live output and one-click copy.",
+    "canonicalSlug": "semver-calculator",
     "answerSummary": "Semver Parser is a free online tool that handles semver parser generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the semver_compare MCP tool.",
     "supportedFormats": [
       "UUID",
@@ -13615,6 +13721,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "github-url-parser",
     "title": "GitHub URL Parser",
     "description": "GitHub URL Parser client-side with instant live output and one-click copy.",
+    "canonicalSlug": "url-parser",
     "answerSummary": "GitHub URL Parser is a free online tool that handles github url parser generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "UUID",
@@ -13669,6 +13776,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sql-insert-generator",
     "title": "SQL INSERT Generator",
     "description": "Batch INSERTs for PostgreSQL, MySQL, SQLite and SQL Server",
+    "canonicalSlug": "csv-to-sql",
     "answerSummary": "SQL INSERT Generator is a free online tool that provides sql insert generator formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the sql_format MCP tool.",
     "supportedFormats": [
       "HTML",
@@ -13724,6 +13832,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sql-in-clause",
     "title": "SQL in Clause",
     "description": "SQL in Clause client-side with instant live output and one-click copy.",
+    "canonicalSlug": "sql-formatter",
     "answerSummary": "SQL in Clause is a free online tool that provides sql in clause formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the sql_format MCP tool.",
     "supportedFormats": [
       "HTML",
@@ -13886,6 +13995,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "html-minifier",
     "title": "HTML Minifier",
     "description": "Remove whitespace and comments from HTML",
+    "canonicalSlug": "html-formatter",
     "answerSummary": "HTML Minifier is a free online tool that provides html minifier formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "HTML",
@@ -13995,6 +14105,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "css-minifier",
     "title": "CSS Minifier",
     "description": "Smaller CSS with strings and comments handled safely",
+    "canonicalSlug": "css-formatter",
     "answerSummary": "CSS Minifier is a free online tool that provides css minifier formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "HTML",
@@ -14103,6 +14214,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "css-playground",
     "title": "CSS Playground",
     "description": "Try CSS against live HTML",
+    "canonicalSlug": "html-playground",
     "answerSummary": "CSS Playground is a free online tool that provides css playground formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "HTML",
@@ -14212,6 +14324,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "regex-escape",
     "title": "Regex Escape",
     "description": "Escape special characters so text matches literally",
+    "canonicalSlug": "regex-tester",
     "answerSummary": "Regex Escape is a free online tool that tests, highlights, escapes, splits, and extracts matches using regex escape in real time. It supports RegExp, Plain Text, JSON inputs and outputs using JavaScript RegExp engine with flag controls with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the regex_test MCP tool.",
     "supportedFormats": [
       "RegExp",
@@ -14264,6 +14377,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "regex-splitter",
     "title": "Regex Splitter",
     "description": "Split text on a regular expression",
+    "canonicalSlug": "regex-tester",
     "answerSummary": "Regex Splitter is a free online tool that tests, highlights, escapes, splits, and extracts matches using regex splitter in real time. It supports RegExp, Plain Text, JSON inputs and outputs using JavaScript RegExp engine with flag controls with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the regex_test MCP tool.",
     "supportedFormats": [
       "RegExp",
@@ -14316,6 +14430,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "regex-match-extractor",
     "title": "Regex Match Extractor",
     "description": "Pull every match or capture group into a list",
+    "canonicalSlug": "regex-tester",
     "answerSummary": "Regex Match Extractor is a free online tool that tests, highlights, escapes, splits, and extracts matches using regex match extractor in real time. It supports RegExp, Plain Text, JSON inputs and outputs using JavaScript RegExp engine with flag controls with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the regex_test MCP tool.",
     "supportedFormats": [
       "RegExp",
@@ -14368,6 +14483,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "jwt-generator",
     "title": "JWT Generator",
     "description": "JWT Generator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "jwt-decoder",
     "answerSummary": "JWT Generator is a free online tool that handles jwt generator generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the jwt_inspect_sign MCP tool.",
     "supportedFormats": [
       "UUID",
@@ -14478,6 +14594,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "cidr-splitter",
     "title": "CIDR Splitter",
     "description": "CIDR Splitter client-side with instant live output and one-click copy.",
+    "canonicalSlug": "subnet-calculator",
     "answerSummary": "CIDR Splitter is a free online tool that handles cidr splitter parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the subnet_calculate MCP tool.",
     "supportedFormats": [
       "URL",
@@ -14532,6 +14649,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "ip-range-to-cidr",
     "title": "IP Range to CIDR",
     "description": "The smallest set of CIDR blocks covering a range",
+    "canonicalSlug": "subnet-calculator",
     "answerSummary": "IP Range to CIDR is a free online tool that handles ip range to cidr parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the subnet_calculate MCP tool.",
     "supportedFormats": [
       "URL",
@@ -14586,6 +14704,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "ipv6-calculator",
     "title": "IPv6 Calculator",
     "description": "Compress, expand and analyse IPv6 addresses and prefixes",
+    "canonicalSlug": "subnet-calculator",
     "answerSummary": "IPv6 Calculator is a free online tool that handles ipv6 calculator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the subnet_calculate MCP tool.",
     "supportedFormats": [
       "URL",
@@ -14640,6 +14759,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "ip-converter",
     "title": "IP Converter",
     "description": "IP Converter client-side with instant live output and one-click copy.",
+    "canonicalSlug": "subnet-calculator",
     "answerSummary": "IP Converter is a free online tool that handles ip converter parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the subnet_calculate MCP tool.",
     "supportedFormats": [
       "URL",
@@ -14928,6 +15048,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "unix-timestamp",
     "title": "Unix Timestamp",
     "description": "Current epoch time and conversions",
+    "canonicalSlug": "timestamp-converter",
     "answerSummary": "Unix Timestamp is a free online tool that handles unix timestamp generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "UUID",
@@ -15036,6 +15157,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pascal-case",
     "title": "Pascal Case",
     "description": "Pascal Case client-side with instant live output and one-click copy.",
+    "canonicalSlug": "case-converter",
     "answerSummary": "Pascal Case is a free online tool that converts text into pascal case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15142,6 +15264,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "kebab-case",
     "title": "kebab-case",
     "description": "Convert text to kebab-case",
+    "canonicalSlug": "case-converter",
     "answerSummary": "kebab-case is a free online tool that converts text into kebab-case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15248,6 +15371,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "whitespace-visualizer",
     "title": "Whitespace Visualizer",
     "description": "Reveal tabs, NBSPs and invisible characters",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Whitespace Visualizer is a free online tool that executes whitespace visualizer transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15301,6 +15425,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "constant-case",
     "title": "CONSTANT_CASE",
     "description": "Convert text to CONSTANT_CASE",
+    "canonicalSlug": "case-converter",
     "answerSummary": "CONSTANT_CASE is a free online tool that converts text into constant_case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15354,6 +15479,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "dot-case",
     "title": "dot.case",
     "description": "Convert text to dot.case",
+    "canonicalSlug": "case-converter",
     "answerSummary": "dot.case is a free online tool that converts text into dot.case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15407,6 +15533,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "path-case",
     "title": "path/case",
     "description": "Convert text to path/case",
+    "canonicalSlug": "case-converter",
     "answerSummary": "path/case is a free online tool that converts text into path/case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15460,6 +15587,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "lowercase",
     "title": "lowercase",
     "description": "Convert text to lowercase",
+    "canonicalSlug": "case-converter",
     "answerSummary": "lowercase is a free online tool that converts text into lowercase formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15513,6 +15641,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "uppercase",
     "title": "UPPERCASE",
     "description": "Convert text to UPPERCASE",
+    "canonicalSlug": "case-converter",
     "answerSummary": "UPPERCASE is a free online tool that converts text into uppercase formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15566,6 +15695,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "title-case",
     "title": "Title Case",
     "description": "Convert text to Title Case",
+    "canonicalSlug": "case-converter",
     "answerSummary": "Title Case is a free online tool that converts text into title case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15619,6 +15749,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sentence-case",
     "title": "Sentence case",
     "description": "Convert text to Sentence case",
+    "canonicalSlug": "case-converter",
     "answerSummary": "Sentence case is a free online tool that converts text into sentence case formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the case_convert MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -15831,6 +15962,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "viewport-calculator",
     "title": "Viewport Calculator",
     "description": "Viewport Calculator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "px-to-rem",
     "answerSummary": "Viewport Calculator is a free online tool that handles viewport calculator workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -15885,6 +16017,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "grid-calculator",
     "title": "Grid Calculator",
     "description": "Grid Calculator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "spacing-calculator",
     "answerSummary": "Grid Calculator is a free online tool that handles grid calculator workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -15939,6 +16072,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "golden-ratio",
     "title": "Golden Ratio",
     "description": "Golden Ratio client-side with instant live output and one-click copy.",
+    "canonicalSlug": "type-scale",
     "answerSummary": "Golden Ratio is a free online tool that handles golden ratio workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -16046,6 +16180,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "random-string",
     "title": "Random String",
     "description": "Random String client-side with instant live output and one-click copy.",
+    "canonicalSlug": "password-generator",
     "answerSummary": "Random String is a free online tool that generates cryptographically strong random string credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -16100,6 +16235,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "secret-generator",
     "title": "Secret Generator",
     "description": "Secret Generator client-side with instant live output and one-click copy.",
+    "canonicalSlug": "password-generator",
     "answerSummary": "Secret Generator is a free online tool that generates cryptographically strong secret generator credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -16263,6 +16399,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "key-pair-generator",
     "title": "Key Pair Generator",
     "description": "Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK",
+    "canonicalSlug": "rsa-key-generator",
     "answerSummary": "Key Pair Generator is a free online tool that executes key pair generator cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SHA-256/512",
@@ -16494,9 +16631,9 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines",
+      "sort-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16546,9 +16683,9 @@ export const TOOLS: ToolDefinition[] = [
       "markdown-editor",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines",
+      "sort-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -16598,9 +16735,9 @@ export const TOOLS: ToolDefinition[] = [
       "markdown-editor",
       "text-cleaner",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines",
+      "sort-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16650,9 +16787,9 @@ export const TOOLS: ToolDefinition[] = [
       "markdown-editor",
       "text-cleaner",
       "word-counter",
-      "markdown-preview",
-      "text-analyzer",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines",
+      "sort-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -16682,6 +16819,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "markdown-preview",
     "title": "Markdown Preview",
     "description": "Render a Markdown file full-width",
+    "canonicalSlug": "markdown-editor",
     "answerSummary": "Markdown Preview is a free online tool that provides markdown preview editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the markdown_convert MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -16703,8 +16841,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "text-analyzer",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16734,6 +16872,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "text-analyzer",
     "title": "Text Analyzer",
     "description": "Words, sentences, paragraphs, reading time",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Text Analyzer is a free online tool that provides text analyzer editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -16755,8 +16894,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "character-counter"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16807,8 +16946,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "remove-duplicate-lines",
+      "sort-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16838,6 +16977,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "reading-time",
     "title": "Reading Time",
     "description": "Estimate reading and speaking time",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Reading Time is a free online tool that provides reading time editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -16859,8 +16999,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16911,8 +17051,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "sort-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -16963,8 +17103,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -16994,6 +17134,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "reverse-lines",
     "title": "Reverse Lines",
     "description": "Flip the order of lines",
+    "canonicalSlug": "sort-lines",
     "answerSummary": "Reverse Lines is a free online tool that executes reverse lines transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17015,8 +17156,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17046,6 +17187,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "remove-empty-lines",
     "title": "Remove Empty Lines",
     "description": "Delete blank lines",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Remove Empty Lines is a free online tool that executes remove empty lines transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17067,8 +17209,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17119,8 +17261,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17171,8 +17313,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17202,6 +17344,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "extract-hashtags",
     "title": "Extract Hashtags",
     "description": "Collect #hashtags from posts",
+    "canonicalSlug": "extract-urls",
     "answerSummary": "Extract Hashtags is a free online tool that executes extract hashtags transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17224,8 +17367,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17255,6 +17398,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "extract-mentions",
     "title": "Extract Mentions",
     "description": "Collect @mentions from posts",
+    "canonicalSlug": "extract-urls",
     "answerSummary": "Extract Mentions is a free online tool that executes extract mentions transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17277,8 +17421,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17329,8 +17473,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17360,6 +17504,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "text-diff",
     "title": "Text Diff",
     "description": "Compare two versions of any text",
+    "canonicalSlug": "diff-checker",
     "answerSummary": "Text Diff is a free online tool that provides text diff editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_diff MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -17381,8 +17526,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17433,8 +17578,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17464,6 +17609,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "line-numbers",
     "title": "Line Numbers",
     "description": "Add or remove line numbers",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Line Numbers is a free online tool that executes line numbers transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17485,8 +17631,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17537,8 +17683,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17589,8 +17735,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17620,6 +17766,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "markdown-toc",
     "title": "Markdown TOC",
     "description": "Markdown TOC instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "markdown-editor",
     "answerSummary": "Markdown TOC is a free online tool that provides markdown toc editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the markdown_convert MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -17641,8 +17788,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17672,6 +17819,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "markdown-link-extractor",
     "title": "Markdown Link Extractor",
     "description": "Every link, image and reference in a Markdown file",
+    "canonicalSlug": "markdown-editor",
     "answerSummary": "Markdown Link Extractor is a free online tool that provides markdown link extractor editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the markdown_convert MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -17693,8 +17841,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17724,6 +17872,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "markdown-formatter",
     "title": "Markdown Formatter",
     "description": "Consistent headings, bullets and spacing",
+    "canonicalSlug": "markdown-editor",
     "answerSummary": "Markdown Formatter is a free online tool that provides markdown formatter editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the markdown_convert MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -17745,8 +17894,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17776,6 +17925,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "duplicate-word-finder",
     "title": "Duplicate Word Finder",
     "description": "Overused words and accidental doubles like “the the”",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Duplicate Word Finder is a free online tool that executes duplicate word finder transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17797,8 +17947,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17828,6 +17978,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "repeated-phrase-finder",
     "title": "Repeated Phrase Finder",
     "description": "Phrases you used more than once",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Repeated Phrase Finder is a free online tool that executes repeated phrase finder transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17849,8 +18000,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17880,6 +18031,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "shuffle-lines",
     "title": "Shuffle Lines",
     "description": "Randomize the order of lines",
+    "canonicalSlug": "sort-lines",
     "answerSummary": "Shuffle Lines is a free online tool that executes shuffle lines transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17901,8 +18053,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17932,6 +18084,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "trim-whitespace",
     "title": "Trim Whitespace",
     "description": "Remove spaces at the start and end of every line",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Trim Whitespace is a free online tool that executes trim whitespace transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -17953,8 +18106,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17984,6 +18137,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "remove-extra-spaces",
     "title": "Remove Extra Spaces",
     "description": "Collapse runs of spaces into one",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Remove Extra Spaces is a free online tool that executes remove extra spaces transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -18005,8 +18159,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18057,8 +18211,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18088,6 +18242,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "smart-quotes",
     "title": "Smart Quotes",
     "description": "Smart Quotes instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Smart Quotes is a free online tool that executes smart quotes transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -18109,8 +18264,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18140,6 +18295,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "extract-numbers",
     "title": "Extract Numbers",
     "description": "Pull every number out of text",
+    "canonicalSlug": "extract-emails",
     "answerSummary": "Extract Numbers is a free online tool that executes extract numbers transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -18161,8 +18317,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18192,6 +18348,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "extract-phone-numbers",
     "title": "Extract Phone Numbers",
     "description": "Find phone numbers in text",
+    "canonicalSlug": "extract-emails",
     "answerSummary": "Extract Phone Numbers is a free online tool that executes extract phone numbers transformations to clean whitespace, sort or deduplicate lines, and extract structured tokens. It supports Plain Text, Lines, CSV inputs and outputs using deterministic JavaScript string and regex pipelines with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -18213,8 +18370,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18244,6 +18401,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "sentence-counter",
     "title": "Sentence Counter",
     "description": "Sentences, average length and readability",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Sentence Counter is a free online tool that provides sentence counter editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -18265,8 +18423,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18296,6 +18454,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "paragraph-counter",
     "title": "Paragraph Counter",
     "description": "How many paragraphs, words per paragraph",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Paragraph Counter is a free online tool that provides paragraph counter editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -18317,8 +18476,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18348,6 +18507,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "line-counter",
     "title": "Line Counter",
     "description": "Lines, blank lines and the longest line",
+    "canonicalSlug": "word-counter",
     "answerSummary": "Line Counter is a free online tool that provides line counter editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_clean_extract MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -18369,8 +18529,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18400,6 +18560,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "markdown-diff",
     "title": "Markdown Diff",
     "description": "Compare two Markdown documents line by line",
+    "canonicalSlug": "diff-checker",
     "answerSummary": "Markdown Diff is a free online tool that provides markdown diff editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the text_diff MCP tool.",
     "supportedFormats": [
       "Markdown",
@@ -18421,8 +18582,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18473,8 +18634,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18504,6 +18665,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "bold-text-generator",
     "title": "Bold Text Generator",
     "description": "Bold Text Generator instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Bold Text Generator is a free online tool that converts text into bold text generator formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18525,8 +18687,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18556,6 +18718,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "italic-text-generator",
     "title": "Italic Text Generator",
     "description": "Italic Text Generator instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Italic Text Generator is a free online tool that converts text into italic text generator formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18577,8 +18740,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18608,6 +18771,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "cursive-text-generator",
     "title": "Cursive Text Generator",
     "description": "Cursive Text Generator instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Cursive Text Generator is a free online tool that converts text into cursive text generator formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18629,8 +18793,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18660,6 +18824,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "strikethrough-text",
     "title": "Strikethrough Text",
     "description": "Strikethrough Text instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Strikethrough Text is a free online tool that converts text into strikethrough text formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18681,8 +18846,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18712,6 +18877,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "upside-down-text",
     "title": "Upside Down Text",
     "description": "Flip text upside down (ʇxǝʇ uʍop ǝpısdn)",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Upside Down Text is a free online tool that converts text into upside down text formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18733,8 +18899,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18764,6 +18930,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "small-caps-text",
     "title": "Small Caps Text",
     "description": "Small Caps Text instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Small Caps Text is a free online tool that converts text into small caps text formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18785,8 +18952,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18816,6 +18983,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "bubble-text",
     "title": "Bubble Text",
     "description": "Bubble Text instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Bubble Text is a free online tool that converts text into bubble text formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18837,8 +19005,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18868,6 +19036,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "fancy-to-plain-text",
     "title": "Fancy to Plain Text",
     "description": "Fancy to Plain Text instantly in your browser with real-time statistics and export.",
+    "canonicalSlug": "fancy-text-generator",
     "answerSummary": "Fancy to Plain Text is a free online tool that converts text into fancy to plain text formatting for code identifiers, URL slugs, or styled Unicode glyphs. It supports Plain Text, Unicode, Identifiers inputs and outputs using word-boundary tokenizers and Unicode character maps with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -18888,8 +19057,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18919,6 +19088,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "text-redactor",
     "title": "Text Redactor",
     "description": "Black out emails, phone numbers, cards and names",
+    "canonicalSlug": "text-cleaner",
     "answerSummary": "Text Redactor is a free online tool that provides text redactor editing, HTML conversion, word/reading-time metrics, TOC extraction, and text diffing. It supports Markdown, HTML, Plain Text inputs and outputs using marked, Turndown, DOMPurify, and jsdiff with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Markdown",
@@ -18940,8 +19110,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18994,8 +19164,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -19025,6 +19195,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "decrypt-text",
     "title": "Decrypt Text",
     "description": "Decrypt BKT1 Base64 ciphertexts or JSON AES-256-GCM envelopes locally with your passphrase.",
+    "canonicalSlug": "encrypt-text",
     "answerSummary": "Decrypt Text unlocks password-protected messages created with Encrypt Text or the crypto_aes_gcm MCP tool directly inside your browser. Paste either a compact BKT1 Base64 payload or a JSON AES-256-GCM envelope, enter the passphrase, and SubtleCrypto derives the PBKDF2-SHA256 key to verify authentication tags and restore UTF-8 plaintext. Wrong passphrases or modified bytes fail verification immediately, with zero network calls or key logging.",
     "supportedFormats": [
       "SHA-256/512",
@@ -19048,8 +19219,8 @@ export const TOOLS: ToolDefinition[] = [
       "text-cleaner",
       "word-counter",
       "case-converter",
-      "markdown-preview",
-      "text-analyzer"
+      "character-counter",
+      "remove-duplicate-lines"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -19097,11 +19268,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 355,
     "relatedSlugs": [
       "color-tools",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "type-scale"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -19131,6 +19302,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "svg-tools",
     "title": "SVG Studio",
     "description": "SVG Studio with live interactive preview and production-ready CSS/SVG export.",
+    "canonicalSlug": "svg-optimizer",
     "answerSummary": "SVG Studio is a free online tool that handles svg studio workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -19206,10 +19378,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "type-scale"
     ],
     "engineId": "color-suite",
     "preset": {
@@ -19259,10 +19431,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "border-radius"
+      "border-radius",
+      "type-scale"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19409,10 +19581,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "type-scale"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19462,10 +19634,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19515,10 +19687,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19567,10 +19739,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19620,10 +19792,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19653,6 +19825,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "svg-inspector",
     "title": "SVG Inspector",
     "description": "SVG Inspector with live interactive preview and production-ready CSS/SVG export.",
+    "canonicalSlug": "svg-optimizer",
     "answerSummary": "SVG Inspector is a free online tool that handles svg inspector workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -19673,10 +19846,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19726,10 +19899,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19777,10 +19950,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19828,10 +20001,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19879,10 +20052,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19912,6 +20085,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "neo-brutalism-generator",
     "title": "Neo-Brutalism Generator",
     "description": "Thick borders, hard shadows and tactile states",
+    "canonicalSlug": "css-button-generator",
     "answerSummary": "Neo-Brutalism Generator is a free online tool that generates live neo-brutalism generator CSS rules with interactive sliders and instant copyable stylesheets. It supports CSS, HTML inputs and outputs using interactive CSS box-shadow, border-radius, and filter synthesis with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -19930,10 +20104,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19981,10 +20155,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20014,6 +20188,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "css-blob-generator",
     "title": "CSS Blob Generator",
     "description": "Organic blob shapes with pure border-radius",
+    "canonicalSlug": "svg-optimizer",
     "answerSummary": "CSS Blob Generator is a free online tool that generates live css blob generator CSS rules with interactive sliders and instant copyable stylesheets. It supports CSS, HTML inputs and outputs using interactive CSS box-shadow, border-radius, and filter synthesis with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -20032,10 +20207,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20065,6 +20240,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "css-noise-generator",
     "title": "CSS Noise Generator",
     "description": "Grain texture as a tiny inline SVG",
+    "canonicalSlug": "noise-texture-generator",
     "answerSummary": "CSS Noise Generator is a free online tool that generates live css noise generator CSS rules with interactive sliders and instant copyable stylesheets. It supports CSS, HTML inputs and outputs using interactive CSS box-shadow, border-radius, and filter synthesis with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "CSS",
@@ -20083,10 +20259,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20116,6 +20292,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "responsive-font-calculator",
     "title": "Responsive Font Calculator",
     "description": "Font size that scales with the viewport, as clamp()",
+    "canonicalSlug": "clamp-generator",
     "answerSummary": "Responsive Font Calculator is a free online tool that handles responsive font calculator workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "SVG",
@@ -20136,10 +20313,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -20189,10 +20366,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -20242,10 +20419,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "color-tools",
       "gradient-generator",
-      "svg-tools",
       "contrast-checker",
       "palette-generator",
-      "css-shadow"
+      "css-shadow",
+      "border-radius"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -20292,12 +20469,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 396,
     "recommendedRank": 376,
     "relatedSlugs": [
-      "batch-images",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer",
-      "batch-rename"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer",
+      "mime-lookup"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20327,6 +20504,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "zip-tool",
     "title": "ZIP Archive Tool",
     "description": "ZIP Archive Tool locally in your browser without uploading files to any server.",
+    "canonicalSlug": "zip-create",
     "answerSummary": "ZIP Archive Tool is a free online tool that handles zip archive tool tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ZIP",
@@ -20344,12 +20522,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 397,
     "recommendedRank": 377,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer",
-      "batch-rename"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20396,12 +20574,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 398,
     "recommendedRank": 378,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
-      "file-type-detector",
-      "file-size-analyzer",
-      "batch-rename"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer",
+      "mime-lookup"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20431,6 +20609,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "file-type-detector",
     "title": "File Type Detector",
     "description": "Identify a file by its contents, not its name",
+    "canonicalSlug": "file-inspector",
     "answerSummary": "File Type Detector is a free online tool that handles file type detector tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ZIP",
@@ -20447,12 +20626,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 399,
     "recommendedRank": 379,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-size-analyzer",
-      "batch-rename"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20482,6 +20661,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "file-size-analyzer",
     "title": "File Size Analyzer",
     "description": "See what takes up space in a folder",
+    "canonicalSlug": "file-inspector",
     "answerSummary": "File Size Analyzer is a free online tool that handles file size analyzer tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ZIP",
@@ -20498,12 +20678,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 400,
     "recommendedRank": 380,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "batch-rename"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20549,12 +20729,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 401,
     "recommendedRank": 381,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "file-compare",
+      "zip-browser",
+      "hex-viewer",
+      "mime-lookup"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20584,6 +20764,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "duplicate-files",
     "title": "Duplicate Files",
     "description": "Duplicate Files locally in your browser without uploading files to any server.",
+    "canonicalSlug": "file-compare",
     "answerSummary": "Duplicate Files is a free online tool that handles duplicate files tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ZIP",
@@ -20600,12 +20781,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 402,
     "recommendedRank": 382,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20651,12 +20832,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 403,
     "recommendedRank": 383,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "zip-browser",
+      "hex-viewer",
+      "mime-lookup"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20686,6 +20867,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "folder-inspector",
     "title": "Folder Inspector",
     "description": "Folder Inspector locally in your browser without uploading files to any server.",
+    "canonicalSlug": "file-inspector",
     "answerSummary": "Folder Inspector is a free online tool that handles folder inspector tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ZIP",
@@ -20702,12 +20884,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 404,
     "recommendedRank": 384,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20754,12 +20936,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 405,
     "recommendedRank": 385,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "file-compare",
+      "hex-viewer",
+      "mime-lookup"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20808,12 +20990,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 406,
     "recommendedRank": 386,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -20843,6 +21025,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "decrypt-file",
     "title": "Decrypt File",
     "description": "Open a .enc file encrypted with Encrypt File",
+    "canonicalSlug": "encrypt-file",
     "answerSummary": "Decrypt File is a free online tool that executes decrypt file cryptographic operations including hashing, AES-GCM encryption, 2FA TOTP codes, and keypair generation. It supports SHA-256/512, AES-GCM, TOTP, RSA/Ed25519 inputs and outputs using Web Crypto API (SubtleCrypto) and HMAC-SHA1 TOTP with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the crypto_aes_gcm MCP tool.",
     "supportedFormats": [
       "SHA-256/512",
@@ -20862,12 +21045,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 407,
     "recommendedRank": 387,
     "relatedSlugs": [
-      "batch-images",
       "file-inspector",
-      "zip-tool",
       "zip-create",
-      "file-type-detector",
-      "file-size-analyzer"
+      "batch-rename",
+      "file-compare",
+      "zip-browser",
+      "hex-viewer"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -20917,11 +21100,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 388,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "length-converter",
       "weight-converter",
-      "temperature-converter"
+      "temperature-converter",
+      "speed-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -20971,11 +21154,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 389,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "weight-converter",
-      "temperature-converter"
+      "temperature-converter",
+      "speed-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21025,11 +21208,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 390,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "temperature-converter"
+      "temperature-converter",
+      "speed-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21079,11 +21262,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 391,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "speed-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21133,11 +21316,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 392,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21187,11 +21370,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 393,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21241,11 +21424,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 394,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21295,11 +21478,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 395,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21348,11 +21531,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 396,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21382,6 +21565,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "percentage-change",
     "title": "Percentage Change",
     "description": "Increase or decrease between two values",
+    "canonicalSlug": "percentage-calculator",
     "answerSummary": "Percentage Change is a free online tool that computes accurate percentage change results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -21401,11 +21585,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 397,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21453,11 +21637,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 398,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21506,11 +21690,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 399,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21559,11 +21743,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 400,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21612,11 +21796,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 401,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21665,11 +21849,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 402,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21718,11 +21902,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 403,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21771,11 +21955,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 404,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21823,11 +22007,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 405,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -21875,11 +22059,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 406,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -21927,11 +22111,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 407,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -21961,6 +22145,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "resolution-calculator",
     "title": "Resolution Calculator",
     "description": "Megapixels, aspect ratio and pixel density",
+    "canonicalSlug": "aspect-ratio",
     "answerSummary": "Resolution Calculator is a free online tool that computes accurate resolution calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -21979,11 +22164,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 408,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22031,11 +22216,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 409,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22065,6 +22250,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "simple-interest",
     "title": "Simple Interest",
     "description": "Interest on a principal without compounding",
+    "canonicalSlug": "compound-interest",
     "answerSummary": "Simple Interest is a free online tool that computes accurate simple interest results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22085,11 +22271,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 410,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22138,11 +22324,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 411,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22172,6 +22358,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "inflation-calculator",
     "title": "Inflation Calculator",
     "description": "Future cost and purchasing power over time",
+    "canonicalSlug": "compound-interest",
     "answerSummary": "Inflation Calculator is a free online tool that computes accurate inflation calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22191,11 +22378,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 412,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22225,6 +22412,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "savings-goal",
     "title": "Savings Goal",
     "description": "Savings Goal with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "compound-interest",
     "answerSummary": "Savings Goal is a free online tool that computes accurate savings goal results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22244,11 +22432,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 413,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22278,6 +22466,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "rule-of-72",
     "title": "Rule of 72",
     "description": "Years for an investment to double",
+    "canonicalSlug": "compound-interest",
     "answerSummary": "Rule of 72 is a free online tool that computes accurate rule of 72 results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22297,11 +22486,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 414,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22331,6 +22520,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "unit-price",
     "title": "Unit Price",
     "description": "Unit Price with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "discount-calculator",
     "answerSummary": "Unit Price is a free online tool that computes accurate unit price results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22350,11 +22540,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 415,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22404,11 +22594,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 416,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22456,11 +22646,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 417,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22490,6 +22680,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "weighted-average",
     "title": "Weighted Average",
     "description": "Average where each value has a weight",
+    "canonicalSlug": "average-calculator",
     "answerSummary": "Weighted Average is a free online tool that computes accurate weighted average results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22508,11 +22699,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 418,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22542,6 +22733,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "prime-checker",
     "title": "Prime Checker",
     "description": "Prime Checker with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "gcd-lcm",
     "answerSummary": "Prime Checker is a free online tool that computes accurate prime checker results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22560,11 +22752,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 419,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22612,11 +22804,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 420,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22646,6 +22838,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "factorial-calculator",
     "title": "Factorial Calculator",
     "description": "Exact n! for large numbers",
+    "canonicalSlug": "scientific-calculator",
     "answerSummary": "Factorial Calculator is a free online tool that computes accurate factorial calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22664,11 +22857,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 421,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22698,6 +22891,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "exponent-calculator",
     "title": "Exponent Calculator",
     "description": "Exponent Calculator with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "scientific-calculator",
     "answerSummary": "Exponent Calculator is a free online tool that computes accurate exponent calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22716,11 +22910,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 422,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22750,6 +22944,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "logarithm-calculator",
     "title": "Logarithm Calculator",
     "description": "Logarithm Calculator with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "scientific-calculator",
     "answerSummary": "Logarithm Calculator is a free online tool that computes accurate logarithm calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22768,11 +22963,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 423,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22802,6 +22997,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "modulo-calculator",
     "title": "Modulo Calculator",
     "description": "Modulo vs. remainder, and the integer quotient",
+    "canonicalSlug": "scientific-calculator",
     "answerSummary": "Modulo Calculator is a free online tool that computes accurate modulo calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -22820,11 +23016,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 424,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22872,11 +23068,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 425,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22924,11 +23120,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 426,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22958,6 +23154,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "split-bill",
     "title": "Split Bill",
     "description": "Split Bill with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "tip-calculator",
     "answerSummary": "Split Bill is a free online tool that computes accurate split bill results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -22977,11 +23174,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 427,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23011,6 +23208,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "proportion-calculator",
     "title": "Proportion Calculator",
     "description": "Solve a : b = c : x and simplify ratios",
+    "canonicalSlug": "ratio-calculator",
     "answerSummary": "Proportion Calculator is a free online tool that computes accurate proportion calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
     "supportedFormats": [
       "Numeric",
@@ -23029,11 +23227,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 428,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23083,11 +23281,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 429,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23135,11 +23333,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 430,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23191,11 +23389,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 431,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23245,11 +23443,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 432,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23300,11 +23498,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 433,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23352,11 +23550,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 434,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23406,11 +23604,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 435,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23440,6 +23638,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "ean-barcode",
     "title": "EAN Barcode",
     "description": "EAN Barcode with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "barcode-generator",
     "answerSummary": "EAN Barcode is a free online tool that generates or scans ean barcode outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -23459,11 +23658,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 436,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23493,6 +23692,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "upc-barcode",
     "title": "UPC Barcode",
     "description": "UPC Barcode with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "barcode-generator",
     "answerSummary": "UPC Barcode is a free online tool that generates or scans upc barcode outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -23512,11 +23712,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 437,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23546,6 +23746,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "week-number",
     "title": "Week Number",
     "description": "Week Number with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "date-difference",
     "answerSummary": "Week Number is a free online tool that handles week number calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23564,11 +23765,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 438,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23598,6 +23799,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "iso-8601-formatter",
     "title": "ISO 8601 Formatter",
     "description": "ISO 8601 Formatter with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "timestamp-converter",
     "answerSummary": "ISO 8601 Formatter is a free online tool that handles iso 8601 formatter calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23616,11 +23818,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 439,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23650,6 +23852,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "relative-time",
     "title": "Relative Time",
     "description": "Relative Time with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "timestamp-converter",
     "answerSummary": "Relative Time is a free online tool that handles relative time calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23668,11 +23871,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 440,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23702,6 +23905,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "countdown-timer",
     "title": "Countdown Timer",
     "description": "Minutes-and-seconds timer with an alarm",
+    "canonicalSlug": "timer",
     "answerSummary": "Countdown Timer is a free online tool that handles countdown timer calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23720,11 +23924,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 441,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23754,6 +23958,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "duration-calculator",
     "title": "Duration Calculator",
     "description": "Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
+    "canonicalSlug": "time-calculator",
     "answerSummary": "Duration Calculator is a free online tool that handles duration calculator calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23772,11 +23977,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 442,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23806,6 +24011,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "working-days",
     "title": "Working Days",
     "description": "Working Days with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "date-difference",
     "answerSummary": "Working Days is a free online tool that handles working days calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23824,11 +24030,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 443,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23858,6 +24064,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "add-days",
     "title": "Add Days",
     "description": "Add Days with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "date-difference",
     "answerSummary": "Add Days is a free online tool that handles add days calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "ISO 8601",
@@ -23876,11 +24083,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 444,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23929,11 +24136,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 445,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23963,6 +24170,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "random-color",
     "title": "Random Color",
     "description": "Random Color with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "color-tools",
     "answerSummary": "Random Color is a free online tool that generates or scans random color outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -23982,11 +24190,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 446,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24035,11 +24243,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 447,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24069,6 +24277,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "random-picker",
     "title": "Random Picker",
     "description": "Pick winners or shuffle a list fairly",
+    "canonicalSlug": "random-number",
     "answerSummary": "Random Picker is a free online tool that generates or scans random picker outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -24088,11 +24297,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 448,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24122,6 +24331,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "dice-roller",
     "title": "Dice Roller",
     "description": "Dice Roller with accurate real-time browser calculations and copyable results.",
+    "canonicalSlug": "random-number",
     "answerSummary": "Dice Roller is a free online tool that generates or scans dice roller outputs including QR codes, retail barcodes, and unbiased random picks. It supports PNG, SVG, QR, EAN/UPC inputs and outputs using qrcode, jsQR, JsBarcode, and Web Crypto randomness with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -24141,11 +24351,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 449,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24193,11 +24403,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 450,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24245,11 +24455,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 451,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24279,6 +24489,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "amount-in-words",
     "title": "Amount in Words (Cheque Writer)",
     "description": "Money amounts written out for cheques and invoices",
+    "canonicalSlug": "number-to-words",
     "answerSummary": "Amount in Words (Cheque Writer) is a free online tool that computes accurate amount in words (cheque writer) results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Numeric",
@@ -24298,11 +24509,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 452,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24350,11 +24561,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 453,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24402,11 +24613,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 454,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24454,11 +24665,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 455,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24506,11 +24717,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 456,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24558,11 +24769,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 457,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24610,11 +24821,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 458,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24662,11 +24873,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 459,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24714,11 +24925,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 460,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24766,11 +24977,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 461,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24819,11 +25030,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 462,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -24872,11 +25083,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 463,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -24925,11 +25136,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 464,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -24979,11 +25190,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 465,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25033,11 +25244,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 466,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25087,11 +25298,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 467,
     "relatedSlugs": [
       "timestamp-converter",
-      "unix-timestamp",
       "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter"
+      "weight-converter",
+      "temperature-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25141,9 +25352,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report",
-      "packing-slip"
+      "profit-margin",
+      "markup-calculator",
+      "break-even-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25193,9 +25404,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "invoice-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report",
-      "packing-slip"
+      "profit-margin",
+      "markup-calculator",
+      "break-even-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25245,9 +25456,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "bill-generator",
-      "expense-report",
-      "packing-slip"
+      "profit-margin",
+      "markup-calculator",
+      "break-even-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25277,6 +25488,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "bill-generator",
     "title": "Bill Generator",
     "description": "Bill Generator privately in your browser with multi-currency support and PDF export.",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Bill Generator is a free online tool that creates itemized bill generator documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -25298,8 +25510,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "expense-report",
-      "packing-slip"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25329,6 +25541,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "expense-report",
     "title": "Expense Report",
     "description": "Itemized expenses for reimbursement",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Expense Report is a free online tool that creates itemized expense report documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -25350,8 +25563,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "packing-slip"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25381,6 +25594,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "packing-slip",
     "title": "Packing Slip",
     "description": "Shipment contents without prices",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Packing Slip is a free online tool that creates itemized packing slip documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -25402,8 +25616,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25455,8 +25669,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "markup-calculator",
+      "break-even-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25508,8 +25722,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "break-even-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25561,8 +25775,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25592,6 +25806,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "revenue-calculator",
     "title": "Revenue Calculator",
     "description": "Revenue now and projected with monthly growth",
+    "canonicalSlug": "profit-margin",
     "answerSummary": "Revenue Calculator is a free online tool that computes accurate revenue calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25614,8 +25829,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25645,6 +25860,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "commission-calculator",
     "title": "Commission Calculator",
     "description": "Sales commission and total earnings",
+    "canonicalSlug": "profit-margin",
     "answerSummary": "Commission Calculator is a free online tool that computes accurate commission calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25667,8 +25883,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25720,8 +25936,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25751,6 +25967,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "conversion-rate",
     "title": "Conversion Rate",
     "description": "Conversion Rate privately in your browser with multi-currency support and PDF export.",
+    "canonicalSlug": "roas-calculator",
     "answerSummary": "Conversion Rate is a free online tool that computes accurate conversion rate results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25773,8 +25990,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25804,6 +26021,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "ctr-calculator",
     "title": "CTR Calculator",
     "description": "Click-through rate from impressions and clicks",
+    "canonicalSlug": "roas-calculator",
     "answerSummary": "CTR Calculator is a free online tool that computes accurate ctr calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25826,8 +26044,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25857,6 +26075,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "cpm-calculator",
     "title": "CPM Calculator",
     "description": "Cost per thousand impressions",
+    "canonicalSlug": "roas-calculator",
     "answerSummary": "CPM Calculator is a free online tool that computes accurate cpm calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25879,8 +26098,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25910,6 +26129,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "cpc-calculator",
     "title": "CPC Calculator",
     "description": "Cost per click",
+    "canonicalSlug": "roas-calculator",
     "answerSummary": "CPC Calculator is a free online tool that computes accurate cpc calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -25932,8 +26152,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25963,6 +26183,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "invoice-hours",
     "title": "Invoice Hours",
     "description": "Invoice Hours privately in your browser with multi-currency support and PDF export.",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Invoice Hours is a free online tool that creates itemized invoice hours documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -25984,8 +26205,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26036,8 +26257,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26067,6 +26288,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "proforma-invoice",
     "title": "Proforma Invoice",
     "description": "Proforma Invoice privately in your browser with multi-currency support and PDF export.",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Proforma Invoice is a free online tool that creates itemized proforma invoice documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -26088,8 +26310,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26119,6 +26341,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "credit-note",
     "title": "Credit Note",
     "description": "Credit notes for refunds and invoice corrections",
+    "canonicalSlug": "invoice-generator",
     "answerSummary": "Credit Note is a free online tool that creates itemized credit note documents with tax, discount, multi-currency totals, and clean PDF/print output. It supports PDF, Print, JSON inputs and outputs using client-side line-item math and print/PDF layout with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PDF",
@@ -26140,8 +26363,8 @@ export const TOOLS: ToolDefinition[] = [
       "invoice-generator",
       "receipt-generator",
       "quote-generator",
-      "bill-generator",
-      "expense-report"
+      "profit-margin",
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26189,10 +26412,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "qr-generator",
       "url-cleaner",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image",
-      "x-post-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter",
+      "thread-splitter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26222,6 +26445,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "social-image-resizer",
     "title": "Social Image Resizer",
     "description": "Fit a photo to any platform size with safe areas",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Social Image Resizer is a free online tool that creates properly sized social image resizer graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26241,9 +26465,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "instagram-post-image",
-      "instagram-story-image",
-      "x-post-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26273,6 +26497,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "instagram-post-image",
     "title": "Instagram Post Image",
     "description": "Instagram Post Image tailored for social platforms with live preview and instant export.",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Instagram Post Image is a free online tool that creates properly sized instagram post image graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26292,9 +26517,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-story-image",
-      "x-post-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26324,6 +26549,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "instagram-story-image",
     "title": "Instagram Story Image",
     "description": "Instagram Story Image tailored for social platforms with live preview and instant export.",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Instagram Story Image is a free online tool that creates properly sized instagram story image graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26343,9 +26569,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "x-post-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26375,6 +26601,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "x-post-image",
     "title": "X / Twitter Post Image (1600×900)",
     "description": "In-feed images that don’t get cropped",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "X / Twitter Post Image (1600×900) is a free online tool that creates properly sized x / twitter post image (1600×900) graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26394,9 +26621,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26426,6 +26653,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "x-header-image",
     "title": "X / Twitter Header (1500×500)",
     "description": "Profile header with avatar overlap guide",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "X / Twitter Header (1500×500) is a free online tool that creates properly sized x / twitter header (1500×500) graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26445,9 +26673,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26477,6 +26705,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "linkedin-post-image",
     "title": "Linkedin Post Image",
     "description": "Linkedin Post Image tailored for social platforms with live preview and instant export.",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Linkedin Post Image is a free online tool that creates properly sized linkedin post image graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26496,9 +26725,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26528,6 +26757,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "linkedin-banner-image",
     "title": "Linkedin Banner Image",
     "description": "Linkedin Banner Image tailored for social platforms with live preview and instant export.",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Linkedin Banner Image is a free online tool that creates properly sized linkedin banner image graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26547,9 +26777,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26598,9 +26828,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "og-image-maker",
+      "social-character-counter",
+      "thread-splitter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26630,6 +26860,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "youtube-banner-image",
     "title": "Youtube Banner Image",
     "description": "Youtube Banner Image tailored for social platforms with live preview and instant export.",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Youtube Banner Image is a free online tool that creates properly sized youtube banner image graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26649,9 +26880,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26681,6 +26912,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "profile-picture-maker",
     "title": "Profile Picture Maker",
     "description": "Square or round avatars from any photo",
+    "canonicalSlug": "social-image-maker",
     "answerSummary": "Profile Picture Maker is a free online tool that creates properly sized profile picture maker graphics matching exact platform aspect ratios and safe zones. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D platform-dimension presets with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -26700,9 +26932,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26751,9 +26983,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "thread-splitter"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -26783,6 +27015,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "caption-formatter",
     "title": "Caption Formatter",
     "description": "Instagram-safe line breaks and tidy hashtags",
+    "canonicalSlug": "social-character-counter",
     "answerSummary": "Caption Formatter is a free online tool that formats social copy with caption formatter rules for platform character limits, line breaks, hashtags, and threads. It supports Plain Text, UTF-8 inputs and outputs using Unicode grapheme counting and pure JavaScript formatting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -26802,9 +27035,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -26834,6 +27067,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "line-break-formatter",
     "title": "Line Break Formatter",
     "description": "Keep blank lines in Instagram and LinkedIn posts",
+    "canonicalSlug": "social-character-counter",
     "answerSummary": "Line Break Formatter is a free online tool that formats social copy with line break formatter rules for platform character limits, line breaks, hashtags, and threads. It supports Plain Text, UTF-8 inputs and outputs using Unicode grapheme counting and pure JavaScript formatting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -26853,9 +27087,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -26885,6 +27119,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "hashtag-formatter",
     "title": "Hashtag Formatter",
     "description": "Turn words into clean, unique #CamelCase hashtags",
+    "canonicalSlug": "social-character-counter",
     "answerSummary": "Hashtag Formatter is a free online tool that formats social copy with hashtag formatter rules for platform character limits, line breaks, hashtags, and threads. It supports Plain Text, UTF-8 inputs and outputs using Unicode grapheme counting and pure JavaScript formatting with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Plain Text",
@@ -26904,9 +27139,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -26955,9 +27190,9 @@ export const TOOLS: ToolDefinition[] = [
       "qr-generator",
       "url-cleaner",
       "social-image-maker",
-      "social-image-resizer",
-      "instagram-post-image",
-      "instagram-story-image"
+      "youtube-thumbnail-image",
+      "og-image-maker",
+      "social-character-counter"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27093,6 +27328,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "exif-viewer",
     "title": "EXIF Viewer",
     "description": "See exactly what your photos reveal",
+    "canonicalSlug": "image-metadata",
     "answerSummary": "EXIF Viewer is a free online tool that provides exif viewer capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -27146,6 +27382,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "exif-remover",
     "title": "EXIF Remover",
     "description": "Remove location and camera data from photos",
+    "canonicalSlug": "remove-metadata",
     "answerSummary": "EXIF Remover is a free online tool that provides exif remover capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports PNG, JPG, WebP, Base64, EXIF inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "PNG",
@@ -27199,6 +27436,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "jwt-inspect",
     "title": "JWT Inspect",
     "description": "JWT Inspect locally via Web Crypto API with zero network transmission.",
+    "canonicalSlug": "jwt-decoder",
     "answerSummary": "JWT Inspect is a free online tool that handles jwt inspect generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the jwt_inspect_sign MCP tool.",
     "supportedFormats": [
       "UUID",
@@ -27254,6 +27492,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "random-hex",
     "title": "Random Hex",
     "description": "Random Hex locally via Web Crypto API with zero network transmission.",
+    "canonicalSlug": "password-generator",
     "answerSummary": "Random Hex is a free online tool that generates cryptographically strong random hex credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -27307,6 +27546,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "random-base64",
     "title": "Random Base64",
     "description": "Random Base64 locally via Web Crypto API with zero network transmission.",
+    "canonicalSlug": "password-generator",
     "answerSummary": "Random Base64 is a free online tool that generates cryptographically strong random base64 credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -27360,6 +27600,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pin-generator",
     "title": "PIN Generator",
     "description": "Random numeric PINs",
+    "canonicalSlug": "password-generator",
     "answerSummary": "PIN Generator is a free online tool that generates cryptographically strong pin generator credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -27431,12 +27672,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 532,
     "recommendedRank": 512,
     "relatedSlugs": [
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
       "video-frames",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio",
+      "video-crop"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -27466,6 +27707,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-inspector",
     "title": "Audio Inspector",
     "description": "Format, duration, sample rate, tags and waveform",
+    "canonicalSlug": "audio-waveform",
     "answerSummary": "Audio Inspector is a free online tool that performs audio inspector editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -27487,9 +27729,9 @@ export const TOOLS: ToolDefinition[] = [
       "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
       "video-frames",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27538,11 +27780,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 514,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-trimmer",
-      "video-inspector",
       "video-frames",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio",
+      "video-crop"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27591,11 +27833,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 515,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
-      "video-inspector",
       "video-frames",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio",
+      "video-crop"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27625,6 +27867,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "video-inspector",
     "title": "Video Inspector",
     "description": "Video Inspector directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-converter",
     "answerSummary": "Video Inspector is a free online tool that handles video inspector tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -27644,11 +27887,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 516,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
       "video-frames",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -27697,11 +27940,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 517,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-thumbnails"
+      "video-to-gif",
+      "extract-audio",
+      "video-crop"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -27731,6 +27974,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "video-thumbnails",
     "title": "Video Thumbnails",
     "description": "Video Thumbnails directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-frames",
     "answerSummary": "Video Thumbnails is a free online tool that handles video thumbnails tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -27750,11 +27994,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 518,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -27803,11 +28047,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 519,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "extract-audio",
+      "video-crop"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -27837,6 +28081,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-spectrogram",
     "title": "Audio Spectrogram",
     "description": "See frequencies over time; find the dominant pitch",
+    "canonicalSlug": "audio-waveform",
     "answerSummary": "Audio Spectrogram is a free online tool that performs audio spectrogram editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -27856,11 +28101,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 520,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27909,11 +28154,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 521,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "video-crop"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27943,6 +28188,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-volume",
     "title": "Audio Volume",
     "description": "Audio Volume directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "audio-trimmer",
     "answerSummary": "Audio Volume is a free online tool that performs audio volume editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -27962,11 +28208,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 522,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27996,6 +28242,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-fade",
     "title": "Audio Fade",
     "description": "Audio Fade directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "audio-trimmer",
     "answerSummary": "Audio Fade is a free online tool that performs audio fade editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28015,11 +28262,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 523,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28068,11 +28315,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 524,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28121,11 +28368,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 525,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28155,6 +28402,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "video-resize",
     "title": "Video Resize",
     "description": "Video Resize directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-compress",
     "answerSummary": "Video Resize is a free online tool that handles video resize tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -28174,11 +28422,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 526,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28208,6 +28456,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "mute-video",
     "title": "Mute Video",
     "description": "Mute Video directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-trim",
     "answerSummary": "Mute Video is a free online tool that handles mute video tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -28227,11 +28476,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 527,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28261,6 +28510,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "gif-maker-media",
     "title": "GIF Maker (Media)",
     "description": "GIF Maker (Media) directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "gif-maker",
     "answerSummary": "GIF Maker (Media) is a free online tool that provides gif maker (media) capabilities for inspecting EXIF metadata, extracting palettes, building favicons/GIFs, or encoding assets. It supports GIF, PNG, WebP inputs and outputs using exifr metadata parsing, gifenc encoding, and Canvas APIs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "GIF",
@@ -28279,11 +28529,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 528,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -28331,11 +28581,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 529,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28383,11 +28633,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 530,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28435,11 +28685,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 531,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28488,11 +28738,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 532,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28522,6 +28772,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-tempo",
     "title": "Audio Tempo",
     "description": "Audio Tempo directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "audio-speed",
     "answerSummary": "Audio Tempo is a free online tool that performs audio tempo editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28541,11 +28792,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 533,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28575,6 +28826,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "audio-pitch",
     "title": "Audio Pitch",
     "description": "Audio Pitch directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "audio-speed",
     "answerSummary": "Audio Pitch is a free online tool that performs audio pitch editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28594,11 +28846,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 534,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28628,6 +28880,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "reverse-audio",
     "title": "Reverse Audio",
     "description": "Play a recording backwards",
+    "canonicalSlug": "audio-trimmer",
     "answerSummary": "Reverse Audio is a free online tool that performs reverse audio editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28647,11 +28900,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 535,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28681,6 +28934,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "normalize-audio",
     "title": "Normalize Audio",
     "description": "Raise the level so the loudest peak hits a target",
+    "canonicalSlug": "audio-trimmer",
     "answerSummary": "Normalize Audio is a free online tool that performs normalize audio editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28700,11 +28954,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 536,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28734,6 +28988,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "remove-silence",
     "title": "Remove Silence",
     "description": "Cut long pauses and trim silent starts and ends",
+    "canonicalSlug": "audio-trimmer",
     "answerSummary": "Remove Silence is a free online tool that performs remove silence editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28753,11 +29008,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 537,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28787,6 +29042,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "stereo-to-mono",
     "title": "Stereo to Mono",
     "description": "Stereo to Mono directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "audio-converter",
     "answerSummary": "Stereo to Mono is a free online tool that performs stereo to mono editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "WAV",
@@ -28806,11 +29062,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 538,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28859,11 +29115,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 539,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28912,11 +29168,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 540,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28946,6 +29202,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "frequency-sweep",
     "title": "Frequency Sweep",
     "description": "Frequency Sweep directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "tone-generator",
     "answerSummary": "Frequency Sweep is a free online tool that synthesizes accurate frequency sweep audio signals, noise colors, binaural frequencies, or tempo clicks in real time. It supports Web Audio, WAV, Hz/BPM inputs and outputs using Web Audio API oscillators and AudioWorklet/Script nodes with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Web Audio",
@@ -28964,11 +29221,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 541,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -28998,6 +29255,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "binaural-beats",
     "title": "Binaural Beats",
     "description": "Slightly different tones in each ear (headphones)",
+    "canonicalSlug": "tone-generator",
     "answerSummary": "Binaural Beats is a free online tool that synthesizes accurate binaural beats audio signals, noise colors, binaural frequencies, or tempo clicks in real time. It supports Web Audio, WAV, Hz/BPM inputs and outputs using Web Audio API oscillators and AudioWorklet/Script nodes with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Web Audio",
@@ -29016,11 +29274,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 542,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -29050,6 +29308,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "dtmf-generator",
     "title": "DTMF Generator",
     "description": "DTMF Generator directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "tone-generator",
     "answerSummary": "DTMF Generator is a free online tool that synthesizes accurate dtmf generator audio signals, noise colors, binaural frequencies, or tempo clicks in real time. It supports Web Audio, WAV, Hz/BPM inputs and outputs using Web Audio API oscillators and AudioWorklet/Script nodes with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "Web Audio",
@@ -29068,11 +29327,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 543,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -29102,6 +29361,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "video-rotate",
     "title": "Video Rotate",
     "description": "Video Rotate directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-crop",
     "answerSummary": "Video Rotate is a free online tool that handles video rotate tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -29121,11 +29381,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 544,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -29155,6 +29415,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "video-speed",
     "title": "Video Speed",
     "description": "Video Speed directly in your browser using Web Audio and Media APIs.",
+    "canonicalSlug": "video-trim",
     "answerSummary": "Video Speed is a free online tool that handles video speed tasks including frame extraction, trimming, cropping, resizing, muting, and GIF conversion locally. It supports MP4, WebM, MOV, GIF, PNG inputs and outputs using HTML5 Video, Canvas 2D frame capture, and MediaRecorder/gifenc with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
     "supportedFormats": [
       "MP4",
@@ -29174,11 +29435,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 545,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -29227,11 +29488,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 546,
     "relatedSlugs": [
       "video-trim",
-      "audio-inspector",
       "audio-waveform",
       "audio-trimmer",
-      "video-inspector",
-      "video-frames"
+      "video-frames",
+      "video-to-gif",
+      "extract-audio"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -29983,7 +30244,7 @@ export const CATEGORY_LISTINGS: Record<CategoryId, string[]> = {
 export const MOST_USED_SLUGS: string[] = [
   "photo-editor",
   "screenshot-studio",
-  "pdf-studio",
+  "pdf-editor",
   "image-compress",
   "json-formatter",
   "csv-analyzer",

@@ -182,7 +182,7 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
     category: 'Text',
     description: 'Compute unified patches, line-by-line additions/removals, or structural JSON diffs between two inputs.',
     params: 'left, right, mode (lines|words|unified|json)',
-    exampleSlug: 'text-diff',
+    exampleSlug: 'diff-checker',
   },
   {
     name: 'sql_format',
@@ -194,7 +194,7 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
   {
     name: 'catalog_search',
     category: 'Discovery',
-    description: `Search all 546 ${BRAND.name} browser tools by keyword, category, or input format and retrieve canonical tool URLs.`,
+    description: `Search all 271 ${BRAND.name} browser tools by keyword, category, or input format and retrieve canonical tool URLs.`,
     params: 'query, category?, inputType?, limit?',
     exampleSlug: 'photo-editor',
   },

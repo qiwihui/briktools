@@ -18,7 +18,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'PDF',
     description: 'Work with PDFs privately. Merge, split, organize, sign and convert.',
     colorVar: '--coral',
-    featuredSlugs: ['pdf-studio', 'pdf-compress', 'pdf-merge'],
+    featuredSlugs: ['pdf-editor', 'pdf-compress', 'pdf-merge'],
   },
   {
     id: 'data',
@@ -58,7 +58,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Files',
     description: 'Inspect, archive, rename, compare and analyze files.',
     colorVar: '--mint',
-    featuredSlugs: ['zip-tool', 'file-inspector', 'hex-viewer'],
+    featuredSlugs: ['zip-create', 'file-inspector', 'hex-viewer'],
   },
   {
     id: 'utilities',

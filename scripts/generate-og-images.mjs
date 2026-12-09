@@ -151,7 +151,7 @@ function main() {
     {
       file: 'default.png',
       eyebrow: '100% CLIENT-SIDE · 10 LANGUAGES',
-      title: '546 Free Browser Tools',
+      title: '271 Free Browser Tools',
       subtitle: 'Images, PDFs, Data, Code, Security and Media processed locally without uploads.',
       accentHex: '#2563eb',
       accentSoft: '#dbeafe',

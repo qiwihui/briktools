@@ -433,6 +433,13 @@ const samples = [
   ['tools/csv-chart/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-analyzer/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
   ['tools/csv-to-tsv/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/tsv-to-csv/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
   ['tools/json-to-sql/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-to-sql/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/pdf-editor/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-editor/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
+  ['tools/pdf-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-editor/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
+  ['tools/jwt-inspect/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/jwt-decoder/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/security.png', requireToolSchema: true }],
+  ['tools/exif-remover/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/remove-metadata/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/security.png', requireToolSchema: true }],
+  ['tools/gif-maker-media/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/gif-maker/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/media.png', requireToolSchema: true }],
+  ['tools/batch-compress/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/image-compress/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/images.png', requireToolSchema: true }],
+  ['tools/bold-text-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/fancy-text-generator/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/text.png', requireToolSchema: true }],
   ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'Online Tool | BrikTools', forbiddenTitleIncludes: 'Free Online Tool, No Upload' }],
   ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, expectedOgImage: '/og/security.png', requireToolSchema: true }],
   ['tools/cron-helper/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/cron-helper/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Cron Expression Generator — Build & Explain Cron Schedules', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Cron Expression Generator</h1>', '<table>'] }],
@@ -456,6 +463,15 @@ for (const [relPath, opts] of samples) {
     fail(`Duplicate title "${title}" across sampled pages (seen on ${relPath})`);
   }
   sampledTitles.add(title);
+}
+
+for (const cat of CATEGORIES) {
+  const catHtml = fs.readFileSync(assertExists(`${cat}/index.html`), 'utf8');
+  for (const redirSlug of canonicalRedirectSlugs) {
+    if (catHtml.includes(`/tools/${redirSlug}/`)) {
+      fail(`${cat}/index.html must not contain link to canonicalized slug /tools/${redirSlug}/`);
+    }
+  }
 }
 
 console.log(

@@ -28,7 +28,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'svg',
       label: 'SVG detected',
       ext: 'SVG',
-      suggestedSlugs: ['svg-optimizer', 'svg-to-png', 'svg-inspector', 'svg-tools', 'color-extractor', 'favicon-generator'],
+      suggestedSlugs: ['svg-optimizer', 'svg-to-png', 'color-extractor', 'favicon-generator'],
     };
   }
   if (mime.startsWith('image/') || /\.(png|jpe?g|webp|avif|gif|bmp|ico|tiff?)$/.test(name)) {
@@ -42,7 +42,6 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
         'image-resize',
         'image-crop',
         'image-convert',
-        'image-viewer',
         'screenshot-studio',
       ],
     };
@@ -52,7 +51,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'pdf',
       label: 'PDF detected',
       ext: 'PDF',
-      suggestedSlugs: ['pdf-studio', 'pdf-compress', 'pdf-split', 'pdf-to-images', 'pdf-to-text', 'pdf-inspector', 'pdf-watermark'],
+      suggestedSlugs: ['pdf-editor', 'pdf-compress', 'pdf-split', 'pdf-to-images', 'pdf-to-text', 'pdf-inspector', 'pdf-watermark'],
     };
   }
   if (name.endsWith('.json') || mime === 'application/json') {
@@ -76,7 +75,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'zip',
       label: 'ZIP detected',
       ext: 'ZIP',
-      suggestedSlugs: ['zip-browser', 'zip-tool', 'file-inspector', 'file-hash'],
+      suggestedSlugs: ['zip-browser', 'zip-create', 'file-inspector', 'file-hash'],
     };
   }
   if (mime.startsWith('audio/') || /\.(mp3|wav|ogg|flac|aac|m4a|opus)$/.test(name)) {
@@ -84,7 +83,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'audio',
       label: 'Audio detected',
       ext,
-      suggestedSlugs: ['audio-waveform', 'audio-trimmer', 'audio-inspector', 'audio-converter', 'audio-speed', 'audio-spectrogram'],
+      suggestedSlugs: ['audio-waveform', 'audio-trimmer', 'audio-converter', 'audio-speed', 'audio-joiner'],
     };
   }
   if (mime.startsWith('video/') || /\.(mp4|webm|mov|mkv|avi|m4v)$/.test(name)) {
@@ -92,7 +91,7 @@ export function detectFileKind(file: File): { kind: InputKind; label: string; ex
       kind: 'video',
       label: 'Video detected',
       ext,
-      suggestedSlugs: ['video-trim', 'video-to-gif', 'video-inspector', 'video-frames', 'extract-audio', 'video-compress'],
+      suggestedSlugs: ['video-trim', 'video-to-gif', 'video-converter', 'video-frames', 'extract-audio', 'video-compress'],
     };
   }
   if (/\.(ttf|otf|woff2?)$/.test(name) || mime.includes('font')) {

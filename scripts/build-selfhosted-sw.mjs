@@ -10,12 +10,12 @@ const DIST_DIR = path.join(ROOT, 'dist');
 function readSiteDescription() {
   const seoContentPath = path.join(ROOT, 'src', 'config', 'seo-content.json');
   if (!fs.existsSync(seoContentPath)) {
-    return 'Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.';
+    return 'Everything you need, right in your browser. 271 free client-side tools across 12 categories. Your files never leave this device.';
   }
   const seoContent = JSON.parse(fs.readFileSync(seoContentPath, 'utf8'));
   return (
     seoContent?.locales?.en?.siteDescription ||
-    'Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.'
+    'Everything you need, right in your browser. 271 free client-side tools across 12 categories. Your files never leave this device.'
   );
 }
 

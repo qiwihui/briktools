@@ -22,7 +22,7 @@ const QUICK_ACTIONS: { slug: string; key: keyof TranslationDict }[] = [
   { slug: 'photo-editor', key: 'qaEditPhoto' },
   { slug: 'screenshot-studio', key: 'qaFrameScreenshot' },
   { slug: 'image-compress', key: 'qaCompressImage' },
-  { slug: 'pdf-studio', key: 'qaEditPdf' },
+  { slug: 'pdf-editor', key: 'qaEditPdf' },
   { slug: 'pdf-merge', key: 'qaMergePdfs' },
   { slug: 'json-formatter', key: 'qaJsonStudio' },
   { slug: 'csv-analyzer', key: 'qaCsvStudio' },
@@ -78,7 +78,7 @@ export const DashboardPage: React.FC = () => {
             {/* Embedded 3-cell Bento Metric Strip */}
             <div className="grid grid-cols-3 divide-x divide-[var(--line-mid)] overflow-hidden rounded-[14px] border border-[var(--line-mid)] bg-[var(--surface-2)]">
               <div className="px-4 py-3">
-                <div className="font-mono text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">546</div>
+                <div className="font-mono text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">271</div>
                 <div className="mono-label mt-0.5 text-[var(--ink-3)]">{t(locale, 'toolsCountLabel')}</div>
               </div>
               <div className="px-4 py-3">
@@ -306,7 +306,7 @@ export const DashboardPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Browse 546 Tools Category Grid */}
+      {/* Browse 271 Tools Category Grid */}
       <section className="space-y-3.5">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'browseAll')}</h2>

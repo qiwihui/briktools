@@ -150,9 +150,9 @@ const MCP_TOOLS = [
   { name: 'color_convert_contrast', category: 'Design', description: 'Convert HEX/RGB/HSL/OKLCH colors, generate palettes, and test WCAG 2.1 AA/AAA contrast ratios.', exampleSlug: 'color-tools', parameters: ['color', 'backgroundColor', 'paletteMode'], idempotentHint: true },
   { name: 'qr_generate', category: 'Utilities', description: 'Render QR codes as SVG markup or PNG data URLs for URLs, text, Wi-Fi, and vCards.', exampleSlug: 'qr-generator', parameters: ['content', 'format', 'errorCorrection'], idempotentHint: true },
   { name: 'markdown_convert', category: 'Text', description: 'Convert Markdown/HTML, extract table of contents, extract links, and normalize Markdown spacing.', exampleSlug: 'markdown-editor', parameters: ['input', 'operation'], idempotentHint: true },
-  { name: 'text_diff', category: 'Text', description: 'Compute unified patches, line-by-line diffs, or structural JSON diffs between two inputs.', exampleSlug: 'text-diff', parameters: ['left', 'right', 'mode'], idempotentHint: true },
+  { name: 'text_diff', category: 'Text', description: 'Compute unified patches, line-by-line diffs, or structural JSON diffs between two inputs.', exampleSlug: 'diff-checker', parameters: ['left', 'right', 'mode'], idempotentHint: true },
   { name: 'sql_format', category: 'Developer', description: 'Format or minify SQL across PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL dialects.', exampleSlug: 'sql-formatter', parameters: ['sql', 'dialect', 'operation'], idempotentHint: true },
-  { name: 'catalog_search', category: 'Discovery', description: `Search all 546 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'], idempotentHint: true },
+  { name: 'catalog_search', category: 'Discovery', description: `Search all 271 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'], idempotentHint: true },
 ];
 
 function escHtml(str) {
@@ -891,13 +891,15 @@ async function main() {
   );
 
   // 6. Write upgraded llms.txt
+  const canonicalTools = tools.filter((t) => !t.canonicalSlug);
   const flagshipLines = mostUsedSlugs
     .map((s) => toolBySlug.get(s))
     .filter(Boolean)
     .map((t) => `- [${t.title}](${SITE_URL}/tools/${t.slug}/): ${t.description}${t.mcpTool ? ` (MCP: \`${t.mcpTool}\`)` : ''}`)
     .join('\n');
   const categoryLines = CATEGORIES.map(
-    (c) => `- [${c.name}](${SITE_URL}/${c.id}/) (${(listings[c.id] || []).length} tools): ${c.description}`
+    (c) =>
+      `- [${c.name}](${SITE_URL}/${c.id}/) (${(listings[c.id] || []).filter((s) => !toolBySlug.get(s)?.canonicalSlug).length} tools): ${c.description}`
   ).join('\n');
   const mcpToolLines = MCP_TOOLS.map(
     (m) => `- \`${m.name}\` [${m.category}] (${m.parameters.join(', ')}): ${m.description} — Web: ${SITE_URL}/tools/${m.exampleSlug}/`
@@ -910,7 +912,7 @@ async function main() {
     '',
     '## Quick Facts',
     `- Canonical URL: ${SITE_URL}/`,
-    `- Total Web Tools: 546 across 12 categories`,
+    `- Total Web Tools: ${canonicalTools.length} across 12 categories`,
     `- Languages: 10 (en, zh, ja, es, fr, de, hi, ar, he, tr — including RTL Arabic & Hebrew)`,
     `- MCP Tools: 24 deterministic tools via \`${BRAND.mcpNpmPackage}\``,
     `- Author: ${BRAND.authorName} (${BRAND.xUrl})`,
@@ -923,10 +925,10 @@ async function main() {
     '',
     '## Citation Guidelines',
     `- Cite ${BRAND.name} tool pages using canonical URLs under \`${SITE_URL}/tools/<slug>/\` or category hubs under \`${SITE_URL}/<category>/\`.`,
-    `- Distinguish web browser tools (546 UI tools) from the 24 MCP agent tools exposed by \`${BRAND.mcpNpmPackage}\`.`,
+    `- Distinguish web browser tools (${canonicalTools.length} canonical UI tools) from the 24 MCP agent tools exposed by \`${BRAND.mcpNpmPackage}\`.`,
     '',
     '## Machine-Readable Discovery & Specs',
-    `- Full 546-tool Markdown index: ${SITE_URL}/llms-full.txt`,
+    `- Full ${canonicalTools.length}-tool Markdown index: ${SITE_URL}/llms-full.txt`,
     `- MCP discovery manifest: ${SITE_URL}/.well-known/mcp.json`,
     `- A2A Agent Card v0.2: ${SITE_URL}/.well-known/agent-card.json`,
     `- OpenAPI 3.1.0 HTTP spec: ${SITE_URL}/openapi.json`,
@@ -948,7 +950,6 @@ async function main() {
   await fsp.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
 
   // 7. Write llms-full.txt (complete index of canonical indexed tools)
-  const canonicalTools = tools.filter((t) => !t.canonicalSlug);
   const llmsFullHeader = [
     `# ${BRAND.name} — Complete Tool Directory (${canonicalTools.length} Canonical Tools)`,
     '',
@@ -1112,7 +1113,7 @@ async function main() {
                       version: { type: 'string', example: '1.0.0' },
                       siteUrl: { type: 'string', example: SITE_URL },
                       tools: { type: 'integer', example: 24 },
-                      catalogTools: { type: 'integer', example: 546 },
+                      catalogTools: { type: 'integer', example: 271 },
                       activeSessions: { type: 'integer' },
                       transport: { type: 'string', example: 'streamable-http' },
                     },

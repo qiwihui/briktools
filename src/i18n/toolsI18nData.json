@@ -1595,6 +1595,82 @@
         "title": "CSV Analiz ve Temizleyici",
         "description": "Sütunları analiz edin, yinelenen satırları temizleyin, grafik çizin ve CSV, JSON veya SQL olarak dışa aktarın"
       }
+    },
+    "pdf-editor": {
+      "zh": {
+        "title": "PDF 编辑器",
+        "description": "一站式调整页面顺序、旋转、提取、批注与签名，PDF 全程不离设备"
+      },
+      "ja": {
+        "title": "PDF エディター",
+        "description": "ページの並び替え・回転・抽出・注釈・署名をブラウザ内で完結"
+      },
+      "es": {
+        "title": "Editor PDF",
+        "description": "Reordena, rota, extrae, anota y firma páginas PDF en local"
+      },
+      "fr": {
+        "title": "Éditeur PDF",
+        "description": "Réorganisez, pivotez, extrayez, annotez et signez vos PDF localement"
+      },
+      "de": {
+        "title": "PDF-Editor",
+        "description": "PDF-Seiten lokal sortieren, drehen, kommentieren und signieren"
+      },
+      "hi": {
+        "title": "PDF संपादक",
+        "description": "PDF पेज क्रम बदलें, घुमाएँ, टिप्पणी जोड़ें और हस्ताक्षर करें"
+      },
+      "ar": {
+        "title": "محرر PDF",
+        "description": "إعادة ترتيب صفحات PDF وتدويرها واستخراجها والتوقيع عليها محلياً"
+      },
+      "he": {
+        "title": "עורך PDF",
+        "description": "סידור עמודים, סיבוב, חילוץ, הערות וחתימה על PDF מקומית"
+      },
+      "tr": {
+        "title": "PDF Düzenleyici",
+        "description": "PDF sayfalarını yerel olarak sıralayın, döndürün, ayıklayın ve imzalayın"
+      }
+    },
+    "zip-create": {
+      "zh": {
+        "title": "创建 ZIP 压缩包",
+        "description": "直接在浏览器内将本地文件打包生成标准 ZIP 压缩包，零上传"
+      },
+      "ja": {
+        "title": "ZIP アーカイブ作成",
+        "description": "ブラウザ内で複数のローカルファイルを ZIP にまとめて作成"
+      },
+      "es": {
+        "title": "Crear archivo ZIP",
+        "description": "Empaqueta múltiples archivos locales en un ZIP estándar en el navegador"
+      },
+      "fr": {
+        "title": "Créer une archive ZIP",
+        "description": "Regroupez vos fichiers locaux dans une archive ZIP standard sans envoi"
+      },
+      "de": {
+        "title": "ZIP-Archiv erstellen",
+        "description": "Mehrere lokale Dateien direkt im Browser zu einem ZIP-Archiv packen"
+      },
+      "hi": {
+        "title": "ZIP आर्काइव बनाएँ",
+        "description": "बिना अपलोड के ब्राउज़र में कई फ़ाइलों का ZIP पैकेज बनाएँ"
+      },
+      "ar": {
+        "title": "إنشاء أرشيف ZIP",
+        "description": "تجميع وضغط الملفات المحلية داخل ملف ZIP مباشرة في المتصفح دون رفع"
+      },
+      "he": {
+        "title": "יצירת ארכיון ZIP",
+        "description": "אריזה ודחיסה של קבצים מקומיים לקובץ ZIP בדפדפן ללא העלאות"
+      },
+      "tr": {
+        "title": "ZIP Arşivi Oluştur",
+        "description": "Yerel dosyaları tarayıcıda yükleme yapmadan standart ZIP arşivine sıkıştırın"
+      }
     }
   },
   "descTailTemplates": [
@@ -2228,7 +2304,7 @@
         },
         {
           "q": "是否免费且可离线使用？",
-          "a": "全部 546 个工具均完全免费、免注册、无水印；页面加载后即可在本地浏览器直接执行。"
+          "a": "全部 271 个工具均完全免费、免注册、无水印；页面加载后即可在本地浏览器直接执行。"
         }
       ]
     },
@@ -2250,7 +2326,7 @@
         },
         {
           "q": "アカウント登録や料金は必要ですか？",
-          "a": "不要です。全 546 ツールを無料・透かしなし・ログイン不要で利用できます。"
+          "a": "不要です。全 271 ツールを無料・透かしなし・ログイン不要で利用できます。"
         }
       ]
     },
@@ -2272,7 +2348,7 @@
         },
         {
           "q": "¿Es gratis y sin registro?",
-          "a": "Sí. Las 546 herramientas son gratuitas, sin marcas de agua ni cuenta."
+          "a": "Sí. Las 271 herramientas son gratuitas, sin marcas de agua ni cuenta."
         }
       ]
     },
@@ -2294,7 +2370,7 @@
         },
         {
           "q": "Est-ce gratuit et sans compte ?",
-          "a": "Oui, les 546 outils sont gratuits, sans filigrane ni inscription."
+          "a": "Oui, les 271 outils sont gratuits, sans filigrane ni inscription."
         }
       ]
     },
@@ -2316,7 +2392,7 @@
         },
         {
           "q": "Ist die Nutzung kostenlos und ohne Anmeldung?",
-          "a": "Ja. Alle 546 Tools sind kostenlos, ohne Wasserzeichen und ohne Konto nutzbar."
+          "a": "Ja. Alle 271 Tools sind kostenlos, ohne Wasserzeichen und ohne Konto nutzbar."
         }
       ]
     },
@@ -2338,7 +2414,7 @@
         },
         {
           "q": "क्या यह मुफ़्त और बिना लॉगिन उपलब्ध है?",
-          "a": "हाँ। सभी 546 टूल पूरी तरह मुफ़्त और बिना अकाउंट के उपलब्ध हैं।"
+          "a": "हाँ। सभी 271 टूल पूरी तरह मुफ़्त और बिना अकाउंट के उपलब्ध हैं।"
         }
       ]
     },
@@ -2360,7 +2436,7 @@
         },
         {
           "q": "هل الأداة مجانية وبدون حساب؟",
-          "a": "نعم، جميع الأدوات الـ 546 مجانية دون علامة مائية ودون تسجيل دخول."
+          "a": "نعم، جميع الأدوات الـ 271 مجانية دون علامة مائية ودون تسجيل دخول."
         }
       ]
     },
@@ -2382,7 +2458,7 @@
         },
         {
           "q": "האם הכלי חינמי וללא הרשמה?",
-          "a": "כן, כל 546 הכלים חינמיים לחלוטין ללא סימן מים וללא צורך בחשבון."
+          "a": "כן, כל 271 הכלים חינמיים לחלוטין ללא סימן מים וללא צורך בחשבון."
         }
       ]
     },
@@ -2404,7 +2480,7 @@
         },
         {
           "q": "Ücretsiz ve kayıtsız mı?",
-          "a": "Evet, 546 aracın tamamı ücretsiz, filigransız ve hesap gerektirmeden kullanılabilir."
+          "a": "Evet, 271 aracın tamamı ücretsiz, filigransız ve hesap gerektirmeden kullanılabilir."
         }
       ]
     }

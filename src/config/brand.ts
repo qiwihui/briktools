@@ -8,9 +8,9 @@ export const BRAND = {
   name: 'BrikTools',
   shortName: 'BRIKTOOLS',
   siteUrl: (envSiteUrl || 'https://briktools.com').replace(/\/+$/, ''),
-  tagline: '546 Free Online Tools, No Upload',
+  tagline: '271 Free Online Tools, No Upload',
   description:
-    'Everything you need, right in your browser. 546 free client-side tools across 12 categories. Your files never leave this device.',
+    'Everything you need, right in your browser. 271 free client-side tools across 12 categories. Your files never leave this device.',
   authorName: 'Qiwihui',
   authorHandle: '@qiwihuix',
   email: 'hi@qiwihui.com',

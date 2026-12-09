@@ -47,6 +47,31 @@
       }
     ]
   },
+  "pdf-editor": {
+    "title": "PDF Editor",
+    "seoTitle": "PDF Editor — Organize, Rotate, Annotate & Sign PDFs | BrikTools",
+    "description": "Inspect, reorder, rotate, extract, annotate, and sign PDF pages visually in your browser without uploading documents.",
+    "answerSummary": "PDF Editor gives you a visual page workspace to organize, rotate, duplicate, reverse, extract, annotate, and sign PDF documents completely client-side. Built on PDF.js for crisp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when rearranging or extracting pages. Whether you need to drop blank pages, apply a signature, or reorder a contract deck, every byte stays in browser memory with zero uploads.",
+    "howToSteps": [
+      "Drop any local PDF onto the workspace to render interactive page thumbnails via PDF.js.",
+      "Reorder, rotate, duplicate, reverse, extract, delete, annotate, or sign pages visually.",
+      "Export the updated PDF assembled locally with pdf-lib directly to your downloads folder."
+    ],
+    "faqs": [
+      {
+        "q": "Does reordering or extracting pages turn PDF text into blurry images?",
+        "a": "No. Structural operations copy native PDF page objects using pdf-lib so vector text, fonts, and links stay sharp."
+      },
+      {
+        "q": "Is PDF Editor safe for confidential contracts or tax filings?",
+        "a": "Yes. Documents are parsed and rewritten strictly inside local browser memory with zero network uploads."
+      },
+      {
+        "q": "Can I duplicate or reverse PDF page order inside PDF Editor?",
+        "a": "Yes. Built-in page controls let you duplicate, reverse, rotate, extract, or drop pages before exporting."
+      }
+    ]
+  },
   "pdf-studio": {
     "title": "PDF Studio",
     "description": "Inspect, reorder, rotate, extract, sign, and annotate PDF pages visually without uploading documents.",

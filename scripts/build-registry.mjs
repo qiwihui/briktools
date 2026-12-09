@@ -5,29 +5,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const OVERRIDES_FILE = path.join(__dirname, 'tool-seo-overrides.json');
+const REDIRECTS_FILE = path.join(__dirname, 'canonical-redirects.json');
 const OUT_FILE = path.join(__dirname, '..', 'src', 'registry', 'tools.generated.ts');
 
-const CANONICAL_SLUG_MAP = {
-  // JSON -> json-formatter
-  'json-studio': 'json-formatter',
-  'json-sort-keys': 'json-formatter',
-  'json-flatten': 'json-formatter',
-  'json-unflatten': 'json-formatter',
-  'mock-json': 'json-formatter',
-  // JSON/CSV -> csv-to-sql
-  'json-to-sql': 'csv-to-sql',
-  // CSV -> csv-analyzer
-  'csv-studio': 'csv-analyzer',
-  'csv-cleaner': 'csv-analyzer',
-  'csv-chart': 'csv-analyzer',
-  'csv-duplicates': 'csv-analyzer',
-  'csv-split-column': 'csv-analyzer',
-  'csv-merge-columns': 'csv-analyzer',
-  'csv-missing': 'csv-analyzer',
-  'mock-csv': 'csv-analyzer',
-  // CSV <-> TSV -> tsv-to-csv
-  'csv-to-tsv': 'tsv-to-csv',
-};
+const CANONICAL_SLUG_MAP = JSON.parse(fs.readFileSync(REDIRECTS_FILE, 'utf8'));
 
 const ENGLISH_OVERRIDES = fs.existsSync(OVERRIDES_FILE)
   ? JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'))
@@ -557,8 +538,27 @@ if (slugMap.size !== 546) {
   process.exit(1);
 }
 
+for (const [fromSlug, toSlug] of Object.entries(CANONICAL_SLUG_MAP)) {
+  if (!slugMap.has(fromSlug)) {
+    console.error(`canonical-redirects.json unknown source slug: ${fromSlug}`);
+    process.exit(1);
+  }
+  if (!slugMap.has(toSlug)) {
+    console.error(`canonical-redirects.json unknown target slug: ${toSlug}`);
+    process.exit(1);
+  }
+  if (fromSlug === toSlug) {
+    console.error(`canonical-redirects.json self-redirect: ${fromSlug}`);
+    process.exit(1);
+  }
+  if (CANONICAL_SLUG_MAP[toSlug]) {
+    console.error(`canonical-redirects.json chained redirect: ${fromSlug} -> ${toSlug} -> ${CANONICAL_SLUG_MAP[toSlug]}`);
+    process.exit(1);
+  }
+}
+
 const MOST_USED_SLUGS = [
-  'photo-editor', 'screenshot-studio', 'pdf-studio', 'image-compress',
+  'photo-editor', 'screenshot-studio', 'pdf-editor', 'image-compress',
   'json-formatter', 'csv-analyzer', 'color-tools', 'gradient-generator',
   'qr-generator', 'invoice-generator', 'password-generator', 'markdown-editor',
   'regex-tester', 'unit-converter', 'social-image-maker', 'tone-generator',
