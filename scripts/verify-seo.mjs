@@ -109,6 +109,9 @@ function verifyHtmlSample(
     expectedRobots = 'index, follow, max-image-preview:large, max-snippet:-1',
     expectedOgImage,
     requiredHref,
+    requiredTitleIncludes,
+    forbiddenTitleIncludes,
+    requiredBodyIncludes = [],
     requireToolSchema = false,
     requireCategorySchema = false,
   }
@@ -122,6 +125,22 @@ function verifyHtmlSample(
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   if (!titleMatch || !titleMatch[1].trim()) {
     fail(`${relPath}: missing non-empty <title>`);
+  }
+  const decodedTitle = titleMatch[1]
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"');
+  if (requiredTitleIncludes && !decodedTitle.includes(requiredTitleIncludes)) {
+    fail(`${relPath}: expected <title> to include "${requiredTitleIncludes}", got "${decodedTitle}"`);
+  }
+  if (forbiddenTitleIncludes && decodedTitle.includes(forbiddenTitleIncludes)) {
+    fail(`${relPath}: unexpected generic <title> fragment "${forbiddenTitleIncludes}" in "${decodedTitle}"`);
+  }
+  for (const needle of requiredBodyIncludes) {
+    if (!html.includes(needle)) {
+      fail(`${relPath}: expected HTML body to include "${needle}"`);
+    }
   }
   if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) {
     fail(`${relPath}: missing <meta name="description">`);
@@ -339,21 +358,28 @@ if (checkedHtmlCount !== 5670) {
   fail(`Expected 5670 prerendered HTML files, got ${checkedHtmlCount}`);
 }
 
-// 4. Verify sitemaps (564 URLs per locale, xhtml:link alternates, no noindex routes)
+// 4. Verify sitemaps (562 URLs per locale, xhtml:link alternates, no noindex/canonical-redirect routes)
+const canonicalRedirectSlugs = new Set(tools.filter((t) => Boolean(t.canonicalSlug)).map((t) => t.slug));
+const expectedSitemapCount = 564 - canonicalRedirectSlugs.size;
 for (const loc of LOCALES) {
   const smXml = fs.readFileSync(assertExists(`sitemap-${loc}.xml`), 'utf8');
   if (!smXml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !smXml.includes('<xhtml:link ')) {
     fail(`sitemap-${loc}.xml missing xhtml:link alternate annotations`);
   }
   const locs = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length !== 564) {
-    fail(`sitemap-${loc}.xml expected 564 URLs, got ${locs.length}`);
+  if (locs.length !== expectedSitemapCount) {
+    fail(`sitemap-${loc}.xml expected ${expectedSitemapCount} URLs, got ${locs.length}`);
   }
   for (const url of locs) {
     if (!url.startsWith(SITE_URL)) fail(`sitemap-${loc}.xml URL ${url} does not start with ${SITE_URL}`);
     for (const noindexSlug of NOINDEX_SLUGS) {
       if (url.endsWith(`/${noindexSlug}/`)) {
         fail(`sitemap-${loc}.xml must exclude noindex route ${url}`);
+      }
+    }
+    for (const redirSlug of canonicalRedirectSlugs) {
+      if (url.endsWith(`/tools/${redirSlug}/`)) {
+        fail(`sitemap-${loc}.xml must exclude canonicalized route ${url}`);
       }
     }
     const rel = url.slice(SITE_URL.length).replace(/^\/+/, '');
@@ -363,7 +389,10 @@ for (const loc of LOCALES) {
 
 const sitemapEn = fs.readFileSync(path.join(DIST, 'sitemap-en.xml'), 'utf8');
 for (const tool of tools) {
-  if (!sitemapEn.includes(`/tools/${tool.slug}/`)) {
+  const hasSlug = sitemapEn.includes(`/tools/${tool.slug}/`);
+  if (tool.canonicalSlug) {
+    if (hasSlug) fail(`sitemap-en.xml must exclude canonicalized slug ${tool.slug}`);
+  } else if (!hasSlug) {
     fail(`sitemap-en.xml missing slug ${tool.slug}`);
   }
   if (!llmsFull.includes(`/tools/${tool.slug}/`)) {
@@ -394,13 +423,25 @@ const samples = [
   ['de/pdf/index.html', { expectedLang: 'de', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/de/pdf/`, expectedOgImage: '/og/pdf.png', requireCategorySchema: true }],
   ['developer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/developer/`, expectedOgImage: '/og/developer.png', requireCategorySchema: true }],
   ['tools/photo-editor/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/photo-editor/`, expectedOgImage: '/og/images.png', requireToolSchema: true }],
-  ['tools/json-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/json-formatter/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-cleaner/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-cleaner/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/json-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/json-formatter/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['tools/csv-studio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/csv-cleaner/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
   ['tools/pdf-merge/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
   ['tools/password-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/password-generator/`, expectedOgImage: '/og/security.png', requireToolSchema: true }],
-  ['ar/tools/json-studio/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
-  ['he/tools/json-studio/index.html', { expectedLang: 'he', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/he/tools/json-studio/`, expectedOgImage: '/og/data.png', requireToolSchema: true }],
-  ['tr/tools/pdf-merge/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true }],
-  ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true }],
+  ['tools/cron-helper/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/cron-helper/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Cron Expression Generator — Build & Explain Cron Schedules', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Cron Expression Generator</h1>', '<table>'] }],
+  ['tools/css-shadow/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/css-shadow/`, expectedOgImage: '/og/design.png', requireToolSchema: true, requiredTitleIncludes: 'Box Shadow Generator — Layered CSS Shadow Builder', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Box Shadow Generator</h1>', '<table>'] }],
+  ['tools/base64-decode/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/base64-decode/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Base64 Image Decoder — Preview & Download Base64 Images or Text', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Base64 Image Decoder</h1>', '<table>'] }],
+  ['tools/jwt-decoder/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/jwt-decoder/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'JWT Decoder Online — Inspect Header, Payload & Verify HS256', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>JWT Decoder Online</h1>', '<table>'] }],
+  ['tools/webp-to-png/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/webp-to-png/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: 'WebP to PNG Converter — Batch Convert Transparent WebP Locally', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>WebP to PNG Converter</h1>', '<table>'] }],
+  ['tools/chmod-calculator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/chmod-calculator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Chmod Calculator — Unix Octal, Symbolic & Umask Permissions', forbiddenTitleIncludes: 'Free Online Tool, No Upload', requiredBodyIncludes: ['<h1>Chmod Calculator</h1>', '<table>'] }],
+  ['ar/tools/json-studio/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/json-formatter/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['he/tools/json-studio/index.html', { expectedLang: 'he', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/he/tools/json-formatter/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/data.png', requireToolSchema: true }],
+  ['ja/tools/image-compress/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/image-compress/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: '画像圧縮', requiredBodyIncludes: ['<h1>画像圧縮</h1>'] }],
+  ['zh/tools/image-compress/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/tools/image-compress/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: '图片压缩', requiredBodyIncludes: ['<h1>图片压缩</h1>'] }],
+  ['ar/tools/pdf-merge/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'دمج PDF', requiredBodyIncludes: ['<h1>دمج PDF</h1>'] }],
+  ['tr/tools/pdf-merge/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'PDF Birleştirme', requiredBodyIncludes: ['<h1>PDF Birleştirme</h1>'] }],
+  ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'QR コード生成', requiredBodyIncludes: ['<h1>QR コード生成</h1>'] }],
 ];
 
 for (const [relPath, opts] of samples) {
@@ -412,5 +453,5 @@ for (const [relPath, opts] of samples) {
 }
 
 console.log(
-  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, ${LOCALES.length} locale sitemaps (564 URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar/he pages, and JSON-LD schemas.`
+  `PASS: Verified ${checkedHtmlCount} prerendered HTML files, 14 OG images, ${LOCALES.length} locale sitemaps (${expectedSitemapCount} URLs each + xhtml:link), robots.txt (18 bots), llms.txt (24 MCP tools), llms-full.txt (546 slugs), .well-known/mcp.json, .well-known/agent-card.json, openapi.json, IndexNow key, noindex pages, RTL ar/he pages, localized tool titles, and JSON-LD schemas.`
 );

@@ -35,14 +35,14 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
     category: 'Data',
     description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML ⇄ JSON, and infer TypeScript types.',
     params: 'input, operation (format|minify|validate|sort|flatten|unflatten|yaml|ts|sql), path?',
-    exampleSlug: 'json-studio',
+    exampleSlug: 'json-formatter',
   },
   {
     name: 'csv_transform',
     category: 'Data',
     description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.',
     params: 'input, operation (parse|clean|stats|dedupe|to_json|to_tsv|to_sql), delimiter?',
-    exampleSlug: 'csv-studio',
+    exampleSlug: 'csv-cleaner',
   },
   {
     name: 'text_clean_extract',

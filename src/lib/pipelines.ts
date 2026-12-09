@@ -101,7 +101,7 @@ export const PIPELINE_PRESETS: readonly PipelinePresetMeta[] = [
       {
         title: 'Deep Sort Object Keys',
         description: 'Recursively sorts all nested object keys A-Z for deterministic diffs.',
-        toolSlug: 'json-studio',
+        toolSlug: 'json-formatter',
       },
       {
         title: 'Convert to YAML / CSV / JSON',
@@ -804,7 +804,7 @@ export function runJsonPipeline(
     title: 'Deep Sort Object Keys',
     summary: `Sorted ${keyCount} object keys recursively`,
     durationMs: Number((performance.now() - t2).toFixed(1)),
-    toolSlug: 'json-studio',
+    toolSlug: 'json-formatter',
   });
 
   // Step 3: Convert to YAML / CSV / JSON

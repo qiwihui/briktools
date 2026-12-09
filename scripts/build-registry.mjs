@@ -4,8 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
-const OVERRIDES_FILE = path.join(DATA_DIR, 'english-overrides.json');
+const OVERRIDES_FILE = path.join(__dirname, 'tool-seo-overrides.json');
 const OUT_FILE = path.join(__dirname, '..', 'src', 'registry', 'tools.generated.ts');
+
+const CANONICAL_SLUG_MAP = {
+  'json-studio': 'json-formatter',
+  'csv-studio': 'csv-cleaner',
+};
 
 const ENGLISH_OVERRIDES = fs.existsSync(OVERRIDES_FILE)
   ? JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'))
@@ -537,7 +542,7 @@ if (slugMap.size !== 546) {
 
 const MOST_USED_SLUGS = [
   'photo-editor', 'screenshot-studio', 'pdf-studio', 'image-compress',
-  'json-studio', 'csv-studio', 'color-tools', 'gradient-generator',
+  'json-formatter', 'csv-cleaner', 'color-tools', 'gradient-generator',
   'qr-generator', 'invoice-generator', 'password-generator', 'markdown-editor',
   'regex-tester', 'unit-converter', 'social-image-maker', 'tone-generator',
 ];
@@ -1299,7 +1304,9 @@ for (const rec of slugMap.values()) {
   const popIdx = MOST_USED_SLUGS.indexOf(rec.slug);
   const popularRank = popIdx >= 0 ? popIdx + 1 : 20 + rec.recommendedRank;
 
-  const sameCatSlugs = (CATEGORY_SLUGS[rec.primaryCategory] || []).filter((s) => s !== rec.slug);
+  const sameCatSlugs = (CATEGORY_SLUGS[rec.primaryCategory] || []).filter(
+    (s) => s !== rec.slug && !CANONICAL_SLUG_MAP[s]
+  );
   const relatedSlugs = sameCatSlugs.slice(0, 6);
 
   const mcpTool = MCP_TOOL_BY_SLUG[rec.slug];
@@ -1312,10 +1319,15 @@ for (const rec of slugMap.values()) {
     mcpTool
   );
 
+  const canonicalSlug = CANONICAL_SLUG_MAP[rec.slug] || override?.canonicalSlug;
+
   const toolObj = {
     slug: rec.slug,
     title,
     description,
+    ...(override?.seoTitle ? { seoTitle: override.seoTitle } : {}),
+    ...(override?.seoDescription ? { seoDescription: override.seoDescription } : {}),
+    ...(canonicalSlug ? { canonicalSlug } : {}),
     answerSummary: override?.answerSummary || builtSummary,
     supportedFormats,
     ...(mcpTool ? { mcpTool } : {}),
@@ -1329,6 +1341,9 @@ for (const rec of slugMap.values()) {
     preset,
     howToSteps: override?.howToSteps || profile.steps(title),
     faqs: override?.faqs || profile.faqs(title),
+    ...(Array.isArray(override?.referenceSections) && override.referenceSections.length > 0
+      ? { referenceSections: override.referenceSections }
+      : {}),
   };
 
   tools.push(toolObj);

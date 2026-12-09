@@ -1,6 +1,6 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { GitFork, Loader2, Star, Terminal } from 'lucide-react';
+import { Check, Copy, GitFork, Loader2, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { getCategoryMeta, localePath, t } from '../i18n/translations';
@@ -77,13 +77,25 @@ export const ToolPage: React.FC = () => {
   const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
   const toolTitle = tool ? getToolTitle(tool, locale) : '';
   const toolDesc = tool ? getToolDescription(tool, locale) : '';
+  const [copiedRefKey, setCopiedRefKey] = useState<string | null>(null);
+
+  const metaTitle = tool
+    ? locale === 'en' && tool.seoTitle
+      ? tool.seoTitle
+      : `${toolTitle} — ${localeSeo.toolTitleSuffix} | ${BRAND.name}`
+    : `${t(locale, 'toolNotFound')} — ${BRAND.name}`;
+  const metaDescription = tool
+    ? locale === 'en' && tool.seoDescription
+      ? tool.seoDescription
+      : `${toolDesc} ${localeSeo.toolDescSuffix}`
+    : localeSeo.siteDescription;
 
   useDocumentMeta({
-    title: tool
-      ? `${toolTitle} — ${localeSeo.toolTitleSuffix} | ${BRAND.name}`
-      : `${t(locale, 'toolNotFound')} — ${BRAND.name}`,
-    description: tool ? `${toolDesc} ${localeSeo.toolDescSuffix}` : localeSeo.siteDescription,
+    title: metaTitle,
+    description: metaDescription,
     pathWithoutLocale: tool ? `/tools/${tool.slug}/` : '/',
+    canonicalPathWithoutLocale: tool?.canonicalSlug ? `/tools/${tool.canonicalSlug}/` : undefined,
+    robots: tool?.canonicalSlug ? 'noindex, follow' : undefined,
     locale,
     ogImage: tool ? `/og/${tool.primaryCategory}.png` : BRAND.ogImageDefault,
   });
@@ -394,6 +406,90 @@ export const ToolPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {locale === 'en' && tool.referenceSections && tool.referenceSections.length > 0 && (
+            <div className="space-y-6">
+              {tool.referenceSections.map((sec, sIdx) => (
+                <div key={sIdx} className="brutal-card p-5 space-y-3">
+                  <div>
+                    <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{sec.heading}</h2>
+                    {sec.intro && (
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{sec.intro}</p>
+                    )}
+                  </div>
+                  <div className="overflow-x-auto rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)]">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead className="border-b border-[var(--line-mid)] bg-[var(--surface-2)] font-mono text-[11px] uppercase text-[var(--ink-2)]">
+                        <tr>
+                          {sec.columns.map((col, cIdx) => (
+                            <th key={cIdx} className="px-3 py-2 font-semibold">
+                              {col}
+                            </th>
+                          ))}
+                          {sec.rows.some((r) => r.copyValue) && (
+                            <th className="w-20 px-3 py-2 text-right font-semibold">Action</th>
+                          )}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.rows.map((row, rIdx) => {
+                          const rowKey = `${sIdx}-${rIdx}`;
+                          const isCopied = copiedRefKey === rowKey;
+                          const hasCopyCol = sec.rows.some((r) => r.copyValue);
+                          return (
+                            <tr
+                              key={rIdx}
+                              className="border-b border-[var(--line-soft)] last:border-b-0 hover:bg-[var(--cat-tint)]"
+                            >
+                              {row.cells.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`px-3 py-2 align-top text-[var(--ink)] ${
+                                    cIdx === 0 ? 'font-mono font-semibold' : 'text-[var(--ink-2)]'
+                                  }`}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                              {hasCopyCol && (
+                                <td className="px-3 py-2 text-right align-top">
+                                  {row.copyValue && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        void navigator.clipboard.writeText(row.copyValue!);
+                                        setCopiedRefKey(rowKey);
+                                        setTimeout(() => {
+                                          setCopiedRefKey((cur) => (cur === rowKey ? null : cur));
+                                        }, 1500);
+                                      }}
+                                      className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--line-mid)] bg-[var(--surface)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                    >
+                                      {isCopied ? (
+                                        <>
+                                          <Check className="h-3 w-3 text-[var(--success)]" />
+                                          <span>Copied</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Copy className="h-3 w-3" />
+                                          <span>Copy</span>
+                                        </>
+                                      )}
+                                    </button>
+                                  )}
+                                </td>
+                              )}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="space-y-3">

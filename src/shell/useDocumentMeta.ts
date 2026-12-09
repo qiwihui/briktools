@@ -8,6 +8,7 @@ export interface DocumentMetaOptions {
   title: string;
   description: string;
   pathWithoutLocale: string;
+  canonicalPathWithoutLocale?: string;
   locale: LocaleCode;
   ogType?: 'website' | 'article';
   ogImage?: string;
@@ -56,14 +57,16 @@ export function useDocumentMeta({
   title,
   description,
   pathWithoutLocale,
+  canonicalPathWithoutLocale,
   locale,
   ogType = 'website',
   ogImage = BRAND.ogImageDefault,
   robots = DEFAULT_ROBOTS,
 }: DocumentMetaOptions): void {
   useEffect(() => {
-    const canonical = buildCanonicalUrl(pathWithoutLocale, locale);
-    const enUrl = buildCanonicalUrl(pathWithoutLocale, 'en');
+    const canonicalPath = canonicalPathWithoutLocale ?? pathWithoutLocale;
+    const canonical = buildCanonicalUrl(canonicalPath, locale);
+    const enUrl = buildCanonicalUrl(canonicalPath, 'en');
     const ogLocale = seoContent.locales[locale]?.ogLocale ?? 'en_US';
     const resolvedOgImage =
       ogImage.startsWith('http://') || ogImage.startsWith('https://')
@@ -79,7 +82,7 @@ export function useDocumentMeta({
     upsertLink('canonical', canonical);
 
     for (const l of LOCALES) {
-      upsertLink('alternate', buildCanonicalUrl(pathWithoutLocale, l.code), l.code);
+      upsertLink('alternate', buildCanonicalUrl(canonicalPath, l.code), l.code);
     }
     upsertLink('alternate', enUrl, 'x-default');
 
@@ -99,5 +102,5 @@ export function useDocumentMeta({
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', resolvedOgImage);
-  }, [title, description, pathWithoutLocale, locale, ogType, ogImage, robots]);
+  }, [title, description, pathWithoutLocale, canonicalPathWithoutLocale, locale, ogType, ogImage, robots]);
 }

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeftRight, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeftRight, Download, Image as ImageIcon, Sparkles, Volume2 } from 'lucide-react';
 import {
   BrutalButton,
   BrutalInput,
@@ -8,6 +8,7 @@ import {
   BrutalToggle,
   CodeOutput,
   FileDropzone,
+  triggerBlobDownload,
 } from '../../components/ui';
 import type { ToolEngineProps } from '../../types/tool';
 
@@ -57,6 +58,61 @@ function base64ToBytes(b64: string): Uint8Array {
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
+}
+
+const SAMPLE_PNG_DATA_URL =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAATUlEQVR4nO3T0QkAIAhFURdppeZvm1ohNLp+XMFP4cDzxZhrkxsC2gGyc3svQEB/AF5DAa+yTv+AAAE4AK+hgGq25R8QIAAH4DUU8HsPorW0XmnsDC0AAAAASUVORK5CYII=';
+
+interface DecodedImageInfo {
+  mime: string;
+  ext: string;
+}
+
+function stripDataUrlPrefix(raw: string): { mimeFromPrefix: string | null; base64Payload: string } {
+  const trimmed = raw.trim();
+  const m = trimmed.match(/^data:([^;,]+)?(?:;[^;,=]+=[^;,]+)*;base64,([\s\S]*)$/i);
+  if (m) {
+    return {
+      mimeFromPrefix: m[1] ? m[1].toLowerCase() : null,
+      base64Payload: m[2] ?? '',
+    };
+  }
+  return { mimeFromPrefix: null, base64Payload: trimmed };
+}
+
+function detectDecodedImage(bytes: Uint8Array, mimeFromPrefix: string | null): DecodedImageInfo | null {
+  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+    return { mime: 'image/png', ext: 'png' };
+  }
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return { mime: 'image/jpeg', ext: 'jpg' };
+  }
+  if (bytes.length >= 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) {
+    return { mime: 'image/gif', ext: 'gif' };
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    return { mime: 'image/webp', ext: 'webp' };
+  }
+  if (bytes.length >= 2 && bytes[0] === 0x42 && bytes[1] === 0x4d) {
+    return { mime: 'image/bmp', ext: 'bmp' };
+  }
+  if (bytes.length >= 4 && bytes[0] === 0x00 && bytes[1] === 0x00 && bytes[2] === 0x01 && bytes[3] === 0x00) {
+    return { mime: 'image/x-icon', ext: 'ico' };
+  }
+  const headText = new TextDecoder('utf-8', { fatal: false }).decode(bytes.subarray(0, 256)).trimStart().toLowerCase();
+  if (headText.startsWith('<svg') || (headText.startsWith('<?xml') && headText.includes('<svg'))) {
+    return { mime: 'image/svg+xml', ext: 'svg' };
+  }
+  if (mimeFromPrefix && mimeFromPrefix.startsWith('image/')) {
+    const sub = mimeFromPrefix.slice('image/'.length).split('+')[0];
+    const ext = sub === 'jpeg' ? 'jpg' : sub || 'png';
+    return { mime: mimeFromPrefix, ext };
+  }
+  return null;
 }
 
 function bytesToBase32(bytes: Uint8Array): string {
@@ -213,7 +269,6 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
   const [direction, setDirection] = useState<'encode' | 'decode'>(init.dir);
   const [input, setInput] = useState<string>(() => {
     if (initialText) return initialText;
-    if (init.codec === 'base64' && init.dir === 'decode') return 'SGVsbG8gUWl3aWh1aSBUb29scyEg8J+agA==';
     return SAMPLE_BY_CODEC[init.codec][init.dir];
   });
 
@@ -246,8 +301,16 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
   );
 
   const [fileBase64Override, setFileBase64Override] = useState<string | null>(null);
+  const [imgDimensions, setImgDimensions] = useState<{ w: number; h: number } | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const result = useMemo(() => {
+  const result = useMemo<{
+    ok: boolean;
+    output: string;
+    error: string | null;
+    decodedBytes?: Uint8Array;
+    detectedImage?: DecodedImageInfo | null;
+  }>(() => {
     if (codec === 'base64' && direction === 'encode' && fileBase64Override !== null) {
       return { ok: true, output: fileBase64Override, error: null };
     }
@@ -257,7 +320,20 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
         if (direction === 'encode') {
           out = bytesToBase64(encoder.encode(input), urlSafeB64);
         } else {
-          out = decoder.decode(base64ToBytes(input));
+          const { mimeFromPrefix, base64Payload } = stripDataUrlPrefix(input);
+          const bytes = base64ToBytes(base64Payload);
+          const detectedImage = detectDecodedImage(bytes, mimeFromPrefix);
+          if (detectedImage) {
+            return {
+              ok: true,
+              output: `[${detectedImage.mime}, ${bytes.length} bytes]`,
+              error: null,
+              decodedBytes: bytes,
+              detectedImage,
+            };
+          }
+          out = decoder.decode(bytes);
+          return { ok: true, output: out, error: null, decodedBytes: bytes, detectedImage: null };
         }
       } else if (codec === 'url') {
         out =
@@ -439,14 +515,28 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
   }, [codec, input, encoder]);
 
   useEffect(() => {
+    setImgDimensions(null);
+    if (result.ok && result.detectedImage && result.decodedBytes) {
+      const blob = new Blob([new Uint8Array(result.decodedBytes)], { type: result.detectedImage.mime });
+      const url = URL.createObjectURL(blob);
+      setPreviewUrl(url);
+      return () => URL.revokeObjectURL(url);
+    }
+    setPreviewUrl(null);
+    return undefined;
+  }, [result.ok, result.detectedImage, result.decodedBytes]);
+
+  useEffect(() => {
     const inBytes = encoder.encode(input).length;
-    const outBytes = encoder.encode(result.output).length;
+    const outBytes = result.decodedBytes ? result.decodedBytes.length : encoder.encode(result.output).length;
     onStatusChange?.(
       codec === 'inspector'
         ? `${inspectedChars.length} code points · ${inBytes} UTF-8 bytes`
-        : `${codec.toUpperCase()} (${direction}) · ${inBytes} B → ${outBytes} B`
+        : result.detectedImage
+          ? `BASE64 IMAGE (${result.detectedImage.mime}) · ${outBytes} B`
+          : `${codec.toUpperCase()} (${direction}) · ${inBytes} B → ${outBytes} B`
     );
-  }, [codec, direction, input, result.output, inspectedChars.length, encoder, onStatusChange]);
+  }, [codec, direction, input, result.output, result.decodedBytes, result.detectedImage, inspectedChars.length, encoder, onStatusChange]);
 
   const handleSwap = () => {
     if (!result.ok || codec === 'inspector') return;
@@ -548,6 +638,18 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
             <div className="flex flex-wrap items-center gap-4">
               {codec === 'base64' && direction === 'encode' && (
                 <BrutalToggle label="URL-safe (-_)" checked={urlSafeB64} onChange={setUrlSafeB64} />
+              )}
+              {codec === 'base64' && direction === 'decode' && (
+                <BrutalButton
+                  size="sm"
+                  onClick={() => {
+                    setFileBase64Override(null);
+                    setInput(SAMPLE_PNG_DATA_URL);
+                  }}
+                >
+                  <ImageIcon className="h-3.5 w-3.5" />
+                  <span>Load sample PNG Base64</span>
+                </BrutalButton>
               )}
               {codec === 'url' && direction === 'encode' && (
                 <BrutalToggle label="Full URI (preserve /:?&=)" checked={urlFullUri} onChange={setUrlFullUri} />
@@ -652,12 +754,57 @@ export const EncodingBytesEngine: React.FC<ToolEngineProps> = ({
               className="w-full resize-y bg-[var(--field)] p-3 font-mono text-xs leading-relaxed outline-none"
             />
           </div>
-          <CodeOutput
-            title={result.ok ? `${codec.toUpperCase()} Output` : 'Decode Error'}
-            code={result.ok ? result.output : `// ${result.error}`}
-            filename={`${codec}-${direction}.txt`}
-            maxHeight="340px"
-          />
+          {result.ok && result.detectedImage && result.decodedBytes && previewUrl ? (
+            <div className="brutal-card flex flex-col overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-[var(--bw)] border-[var(--ink)] bg-[var(--surface-2)] px-3 py-2">
+                <span className="mono-label text-[var(--ink-2)]">
+                  Decoded Image · {result.detectedImage.mime}
+                  {imgDimensions ? ` · ${imgDimensions.w}×${imgDimensions.h}px` : ''}
+                  {` · ${result.decodedBytes.length} B`}
+                </span>
+                <BrutalButton
+                  size="sm"
+                  variant="primary"
+                  onClick={() => {
+                    const blob = new Blob([new Uint8Array(result.decodedBytes!)], {
+                      type: result.detectedImage!.mime,
+                    });
+                    triggerBlobDownload(blob, `decoded-image.${result.detectedImage!.ext}`);
+                  }}
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Image</span>
+                </BrutalButton>
+              </div>
+              <div
+                className="flex min-h-[260px] flex-1 items-center justify-center p-6"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(45deg, rgba(128,128,128,0.12) 25%, transparent 25%), linear-gradient(-45deg, rgba(128,128,128,0.12) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.12) 75%), linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.12) 75%)',
+                  backgroundSize: '20px 20px',
+                  backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0px',
+                }}
+              >
+                <img
+                  src={previewUrl}
+                  alt="Decoded Base64 preview"
+                  onLoad={(e) => {
+                    const el = e.currentTarget;
+                    setImgDimensions({ w: el.naturalWidth, h: el.naturalHeight });
+                  }}
+                  className="max-h-[280px] max-w-full rounded-[8px] border border-[var(--line-mid)] bg-white/80 object-contain shadow-[var(--sh-sm)]"
+                  style={{ imageRendering: imgDimensions && imgDimensions.w <= 64 ? 'pixelated' : 'auto' }}
+                />
+              </div>
+            </div>
+          ) : (
+            <CodeOutput
+              title={result.ok ? `${codec.toUpperCase()} Output` : 'Decode Error'}
+              code={result.ok ? result.output : `// ${result.error}`}
+              filename={`${codec}-${direction}.txt`}
+              maxHeight="340px"
+            />
+          )}
         </div>
       )}
     </div>

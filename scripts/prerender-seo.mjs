@@ -15,6 +15,9 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const seoContent = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src', 'config', 'seo-content.json'), 'utf8')
 );
+const toolsI18nData = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'toolsI18nData.json'), 'utf8')
+);
 const INDEXNOW_KEY = seoContent.indexNowKey || 'briktools-indexnow-4c8e2b7a9d1f6035';
 
 const BRAND = {
@@ -96,7 +99,7 @@ const PIPELINE_PRERENDER_PRESETS = [
     subtitle: 'Format & Validate -> Deep Sort Keys -> Convert to YAML / CSV / JSON',
     steps: [
       { title: 'Parse & Pretty-Format JSON', toolSlug: 'json-formatter' },
-      { title: 'Deep Sort Object Keys', toolSlug: 'json-studio' },
+      { title: 'Deep Sort Object Keys', toolSlug: 'json-formatter' },
       { title: 'Convert to YAML / CSV / JSON', toolSlug: 'yaml-json' },
     ],
   },
@@ -126,8 +129,8 @@ const BOT_USER_AGENTS = [
 ];
 
 const MCP_TOOLS = [
-  { name: 'json_transform', category: 'Data', description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML/JSON, and infer TypeScript types.', exampleSlug: 'json-studio', parameters: ['input', 'operation', 'path'], idempotentHint: true },
-  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-studio', parameters: ['input', 'operation', 'delimiter'], idempotentHint: true },
+  { name: 'json_transform', category: 'Data', description: 'Format, minify, validate, sort keys, flatten/unflatten, query JSONPath, convert YAML/JSON, and infer TypeScript types.', exampleSlug: 'json-formatter', parameters: ['input', 'operation', 'path'], idempotentHint: true },
+  { name: 'csv_transform', category: 'Data', description: 'Parse, clean, filter, deduplicate, summarize columns, and convert CSV/TSV to JSON or SQL INSERT statements.', exampleSlug: 'csv-cleaner', parameters: ['input', 'operation', 'delimiter'], idempotentHint: true },
   { name: 'text_clean_extract', category: 'Text', description: 'Trim whitespace, deduplicate or sort lines, strip HTML, extract URLs/emails/numbers, and compute word stats.', exampleSlug: 'text-cleaner', parameters: ['text', 'operation'], idempotentHint: true },
   { name: 'case_convert', category: 'Text', description: 'Convert strings across camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and URL slugs.', exampleSlug: 'case-converter', parameters: ['text', 'targetCase'], idempotentHint: true },
   { name: 'encoding_convert', category: 'Developer', description: 'UTF-8 safe encode/decode for Base64, Base32, URL percent-encoding, HTML entities, Hex, Binary, Octal, and ROT13.', exampleSlug: 'base64', parameters: ['input', 'codec', 'direction'], idempotentHint: true },
@@ -206,16 +209,97 @@ function loadRegistry() {
   return { tools, listings, mostUsedSlugs, toolBySlug };
 }
 
-function buildHeadInjection({ locale, title, description, routePath, categoryId, jsonLd, ogType = 'website' }) {
-  const canonical = `${SITE_URL}${localeRoutePath(locale.code, routePath)}`;
-  const enUrl = `${SITE_URL}${localeRoutePath('en', routePath)}`;
+function translateTitleWithGlossary(englishTitle, localeCode) {
+  const tokens = String(englishTitle).split(/\s+/);
+  const joiner = localeCode === 'zh' || localeCode === 'ja' ? '' : ' ';
+  let replaced = false;
+  const out = tokens.map((tok) => {
+    const clean = tok.toLowerCase();
+    const mapped = toolsI18nData.tokenGlossary?.[clean]?.[localeCode];
+    if (mapped) {
+      replaced = true;
+      return mapped;
+    }
+    return tok;
+  });
+  return replaced ? out.join(joiner) : englishTitle;
+}
+
+function getLocalizedToolTitle(tool, localeCode) {
+  if (localeCode === 'en') return tool.title;
+  const flagship = toolsI18nData.flagshipTools?.[tool.slug]?.[localeCode];
+  if (flagship?.title) return flagship.title;
+  return translateTitleWithGlossary(tool.title, localeCode);
+}
+
+function getLocalizedToolDescription(tool, localeCode, locCatName, locContent) {
+  if (localeCode === 'en') return tool.description;
+  const flagship = toolsI18nData.flagshipTools?.[tool.slug]?.[localeCode];
+  if (flagship?.description) return flagship.description;
+
+  const localizedTitle = getLocalizedToolTitle(tool, localeCode);
+  for (const tpl of toolsI18nData.descTailTemplates || []) {
+    if (tool.description.endsWith(tpl.enTail)) {
+      const locTail = tpl.map?.[localeCode];
+      if (locTail) {
+        return localeCode === 'zh' || localeCode === 'ja'
+          ? `${localizedTitle}：${locTail}`
+          : `${localizedTitle} — ${locTail}`;
+      }
+    }
+  }
+  return `${localizedTitle} (${locCatName}) · ${locContent.zeroUploadNote}`;
+}
+
+function interpolateTemplate(text, vars) {
+  return String(text).replace(/\{(title|catName|formats|desc|mcpNote)\}/g, (_, k) => vars[k] ?? '');
+}
+
+function getLocalizedToolGuide(tool, localeCode, locCatName, locTitle, locDesc) {
+  if (localeCode === 'en') {
+    return {
+      summary: tool.answerSummary || tool.description,
+      steps: tool.howToSteps,
+      faqs: tool.faqs,
+    };
+  }
+  const formats = tool.supportedFormats?.length ? tool.supportedFormats.join(' / ') : 'Browser';
+  const mcpNote = tool.mcpTool ? ` (MCP: ${tool.mcpTool})` : '';
+  const vars = { title: locTitle, catName: locCatName, formats, desc: locDesc, mcpNote };
+  const tpl = toolsI18nData.guideTemplates?.[localeCode] || toolsI18nData.guideTemplates?.zh;
+  return {
+    summary: interpolateTemplate(tpl.summary, vars),
+    steps: tpl.steps.map((s) => interpolateTemplate(s, vars)),
+    faqs: tpl.faqs.map((f) => ({
+      q: interpolateTemplate(f.q, vars),
+      a: interpolateTemplate(f.a, vars),
+    })),
+  };
+}
+
+function buildHeadInjection({
+  locale,
+  title,
+  description,
+  routePath,
+  canonicalRoutePath,
+  noindex = false,
+  categoryId,
+  jsonLd,
+  ogType = 'website',
+}) {
+  const effectivePath = canonicalRoutePath || routePath;
+  const canonical = `${SITE_URL}${localeRoutePath(locale.code, effectivePath)}`;
+  const enUrl = `${SITE_URL}${localeRoutePath('en', effectivePath)}`;
   const alternates = LOCALES.map(
-    (l) => `    <link rel="alternate" hreflang="${l.code}" href="${escAttr(`${SITE_URL}${localeRoutePath(l.code, routePath)}`)}" />`
+    (l) =>
+      `    <link rel="alternate" hreflang="${l.code}" href="${escAttr(`${SITE_URL}${localeRoutePath(l.code, effectivePath)}`)}" />`
   ).join('\n');
 
-  const robotsContent = NOINDEX_ROUTES.has(routePath)
-    ? 'noindex, follow'
-    : 'index, follow, max-image-preview:large, max-snippet:-1';
+  const robotsContent =
+    noindex || NOINDEX_ROUTES.has(routePath)
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1';
 
   const ogLocale = seoContent.locales[locale.code]?.ogLocale || 'en_US';
   const ogLocaleAlternates = LOCALES.filter((l) => l.code !== locale.code)
@@ -253,8 +337,8 @@ function buildHeadInjection({ locale, title, description, routePath, categoryId,
   ].join('\n');
 }
 
-function renderHtml(template, { locale, title, description, routePath, categoryId, jsonLd, fallbackHtml, ogType }) {
-  const headInjection = buildHeadInjection({ locale, title, description, routePath, categoryId, jsonLd, ogType });
+function renderHtml(template, { locale, title, description, routePath, canonicalRoutePath, noindex, categoryId, jsonLd, fallbackHtml, ogType }) {
+  const headInjection = buildHeadInjection({ locale, title, description, routePath, canonicalRoutePath, noindex, categoryId, jsonLd, ogType });
   return template
     .replace(/<html\s+[^>]*>/i, `<html lang="${locale.code}" dir="${locale.dir}">`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escHtml(title)}</title>`)
@@ -283,11 +367,11 @@ async function main() {
   const jobs = [];
   const routesByLocale = new Map(LOCALES.map((l) => [l.code, []]));
 
-  const addJob = (locale, routePath, title, description, jsonLd, fallbackHtml, { categoryId, ogType = 'website' } = {}) => {
+  const addJob = (locale, routePath, title, description, jsonLd, fallbackHtml, { categoryId, ogType = 'website', canonicalRoutePath, noindex = false } = {}) => {
     const filePath = outFilePath(locale.code, routePath);
-    const html = renderHtml(template, { locale, title, description, routePath, categoryId, jsonLd, fallbackHtml, ogType });
+    const html = renderHtml(template, { locale, title, description, routePath, canonicalRoutePath, noindex, categoryId, jsonLd, fallbackHtml, ogType });
     jobs.push({ filePath, html });
-    if (!NOINDEX_ROUTES.has(routePath)) {
+    if (!noindex && !NOINDEX_ROUTES.has(routePath)) {
       routesByLocale.get(locale.code).push(routePath);
     }
   };
@@ -307,7 +391,12 @@ async function main() {
     const homeFeaturedLinks = mostUsedSlugs
       .map((s) => toolBySlug.get(s))
       .filter(Boolean)
-      .map((t) => `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(t.title)}</a> — ${escHtml(t.description)}</li>`)
+      .map((t) => {
+        const lt = getLocalizedToolTitle(t, locale.code);
+        const lcat = (locCategories[t.primaryCategory] || {}).name || t.primaryCategory;
+        const ld = getLocalizedToolDescription(t, locale.code, lcat, locContent);
+        return `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(lt)}</a> — ${escHtml(ld)}</li>`;
+      })
       .join('');
 
     // Home
@@ -422,15 +511,17 @@ async function main() {
       const catItemsHtml = catSlugs
         .map((s) => toolBySlug.get(s))
         .filter(Boolean)
-        .map((t) => `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(t.title)}</a></li>`)
+        .map((t) => `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(getLocalizedToolTitle(t, locale.code))}</a></li>`)
         .join('');
 
       const comparisonHtml = comparisonRows.length
         ? `<section><h2>${escHtml(locContent.comparisonHeading)}</h2><table><thead><tr><th>Task</th><th>Tool</th><th>Formats</th><th>MCP</th></tr></thead><tbody>${comparisonRows
-            .map(
-              (r) =>
-                `<tr><td>${escHtml(r.task)}</td><td><a href="${prefix}/tools/${r.toolSlug}/">${escHtml(r.toolTitle)}</a></td><td>${escHtml(r.formats)}</td><td>${r.mcpTool ? `<code>${escHtml(r.mcpTool)}</code>` : '—'}</td></tr>`
-            )
+            .map((r) => {
+              const rowTool = toolBySlug.get(r.toolSlug);
+              const rowTitle = rowTool ? getLocalizedToolTitle(rowTool, locale.code) : r.toolTitle;
+              const rowTask = rowTool ? getLocalizedToolDescription(rowTool, locale.code, locCat.name, locContent) : r.task;
+              return `<tr><td>${escHtml(locale.code === 'en' ? r.task : rowTask)}</td><td><a href="${prefix}/tools/${r.toolSlug}/">${escHtml(rowTitle)}</a></td><td>${escHtml(r.formats)}</td><td>${r.mcpTool ? `<code>${escHtml(r.mcpTool)}</code>` : '—'}</td></tr>`;
+            })
             .join('')}</tbody></table></section>`
         : '';
 
@@ -600,10 +691,21 @@ async function main() {
       const locCat = locContent.categories?.[cat.id] || cat;
       const prefix = locale.code === 'en' ? '' : `/${locale.code}`;
       const routePath = `/tools/${tool.slug}/`;
-      const toolTitle = `${tool.title} — ${locContent.toolTitleSuffix} | ${BRAND.name}`;
-      const baseDesc = tool.description.replace(/\.+$/, '');
-      const toolDesc = `${baseDesc}. ${locContent.toolDescSuffix}`;
-      const toolUrl = `${SITE_URL}${localeRoutePath(locale.code, routePath)}`;
+      const canonicalRoutePath = tool.canonicalSlug ? `/tools/${tool.canonicalSlug}/` : routePath;
+      const isCanonicalRedirect = Boolean(tool.canonicalSlug);
+      const locTitle = getLocalizedToolTitle(tool, locale.code);
+      const locDesc = getLocalizedToolDescription(tool, locale.code, locCat.name, locContent);
+      const locGuide = getLocalizedToolGuide(tool, locale.code, locCat.name, locTitle, locDesc);
+      const toolTitle =
+        locale.code === 'en' && tool.seoTitle
+          ? tool.seoTitle
+          : `${locTitle} — ${locContent.toolTitleSuffix} | ${BRAND.name}`;
+      const baseDesc = locDesc.replace(/\.+$/, '');
+      const toolDesc =
+        locale.code === 'en' && tool.seoDescription
+          ? tool.seoDescription
+          : `${baseDesc}. ${locContent.toolDescSuffix}`;
+      const toolUrl = `${SITE_URL}${localeRoutePath(locale.code, canonicalRoutePath)}`;
       const catUrl = `${SITE_URL}${localeRoutePath(locale.code, `/${cat.id}/`)}`;
       const homeUrl = `${SITE_URL}${prefix}/`;
 
@@ -612,7 +714,7 @@ async function main() {
         '@graph': [
           {
             '@type': 'SoftwareApplication',
-            name: tool.title,
+            name: locTitle,
             description: toolDesc,
             applicationCategory: `${cat.name}Application`,
             operatingSystem: 'Any (Web Browser)',
@@ -637,8 +739,8 @@ async function main() {
           },
           {
             '@type': 'HowTo',
-            name: `${locContent.howToHeading}: ${tool.title}`,
-            step: tool.howToSteps.map((text, idx) => ({
+            name: `${locContent.howToHeading}: ${locTitle}`,
+            step: locGuide.steps.map((text, idx) => ({
               '@type': 'HowToStep',
               position: idx + 1,
               text,
@@ -646,7 +748,7 @@ async function main() {
           },
           {
             '@type': 'FAQPage',
-            mainEntity: tool.faqs.map((f) => ({
+            mainEntity: locGuide.faqs.map((f) => ({
               '@type': 'Question',
               name: f.q,
               acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -657,16 +759,32 @@ async function main() {
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: BRAND.name, item: homeUrl },
               { '@type': 'ListItem', position: 2, name: locCat.name, item: catUrl },
-              { '@type': 'ListItem', position: 3, name: tool.title, item: toolUrl },
+              { '@type': 'ListItem', position: 3, name: locTitle, item: toolUrl },
             ],
           },
         ],
       };
 
-      const stepsHtml = `<section><h2>${escHtml(locContent.howToHeading)}: ${escHtml(tool.title)}</h2><ol>${tool.howToSteps
+      const referenceHtml =
+        locale.code === 'en' && Array.isArray(tool.referenceSections) && tool.referenceSections.length > 0
+          ? tool.referenceSections
+              .map(
+                (sec) =>
+                  `<section><h2>${escHtml(sec.heading)}</h2>${sec.intro ? `<p>${escHtml(sec.intro)}</p>` : ''}<table><thead><tr>${sec.columns
+                    .map((c) => `<th>${escHtml(c)}</th>`)
+                    .join('')}</tr></thead><tbody>${sec.rows
+                    .map(
+                      (row) =>
+                        `<tr>${row.cells.map((cell) => `<td>${escHtml(cell)}</td>`).join('')}</tr>`
+                    )
+                    .join('')}</tbody></table></section>`
+              )
+              .join('')
+          : '';
+      const stepsHtml = `<section><h2>${escHtml(locContent.howToHeading)}: ${escHtml(locTitle)}</h2><ol>${locGuide.steps
         .map((s) => `<li>${escHtml(s)}</li>`)
         .join('')}</ol></section>`;
-      const faqsHtml = `<section><h2>${escHtml(locContent.faqHeading)}</h2><dl>${tool.faqs
+      const faqsHtml = `<section><h2>${escHtml(locContent.faqHeading)}</h2><dl>${locGuide.faqs
         .map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`)
         .join('')}</dl></section>`;
       const specsHtml = `<section><h2>${escHtml(locContent.specsHeading)}</h2><dl><dt>Category</dt><dd>${escHtml(locCat.name)}</dd><dt>Formats</dt><dd>${escHtml(formatsText)}</dd><dt>Runtime</dt><dd>${escHtml(locContent.zeroUploadNote)}</dd><dt>Engine</dt><dd><code>${escHtml(tool.engineId)}</code></dd>${tool.mcpTool ? `<dt>MCP</dt><dd><a href="${prefix}/mcp/"><code>${escHtml(tool.mcpTool)}</code></a></dd>` : ''}</dl></section>`;
@@ -674,15 +792,19 @@ async function main() {
       const relatedLinks = tool.relatedSlugs
         .map((s) => toolBySlug.get(s))
         .filter(Boolean)
-        .map((r) => `<a href="${prefix}/tools/${r.slug}/">${escHtml(r.title)}</a>`)
+        .map((r) => `<a href="${prefix}/tools/${r.slug}/">${escHtml(getLocalizedToolTitle(r, locale.code))}</a>`)
         .join(' · ');
       const relatedHtml = relatedLinks
         ? `<section><h2>${escHtml(locContent.relatedHeading)}</h2><nav aria-label="${escAttr(locContent.relatedHeading)}">${relatedLinks}</nav></section>`
         : '';
 
-      const fallbackHtml = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <a href="${prefix}/${cat.id}/">${escHtml(locCat.name)}</a> / <span>${escHtml(tool.title)}</span></nav><h1>${escHtml(tool.title)}</h1><p>${escHtml(summaryText)}</p><p>${escHtml(locContent.zeroUploadNote)}</p>${specsHtml}${stepsHtml}${faqsHtml}${relatedHtml}</main>`;
+      const fallbackHtml = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <a href="${prefix}/${cat.id}/">${escHtml(locCat.name)}</a> / <span>${escHtml(locTitle)}</span></nav><h1>${escHtml(locTitle)}</h1><p>${escHtml(locGuide.summary)}</p><p>${escHtml(locContent.zeroUploadNote)}</p>${referenceHtml}${specsHtml}${stepsHtml}${faqsHtml}${relatedHtml}</main>`;
 
-      addJob(locale, routePath, toolTitle, toolDesc, toolJsonLd, fallbackHtml, { categoryId: cat.id });
+      addJob(locale, routePath, toolTitle, toolDesc, toolJsonLd, fallbackHtml, {
+        categoryId: cat.id,
+        canonicalRoutePath: isCanonicalRedirect ? canonicalRoutePath : undefined,
+        noindex: isCanonicalRedirect,
+      });
     }
   }
 

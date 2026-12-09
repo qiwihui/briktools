@@ -109,9 +109,9 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           setPendingText(text);
           const trimmed = text.trim();
           if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-            navigate(localePath(locale, '/tools/json-studio/'));
+            navigate(localePath(locale, '/tools/json-formatter/'));
           } else if (trimmed.includes(',') && trimmed.includes('\n')) {
-            navigate(localePath(locale, '/tools/csv-studio/'));
+            navigate(localePath(locale, '/tools/csv-cleaner/'));
           } else {
             navigate(localePath(locale, '/tools/word-counter/'));
           }

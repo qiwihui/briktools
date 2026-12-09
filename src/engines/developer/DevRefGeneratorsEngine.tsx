@@ -140,6 +140,27 @@ function parseCronField(expr: string, min: number, max: number): Set<number> | n
   return out.size > 0 ? out : null;
 }
 
+function detectQuartzCron(expr: string): {
+  isQuartz: boolean;
+  fieldsCount: number;
+  secondsField?: string;
+  yearField?: string;
+  unixFiveField?: string;
+} {
+  const fields = expr.trim().split(/\s+/).filter(Boolean);
+  if (fields.length === 6 || fields.length === 7) {
+    const unixFields = fields.slice(1, 6).map((f) => (f === '?' ? '*' : f));
+    return {
+      isQuartz: true,
+      fieldsCount: fields.length,
+      secondsField: fields[0],
+      yearField: fields.length === 7 ? fields[6] : undefined,
+      unixFiveField: unixFields.join(' '),
+    };
+  }
+  return { isQuartz: false, fieldsCount: fields.length };
+}
+
 function computeNextCronRuns(expr: string, count = 8): { ok: boolean; desc: string; runs: string[] } {
   const fields = expr.trim().split(/\s+/);
   if (fields.length !== 5) return { ok: false, desc: 'Cron requires 5 fields: min hour dom month dow', runs: [] };
@@ -493,7 +514,7 @@ export const DevRefGeneratorsEngine: React.FC<ToolEngineProps> = ({
             { id: 'ids', label: 'UUID & NanoID' },
             { id: 'jwt', label: 'JWT Lab' },
             { id: 'time', label: 'Timestamps' },
-            { id: 'cron', label: 'Cron Helper' },
+            { id: 'cron', label: 'Cron Generator' },
             { id: 'browser', label: 'UA / Keys / ASCII' },
             { id: 'git', label: 'Git Suite' },
             { id: 'semver', label: 'SemVer & GitHub' },
@@ -644,31 +665,62 @@ export const DevRefGeneratorsEngine: React.FC<ToolEngineProps> = ({
         </div>
       )}
 
-      {activeTab === 'cron' && (
-        <div className="space-y-4">
-          <div className="brutal-card p-3 space-y-3">
-            <BrutalInput label="5-Field Cron Expression (min hour day month weekday)" value={cronExpr} onChange={(e) => setCronExpr(e.target.value)} className="font-mono" />
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                ['Every 5m', '*/5 * * * *'],
-                ['Hourly', '0 * * * *'],
-                ['Daily Midnight', '0 0 * * *'],
-                ['Weekdays 9am', '0 9 * * 1-5'],
-                ['Monthly 1st', '0 0 1 * *'],
-              ].map(([lbl, exp]) => (
-                <BrutalButton key={lbl} size="sm" onClick={() => setCronExpr(exp)}>
-                  {lbl} ({exp})
-                </BrutalButton>
-              ))}
+      {activeTab === 'cron' && (() => {
+        const quartzInfo = detectQuartzCron(cronExpr);
+        return (
+          <div className="space-y-4">
+            <div className="brutal-card p-3 space-y-3">
+              <div className="flex flex-wrap items-end gap-2">
+                <div className="min-w-[260px] flex-1">
+                  <BrutalInput
+                    label="5-Field Unix Cron Expression (min hour day month weekday)"
+                    value={cronExpr}
+                    onChange={(e) => setCronExpr(e.target.value)}
+                    className="font-mono"
+                  />
+                </div>
+                <CopyButton text={cronExpr.trim()} label="Copy Cron" />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  ['Every 5 min', '*/5 * * * *'],
+                  ['Hourly', '0 * * * *'],
+                  ['Daily 9:00', '0 9 * * *'],
+                  ['Weekdays 9:00', '0 9 * * 1-5'],
+                  ['1st of Month', '0 0 1 * *'],
+                  ['Sunday 2:00', '0 2 * * 0'],
+                ].map(([lbl, exp]) => (
+                  <BrutalButton key={lbl} size="sm" onClick={() => setCronExpr(exp)}>
+                    {lbl} ({exp})
+                  </BrutalButton>
+                ))}
+              </div>
+              {quartzInfo.isQuartz && quartzInfo.unixFiveField && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[color-mix(in_srgb,var(--accent)_35%,var(--line-mid))] bg-[var(--accent-soft)] px-3 py-2 text-xs">
+                  <div className="text-[var(--ink)]">
+                    <span className="font-bold">Quartz {quartzInfo.fieldsCount}-field syntax detected</span>{' '}
+                    (leading seconds <code className="font-mono">{quartzInfo.secondsField}</code>
+                    {quartzInfo.yearField ? `, trailing year ${quartzInfo.yearField}` : ''}). Standard Unix/Linux cron uses 5 fields without seconds.
+                  </div>
+                  <BrutalButton
+                    size="sm"
+                    variant="primary"
+                    onClick={() => setCronExpr(quartzInfo.unixFiveField!)}
+                  >
+                    Convert to 5-field Unix cron
+                  </BrutalButton>
+                </div>
+              )}
+              <div className="font-mono text-xs text-[var(--ink-2)]">{cronResult.desc}</div>
             </div>
-            <div className="font-mono text-xs text-[var(--ink-2)]">{cronResult.desc}</div>
+            <CodeOutput
+              title="Next 8 Scheduled Runs (UTC)"
+              code={cronResult.ok ? cronResult.runs.join('\n') : `// ${cronResult.desc}`}
+              filename="cron-next-runs.txt"
+            />
           </div>
-          <CodeOutput
-            title="Next 8 Scheduled Runs (UTC)"
-            code={cronResult.ok ? cronResult.runs.join('\n') : `// ${cronResult.desc}`}
-          />
-        </div>
-      )}
+        );
+      })()}
 
       {activeTab === 'browser' && (
         <div className="space-y-4">

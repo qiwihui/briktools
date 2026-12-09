@@ -91,10 +91,25 @@ export interface CategoryMeta {
   featuredSlugs: string[];
 }
 
+export interface ToolReferenceRow {
+  cells: string[];
+  copyValue?: string;
+}
+
+export interface ToolReferenceSection {
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: ToolReferenceRow[];
+}
+
 export interface ToolDefinition {
   slug: string;
   title: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  canonicalSlug?: string;
   answerSummary?: string;
   supportedFormats?: string[];
   mcpTool?: string;
@@ -108,6 +123,7 @@ export interface ToolDefinition {
   preset: Record<string, unknown>;
   howToSteps: [string, string, string];
   faqs: { q: string; a: string }[];
+  referenceSections?: ToolReferenceSection[];
 }
 
 export interface ToolEngineProps {

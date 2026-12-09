@@ -3464,9 +3464,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "webp-to-png",
-    "title": "WebP to PNG",
-    "description": "Convert WebP images to PNG, one or many",
-    "answerSummary": "WebP to PNG is a free online tool that performs fast webp to png conversions, quality compression, and batch resizing across single files or folders. It supports PNG, JPG, WebP, ZIP inputs and outputs using Canvas encoding and client-side ZIP bundling with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "WebP to PNG Converter",
+    "description": "Batch convert transparent WebP images to lossless PNG files in your browser using Canvas 2D with zero uploads.",
+    "seoTitle": "WebP to PNG Converter — Batch Convert Transparent WebP Locally | BrikTools",
+    "seoDescription": "Convert single or multiple WebP images into lossless transparent PNG files directly in your browser. Supports split preview and ZIP batch download with zero file uploads.",
+    "answerSummary": "WebP to PNG Converter converts modern WebP graphics back into universal, lossless PNG files directly inside your browser tab. Drop one WebP file or an entire batch to preserve alpha transparency via HTML5 Canvas 2D, inspect before-and-after previews, resize optional dimensions, and export individual PNGs or a single ZIP archive. Ideal when legacy CMS editors, desktop apps, or printers reject WebP uploads, with zero server limits.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -3495,22 +3497,62 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "webp-to-png"
     },
     "howToSteps": [
-      "Add one or multiple images into WebP to PNG to inspect original dimensions and byte sizes.",
-      "Choose the target format, compression quality, or pixel dimensions with instant size estimates.",
-      "Download converted files individually or bundle batch results into a single ZIP archive."
+      "Drop one or more .webp images onto the queue or click Choose files to load them locally.",
+      "Keep PNG selected as the output format (alpha transparency is preserved automatically; resize only if needed).",
+      "Download converted PNG files one by one or export the entire batch as a single ZIP archive."
     ],
     "faqs": [
       {
-        "q": "Does WebP to PNG support batch processing multiple images at once?",
-        "a": "Yes. You can drop multiple images, inspect savings per file, and download all outputs in a ZIP file."
+        "q": "Does WebP to PNG Converter keep transparent backgrounds intact?",
+        "a": "Yes. Canvas 2D decodes the WebP alpha channel and encodes full RGBA transparency into the exported PNG file."
       },
       {
-        "q": "How is image quality controlled during compression?",
-        "a": "Lossy formats like JPG and WebP expose an interactive quality slider so you can balance file size against visual sharpness."
+        "q": "Why do PNG outputs usually weigh more than the source WebP files?",
+        "a": "Lossless PNG stores exact pixel data without lossy inter-frame or wavelet compression, making it larger than lossy WebP while maximizing compatibility."
       },
       {
-        "q": "Are transparent backgrounds preserved when converting?",
-        "a": "PNG and WebP exports preserve alpha transparency; converting to JPG composites transparency onto a solid background."
+        "q": "How many WebP images can I convert at once?",
+        "a": "There are no server upload quotas or paywalls; batch size is limited only by your browser tab memory, with one-click ZIP export."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "WebP vs. PNG Format Comparison",
+        "columns": [
+          "Property",
+          "WebP",
+          "PNG"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Compression",
+              "Lossy or lossless (smaller web payload)",
+              "Lossless DEFLATE (exact pixel fidelity)"
+            ]
+          },
+          {
+            "cells": [
+              "Alpha transparency",
+              "Supported (8-bit alpha)",
+              "Supported (full 8-bit / 16-bit RGBA)"
+            ]
+          },
+          {
+            "cells": [
+              "Software compatibility",
+              "Modern browsers; rejected by some legacy tools",
+              "Universal support across all OS viewers, docs, and printers"
+            ]
+          },
+          {
+            "cells": [
+              "Best use case",
+              "Web delivery and Core Web Vitals optimization",
+              "Editing workflows, print assets, and compatibility exports"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -8129,15 +8171,15 @@ export const TOOLS: ToolDefinition[] = [
       "json",
       "text"
     ],
-    "popularRank": 178,
+    "popularRank": 5,
     "recommendedRank": 158,
     "relatedSlugs": [
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
       "csv-cleaner",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates",
+      "csv-missing"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8186,11 +8228,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 159,
     "relatedSlugs": [
       "json-formatter",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
       "csv-cleaner",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates",
+      "csv-missing"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -8220,6 +8262,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "csv-studio",
     "title": "CSV Studio",
     "description": "Clean, deduplicate, profile, chart, filter, and convert CSV or TSV tables to JSON and SQL locally.",
+    "canonicalSlug": "csv-cleaner",
     "answerSummary": "CSV Studio parses RFC 4180 delimited spreadsheets in browser memory for fast inspection, cleanup, and format conversion. Auto-detect comma, tab, semicolon, or pipe delimiters, spot ragged rows with mismatched column counts, and review per-column data types, missing counts, and numeric min/mean/median stats. Deduplicate rows, fill missing cells, split or merge columns, plot quick bar or line SVG charts, and export clean CSV, JSON, or SQL batches. Automation is also available via the csv_transform MCP tool.",
     "supportedFormats": [
       "CSV",
@@ -8236,15 +8279,15 @@ export const TOOLS: ToolDefinition[] = [
       "csv",
       "text"
     ],
-    "popularRank": 6,
+    "popularRank": 180,
     "recommendedRank": 160,
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "json-studio",
       "csv-analyzer",
       "csv-cleaner",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8274,6 +8317,7 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "json-studio",
     "title": "JSON Studio",
     "description": "Format, validate, inspect trees, run JSONPath queries, diff payloads, and convert to YAML or TypeScript.",
+    "canonicalSlug": "json-formatter",
     "answerSummary": "JSON Studio combines a strict validator, pretty-printer, minifier, collapsible tree viewer, table grid, structural diff, JSONPath evaluator, Schema checker, and YAML or TypeScript converter in one local workspace. Paste payloads or drop JSON, NDJSON, or YAML files to catch syntax errors with line and column coordinates. Sort keys alphabetically, flatten nested objects, or generate Draft 2020-12 schemas immediately. All transforms stay client-side and are also exposed to AI agents via the json_transform MCP tool.",
     "supportedFormats": [
       "JSON",
@@ -8291,15 +8335,15 @@ export const TOOLS: ToolDefinition[] = [
       "json",
       "text"
     ],
-    "popularRank": 5,
+    "popularRank": 181,
     "recommendedRank": 161,
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
       "csv-analyzer",
       "csv-cleaner",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8350,10 +8394,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-cleaner",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates",
+      "csv-missing"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8399,15 +8443,15 @@ export const TOOLS: ToolDefinition[] = [
       "csv",
       "text"
     ],
-    "popularRank": 183,
+    "popularRank": 6,
     "recommendedRank": 163,
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-chart"
+      "csv-chart",
+      "csv-duplicates",
+      "csv-missing"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8457,10 +8501,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-duplicates",
+      "csv-missing"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8511,10 +8555,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-missing"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8565,10 +8609,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8619,10 +8663,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8673,10 +8717,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8727,10 +8771,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8781,10 +8825,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8835,10 +8879,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8890,10 +8934,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8945,10 +8989,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9000,10 +9044,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9055,10 +9099,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9109,10 +9153,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9163,10 +9207,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9217,10 +9261,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9271,10 +9315,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9325,10 +9369,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9378,10 +9422,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9430,10 +9474,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9482,10 +9526,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9537,10 +9581,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9592,10 +9636,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9647,10 +9691,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9702,10 +9746,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9757,10 +9801,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9812,10 +9856,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9867,10 +9911,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9922,10 +9966,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9977,10 +10021,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -10032,10 +10076,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -10087,10 +10131,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -10140,10 +10184,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "json-formatter",
       "mock-data-generator",
-      "csv-studio",
-      "json-studio",
       "csv-analyzer",
-      "csv-cleaner"
+      "csv-cleaner",
+      "csv-chart",
+      "csv-duplicates"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -10662,9 +10706,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "jwt-decoder",
-    "title": "JWT Decoder",
-    "description": "Inspect JWT headers and claims, check exp/nbf timestamps, and verify or sign HS256/384/512 tokens.",
-    "answerSummary": "JWT Decoder parses JSON Web Tokens locally so you can inspect headers, payload claims, and human-readable exp, iat, and nbf timestamps without pasting production secrets into online debuggers. Enter an HMAC secret to verify HS256, HS384, or HS512 signatures via Web Crypto SubtleCrypto, or switch to generate and sign test tokens right inside the workspace. Everything executes in browser memory and connects to AI workflows via the jwt_inspect_sign MCP tool.",
+    "title": "JWT Decoder Online",
+    "description": "Decode JWT headers and claims online, check exp/nbf timestamps, and verify or sign HS256/384/512 tokens locally.",
+    "seoTitle": "JWT Decoder Online — Inspect Header, Payload & Verify HS256 Locally | BrikTools",
+    "seoDescription": "Decode JSON Web Tokens online inside your browser. Inspect header algorithms, claim timestamps (exp/iat/nbf), and verify or sign HS256/HS384/HS512 tokens without uploading secrets.",
+    "answerSummary": "JWT Decoder Online parses three-segment JSON Web Tokens inside your browser so production bearer tokens and signing secrets never cross a network. Paste any token to view formatted Header and Payload JSON, check human-readable exp and nbf expiration status, and verify or sign HS256, HS384, and HS512 signatures using Web Crypto HMAC. Unlike server-side debuggers, both tokens and shared secrets stay strictly inside browser memory.",
     "supportedFormats": [
       "UUID",
       "NanoID",
@@ -10697,30 +10743,79 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "jwt-decoder"
     },
     "howToSteps": [
-      "Paste a three-part JWT token into the input box to decode its Base64URL header and payload.",
-      "Review formatted JSON claims along with expiration countdowns and issued-at timestamps.",
-      "Optionally enter your HMAC secret to verify the signature or generate a newly signed test token."
+      "Paste a dot-separated Header.Payload.Signature JWT string into the token field.",
+      "Review formatted Header metadata, decoded Payload claims, and UTC expiration countdown checks.",
+      "Optionally enter your HMAC shared secret to verify HS256/HS384/HS512 signatures locally."
     ],
     "faqs": [
       {
-        "q": "Is it safe to paste production JWTs here?",
-        "a": "Yes. Decoding and HMAC signature checks run inside browser memory with zero outbound network requests."
+        "q": "Is it safe to paste a real production JWT token here?",
+        "a": "Yes for transport privacy: decoding and Web Crypto HMAC verification execute entirely in browser memory with zero network transmission."
       },
       {
-        "q": "Which signature algorithms can be verified and signed?",
-        "a": "HMAC-SHA algorithms HS256, HS384, and HS512 are verified and signed directly using SubtleCrypto."
+        "q": "Why does signature verification fail for RS256 or ES256 tokens?",
+        "a": "Built-in signing and verification currently check symmetric HMAC algorithms (HS256, HS384, HS512); asymmetric headers and claims still decode cleanly."
       },
       {
-        "q": "Can AI agents inspect or sign JWTs via MCP?",
-        "a": "Yes. The jwt_inspect_sign MCP tool decodes claims, inspects timestamps, and signs or verifies HS tokens."
+        "q": "How are exp and iat numeric claims interpreted?",
+        "a": "Standard JWT numeric dates represent Unix epoch seconds in UTC and are automatically converted to readable ISO timestamps and expiration status."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Registered JWT Claim Fields & Troubleshooting",
+        "columns": [
+          "Claim / Symptom",
+          "Standard Name / Meaning",
+          "What to Check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "iss",
+              "Issuer",
+              "Matches your auth provider URL or service identifier"
+            ]
+          },
+          {
+            "cells": [
+              "sub",
+              "Subject",
+              "Unique user ID or service principal ID"
+            ]
+          },
+          {
+            "cells": [
+              "aud",
+              "Audience",
+              "Matches the target API identifier expected by your backend"
+            ]
+          },
+          {
+            "cells": [
+              "exp / nbf / iat",
+              "Expiration / Not Before / Issued At",
+              "Unix seconds (UTC); check server clock skew if rejected early"
+            ]
+          },
+          {
+            "cells": [
+              "alg: none / mismatch",
+              "Algorithm Confusion Risk",
+              "Always enforce allowed alg values server-side rather than trusting the header"
+            ]
+          }
+        ]
       }
     ]
   },
   {
     "slug": "base64-decode",
-    "title": "Base64 Decoder",
-    "description": "Decode Base64 back to text or a file",
-    "answerSummary": "Base64 Decoder is a free online tool that encodes and decodes text or byte representations with base64 decoder using strict UTF-8 handling. It supports UTF-8, Base64, Base32, Hex, Binary, URL inputs and outputs using TextEncoder/TextDecoder UTF-8 byte codecs with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the encoding_convert MCP tool.",
+    "title": "Base64 Image Decoder",
+    "description": "Decode Base64 and data:image URIs to preview and download PNG, JPG, WebP, GIF, SVG images or UTF-8 text locally.",
+    "seoTitle": "Base64 Image Decoder — Preview & Download Base64 Images or Text | BrikTools",
+    "seoDescription": "Paste raw Base64 strings or data:image/...;base64 payloads to render crisp live image previews, inspect dimensions, download PNG/JPG/WebP files, or decode UTF-8 text.",
+    "answerSummary": "Base64 Image Decoder turns raw Base64 strings and Data URIs back into viewable images or clean UTF-8 text directly in your browser. Paste a PNG, JPEG, WebP, GIF, BMP, ICO, or SVG Base64 payload to inspect its detected MIME type, pixel dimensions, and byte size over a transparent checkerboard canvas, then download the restored image file in one click. Standard UTF-8 Base64 text payloads decode seamlessly without ever sending data over the network.",
     "supportedFormats": [
       "UTF-8",
       "Base64",
@@ -10752,22 +10847,75 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "base64-decode"
     },
     "howToSteps": [
-      "Paste text, encoded tokens, or numeric byte values into Base64 Decoder.",
-      "Switch encode/decode direction or radix options and view instant UTF-8 output.",
-      "Copy the converted string or inspect individual Unicode code points and byte lengths."
+      "Paste any raw Base64 string or full data:image/*;base64 Data URI into the Encoded Input box.",
+      "Inspect the decoded preview on the checkerboard canvas along with detected MIME type, pixels, and bytes.",
+      "Click Download Image to save the restored PNG, JPG, WebP, or SVG file, or copy decoded UTF-8 text."
     ],
     "faqs": [
       {
-        "q": "Does Base64 Decoder handle multi-byte UTF-8 characters and emojis properly?",
-        "a": "Yes. Encoding uses TextEncoder and TextDecoder rather than legacy ASCII-only functions so emojis and CJK characters round-trip cleanly."
+        "q": "Do I need to strip the data:image/png;base64, prefix before decoding?",
+        "a": "No. Base64 Image Decoder accepts both complete Data URIs and bare Base64 strings, automatically detecting PNG, JPEG, WebP, GIF, BMP, ICO, and SVG signatures."
       },
       {
-        "q": "Can I decode malformed or URL-safe Base64 variants?",
-        "a": "Yes. Base64 modes normalize whitespace and support standard as well as URL-safe characters."
+        "q": "Can I still decode regular Base64 strings to text on this page?",
+        "a": "Yes. Non-image Base64 payloads are decoded as UTF-8 text with support for standard and URL-safe Base64 alphabets."
       },
       {
-        "q": "Is decoded token or string data ever logged?",
-        "a": "No. All encoding and decoding run in local browser memory."
+        "q": "Are my pasted Base64 image strings sent to a backend server?",
+        "a": "Never. Decoding, MIME magic-byte inspection, image rendering, and file download stay inside your browser tab."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Common Base64 Image Magic Prefixes & Data URIs",
+        "intro": "Identify what image format an unprefixed Base64 string holds just by checking its first few characters.",
+        "columns": [
+          "Format",
+          "Base64 Starts With",
+          "Data URI Prefix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "PNG",
+              "iVBORw0KGgo...",
+              "data:image/png;base64,"
+            ],
+            "copyValue": "data:image/png;base64,"
+          },
+          {
+            "cells": [
+              "JPEG / JPG",
+              "/9j/4AAQ...",
+              "data:image/jpeg;base64,"
+            ],
+            "copyValue": "data:image/jpeg;base64,"
+          },
+          {
+            "cells": [
+              "WebP",
+              "UklGR...",
+              "data:image/webp;base64,"
+            ],
+            "copyValue": "data:image/webp;base64,"
+          },
+          {
+            "cells": [
+              "GIF (87a/89a)",
+              "R0lGODlh / R0lGODdh",
+              "data:image/gif;base64,"
+            ],
+            "copyValue": "data:image/gif;base64,"
+          },
+          {
+            "cells": [
+              "SVG (XML)",
+              "PHN2Zy... / PD94bWw...",
+              "data:image/svg+xml;base64,"
+            ],
+            "copyValue": "data:image/svg+xml;base64,"
+          }
+        ]
       }
     ]
   },
@@ -11375,9 +11523,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "cron-helper",
-    "title": "Cron Helper",
-    "description": "Cron Helper client-side with instant live output and one-click copy.",
-    "answerSummary": "Cron Helper is a free online tool that handles cron helper generation, token inspection, cron schedule explanation, and developer reference lookups. It supports UUID, NanoID, JWT, Cron, SemVer, JSON inputs and outputs using Web Crypto CSPRNG, JWT Base64URL decoder, and SemVer/Cron parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the cron_explain MCP tool.",
+    "title": "Cron Expression Generator",
+    "description": "Build and explain 5-field Unix cron schedules in your browser with instant next-run timestamps and Quartz conversion.",
+    "seoTitle": "Cron Expression Generator — Build & Explain Cron Schedules | BrikTools",
+    "seoDescription": "Build and explain 5-field Unix cron schedules in your browser, convert 6-field Quartz expressions, and preview upcoming UTC execution times with zero uploads.",
+    "answerSummary": "Cron Expression Generator helps developers write, validate, and debug standard 5-field Unix crontab schedules right inside the browser. Enter any minute, hour, day, month, and weekday pattern to read a plain-English schedule breakdown alongside the next 8 upcoming UTC execution timestamps. Built-in presets cover common 5-minute, hourly, weekday morning, and monthly jobs, while automatic 6-field or 7-field Quartz detection converts Java and Spring cron strings to 5-field Unix syntax in one click.",
     "supportedFormats": [
       "UUID",
       "NanoID",
@@ -11409,22 +11559,116 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "cron-helper"
     },
     "howToSteps": [
-      "Enter a JWT, timestamp, cron expression, or SemVer range into Cron Helper (or click generate).",
-      "Inspect decoded headers/claims, human-readable schedule breakdowns, or version comparisons.",
-      "Copy generated IDs, tokens, or reference commands with a single click."
+      "Enter a 5-field cron pattern (minute, hour, day, month, weekday) or pick a preset schedule button.",
+      "Review the field-by-field schedule breakdown and confirm the next 8 scheduled UTC run timestamps.",
+      "Copy the finished expression directly or convert 6-field Quartz expressions to standard Unix cron in one click."
     ],
     "faqs": [
       {
-        "q": "Are UUIDs and NanoIDs generated cryptographically in Cron Helper?",
-        "a": "Yes. ID generators use Web Crypto crypto.randomUUID() and crypto.getRandomValues() for unbiased randomness."
+        "q": "Does standard Unix crontab support a seconds field?",
+        "a": "No. Standard Unix and Linux crontab uses 5 fields starting with minutes (0-59). Systems like Quartz Scheduler or Spring add a leading seconds field as a 6th or 7th field."
       },
       {
-        "q": "Is it safe to paste production JWTs into Cron Helper?",
-        "a": "Yes. JWT decoding and HS256 signing run strictly in browser memory with zero external requests."
+        "q": "How does weekday numbering work in cron expressions?",
+        "a": "In standard 5-field cron, 0 is Sunday, 1-5 represents Monday through Friday, and 6 is Saturday. You can enter ranges like 1-5 directly in the 5th field."
       },
       {
-        "q": "Can Cron Helper explain non-standard or 5-field expressions?",
-        "a": "Yes. It parses minute, hour, day-of-month, month, and weekday fields into plain-English descriptions and next run times."
+        "q": "Are any scheduled run timestamps calculated on an external server?",
+        "a": "Never. Expression parsing, Quartz field conversion, and next-run UTC timestamp calculations execute strictly inside your browser tab."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Common Cron Schedule Cheat Sheet",
+        "intro": "Click Copy on any tested 5-field Unix cron expression to load or paste it into your crontab, GitHub Actions, or Kubernetes CronJob.",
+        "columns": [
+          "Expression",
+          "Schedule",
+          "Typical Use Case"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "*/5 * * * *",
+              "Every 5 minutes",
+              "Health checks, queue polling, metrics sync"
+            ],
+            "copyValue": "*/5 * * * *"
+          },
+          {
+            "cells": [
+              "0 * * * *",
+              "Every hour at minute 0",
+              "Cache warmup and hourly rollups"
+            ],
+            "copyValue": "0 * * * *"
+          },
+          {
+            "cells": [
+              "0 9 * * *",
+              "Every day at 09:00 UTC",
+              "Daily summary emails and digest reports"
+            ],
+            "copyValue": "0 9 * * *"
+          },
+          {
+            "cells": [
+              "0 9 * * 1-5",
+              "Weekdays (Mon-Fri) at 09:00",
+              "Business-day standup alerts and SLA jobs"
+            ],
+            "copyValue": "0 9 * * 1-5"
+          },
+          {
+            "cells": [
+              "0 0 1 * *",
+              "1st day of each month at 00:00",
+              "Monthly billing invoices and log rotation"
+            ],
+            "copyValue": "0 0 1 * *"
+          },
+          {
+            "cells": [
+              "0 2 * * 0",
+              "Every Sunday at 02:00 UTC",
+              "Weekly database backups and maintenance"
+            ],
+            "copyValue": "0 2 * * 0"
+          }
+        ]
+      },
+      {
+        "heading": "Unix 5-Field Cron vs. Quartz 6/7-Field Cron",
+        "intro": "Quartz and Spring @Scheduled accept a leading seconds column and allow ? placeholders for day-of-month or day-of-week.",
+        "columns": [
+          "Aspect",
+          "Unix / Linux / Kubernetes (5 fields)",
+          "Quartz / Spring (6-7 fields)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Field order",
+              "min hour dom month dow",
+              "sec min hour dom month dow [year]"
+            ]
+          },
+          {
+            "cells": [
+              "Seconds support",
+              "Not supported (smallest unit is 1 minute)",
+              "Supported via leading field 0 (e.g. 0 */5 * * * ?)"
+            ],
+            "copyValue": "0 */5 * * * ?"
+          },
+          {
+            "cells": [
+              "Any-day wildcard",
+              "Uses * in both day-of-month and day-of-week",
+              "Uses ? in one of dom/dow when the other is specified"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -14401,9 +14645,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "chmod-calculator",
-    "title": "chmod Calculator",
-    "description": "Unix permissions: checkboxes, octal, symbolic and umask",
-    "answerSummary": "chmod Calculator is a free online tool that handles chmod calculator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the chmod_calculate MCP tool.",
+    "title": "Chmod Calculator",
+    "description": "Calculate Unix chmod permissions interactively in octal (755, 644), symbolic (rwxr-xr-x), and umask notation.",
+    "seoTitle": "Chmod Calculator — Unix Octal, Symbolic & Umask Permissions | BrikTools",
+    "seoDescription": "Convert Unix file permissions between interactive checkboxes, 3-digit or 4-digit octal (0755, 0644, 0600), symbolic rwxr-xr-x strings, and umask defaults locally.",
+    "answerSummary": "Chmod Calculator translates Linux and macOS file permissions across interactive Owner/Group/Public checkboxes, numeric octal codes, and symbolic rwxr-xr-x strings right inside your browser. Toggle read, write, execute, or special setuid/setgid/sticky bits and immediately copy exact chmod shell commands for servers, SSH keys, web roots, and Docker volumes. Built-in umask previews also help you verify default file creation permissions without risking production lockouts.",
     "supportedFormats": [
       "URL",
       "CIDR",
@@ -14434,22 +14680,144 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "chmod-calculator"
     },
     "howToSteps": [
-      "Input a URL, IP/CIDR block, cURL command, or permission flags into chmod Calculator.",
-      "Adjust parameters, query parameters, or target client language (fetch, axios, HTTPie).",
-      "Copy the calculated network ranges, octal/symbolic permissions, or generated code."
+      "Toggle Read, Write, and Execute permissions for Owner, Group, and Others or enter an octal code like 755.",
+      "Verify the resulting numeric octal code, symbolic string, and special permission bits live.",
+      "Copy the ready-to-run chmod command directly for your Linux or macOS terminal."
     ],
     "faqs": [
       {
-        "q": "Does chmod Calculator calculate exact CIDR netmasks and host ranges?",
-        "a": "Yes. Bitwise IPv4 and IPv6 calculators compute network address, broadcast address, wildcard mask, and usable host counts."
+        "q": "What is the difference between chmod 755 and chmod 644?",
+        "a": "chmod 755 gives read/write/execute (rwx) to the owner and read/execute (r-x) to group and others (standard for directories and scripts). chmod 644 removes execute bits (rw-r--r--) for regular files."
       },
       {
-        "q": "Can URL tools strip UTM tracking parameters in bulk?",
-        "a": "Yes. URL and UTM cleaners parse query strings cleanly and remove tracking keys while preserving core parameters."
+        "q": "Why does SSH require chmod 600 on private key files?",
+        "a": "OpenSSH rejects private keys readable by group or others for security; chmod 600 (rw-------) restricts access strictly to the owner."
       },
       {
-        "q": "Do HTTP snippet generators make live network calls?",
-        "a": "No, code and cURL generators format request snippets locally unless you explicitly trigger a browser fetch in HTTP Client."
+        "q": "How do octal digits map to r, w, and x permissions?",
+        "a": "Each bit adds to an octal digit from 0 to 7: Read (r) = 4, Write (w) = 2, and Execute (x) = 1."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Essential Linux & macOS Chmod Commands",
+        "intro": "Copy common production-safe permission patterns directly to your clipboard.",
+        "columns": [
+          "Octal",
+          "Symbolic",
+          "Command",
+          "Recommended Use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "755",
+              "rwxr-xr-x",
+              "chmod 755 <path>",
+              "Directories, web roots, and executable scripts"
+            ],
+            "copyValue": "chmod 755 "
+          },
+          {
+            "cells": [
+              "644",
+              "rw-r--r--",
+              "chmod 644 <file>",
+              "HTML, CSS, static web files, and public configs"
+            ],
+            "copyValue": "chmod 644 "
+          },
+          {
+            "cells": [
+              "600",
+              "rw-------",
+              "chmod 600 ~/.ssh/id_ed25519",
+              "SSH private keys, .env secrets, and API tokens"
+            ],
+            "copyValue": "chmod 600 ~/.ssh/id_ed25519"
+          },
+          {
+            "cells": [
+              "400",
+              "r--------",
+              "chmod 400 <key.pem>",
+              "Read-only cloud SSH .pem identity files"
+            ],
+            "copyValue": "chmod 400 "
+          },
+          {
+            "cells": [
+              "700",
+              "rwx------",
+              "chmod 700 ~/.ssh",
+              "Private user config directories (.ssh, .gnupg)"
+            ],
+            "copyValue": "chmod 700 ~/.ssh"
+          },
+          {
+            "cells": [
+              "775",
+              "rwxrwxr-x",
+              "chmod 775 <dir>",
+              "Shared group project folders and CI deploy dirs"
+            ],
+            "copyValue": "chmod 775 "
+          },
+          {
+            "cells": [
+              "664",
+              "rw-rw-r--",
+              "chmod 664 <file>",
+              "Shared group-editable source files"
+            ],
+            "copyValue": "chmod 664 "
+          }
+        ]
+      },
+      {
+        "heading": "Unix Permission Bit Math & Common Umask Defaults",
+        "columns": [
+          "Code / Bit",
+          "Binary",
+          "Meaning"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "4 (r)",
+              "100",
+              "Read file contents or list directory filenames"
+            ]
+          },
+          {
+            "cells": [
+              "2 (w)",
+              "010",
+              "Modify file contents or create/delete entries in a directory"
+            ]
+          },
+          {
+            "cells": [
+              "1 (x)",
+              "001",
+              "Execute a binary/script or traverse (cd into) a directory"
+            ]
+          },
+          {
+            "cells": [
+              "umask 022",
+              "644 files / 755 dirs",
+              "Standard single-user Linux default mask"
+            ]
+          },
+          {
+            "cells": [
+              "umask 002",
+              "664 files / 775 dirs",
+              "Shared team/group collaboration default mask"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -18822,9 +19190,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "css-shadow",
-    "title": "Shadow Generator",
-    "description": "Layered CSS box-shadows with live preview",
-    "answerSummary": "Shadow Generator is a free online tool that generates live shadow generator CSS rules with interactive sliders and instant copyable stylesheets. It supports CSS, HTML inputs and outputs using interactive CSS box-shadow, border-radius, and filter synthesis with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "title": "Box Shadow Generator",
+    "description": "Design layered CSS box-shadow effects with real-time offset, blur, spread, inset controls, and copyable CSS.",
+    "seoTitle": "Box Shadow Generator — Layered CSS Shadow Builder & Live Preview | BrikTools",
+    "seoDescription": "Create multi-layered CSS box-shadow effects in your browser with live offset, blur, spread, color, and inset controls plus one-click copyable CSS presets.",
+    "answerSummary": "Box Shadow Generator is a visual CSS elevation builder for crafting crisp, multi-layered box-shadow styles without trial and error. Stack multiple shadow layers, tune horizontal and vertical offsets, blur radius, spread radius, opacity, color, and inset toggles, and inspect the live card preview against light or dark surfaces. Copy production-ready CSS declarations or start from tested soft UI elevation presets locally in your browser with zero uploads.",
     "supportedFormats": [
       "CSS",
       "HTML"
@@ -18852,22 +19222,121 @@ export const TOOLS: ToolDefinition[] = [
       "mode": "css-shadow"
     },
     "howToSteps": [
-      "Adjust offset, blur, spread, corner radii, backdrop blur, or border thickness in Shadow Generator.",
-      "Inspect the live component preview on light or dark surfaces.",
-      "Copy the clean, dependency-free CSS snippet directly into your project."
+      "Adjust X/Y offsets, blur, spread, shadow color, opacity, or toggle inset on one or more shadow layers.",
+      "Compare the live elevation preview against your card corner radius and surface background.",
+      "Copy the generated CSS box-shadow declaration directly into your stylesheet or component."
     ],
     "faqs": [
       {
-        "q": "Does Shadow Generator output vendor-free modern CSS?",
-        "a": "Yes. Generated rules use standard CSS properties ready to paste into any stylesheet or Tailwind arbitrary class."
+        "q": "Why layer multiple CSS box-shadows instead of using one heavy shadow?",
+        "a": "Stacking a tight subtle contact shadow with a wider soft ambient shadow mimics natural overhead lighting and avoids muddy grey halos."
       },
       {
-        "q": "Can I layer multiple shadows or asymmetric border radii?",
-        "a": "Yes. Controls support multi-value radii and layered elevation shadows with live preview."
+        "q": "Can I generate inner inset CSS shadows?",
+        "a": "Yes. Enable the inset option on any layer to create recessed inputs, pressed button states, or inner card borders."
       },
       {
-        "q": "Are presets included for quick starting points?",
-        "a": "Yes. One-click presets let you start from common UI styles and refine from there."
+        "q": "Does Box Shadow Generator support transparent RGBA colors?",
+        "a": "Yes. Fine-tune color opacity smoothly so shadows blend cleanly over tinted or textured backgrounds."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Copyable CSS Box-Shadow Presets",
+        "intro": "Tested single-line CSS box-shadow values for common UI elevation levels.",
+        "columns": [
+          "Preset",
+          "CSS Value",
+          "Best For"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subtle Card",
+              "0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05)",
+              "Rest-state bento cards and form panels"
+            ],
+            "copyValue": "box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05);"
+          },
+          {
+            "cells": [
+              "Soft Lift (Hover)",
+              "0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06)",
+              "Interactive cards and clickable tiles on hover"
+            ],
+            "copyValue": "box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);"
+          },
+          {
+            "cells": [
+              "Floating Popover",
+              "0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06)",
+              "Dropdown menus, tooltips, and command palettes"
+            ],
+            "copyValue": "box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);"
+          },
+          {
+            "cells": [
+              "Dialog Modal",
+              "0 25px 60px -15px rgba(2, 6, 23, 0.28)",
+              "High-elevation modals over dimmed backdrops"
+            ],
+            "copyValue": "box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.28);"
+          },
+          {
+            "cells": [
+              "Focus Ring",
+              "0 0 0 3px rgba(29, 78, 216, 0.35)",
+              "Accessible keyboard focus indicators without layout shift"
+            ],
+            "copyValue": "box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.35);"
+          },
+          {
+            "cells": [
+              "Inset Well",
+              "inset 0 2px 4px rgba(15, 23, 42, 0.12)",
+              "Text inputs, pressed buttons, and recessed tracks"
+            ],
+            "copyValue": "box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);"
+          }
+        ]
+      },
+      {
+        "heading": "CSS box-shadow Syntax Breakdown",
+        "columns": [
+          "Parameter",
+          "Meaning",
+          "Typical Range"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "offset-x",
+              "Horizontal shadow shift (negative moves left, positive moves right)",
+              "-20px to 20px"
+            ]
+          },
+          {
+            "cells": [
+              "offset-y",
+              "Vertical shadow shift (positive simulates overhead light)",
+              "1px to 32px"
+            ]
+          },
+          {
+            "cells": [
+              "blur-radius",
+              "Edge softness; 0px produces a sharp hard border",
+              "0px to 60px"
+            ]
+          },
+          {
+            "cells": [
+              "spread-radius",
+              "Expands or contracts shadow size; negative prevents side bleed",
+              "-12px to 8px"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -29469,8 +29938,8 @@ export const MOST_USED_SLUGS: string[] = [
   "screenshot-studio",
   "pdf-studio",
   "image-compress",
-  "json-studio",
-  "csv-studio",
+  "json-formatter",
+  "csv-cleaner",
   "color-tools",
   "gradient-generator",
   "qr-generator",

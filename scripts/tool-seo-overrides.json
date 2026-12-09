@@ -1,0 +1,1549 @@
+{
+  "photo-editor": {
+    "title": "Photo Editor",
+    "description": "Retouch exposure, crop frames, apply filters, and annotate raster photos locally on an HTML5 canvas.",
+    "answerSummary": "BrikTools Photo Editor is a browser-based raster workstation for retouching photos without cloud uploads. Load PNG, JPG, WebP, AVIF, or BMP images from disk or your clipboard, then adjust brightness, contrast, saturation, crop bounds, and drawing annotations in real time. Full-resolution Canvas 2D rendering preserves image sharpness while letting you compare edits immediately. Export finished photos as PNG, JPG, or WebP directly to your device with zero account sign-up or server transfer.",
+    "howToSteps": [
+      "Drop a PNG, JPG, WebP, or AVIF photo onto the canvas or paste an image from your clipboard.",
+      "Dial in exposure, contrast, color adjustments, crop geometry, or freehand annotations with live preview.",
+      "Export the retouched image locally as PNG, JPG, or WebP at your chosen quality."
+    ],
+    "faqs": [
+      {
+        "q": "Does Photo Editor shrink my image resolution on export?",
+        "a": "No. Adjustments run at your original canvas pixel dimensions unless you explicitly crop or resize the output."
+      },
+      {
+        "q": "Can I paste screenshots or copied photos straight into the editor?",
+        "a": "Yes. Pressing Cmd+V or Ctrl+V loads clipboard image data directly into the workspace."
+      },
+      {
+        "q": "Are edited photos ever uploaded to a remote server?",
+        "a": "Never. Pixel operations and file exports execute strictly inside your browser tab via Canvas 2D."
+      }
+    ]
+  },
+  "screenshot-studio": {
+    "title": "Screenshot Studio",
+    "description": "Wrap product screenshots in macOS, Windows, browser, phone, or laptop frames with custom backdrops.",
+    "answerSummary": "Screenshot Studio turns raw product captures into presentation-ready mockups right inside your browser. Paste from your clipboard or drop a PNG, JPG, or WebP capture to place it inside macOS, Windows, browser, phone, or laptop frames. Customize outer padding, corner rounding, drop shadow depth, and solid or gradient backgrounds while watching the live canvas update. Download crisp retina-scale PNG or WebP images without watermarks, sign-ins, or external image hosting.",
+    "howToSteps": [
+      "Drop a screenshot file or press Cmd+V / Ctrl+V to paste a capture from your clipboard.",
+      "Choose a macOS, Windows, browser, phone, or laptop frame and tune padding, radius, shadows, and backdrop.",
+      "Export a watermark-free PNG or WebP mockup sized cleanly for changelogs, docs, or social posts."
+    ],
+    "faqs": [
+      {
+        "q": "Can I switch device frames without re-uploading my screenshot?",
+        "a": "Yes. Switching between macOS, Windows, browser, phone, and laptop chrome keeps your active screenshot loaded."
+      },
+      {
+        "q": "Does Screenshot Studio add any branding or watermarks?",
+        "a": "No. Every exported PNG and WebP asset is completely clean and free of watermarks."
+      },
+      {
+        "q": "How do backgrounds and shadows affect file size?",
+        "a": "Complex gradients increase PNG size, so you can export as WebP when you want crisp text with smaller files."
+      }
+    ]
+  },
+  "pdf-studio": {
+    "title": "PDF Studio",
+    "description": "Inspect, reorder, rotate, extract, sign, and annotate PDF pages visually without uploading documents.",
+    "answerSummary": "PDF Studio gives you a visual page workspace to organize, rotate, delete, extract, annotate, and sign PDF documents entirely client-side. Built on PDF.js for sharp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when reordering or extracting pages. Whether you need to drop blank pages, apply a signature, or rearrange a contract deck, every byte stays in browser memory with no page limits or uploads.",
+    "howToSteps": [
+      "Drop any local PDF onto the workspace to render interactive page thumbnails via PDF.js.",
+      "Select pages to reorder, rotate, duplicate, extract, delete, or add annotations and signatures.",
+      "Export the updated PDF assembled locally with pdf-lib directly to your downloads folder."
+    ],
+    "faqs": [
+      {
+        "q": "Does reordering or extracting pages turn PDF text into blurry images?",
+        "a": "No. Structural operations copy native PDF page objects using pdf-lib so vector text and links stay sharp."
+      },
+      {
+        "q": "Is PDF Studio safe for confidential contracts or tax filings?",
+        "a": "Yes. Documents are parsed and rewritten strictly in local browser memory with zero network uploads."
+      },
+      {
+        "q": "Can I remove blank pages or extract only odd or even pages?",
+        "a": "Yes. Built-in page selectors let you filter odd, even, or blank pages before exporting."
+      }
+    ]
+  },
+  "image-compress": {
+    "title": "Image Compressor",
+    "description": "Shrink PNG, JPEG, and WebP file sizes in batches with live split comparison and ZIP export.",
+    "answerSummary": "Image Compressor reduces raster image weight in your browser with instant visual feedback and batch ZIP bundling. Drop one or dozens of PNG, JPEG, or WebP photos to inspect original dimensions alongside real-time compressed byte counts. Adjust the quality slider, switch output formats, or cap pixel dimensions while dragging the before-and-after split divider across the preview. Download optimized images individually or pack the entire compressed queue into a single ZIP archive offline.",
+    "howToSteps": [
+      "Drop one or more images into the queue to inspect original pixel dimensions and file sizes.",
+      "Pick WebP, JPEG, or PNG output, tune the compression quality slider, and check the split preview.",
+      "Download compressed files one by one or export the full batch together as a ZIP archive."
+    ],
+    "faqs": [
+      {
+        "q": "How can I compare visual quality before downloading?",
+        "a": "Use the Split preview slider to drag between the original pixels and the re-encoded output side by side."
+      },
+      {
+        "q": "Which format gives the smallest file size for web photos?",
+        "a": "WebP typically produces the smallest files at comparable visual quality, followed by JPEG for photographs."
+      },
+      {
+        "q": "What happens to transparent areas when compressing to JPEG?",
+        "a": "JPEG does not support alpha transparency, so transparent pixels composite onto your chosen matte background color."
+      }
+    ]
+  },
+  "json-studio": {
+    "title": "JSON Studio",
+    "description": "Format, validate, inspect trees, run JSONPath queries, diff payloads, and convert to YAML or TypeScript.",
+    "answerSummary": "JSON Studio combines a strict validator, pretty-printer, minifier, collapsible tree viewer, table grid, structural diff, JSONPath evaluator, Schema checker, and YAML or TypeScript converter in one local workspace. Paste payloads or drop JSON, NDJSON, or YAML files to catch syntax errors with line and column coordinates. Sort keys alphabetically, flatten nested objects, or generate Draft 2020-12 schemas immediately. All transforms stay client-side and are also exposed to AI agents via the json_transform MCP tool.",
+    "howToSteps": [
+      "Paste raw JSON or NDJSON text, load the sample payload, or open a local .json or .yaml file.",
+      "Switch tabs to format, minify, browse the tree, run JSONPath filters, diff objects, or generate TypeScript.",
+      "Copy the transformed output to your clipboard or export clean JSON, YAML, CSV, or TypeScript files."
+    ],
+    "faqs": [
+      {
+        "q": "Does JSON Studio report exact error locations for broken payloads?",
+        "a": "Yes. Syntax errors include the line and column number so you can spot missing commas or quotes quickly."
+      },
+      {
+        "q": "Can I query nested arrays with JSONPath expressions?",
+        "a": "Yes. The JSONPath tab supports root, wildcard, recursive descent, slice, and comparison filter expressions."
+      },
+      {
+        "q": "Is JSON Studio available to local AI coding agents?",
+        "a": "Yes. The json_transform MCP tool exposes formatting, validation, key sorting, JSONPath, and YAML/TypeScript conversion."
+      }
+    ]
+  },
+  "csv-studio": {
+    "title": "CSV Studio",
+    "description": "Clean, deduplicate, profile, chart, filter, and convert CSV or TSV tables to JSON and SQL locally.",
+    "answerSummary": "CSV Studio parses RFC 4180 delimited spreadsheets in browser memory for fast inspection, cleanup, and format conversion. Auto-detect comma, tab, semicolon, or pipe delimiters, spot ragged rows with mismatched column counts, and review per-column data types, missing counts, and numeric min/mean/median stats. Deduplicate rows, fill missing cells, split or merge columns, plot quick bar or line SVG charts, and export clean CSV, JSON, or SQL batches. Automation is also available via the csv_transform MCP tool.",
+    "howToSteps": [
+      "Paste delimited text or open a local .csv, .tsv, or .json file with auto delimiter detection.",
+      "Clean whitespace, remove duplicate rows, handle missing values, profile columns, or build SVG charts.",
+      "Export the cleaned dataset as CSV, TSV, structured JSON arrays, or dialect-specific SQL INSERT statements."
+    ],
+    "faqs": [
+      {
+        "q": "How does CSV Studio handle quoted commas and embedded newlines?",
+        "a": "It uses PapaParse with RFC 4180 quoting rules so commas or line breaks inside quoted cells stay intact."
+      },
+      {
+        "q": "Which SQL dialects are supported for table exports?",
+        "a": "The SQL Generator tab formats CREATE TABLE and batched INSERT statements for PostgreSQL, MySQL, and SQLite."
+      },
+      {
+        "q": "Can AI workflows run CSV conversions programmatically?",
+        "a": "Yes. The csv_transform MCP tool handles CSV parsing, cleaning, and JSON or SQL conversion locally."
+      }
+    ]
+  },
+  "color-tools": {
+    "title": "Color Picker",
+    "description": "Convert colors across HEX, RGB, HSL, and OKLCH, build harmonies, and verify WCAG AA/AAA contrast.",
+    "answerSummary": "Color Picker converts colors accurately between HEX, RGB, HSL, and OKLCH while generating harmonious palettes and checking WCAG 2.1 contrast compliance. Pick any swatch or type CSS color values to inspect numeric channels, luminance scores, and pass/fail badges for normal and large text under AA and AAA thresholds. Copy CSS custom properties or full palette lists in one click. All calculations run client-side and connect to AI tools via the color_convert_contrast MCP tool.",
+    "howToSteps": [
+      "Select a color visually or enter a HEX, RGB, HSL, or OKLCH value.",
+      "Review synchronized conversions, complementary or analogous harmonies, and foreground/background contrast ratios.",
+      "Copy formatted color codes or CSS custom properties directly into your stylesheet."
+    ],
+    "faqs": [
+      {
+        "q": "How is WCAG contrast calculated?",
+        "a": "Relative luminance is computed per WCAG 2.1 formulas and checked against 4.5:1 (AA) and 7:1 (AAA) thresholds."
+      },
+      {
+        "q": "Does Color Picker output modern OKLCH values?",
+        "a": "Yes. Every color updates in HEX, RGB, HSL, and OKLCH simultaneously so you can copy CSS-ready syntax."
+      },
+      {
+        "q": "Can agents convert colors or test contrast via MCP?",
+        "a": "Yes. The color_convert_contrast MCP tool provides headless color conversion and contrast checks."
+      }
+    ]
+  },
+  "gradient-generator": {
+    "title": "Gradient Generator",
+    "description": "Design linear, radial, and conic CSS gradients with multi-stop controls and PNG or SVG export.",
+    "answerSummary": "Gradient Generator lets you craft linear, radial, and conic CSS backgrounds with interactive color stops, angles, and live full-bleed previews. Add or reorder stops, adjust stop percentages, switch gradient geometry, or sample curated presets until transitions look smooth without muddy midpoints. Once your backdrop looks right, copy clean vendor-free CSS background rules or render a crisp raster PNG or vector SVG directly in your browser without design software or accounts.",
+    "howToSteps": [
+      "Choose linear, radial, or conic gradient mode and adjust angle or focal position.",
+      "Add, remove, and drag color stops to fine-tune hue transitions in the live preview.",
+      "Copy the generated CSS rule or download a PNG or SVG asset locally."
+    ],
+    "faqs": [
+      {
+        "q": "Can I export a gradient as an image instead of CSS?",
+        "a": "Yes. Besides copying CSS code, you can download the rendered backdrop as PNG or SVG."
+      },
+      {
+        "q": "How many color stops can a gradient include?",
+        "a": "You can add multiple stops with individual hex colors and percentage positions to build multi-tone blends."
+      },
+      {
+        "q": "Is the generated CSS compatible with Tailwind and modern browsers?",
+        "a": "Yes. It outputs standard CSS linear-gradient, radial-gradient, and conic-gradient syntax without obsolete prefixes."
+      }
+    ]
+  },
+  "qr-generator": {
+    "title": "QR Code Generator",
+    "description": "Create custom QR codes for URLs, text, Wi-Fi, and vCards with PNG and vector SVG download.",
+    "answerSummary": "QR Code Generator encodes URLs, plain text, Wi-Fi credentials, and vCard contact cards into crisp QR graphics directly inside your browser. Configure pixel size, quiet zone margin, error correction level (L, M, Q, or H), and custom foreground and background colors with instant live rendering. Export razor-sharp vector SVG files for print or high-resolution PNG images for screens, or copy SVG markup directly. Headless generation is also available through the qr_generate MCP tool.",
+    "howToSteps": [
+      "Enter a URL or text payload, or switch tabs to build a Wi-Fi or vCard QR code.",
+      "Tune pixel dimensions, quiet margin, error correction level, and foreground/background colors.",
+      "Download the QR code as PNG or scalable SVG, or copy the SVG markup and payload."
+    ],
+    "faqs": [
+      {
+        "q": "Which error correction level should I choose?",
+        "a": "Use Medium (15%) for clean digital screens, or Quartile/High (25%–30%) for printed labels that may get scuffed."
+      },
+      {
+        "q": "Are SVG QR downloads truly vector?",
+        "a": "Yes. SVG exports contain crisp vector paths that scale cleanly to posters or packaging at any print DPI."
+      },
+      {
+        "q": "Does QR Code Generator support programmatic MCP calls?",
+        "a": "Yes. The qr_generate MCP tool builds SVG or data-URI QR payloads from local AI agents."
+      }
+    ]
+  },
+  "invoice-generator": {
+    "title": "Invoice Generator",
+    "description": "Build itemized invoices with tax, discounts, multi-currency totals, and clean PDF print output.",
+    "answerSummary": "Invoice Generator helps freelancers and small teams assemble itemized business invoices without cloud accounting logins. Fill in sender and client details, invoice number, issue and due dates, currency symbol, line items, discounts, and tax rates while watching subtotals and balances calculate automatically. Drafts stay saved in local browser storage on your machine so sensitive client rates never cross a server. Print directly or save a clean, navigation-free PDF copy.",
+    "howToSteps": [
+      "Enter your business details, client contact info, invoice number, currency, and payment due date.",
+      "Add itemized rows with quantities, unit rates, discounts, and tax percentages for automatic totals.",
+      "Print or save the formatted invoice as a clean PDF directly from your browser."
+    ],
+    "faqs": [
+      {
+        "q": "Are my client names and invoice totals uploaded anywhere?",
+        "a": "No. Drafts remain solely in your browser's local storage and are never transmitted to an external server."
+      },
+      {
+        "q": "Does printing hide website sidebars and toolbars?",
+        "a": "Yes. Dedicated print CSS strips navigation chrome so only the clean invoice document appears in your PDF."
+      },
+      {
+        "q": "Can I switch currencies or add custom notes?",
+        "a": "Yes. Choose from major global currencies and include payment terms or bank notes at the bottom."
+      }
+    ]
+  },
+  "password-generator": {
+    "title": "Password Generator",
+    "description": "Generate unbiased random passwords, passphrases, API secrets, hex, Base64, and PINs with Web Crypto.",
+    "answerSummary": "Password Generator creates cryptographically strong credentials using your browser's Web Crypto crypto.getRandomValues() CSPRNG with rejection sampling to avoid modulo bias. Customize password length from 4 to 128 characters, toggle uppercase, lowercase, digits, and symbols, exclude lookalike characters like 0/O and 1/l/I, or switch tabs for Diceware passphrases, API secrets, hex keys, Base64 tokens, and PINs. Live entropy meters score strength in bits. Also exposed via the password_generate MCP tool.",
+    "howToSteps": [
+      "Set password length and toggle uppercase, lowercase, digit, symbol, or ambiguous-character rules.",
+      "Check the real-time bit entropy meter and adjust batch count to generate multiple options.",
+      "Click any generated password to copy it or save the batch locally as a .txt file."
+    ],
+    "faqs": [
+      {
+        "q": "Why does this generator use crypto.getRandomValues() instead of Math.random()?",
+        "a": "Web Crypto pulls from your OS hardware entropy pool and uses rejection sampling so character selection is uniform and unpredictable."
+      },
+      {
+        "q": "Are generated passwords ever logged or transmitted?",
+        "a": "Never. Credentials exist only in volatile browser memory and vanish when you close or reload the tab."
+      },
+      {
+        "q": "Can AI scripts generate random secrets through MCP?",
+        "a": "Yes. The password_generate MCP tool produces CSPRNG passwords, passphrases, hex, and Base64 strings locally."
+      }
+    ]
+  },
+  "markdown-editor": {
+    "title": "Markdown Editor",
+    "description": "Write and preview Markdown side by side with XSS-sanitized HTML output, metrics, and export.",
+    "answerSummary": "Markdown Editor provides a split writing and live preview workspace powered by marked and DOMPurify. Draft headings, tables, fenced code blocks, task lists, and links while seeing rendered HTML update immediately alongside live word, character, and reading-time counters. Untrusted HTML inside Markdown is sanitized before rendering to keep previews safe. Copy clean HTML or Markdown with one click, or automate Markdown-to-HTML conversions via the markdown_convert MCP tool.",
+    "howToSteps": [
+      "Type or paste Markdown into the left editor pane or load a local document.",
+      "Inspect the live DOMPurify-sanitized HTML preview, word count, and estimated reading time.",
+      "Copy the raw Markdown or rendered HTML, or download the finished file locally."
+    ],
+    "faqs": [
+      {
+        "q": "Does Markdown Editor sanitize inline HTML in previews?",
+        "a": "Yes. Rendered HTML passes through DOMPurify before mounting in the preview pane to prevent XSS."
+      },
+      {
+        "q": "Are GitHub-flavored tables and fenced code blocks supported?",
+        "a": "Yes. Marked renders GFM tables, strikethrough, task lists, and fenced code blocks cleanly."
+      },
+      {
+        "q": "Can I convert Markdown to HTML from an MCP client?",
+        "a": "Yes. The markdown_convert MCP tool converts between Markdown and HTML and extracts links or outlines."
+      }
+    ]
+  },
+  "regex-tester": {
+    "title": "Regex Tester",
+    "description": "Test JavaScript regular expressions with live match highlighting, capture groups, and flags.",
+    "answerSummary": "Regex Tester evaluates JavaScript regular expressions against sample text in real time, highlighting every match and listing numbered capture groups and character offsets. Toggle global (g), case-insensitive (i), multiline (m), dotAll (s), and Unicode (u) flags, test replacement templates, or switch tabs to browse common patterns, escape literals, split strings, and extract matches to JSON. Everything runs natively in your browser and connects to agents via the regex_test MCP tool.",
+    "howToSteps": [
+      "Enter a regular expression pattern and select g, i, m, s, or u flags.",
+      "Paste sample text or log lines to inspect highlighted matches, indices, and capture groups.",
+      "Copy the verified pattern, extracted matches, or match JSON output."
+    ],
+    "faqs": [
+      {
+        "q": "Which regex engine flavor does Regex Tester use?",
+        "a": "It evaluates patterns using your browser's native ECMAScript RegExp engine with full Unicode flag support."
+      },
+      {
+        "q": "Can I inspect individual capture groups for each match?",
+        "a": "Yes. Each match entry displays its full substring, start/end index, and numbered capture groups."
+      },
+      {
+        "q": "Is regex matching available through MCP?",
+        "a": "Yes. The regex_test MCP tool runs pattern matching, capture extraction, splitting, and replacement."
+      }
+    ]
+  },
+  "unit-converter": {
+    "title": "Unit Converter",
+    "description": "Convert length, mass, temperature, area, volume, speed, and SI/IEC data bytes with precision.",
+    "answerSummary": "Unit Converter translates measurements across metric, imperial, scientific, and digital storage scales in real time. Switch between length, mass, temperature, speed, area, volume, and data categories, type any number, and compare simultaneous conversions across every unit in that group without intermediate rounding loss. Data conversions distinguish decimal SI units (KB/MB) from binary IEC units (KiB/MiB). Offline conversion tables run locally and are exposed to agents via the unit_convert MCP tool.",
+    "howToSteps": [
+      "Pick a measurement category such as Length, Mass, Temperature, Speed, Area, Volume, or Data.",
+      "Type your input value and choose the source unit.",
+      "Compare simultaneous conversions across all target units and copy any exact value in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Does Data conversion separate KB from KiB?",
+        "a": "Yes. Digital storage distinguishes base-1000 SI prefixes (KB, MB, GB) from base-1024 IEC prefixes (KiB, MiB, GiB)."
+      },
+      {
+        "q": "How accurate are temperature conversions?",
+        "a": "Celsius, Fahrenheit, and Kelvin conversions use exact affine offsets without rounding intermediate steps."
+      },
+      {
+        "q": "Can I run unit conversions via MCP?",
+        "a": "Yes. The unit_convert MCP tool converts values programmatically across all supported categories."
+      }
+    ]
+  },
+  "social-image-maker": {
+    "title": "Social Image Maker",
+    "description": "Resize and frame graphics for Instagram, X, LinkedIn, YouTube, and Open Graph exact pixel specs.",
+    "answerSummary": "Social Image Maker formats photos and promo graphics to exact platform pixel dimensions without cloud design tools. Choose presets for Instagram posts and stories, X/Twitter posts and headers, LinkedIn banners, YouTube thumbnails, profile avatars, or 1200×630 Open Graph cards. Drop an image, switch between cover fill and padded contain framing, pick solid or gradient backgrounds, and optionally layer headline text. Export crisp PNG, JPG, or WebP graphics directly from Canvas 2D.",
+    "howToSteps": [
+      "Select a target platform preset such as YouTube Thumbnail, Instagram Story, X Header, or Open Graph.",
+      "Drop a source photo or pick a backdrop color/gradient, then adjust cover or contain fit and text overlays.",
+      "Download the finished platform-sized PNG, JPG, or WebP asset locally."
+    ],
+    "faqs": [
+      {
+        "q": "How do I keep important edges from getting cropped off?",
+        "a": "Switch fit mode from Cover to Contain so the full image fits inside the canvas with a matching backdrop."
+      },
+      {
+        "q": "Can I export Open Graph social preview cards?",
+        "a": "Yes. The Open Graph preset renders exact 1200×630 social share cards ready for meta tags."
+      },
+      {
+        "q": "Are uploaded brand assets stored remotely?",
+        "a": "No. Canvas compositing and image export stay completely local inside your browser tab."
+      }
+    ]
+  },
+  "tone-generator": {
+    "title": "Tone Generator",
+    "description": "Synthesize sample-accurate sine, square, sawtooth, and triangle audio tones at any frequency.",
+    "answerSummary": "Tone Generator synthesizes continuous test tones using the Web Audio API OscillatorNode locked to your audio device's sample clock. Dial in exact frequencies in Hertz, choose sine, square, triangle, or sawtooth waveforms, adjust output gain, and mute or play instantaneously with zero audio file downloads. Switch tabs in the same audio workspace to generate white/pink/brown noise, frequency sweeps, binaural beats, DTMF touch tones, or metronome clicks offline.",
+    "howToSteps": [
+      "Set your target frequency in Hertz or pick a standard musical pitch.",
+      "Select sine, square, triangle, or sawtooth waveform and set a comfortable volume level.",
+      "Click Play to audition the synthesized audio tone live from your browser."
+    ],
+    "faqs": [
+      {
+        "q": "How accurate is the frequency pitch?",
+        "a": "Web Audio OscillatorNode synthesizes waveforms mathematically at your hardware's 44.1 kHz or 48 kHz sample rate."
+      },
+      {
+        "q": "Which waveform is safest for speaker or hearing tests?",
+        "a": "Start with a Sine wave at low volume; square and sawtooth waves contain strong upper harmonics."
+      },
+      {
+        "q": "Does Tone Generator work without internet access?",
+        "a": "Yes. Sound is generated procedurally in JavaScript via Web Audio API with zero network streaming."
+      }
+    ]
+  },
+  "pdf-merge": {
+    "title": "PDF Merge",
+    "description": "Combine multiple PDF documents in custom order with per-file page ranges directly in your browser.",
+    "answerSummary": "PDF Merge joins multiple PDF files into a single clean document right inside your browser tab. Drop two or more PDFs, drag or reorder items in the queue with arrow controls, and optionally specify per-file page ranges such as 1-3, 5 so you only include the pages you need. Powered by pdf-lib, it copies native page objects and vector text without rasterizing pages or uploading sensitive files to any third-party cloud service.",
+    "howToSteps": [
+      "Drop two or more PDF files into the merge queue and add extra files whenever needed.",
+      "Reorder files using the up/down buttons and enter optional page ranges per document.",
+      "Click Process & Download to assemble and save the merged PDF locally."
+    ],
+    "faqs": [
+      {
+        "q": "Can I merge only specific pages from each PDF?",
+        "a": "Yes. Type a page range like 1-4, 7 into any file's range input before merging."
+      },
+      {
+        "q": "Does merging degrade text sharpness or selectable text?",
+        "a": "No. Pages are copied natively with pdf-lib, preserving crisp vectors, fonts, and selectable text."
+      },
+      {
+        "q": "Is there a file count or upload limit?",
+        "a": "There is no artificial server cap; capacity depends only on your device's available browser memory."
+      }
+    ]
+  },
+  "pdf-split": {
+    "title": "PDF Split",
+    "description": "Split a PDF by custom page groups, fixed chunk sizes, or single pages exported into a ZIP.",
+    "answerSummary": "PDF Split breaks large PDF files into smaller documents client-side without uploading a single page. Choose between semicolon-separated page range groups (such as 1-3; 4-8), fixed N-page chunks, or bursting every page into individual PDFs. Single-group splits download directly as a PDF, while multi-part splits bundle every generated document neatly into a ZIP archive via JSZip. Native pdf-lib page copying keeps original typography and vector quality intact.",
+    "howToSteps": [
+      "Drop a PDF file into the workspace to inspect its total page count.",
+      "Choose a split strategy: custom range groups, every N pages, or every page individually.",
+      "Click Process & Download to save the resulting PDF or multi-part ZIP archive."
+    ],
+    "faqs": [
+      {
+        "q": "How do I split a PDF into three custom sections?",
+        "a": "Select range groups and enter semicolon-separated ranges like 1-3; 4-10; 11-15 to get three separate PDFs."
+      },
+      {
+        "q": "How are multiple split files delivered?",
+        "a": "When your split produces two or more PDFs, they are automatically packaged into a single ZIP download."
+      },
+      {
+        "q": "Are vector graphics preserved after splitting?",
+        "a": "Yes. Pages are copied structurally with pdf-lib rather than re-rendered as images."
+      }
+    ]
+  },
+  "pdf-compress": {
+    "title": "PDF Compress",
+    "description": "Shrink PDF file sizes using lossless object-stream cleanup or adjustable raster image compression.",
+    "answerSummary": "PDF Compress reduces bloated PDF documents locally using two distinct compression modes. Choose Lossless Structural Clean to strip redundant metadata and repackage object streams while keeping vector text razor-sharp, or pick Rasterize & Re-compress Images with configurable resolution scale and JPEG quality sliders for maximum byte reduction on scan-heavy files. Compare original versus compressed byte sizes immediately after processing—with every document staying privately on your machine.",
+    "howToSteps": [
+      "Drop a PDF file to view its current page count and baseline byte size.",
+      "Select either Rasterize & Re-compress (with scale and JPEG quality sliders) or Lossless Structural Clean.",
+      "Click Process & Download to save the compressed PDF and review exact percentage savings."
+    ],
+    "faqs": [
+      {
+        "q": "Which mode should I pick for text-heavy contracts vs scanned PDFs?",
+        "a": "Use Structural Clean to keep text selectable, and Rasterize mode for large image scans where smaller size matters most."
+      },
+      {
+        "q": "Can I control the balance between clarity and file size?",
+        "a": "Yes. Rasterize mode exposes both a resolution scale slider (0.5x–2.0x) and a JPEG quality slider (30%–95%)."
+      },
+      {
+        "q": "Do confidential PDFs leave my computer during compression?",
+        "a": "No. Both structural optimization and canvas rasterization execute inside your browser tab."
+      }
+    ]
+  },
+  "pdf-redact": {
+    "title": "PDF Redact",
+    "description": "Permanently black out sensitive PDF regions or search terms and flatten pages to unrecoverable images.",
+    "answerSummary": "PDF Redact lets you permanently sanitize sensitive names, account numbers, and paragraphs from PDF files before sharing. Drag across the live page preview to draw black redaction boxes or search for text across every page to auto-mark matching regions. With page flattening enabled by default, affected pages are rasterized with burned-in black boxes so underlying text streams are completely destroyed and cannot be copied or uncovered downstream.",
+    "howToSteps": [
+      "Drop a PDF file to render an interactive live preview of each page.",
+      "Click and drag across sensitive content to place black redaction boxes, or use Search & Auto-Mark Text.",
+      "Keep page flattening enabled and click Process & Download to export the permanently redacted PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Can someone highlight and copy text underneath a redaction box?",
+        "a": "Not when Flatten redacted pages is enabled—affected pages are burned into flat raster images with no underlying text layer."
+      },
+      {
+        "q": "Can I remove a redaction box before exporting?",
+        "a": "Yes. Click any placed box in the preview to remove it, or click Clear Boxes to start over."
+      },
+      {
+        "q": "Is it safe to redact SSNs or legal filings here?",
+        "a": "Yes. All PDF rendering, text searching, and flattening happen strictly offline in your browser."
+      }
+    ]
+  },
+  "pdf-to-images": {
+    "title": "PDF to Images",
+    "description": "Render PDF pages to crisp PNG, JPG, or WebP images locally and bundle multi-page exports as ZIP.",
+    "answerSummary": "PDF to Images converts every page—or a selected page range—of a PDF document into clean PNG, JPG, or WebP images right inside your browser. Powered by PDF.js, it lets you control render scale and output format so slides, diagrams, and receipts look sharp at 1x, 2x, or higher DPI. Preview rendered thumbnails directly in the workspace and download individual page images or export the entire set in one ZIP file with zero server uploads.",
+    "howToSteps": [
+      "Drop a PDF file into the converter to load pages locally via PDF.js.",
+      "Choose PNG, JPG, or WebP output, adjust render scale or DPI, and set an optional page range.",
+      "Download individual page images or click to export every rendered page in a ZIP archive."
+    ],
+    "faqs": [
+      {
+        "q": "Which image format works best for PDF diagrams vs scanned photos?",
+        "a": "Choose PNG for crisp text, charts, and screenshots, or JPG/WebP for smaller photo-heavy pages."
+      },
+      {
+        "q": "Can I convert only specific pages from a long PDF?",
+        "a": "Yes. Specify a page range before rendering so you only export the pages you need."
+      },
+      {
+        "q": "Are private PDFs uploaded to a conversion server?",
+        "a": "No. PDF.js rasterizes every page onto an offscreen HTML5 canvas directly in your browser."
+      }
+    ]
+  },
+  "images-to-pdf": {
+    "title": "Images to PDF",
+    "description": "Combine PNG, JPG, and WebP images into a single ordered PDF with page size and margin controls.",
+    "answerSummary": "Images to PDF turns scanned receipts, photos, and exported slides into a neat multi-page PDF directly in your browser. Drop multiple PNG, JPG, or WebP files, reorder pages in your preferred sequence, and choose page sizing (A4, Letter, or auto-fit to image) plus margin spacing. Using pdf-lib, it embeds each image cleanly into a portable PDF ready for instant download—without watermarks, page caps, or remote server storage.",
+    "howToSteps": [
+      "Drop one or multiple PNG, JPG, or WebP images into the page list.",
+      "Reorder the image sequence and configure target page size, orientation, and margins.",
+      "Generate and download the combined PDF document locally in seconds."
+    ],
+    "faqs": [
+      {
+        "q": "What image formats can be combined into a PDF?",
+        "a": "You can mix PNG, JPG/JPEG, and WebP images inside the same PDF export."
+      },
+      {
+        "q": "Can I match each PDF page to the original image dimensions?",
+        "a": "Yes. Choose fit-to-image or standard A4/Letter sheet presets with configurable margins."
+      },
+      {
+        "q": "Are personal scans or ID photos saved online?",
+        "a": "Never. PDF assembly executes locally in browser memory with zero network transfer."
+      }
+    ]
+  },
+  "remove-metadata": {
+    "title": "Remove Image Metadata",
+    "description": "Strip hidden EXIF camera details, timestamps, and GPS coordinates from photos before sharing.",
+    "answerSummary": "Remove Image Metadata scrubs hidden EXIF, IPTC, XMP, and GPS location tags from photos before you post or send them. Drop JPEG, PNG, or WebP images to inspect embedded camera model, lens, timestamp, and coordinate fields locally, then export clean re-encoded copies with zero identifying metadata attached. Because processing uses local browser APIs and Canvas pixel re-encoding, private photos never touch an external server before being sanitized.",
+    "howToSteps": [
+      "Drop a JPEG, PNG, or WebP photo to inspect any embedded EXIF and GPS metadata.",
+      "Choose your clean export format and review the stripped output preview.",
+      "Download the sanitized image with personal location and device tags removed."
+    ],
+    "faqs": [
+      {
+        "q": "What hidden data can a photo contain?",
+        "a": "Phone and camera photos often embed GPS coordinates, capture timestamps, device serials, and camera settings."
+      },
+      {
+        "q": "How does stripping metadata keep my photo looking identical?",
+        "a": "Pixel data is rendered onto a fresh canvas and re-encoded without copying over EXIF or GPS header segments."
+      },
+      {
+        "q": "Is the original image on my disk overwritten?",
+        "a": "No. The browser reads a copy in memory and saves a brand-new clean file to your downloads."
+      }
+    ]
+  },
+  "image-convert": {
+    "title": "Image Converter",
+    "description": "Batch convert images between WebP, JPEG, and PNG with quality control and ZIP download.",
+    "answerSummary": "Image Converter transforms single photos or full folders between WebP, JPEG, and PNG directly in your browser. Drop multiple files, choose your target format, fine-tune lossy quality or JPEG matte background color for transparent PNGs, and inspect exact size changes in the queue. Preview output vs original pixels with the split slider, then download individual converted images or bundle the entire batch into a single ZIP file offline.",
+    "howToSteps": [
+      "Drop one or more PNG, JPG, WebP, GIF, AVIF, or BMP images into the queue.",
+      "Pick your target output format (WebP, JPEG, or PNG) and adjust quality or matte color.",
+      "Download each converted image or export all converted files together in a ZIP archive."
+    ],
+    "faqs": [
+      {
+        "q": "Does converting PNG to WebP preserve transparency?",
+        "a": "Yes. Both PNG and WebP outputs keep alpha transparency; JPEG fills transparent pixels with your chosen matte color."
+      },
+      {
+        "q": "Can I convert dozens of images at once?",
+        "a": "Yes. Drop multiple images together and click Download ZIP to save the whole converted batch at once."
+      },
+      {
+        "q": "Are converted files uploaded anywhere?",
+        "a": "No. Canvas encoding and JSZip packaging happen strictly inside your browser tab."
+      }
+    ]
+  },
+  "image-resize": {
+    "title": "Image Resizer",
+    "description": "Resize single or batch images by max dimension, exact pixels, or percentage with aspect lock.",
+    "answerSummary": "Image Resizer scales photos and UI assets accurately in batches without leaving your browser. Drop one or multiple images, then pick Max Width/Height, Exact Pixel Dimensions (with optional aspect-ratio lock), or Percentage scaling. High-quality Canvas resampling updates dimensions and live file-size estimates instantaneously, letting you inspect before-and-after results with the split preview before downloading individual files or a compressed ZIP archive.",
+    "howToSteps": [
+      "Drop one or multiple images to view their original pixel widths and heights.",
+      "Pick Max Dimension, Exact Dimensions (with aspect lock), or Percentage scaling and choose output format.",
+      "Download resized images individually or click Download ZIP for multi-file batches."
+    ],
+    "faqs": [
+      {
+        "q": "How do I resize an image without distorting its proportions?",
+        "a": "Keep Aspect Ratio Locked enabled in Exact mode, or use Max Width/Height or Percentage scaling."
+      },
+      {
+        "q": "Can I resize and convert format in one pass?",
+        "a": "Yes. Combine any resize rule with WebP, JPEG, or PNG output and quality controls."
+      },
+      {
+        "q": "Does Image Resizer upload images to resize them?",
+        "a": "No. All Canvas scaling and ZIP bundling run locally inside your browser."
+      }
+    ]
+  },
+  "image-crop": {
+    "title": "Image Cropper",
+    "description": "Crop images to freeform bounds or preset aspect ratios like 1:1, 16:9, and 4:3 with pixel precision.",
+    "answerSummary": "Image Cropper trims PNG, JPG, and WebP graphics to exact pixel rectangles or standard aspect ratios right in your browser. Drag crop handles visually over the canvas or pick presets such as 1:1 square, 16:9 widescreen, 4:3, or 3:2 while keeping edge alignment sharp. You can also switch modes inside the geometry workspace to rotate, flip, round corners, or add borders before exporting a clean local file.",
+    "howToSteps": [
+      "Drop a PNG, JPG, or WebP image into the workspace or paste from your clipboard.",
+      "Choose a preset aspect ratio or drag the interactive crop bounds to frame your subject.",
+      "Download the cropped image locally in PNG, JPG, or WebP format."
+    ],
+    "faqs": [
+      {
+        "q": "Does cropping re-sample or blur uncropped pixels?",
+        "a": "No. Cropping maps exact source coordinates 1:1 onto the output canvas so detail stays crisp."
+      },
+      {
+        "q": "Are common social and video aspect ratios available?",
+        "a": "Yes. Quick aspect presets like 1:1, 16:9, and 4:3 snap your crop selection automatically."
+      },
+      {
+        "q": "Do transparent PNG backgrounds stay transparent after cropping?",
+        "a": "Yes. Exporting as PNG or WebP preserves full alpha transparency."
+      }
+    ]
+  },
+  "encrypt-text": {
+    "title": "Encrypt Text",
+    "description": "Encrypt messages with AES-256-GCM and PBKDF2-SHA256 into compact Base64 or JSON envelopes.",
+    "answerSummary": "Encrypt Text protects sensitive notes, credentials, and messages using authenticated AES-256-GCM encryption via your browser's Web Crypto SubtleCrypto API. Each encryption derives a 256-bit key from your passphrase using 100,000 PBKDF2-SHA256 iterations paired with a fresh random 16-byte salt and 12-byte IV. Export either a compact BKT1 Base64 string or a structured JSON envelope—zero server transmission, and also accessible via the crypto_aes_gcm MCP tool.",
+    "howToSteps": [
+      "Paste or type the plaintext message you want to protect.",
+      "Enter a strong passphrase and choose Compact Base64 (BKT1) or JSON Envelope output.",
+      "Click Encrypt Text and copy or save the authenticated ciphertext."
+    ],
+    "faqs": [
+      {
+        "q": "What happens if I lose my encryption passphrase?",
+        "a": "There is no backdoor or server recovery. Store your passphrase safely because decryption requires the exact string."
+      },
+      {
+        "q": "Is the same message encrypted identically every time?",
+        "a": "No. Every run generates a fresh 16-byte salt and 12-byte IV, producing distinct ciphertext each time."
+      },
+      {
+        "q": "Can I encrypt or decrypt BKT1 payloads from an MCP client?",
+        "a": "Yes. The crypto_aes_gcm MCP tool implements the exact same PBKDF2 + AES-256-GCM format."
+      }
+    ]
+  },
+  "encrypt-file": {
+    "title": "Encrypt File",
+    "description": "Lock any local file with AES-256-GCM password encryption and authenticated filename metadata.",
+    "answerSummary": "Encrypt File seals any document, archive, or photo inside an authenticated BKTF1 binary container encrypted with AES-256-GCM in your browser. It derives a key from your passphrase via 100,000 PBKDF2-SHA256 iterations with a random 16-byte salt and 12-byte IV, protecting both file contents and original filename/MIME metadata against tampering. Your file never leaves local memory before downloading as a .enc file, and compatible CLI/agent automation is available via crypto_aes_gcm.",
+    "howToSteps": [
+      "Drop any local file onto the encryption dropzone.",
+      "Enter a strong encryption passphrase you can share separately with the recipient.",
+      "Click Encrypt & Download .enc to save the AES-256-GCM encrypted container."
+    ],
+    "faqs": [
+      {
+        "q": "Does the .enc file remember the original filename and extension?",
+        "a": "Yes. Original filename and MIME metadata are encrypted inside the authenticated payload and restored on decryption."
+      },
+      {
+        "q": "Which tool decrypts a .enc file later?",
+        "a": "Open Decrypt File in the same workspace (or use the crypto_aes_gcm MCP tool) with the original passphrase."
+      },
+      {
+        "q": "Are large files uploaded to encrypt them?",
+        "a": "Never. Encryption reads your file via ArrayBuffer and runs SubtleCrypto locally in memory."
+      }
+    ]
+  },
+  "decrypt-text": {
+    "title": "Decrypt Text",
+    "description": "Decrypt BKT1 Base64 ciphertexts or JSON AES-256-GCM envelopes locally with your passphrase.",
+    "answerSummary": "Decrypt Text unlocks password-protected messages created with Encrypt Text or the crypto_aes_gcm MCP tool directly inside your browser. Paste either a compact BKT1 Base64 payload or a JSON AES-256-GCM envelope, enter the passphrase, and SubtleCrypto derives the PBKDF2-SHA256 key to verify authentication tags and restore UTF-8 plaintext. Wrong passphrases or modified bytes fail verification immediately, with zero network calls or key logging.",
+    "howToSteps": [
+      "Paste the encrypted BKT1 Base64 string or JSON envelope into the ciphertext field.",
+      "Enter the passphrase that was used to encrypt the message.",
+      "Click Decrypt Text to verify integrity and copy or save the restored plaintext."
+    ],
+    "faqs": [
+      {
+        "q": "How does Decrypt Text detect Base64 vs JSON envelopes?",
+        "a": "It checks whether the trimmed payload starts with '{' for JSON envelopes or decodes the BKT1 binary header automatically."
+      },
+      {
+        "q": "Why do I get a wrong passphrase or corrupted ciphertext error?",
+        "a": "AES-GCM is authenticated encryption, so even a one-character typo in the passphrase or ciphertext fails tag verification."
+      },
+      {
+        "q": "Can agents decrypt BKT1 payloads locally?",
+        "a": "Yes. The crypto_aes_gcm MCP tool supports both encrypting and decrypting BKT1 payloads."
+      }
+    ]
+  },
+  "hash-generator": {
+    "title": "Hash Generator",
+    "description": "Compute MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests or keyed HMACs and verify checksums.",
+    "answerSummary": "Hash Generator calculates MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests simultaneously as you type or paste UTF-8 text. Switch output encoding between lowercase hex, uppercase hex, and Base64, enable keyed HMAC authentication with your secret key, or paste an expected checksum to automatically highlight which algorithm matches. Powered by Web Crypto SubtleCrypto (plus RFC 1321 MD5), all hashing stays offline in memory and is exposed via the hash_compute MCP tool.",
+    "howToSteps": [
+      "Type or paste UTF-8 text (or switch to the File Hash tab to drop a local file).",
+      "Pick Hex lowercase, Hex uppercase, or Base64 encoding and optionally enable HMAC secret mode.",
+      "Copy any generated digest or paste an expected checksum to verify a match instantly."
+    ],
+    "faqs": [
+      {
+        "q": "Can I compute HMAC signatures as well as plain hashes?",
+        "a": "Yes. Toggle HMAC Keyed Mode and enter your secret key to compute HMAC-MD5 and HMAC-SHA digests."
+      },
+      {
+        "q": "How do I verify a checksum against all five algorithms?",
+        "a": "Paste the expected hash into Verify Against Expected Checksum and any matching algorithm lights up immediately."
+      },
+      {
+        "q": "Is hashing available through the MCP server?",
+        "a": "Yes. The hash_compute MCP tool supports text and file hashing across MD5 and SHA algorithms."
+      }
+    ]
+  },
+  "jwt-decoder": {
+    "title": "JWT Decoder Online",
+    "description": "Decode JWT headers and claims online, check exp/nbf timestamps, and verify or sign HS256/384/512 tokens locally.",
+    "seoTitle": "JWT Decoder Online — Inspect Header, Payload & Verify HS256 Locally | BrikTools",
+    "seoDescription": "Decode JSON Web Tokens online inside your browser. Inspect header algorithms, claim timestamps (exp/iat/nbf), and verify or sign HS256/HS384/HS512 tokens without uploading secrets.",
+    "answerSummary": "JWT Decoder Online parses three-segment JSON Web Tokens inside your browser so production bearer tokens and signing secrets never cross a network. Paste any token to view formatted Header and Payload JSON, check human-readable exp and nbf expiration status, and verify or sign HS256, HS384, and HS512 signatures using Web Crypto HMAC. Unlike server-side debuggers, both tokens and shared secrets stay strictly inside browser memory.",
+    "howToSteps": [
+      "Paste a dot-separated Header.Payload.Signature JWT string into the token field.",
+      "Review formatted Header metadata, decoded Payload claims, and UTC expiration countdown checks.",
+      "Optionally enter your HMAC shared secret to verify HS256/HS384/HS512 signatures locally."
+    ],
+    "faqs": [
+      {
+        "q": "Is it safe to paste a real production JWT token here?",
+        "a": "Yes for transport privacy: decoding and Web Crypto HMAC verification execute entirely in browser memory with zero network transmission."
+      },
+      {
+        "q": "Why does signature verification fail for RS256 or ES256 tokens?",
+        "a": "Built-in signing and verification currently check symmetric HMAC algorithms (HS256, HS384, HS512); asymmetric headers and claims still decode cleanly."
+      },
+      {
+        "q": "How are exp and iat numeric claims interpreted?",
+        "a": "Standard JWT numeric dates represent Unix epoch seconds in UTC and are automatically converted to readable ISO timestamps and expiration status."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Registered JWT Claim Fields & Troubleshooting",
+        "columns": [
+          "Claim / Symptom",
+          "Standard Name / Meaning",
+          "What to Check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "iss",
+              "Issuer",
+              "Matches your auth provider URL or service identifier"
+            ]
+          },
+          {
+            "cells": [
+              "sub",
+              "Subject",
+              "Unique user ID or service principal ID"
+            ]
+          },
+          {
+            "cells": [
+              "aud",
+              "Audience",
+              "Matches the target API identifier expected by your backend"
+            ]
+          },
+          {
+            "cells": [
+              "exp / nbf / iat",
+              "Expiration / Not Before / Issued At",
+              "Unix seconds (UTC); check server clock skew if rejected early"
+            ]
+          },
+          {
+            "cells": [
+              "alg: none / mismatch",
+              "Algorithm Confusion Risk",
+              "Always enforce allowed alg values server-side rather than trusting the header"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "totp-generator": {
+    "title": "TOTP 2FA Generator",
+    "description": "Generate RFC 6238 2FA codes, otpauth:// QR codes, and verify 6 or 8-digit tokens offline.",
+    "answerSummary": "TOTP 2FA Generator computes live RFC 6238 one-time passwords from any Base32 secret directly in your browser using SubtleCrypto HMAC. Customize issuer and account labels, switch hash algorithms (SHA-1, SHA-256, SHA-512), toggle 6 or 8 digits, and adjust 15s, 30s, or 60s periods while viewing previous, current, and next drift windows alongside a scannable otpauth:// QR code. You can also test verification codes or call the totp_generate MCP tool.",
+    "howToSteps": [
+      "Paste an existing Base32 secret key or click Random to generate a fresh 20-byte secret.",
+      "Configure issuer, account name, HMAC algorithm, digit length, and refresh period if needed.",
+      "Copy the live 2FA code, scan the otpauth:// QR code, or verify a test code across drift windows."
+    ],
+    "faqs": [
+      {
+        "q": "Does TOTP 2FA Generator match Google Authenticator and 1Password?",
+        "a": "Yes. Standard SHA-1, 6-digit, 30-second settings follow RFC 6238 and generate standard otpauth:// QR codes."
+      },
+      {
+        "q": "Why are previous and next codes displayed?",
+        "a": "Seeing the -1 and +1 time windows helps debug clock drift when verifying 2FA integrations."
+      },
+      {
+        "q": "Is TOTP generation available via MCP?",
+        "a": "Yes. The totp_generate MCP tool computes current and adjacent TOTP codes for local testing."
+      }
+    ]
+  },
+  "json-formatter": {
+    "title": "JSON Formatter",
+    "description": "Pretty-print or minify JSON with custom indentation, key sorting, and line/column error checks.",
+    "answerSummary": "JSON Formatter cleans up compressed or messy JSON payloads in your browser with instant syntax validation. Choose 2-space, 4-space, or tab indentation, optionally sort object keys alphabetically, or switch to NDJSON (JSON Lines) mode while spotting syntax errors with exact line and column numbers. One-click Beautify and Minify buttons update the output immediately for copying or saving as .json. Local agents can also format JSON using the json_transform MCP tool.",
+    "howToSteps": [
+      "Paste raw JSON text or open a local .json file in the input editor.",
+      "Select 2 spaces, 4 spaces, or tab indentation and toggle Sort keys if desired.",
+      "Click Beautify or Minify, then copy or export the validated JSON output."
+    ],
+    "faqs": [
+      {
+        "q": "Can JSON Formatter handle NDJSON / JSON Lines files?",
+        "a": "Yes. Toggle JSON Lines to validate and format newline-delimited JSON records cleanly."
+      },
+      {
+        "q": "Does sorting keys alter array element order?",
+        "a": "No. Sort keys alphabetizes object property keys recursively while keeping array item order untouched."
+      },
+      {
+        "q": "Can I format JSON from the command line or AI tools?",
+        "a": "Yes. Use the json_transform MCP tool to pretty-print, minify, or sort JSON payloads locally."
+      }
+    ]
+  },
+  "yaml-json": {
+    "title": "YAML ⇄ JSON Converter",
+    "description": "Convert bi-directionally between YAML and JSON with indentation, key sorting, and syntax checks.",
+    "answerSummary": "YAML ⇄ JSON Converter translates configuration files and API specs cleanly in both directions right in your browser. Powered by js-yaml, it converts JSON objects into readable 2-space or 4-space YAML—or parses YAML manifests back into strict, indented JSON—while flagging parse errors immediately. You can also drop local .yaml, .yml, or .json files directly into the editor, sort keys, and automate conversions through the json_transform MCP tool.",
+    "howToSteps": [
+      "Select JSON → YAML or YAML → JSON direction at the top of the workspace.",
+      "Paste your source config or open a local .yaml, .yml, or .json file.",
+      "Adjust indentation or key sorting, then copy or download the converted file."
+    ],
+    "faqs": [
+      {
+        "q": "Can I convert Kubernetes or GitHub Actions YAML files to JSON?",
+        "a": "Yes. Switch to YAML → JSON and paste or drop any .yml or .yaml manifest to inspect it as JSON."
+      },
+      {
+        "q": "Does YAML conversion preserve key order or sort keys?",
+        "a": "Original order is preserved by default, and toggling Sort keys alphabetizes keys cleanly in both directions."
+      },
+      {
+        "q": "Is YAML-to-JSON conversion supported by MCP?",
+        "a": "Yes. The json_transform MCP tool handles YAML ⇄ JSON conversion for local AI agents."
+      }
+    ]
+  },
+  "csv-to-json": {
+    "title": "CSV to JSON",
+    "description": "Transform CSV or TSV rows into typed JSON arrays of objects with auto delimiter detection.",
+    "answerSummary": "CSV to JSON turns spreadsheet exports and delimited logs into clean JSON object arrays inside your browser. Using PapaParse RFC 4180 parsing, it detects comma, tab, semicolon, or pipe delimiters automatically, uses the header row as object keys, and infers numeric and boolean values instead of leaving everything as strings. Preview the formatted JSON immediately, copy or download converted.json, or run headless conversions via the csv_transform MCP tool.",
+    "howToSteps": [
+      "Paste CSV/TSV text or open a local spreadsheet export file.",
+      "Confirm delimiter auto-detection and whether the first line is a header row.",
+      "Copy the generated JSON array or download it directly as converted.json."
+    ],
+    "faqs": [
+      {
+        "q": "Are numbers and booleans converted to native JSON types?",
+        "a": "Yes. Numeric strings and true/false values convert to JSON numbers and booleans automatically."
+      },
+      {
+        "q": "What if my file uses semicolons or tabs instead of commas?",
+        "a": "Delimiter auto-detection handles comma, tab, semicolon, and pipe inputs, or you can pick one manually."
+      },
+      {
+        "q": "Can I automate CSV-to-JSON conversion in AI workflows?",
+        "a": "Yes. The csv_transform MCP tool converts CSV/TSV datasets directly into JSON."
+      }
+    ]
+  },
+  "text-cleaner": {
+    "title": "Text Cleaner",
+    "description": "Trim whitespace, collapse spaces, strip HTML tags, dedupe or sort lines, and extract tokens.",
+    "answerSummary": "Text Cleaner untangles messy pasted text, logs, and lists in milliseconds using deterministic browser string pipelines. Trim leading and trailing whitespace, collapse repeated spaces, strip empty lines or HTML tags, convert between straight and smart quotes, or switch tabs to deduplicate, sort, number, find-and-replace, and extract URLs, emails, hashtags, or phone numbers. Nothing leaves your browser, and automated cleaning is exposed via the text_clean_extract MCP tool.",
+    "howToSteps": [
+      "Paste messy text, HTML snippets, or line lists into the input pane.",
+      "Toggle Trim lines, Collapse spaces, Remove empty lines, Strip HTML tags, or quote normalization.",
+      "Copy the cleaned result or export it locally as a plain text file."
+    ],
+    "faqs": [
+      {
+        "q": "Does stripping HTML tags keep the readable text inside them?",
+        "a": "Yes. HTML parsing extracts visible text content cleanly while removing markup tags."
+      },
+      {
+        "q": "Can I also remove duplicate lines or extract emails from the same text?",
+        "a": "Yes. Use the Line Tools and Extractors tabs in the same workspace without re-pasting your text."
+      },
+      {
+        "q": "Is Text Cleaner available as an MCP tool?",
+        "a": "Yes. The text_clean_extract MCP tool provides cleaning, line deduplication, sorting, and token extraction."
+      }
+    ]
+  },
+  "word-counter": {
+    "title": "Word Counter",
+    "description": "Count words, characters, sentences, paragraphs, lines, and estimated reading time in real time.",
+    "answerSummary": "Word Counter analyzes prose, essays, scripts, and social copy instantaneously as you type or paste. Track exact word counts, characters with and without spaces, sentence and paragraph totals, line counts, and estimated reading and speaking times in a single glance. All metrics run locally in JavaScript with zero draft uploads or word limits—ideal for confidential writing and editorial checks, and backed by the text_clean_extract MCP tool.",
+    "howToSteps": [
+      "Type directly or paste an article, essay, or transcript into the text area.",
+      "Review real-time counters for words, characters, sentences, paragraphs, lines, and reading time.",
+      "Edit until your target length is reached, then copy or export the finished text."
+    ],
+    "faqs": [
+      {
+        "q": "How is reading time calculated?",
+        "a": "Reading time divides total word count by standard average adult reading speed (~200–225 words per minute)."
+      },
+      {
+        "q": "Does Word Counter show character counts both with and without spaces?",
+        "a": "Yes. Both total characters and non-whitespace character counts update on every keystroke."
+      },
+      {
+        "q": "Are unpublished drafts saved on any server?",
+        "a": "No. Text stays strictly inside your browser tab memory."
+      }
+    ]
+  },
+  "diff-checker": {
+    "title": "Diff Checker",
+    "description": "Compare two text, JSON, or code blocks side by side with clear added and removed line highlights.",
+    "answerSummary": "Diff Checker highlights line-by-line additions, deletions, and unchanged context between two versions of text, JSON, or source code directly in your browser. Paste original content on the left and modified content on the right to inspect color-coded diff hunks immediately without uploading proprietary code or configs to external paste sites. Line comparison powered by jsdiff runs locally and is also available to AI workflows via the text_diff MCP tool.",
+    "howToSteps": [
+      "Paste the original text or code snippet into the left pane.",
+      "Paste the updated version into the right pane to trigger instant comparison.",
+      "Review highlighted additions and deletions, then copy the diff summary."
+    ],
+    "faqs": [
+      {
+        "q": "Is it safe to compare private source code or .env configs here?",
+        "a": "Yes. Diffing executes completely client-side in browser memory with zero network transfer."
+      },
+      {
+        "q": "Can I compare formatted JSON objects structurally?",
+        "a": "Yes. Alongside plain text line diffs, JSON Studio also offers structural key-sorted JSON diffing."
+      },
+      {
+        "q": "Does the MCP server expose text diffing?",
+        "a": "Yes. The text_diff MCP tool computes unified diffs between two strings locally."
+      }
+    ]
+  },
+  "zip-create": {
+    "title": "Create ZIP Archive",
+    "description": "Bundle multiple local files into a compressed .zip archive directly in your browser using JSZip.",
+    "answerSummary": "Create ZIP Archive packages multiple local documents, images, or project assets into a standard .zip archive inside your browser without uploading files to a cloud compressor. Drop files into the queue, inspect individual sizes and file types, remove anything unwanted, and generate a compressed archive via JSZip for instant download. Everything executes in browser memory so sensitive folders stay strictly on your own device.",
+    "howToSteps": [
+      "Drop two or more files into the archive dropzone or select them from disk.",
+      "Review the queued file list, check sizes, and remove or add files as needed.",
+      "Click to build and download the compressed .zip archive directly to your device."
+    ],
+    "faqs": [
+      {
+        "q": "Do files get uploaded to a server to build the ZIP?",
+        "a": "No. JSZip reads selected files from local memory and creates the .zip Blob directly in your browser."
+      },
+      {
+        "q": "Can recipients open the generated ZIP on macOS, Windows, and Linux?",
+        "a": "Yes. Output archives follow the standard PKZIP specification supported natively by every operating system."
+      },
+      {
+        "q": "Can I also inspect or extract an existing ZIP file?",
+        "a": "Yes. Switch to ZIP Browser in the file tools workspace to inspect entries and extract individual files."
+      }
+    ]
+  },
+  "base64": {
+    "title": "Base64 Encoder",
+    "description": "Encode UTF-8 text or binary files to standard or URL-safe Base64 and data URLs locally.",
+    "answerSummary": "Base64 Encoder converts UTF-8 strings, emojis, and local files into standard or URL-safe Base64 payloads and data URLs inside your browser. Unlike legacy ASCII-only encoders that fail on international text, it uses TextEncoder UTF-8 byte codecs so CJK characters and emojis encode reliably. Switch tabs to decode Base64, encode URLs, or convert Hex and Binary—plus run automated conversions via the encoding_convert MCP tool.",
+    "howToSteps": [
+      "Type or paste UTF-8 text into the input box (or load a local file for Base64 data).",
+      "Toggle URL-safe or padding options if you need JWT or query-string compatible Base64.",
+      "Copy the encoded Base64 string or data URL with one click."
+    ],
+    "faqs": [
+      {
+        "q": "Does Base64 Encoder support emojis and non-ASCII characters?",
+        "a": "Yes. TextEncoder converts all Unicode text to UTF-8 bytes before Base64 encoding so every character round-trips cleanly."
+      },
+      {
+        "q": "What is URL-safe Base64?",
+        "a": "URL-safe Base64 replaces + and / with - and _ and optionally omits trailing = padding for URLs and JWTs."
+      },
+      {
+        "q": "Can I run Base64 encoding from an MCP client?",
+        "a": "Yes. The encoding_convert MCP tool encodes and decodes Base64, Base32, Hex, URL, and HTML entities."
+      }
+    ]
+  },
+  "cron-helper": {
+    "title": "Cron Expression Generator",
+    "description": "Build and explain 5-field Unix cron schedules in your browser with instant next-run timestamps and Quartz conversion.",
+    "seoTitle": "Cron Expression Generator — Build & Explain Cron Schedules | BrikTools",
+    "seoDescription": "Build and explain 5-field Unix cron schedules in your browser, convert 6-field Quartz expressions, and preview upcoming UTC execution times with zero uploads.",
+    "answerSummary": "Cron Expression Generator helps developers write, validate, and debug standard 5-field Unix crontab schedules right inside the browser. Enter any minute, hour, day, month, and weekday pattern to read a plain-English schedule breakdown alongside the next 8 upcoming UTC execution timestamps. Built-in presets cover common 5-minute, hourly, weekday morning, and monthly jobs, while automatic 6-field or 7-field Quartz detection converts Java and Spring cron strings to 5-field Unix syntax in one click.",
+    "howToSteps": [
+      "Enter a 5-field cron pattern (minute, hour, day, month, weekday) or pick a preset schedule button.",
+      "Review the field-by-field schedule breakdown and confirm the next 8 scheduled UTC run timestamps.",
+      "Copy the finished expression directly or convert 6-field Quartz expressions to standard Unix cron in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Does standard Unix crontab support a seconds field?",
+        "a": "No. Standard Unix and Linux crontab uses 5 fields starting with minutes (0-59). Systems like Quartz Scheduler or Spring add a leading seconds field as a 6th or 7th field."
+      },
+      {
+        "q": "How does weekday numbering work in cron expressions?",
+        "a": "In standard 5-field cron, 0 is Sunday, 1-5 represents Monday through Friday, and 6 is Saturday. You can enter ranges like 1-5 directly in the 5th field."
+      },
+      {
+        "q": "Are any scheduled run timestamps calculated on an external server?",
+        "a": "Never. Expression parsing, Quartz field conversion, and next-run UTC timestamp calculations execute strictly inside your browser tab."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Common Cron Schedule Cheat Sheet",
+        "intro": "Click Copy on any tested 5-field Unix cron expression to load or paste it into your crontab, GitHub Actions, or Kubernetes CronJob.",
+        "columns": [
+          "Expression",
+          "Schedule",
+          "Typical Use Case"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "*/5 * * * *",
+              "Every 5 minutes",
+              "Health checks, queue polling, metrics sync"
+            ],
+            "copyValue": "*/5 * * * *"
+          },
+          {
+            "cells": [
+              "0 * * * *",
+              "Every hour at minute 0",
+              "Cache warmup and hourly rollups"
+            ],
+            "copyValue": "0 * * * *"
+          },
+          {
+            "cells": [
+              "0 9 * * *",
+              "Every day at 09:00 UTC",
+              "Daily summary emails and digest reports"
+            ],
+            "copyValue": "0 9 * * *"
+          },
+          {
+            "cells": [
+              "0 9 * * 1-5",
+              "Weekdays (Mon-Fri) at 09:00",
+              "Business-day standup alerts and SLA jobs"
+            ],
+            "copyValue": "0 9 * * 1-5"
+          },
+          {
+            "cells": [
+              "0 0 1 * *",
+              "1st day of each month at 00:00",
+              "Monthly billing invoices and log rotation"
+            ],
+            "copyValue": "0 0 1 * *"
+          },
+          {
+            "cells": [
+              "0 2 * * 0",
+              "Every Sunday at 02:00 UTC",
+              "Weekly database backups and maintenance"
+            ],
+            "copyValue": "0 2 * * 0"
+          }
+        ]
+      },
+      {
+        "heading": "Unix 5-Field Cron vs. Quartz 6/7-Field Cron",
+        "intro": "Quartz and Spring @Scheduled accept a leading seconds column and allow ? placeholders for day-of-month or day-of-week.",
+        "columns": [
+          "Aspect",
+          "Unix / Linux / Kubernetes (5 fields)",
+          "Quartz / Spring (6-7 fields)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Field order",
+              "min hour dom month dow",
+              "sec min hour dom month dow [year]"
+            ]
+          },
+          {
+            "cells": [
+              "Seconds support",
+              "Not supported (smallest unit is 1 minute)",
+              "Supported via leading field 0 (e.g. 0 */5 * * * ?)"
+            ],
+            "copyValue": "0 */5 * * * ?"
+          },
+          {
+            "cells": [
+              "Any-day wildcard",
+              "Uses * in both day-of-month and day-of-week",
+              "Uses ? in one of dom/dow when the other is specified"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "css-shadow": {
+    "title": "Box Shadow Generator",
+    "description": "Design layered CSS box-shadow effects with real-time offset, blur, spread, inset controls, and copyable CSS.",
+    "seoTitle": "Box Shadow Generator — Layered CSS Shadow Builder & Live Preview | BrikTools",
+    "seoDescription": "Create multi-layered CSS box-shadow effects in your browser with live offset, blur, spread, color, and inset controls plus one-click copyable CSS presets.",
+    "answerSummary": "Box Shadow Generator is a visual CSS elevation builder for crafting crisp, multi-layered box-shadow styles without trial and error. Stack multiple shadow layers, tune horizontal and vertical offsets, blur radius, spread radius, opacity, color, and inset toggles, and inspect the live card preview against light or dark surfaces. Copy production-ready CSS declarations or start from tested soft UI elevation presets locally in your browser with zero uploads.",
+    "howToSteps": [
+      "Adjust X/Y offsets, blur, spread, shadow color, opacity, or toggle inset on one or more shadow layers.",
+      "Compare the live elevation preview against your card corner radius and surface background.",
+      "Copy the generated CSS box-shadow declaration directly into your stylesheet or component."
+    ],
+    "faqs": [
+      {
+        "q": "Why layer multiple CSS box-shadows instead of using one heavy shadow?",
+        "a": "Stacking a tight subtle contact shadow with a wider soft ambient shadow mimics natural overhead lighting and avoids muddy grey halos."
+      },
+      {
+        "q": "Can I generate inner inset CSS shadows?",
+        "a": "Yes. Enable the inset option on any layer to create recessed inputs, pressed button states, or inner card borders."
+      },
+      {
+        "q": "Does Box Shadow Generator support transparent RGBA colors?",
+        "a": "Yes. Fine-tune color opacity smoothly so shadows blend cleanly over tinted or textured backgrounds."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Copyable CSS Box-Shadow Presets",
+        "intro": "Tested single-line CSS box-shadow values for common UI elevation levels.",
+        "columns": [
+          "Preset",
+          "CSS Value",
+          "Best For"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Subtle Card",
+              "0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05)",
+              "Rest-state bento cards and form panels"
+            ],
+            "copyValue": "box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05);"
+          },
+          {
+            "cells": [
+              "Soft Lift (Hover)",
+              "0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06)",
+              "Interactive cards and clickable tiles on hover"
+            ],
+            "copyValue": "box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);"
+          },
+          {
+            "cells": [
+              "Floating Popover",
+              "0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06)",
+              "Dropdown menus, tooltips, and command palettes"
+            ],
+            "copyValue": "box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);"
+          },
+          {
+            "cells": [
+              "Dialog Modal",
+              "0 25px 60px -15px rgba(2, 6, 23, 0.28)",
+              "High-elevation modals over dimmed backdrops"
+            ],
+            "copyValue": "box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.28);"
+          },
+          {
+            "cells": [
+              "Focus Ring",
+              "0 0 0 3px rgba(29, 78, 216, 0.35)",
+              "Accessible keyboard focus indicators without layout shift"
+            ],
+            "copyValue": "box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.35);"
+          },
+          {
+            "cells": [
+              "Inset Well",
+              "inset 0 2px 4px rgba(15, 23, 42, 0.12)",
+              "Text inputs, pressed buttons, and recessed tracks"
+            ],
+            "copyValue": "box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);"
+          }
+        ]
+      },
+      {
+        "heading": "CSS box-shadow Syntax Breakdown",
+        "columns": [
+          "Parameter",
+          "Meaning",
+          "Typical Range"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "offset-x",
+              "Horizontal shadow shift (negative moves left, positive moves right)",
+              "-20px to 20px"
+            ]
+          },
+          {
+            "cells": [
+              "offset-y",
+              "Vertical shadow shift (positive simulates overhead light)",
+              "1px to 32px"
+            ]
+          },
+          {
+            "cells": [
+              "blur-radius",
+              "Edge softness; 0px produces a sharp hard border",
+              "0px to 60px"
+            ]
+          },
+          {
+            "cells": [
+              "spread-radius",
+              "Expands or contracts shadow size; negative prevents side bleed",
+              "-12px to 8px"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "base64-decode": {
+    "title": "Base64 Image Decoder",
+    "description": "Decode Base64 and data:image URIs to preview and download PNG, JPG, WebP, GIF, SVG images or UTF-8 text locally.",
+    "seoTitle": "Base64 Image Decoder — Preview & Download Base64 Images or Text | BrikTools",
+    "seoDescription": "Paste raw Base64 strings or data:image/...;base64 payloads to render crisp live image previews, inspect dimensions, download PNG/JPG/WebP files, or decode UTF-8 text.",
+    "answerSummary": "Base64 Image Decoder turns raw Base64 strings and Data URIs back into viewable images or clean UTF-8 text directly in your browser. Paste a PNG, JPEG, WebP, GIF, BMP, ICO, or SVG Base64 payload to inspect its detected MIME type, pixel dimensions, and byte size over a transparent checkerboard canvas, then download the restored image file in one click. Standard UTF-8 Base64 text payloads decode seamlessly without ever sending data over the network.",
+    "howToSteps": [
+      "Paste any raw Base64 string or full data:image/*;base64 Data URI into the Encoded Input box.",
+      "Inspect the decoded preview on the checkerboard canvas along with detected MIME type, pixels, and bytes.",
+      "Click Download Image to save the restored PNG, JPG, WebP, or SVG file, or copy decoded UTF-8 text."
+    ],
+    "faqs": [
+      {
+        "q": "Do I need to strip the data:image/png;base64, prefix before decoding?",
+        "a": "No. Base64 Image Decoder accepts both complete Data URIs and bare Base64 strings, automatically detecting PNG, JPEG, WebP, GIF, BMP, ICO, and SVG signatures."
+      },
+      {
+        "q": "Can I still decode regular Base64 strings to text on this page?",
+        "a": "Yes. Non-image Base64 payloads are decoded as UTF-8 text with support for standard and URL-safe Base64 alphabets."
+      },
+      {
+        "q": "Are my pasted Base64 image strings sent to a backend server?",
+        "a": "Never. Decoding, MIME magic-byte inspection, image rendering, and file download stay inside your browser tab."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Common Base64 Image Magic Prefixes & Data URIs",
+        "intro": "Identify what image format an unprefixed Base64 string holds just by checking its first few characters.",
+        "columns": [
+          "Format",
+          "Base64 Starts With",
+          "Data URI Prefix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "PNG",
+              "iVBORw0KGgo...",
+              "data:image/png;base64,"
+            ],
+            "copyValue": "data:image/png;base64,"
+          },
+          {
+            "cells": [
+              "JPEG / JPG",
+              "/9j/4AAQ...",
+              "data:image/jpeg;base64,"
+            ],
+            "copyValue": "data:image/jpeg;base64,"
+          },
+          {
+            "cells": [
+              "WebP",
+              "UklGR...",
+              "data:image/webp;base64,"
+            ],
+            "copyValue": "data:image/webp;base64,"
+          },
+          {
+            "cells": [
+              "GIF (87a/89a)",
+              "R0lGODlh / R0lGODdh",
+              "data:image/gif;base64,"
+            ],
+            "copyValue": "data:image/gif;base64,"
+          },
+          {
+            "cells": [
+              "SVG (XML)",
+              "PHN2Zy... / PD94bWw...",
+              "data:image/svg+xml;base64,"
+            ],
+            "copyValue": "data:image/svg+xml;base64,"
+          }
+        ]
+      }
+    ]
+  },
+  "webp-to-png": {
+    "title": "WebP to PNG Converter",
+    "description": "Batch convert transparent WebP images to lossless PNG files in your browser using Canvas 2D with zero uploads.",
+    "seoTitle": "WebP to PNG Converter — Batch Convert Transparent WebP Locally | BrikTools",
+    "seoDescription": "Convert single or multiple WebP images into lossless transparent PNG files directly in your browser. Supports split preview and ZIP batch download with zero file uploads.",
+    "answerSummary": "WebP to PNG Converter converts modern WebP graphics back into universal, lossless PNG files directly inside your browser tab. Drop one WebP file or an entire batch to preserve alpha transparency via HTML5 Canvas 2D, inspect before-and-after previews, resize optional dimensions, and export individual PNGs or a single ZIP archive. Ideal when legacy CMS editors, desktop apps, or printers reject WebP uploads, with zero server limits.",
+    "howToSteps": [
+      "Drop one or more .webp images onto the queue or click Choose files to load them locally.",
+      "Keep PNG selected as the output format (alpha transparency is preserved automatically; resize only if needed).",
+      "Download converted PNG files one by one or export the entire batch as a single ZIP archive."
+    ],
+    "faqs": [
+      {
+        "q": "Does WebP to PNG Converter keep transparent backgrounds intact?",
+        "a": "Yes. Canvas 2D decodes the WebP alpha channel and encodes full RGBA transparency into the exported PNG file."
+      },
+      {
+        "q": "Why do PNG outputs usually weigh more than the source WebP files?",
+        "a": "Lossless PNG stores exact pixel data without lossy inter-frame or wavelet compression, making it larger than lossy WebP while maximizing compatibility."
+      },
+      {
+        "q": "How many WebP images can I convert at once?",
+        "a": "There are no server upload quotas or paywalls; batch size is limited only by your browser tab memory, with one-click ZIP export."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "WebP vs. PNG Format Comparison",
+        "columns": [
+          "Property",
+          "WebP",
+          "PNG"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Compression",
+              "Lossy or lossless (smaller web payload)",
+              "Lossless DEFLATE (exact pixel fidelity)"
+            ]
+          },
+          {
+            "cells": [
+              "Alpha transparency",
+              "Supported (8-bit alpha)",
+              "Supported (full 8-bit / 16-bit RGBA)"
+            ]
+          },
+          {
+            "cells": [
+              "Software compatibility",
+              "Modern browsers; rejected by some legacy tools",
+              "Universal support across all OS viewers, docs, and printers"
+            ]
+          },
+          {
+            "cells": [
+              "Best use case",
+              "Web delivery and Core Web Vitals optimization",
+              "Editing workflows, print assets, and compatibility exports"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chmod-calculator": {
+    "title": "Chmod Calculator",
+    "description": "Calculate Unix chmod permissions interactively in octal (755, 644), symbolic (rwxr-xr-x), and umask notation.",
+    "seoTitle": "Chmod Calculator — Unix Octal, Symbolic & Umask Permissions | BrikTools",
+    "seoDescription": "Convert Unix file permissions between interactive checkboxes, 3-digit or 4-digit octal (0755, 0644, 0600), symbolic rwxr-xr-x strings, and umask defaults locally.",
+    "answerSummary": "Chmod Calculator translates Linux and macOS file permissions across interactive Owner/Group/Public checkboxes, numeric octal codes, and symbolic rwxr-xr-x strings right inside your browser. Toggle read, write, execute, or special setuid/setgid/sticky bits and immediately copy exact chmod shell commands for servers, SSH keys, web roots, and Docker volumes. Built-in umask previews also help you verify default file creation permissions without risking production lockouts.",
+    "howToSteps": [
+      "Toggle Read, Write, and Execute permissions for Owner, Group, and Others or enter an octal code like 755.",
+      "Verify the resulting numeric octal code, symbolic string, and special permission bits live.",
+      "Copy the ready-to-run chmod command directly for your Linux or macOS terminal."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between chmod 755 and chmod 644?",
+        "a": "chmod 755 gives read/write/execute (rwx) to the owner and read/execute (r-x) to group and others (standard for directories and scripts). chmod 644 removes execute bits (rw-r--r--) for regular files."
+      },
+      {
+        "q": "Why does SSH require chmod 600 on private key files?",
+        "a": "OpenSSH rejects private keys readable by group or others for security; chmod 600 (rw-------) restricts access strictly to the owner."
+      },
+      {
+        "q": "How do octal digits map to r, w, and x permissions?",
+        "a": "Each bit adds to an octal digit from 0 to 7: Read (r) = 4, Write (w) = 2, and Execute (x) = 1."
+      }
+    ],
+    "referenceSections": [
+      {
+        "heading": "Essential Linux & macOS Chmod Commands",
+        "intro": "Copy common production-safe permission patterns directly to your clipboard.",
+        "columns": [
+          "Octal",
+          "Symbolic",
+          "Command",
+          "Recommended Use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "755",
+              "rwxr-xr-x",
+              "chmod 755 <path>",
+              "Directories, web roots, and executable scripts"
+            ],
+            "copyValue": "chmod 755 "
+          },
+          {
+            "cells": [
+              "644",
+              "rw-r--r--",
+              "chmod 644 <file>",
+              "HTML, CSS, static web files, and public configs"
+            ],
+            "copyValue": "chmod 644 "
+          },
+          {
+            "cells": [
+              "600",
+              "rw-------",
+              "chmod 600 ~/.ssh/id_ed25519",
+              "SSH private keys, .env secrets, and API tokens"
+            ],
+            "copyValue": "chmod 600 ~/.ssh/id_ed25519"
+          },
+          {
+            "cells": [
+              "400",
+              "r--------",
+              "chmod 400 <key.pem>",
+              "Read-only cloud SSH .pem identity files"
+            ],
+            "copyValue": "chmod 400 "
+          },
+          {
+            "cells": [
+              "700",
+              "rwx------",
+              "chmod 700 ~/.ssh",
+              "Private user config directories (.ssh, .gnupg)"
+            ],
+            "copyValue": "chmod 700 ~/.ssh"
+          },
+          {
+            "cells": [
+              "775",
+              "rwxrwxr-x",
+              "chmod 775 <dir>",
+              "Shared group project folders and CI deploy dirs"
+            ],
+            "copyValue": "chmod 775 "
+          },
+          {
+            "cells": [
+              "664",
+              "rw-rw-r--",
+              "chmod 664 <file>",
+              "Shared group-editable source files"
+            ],
+            "copyValue": "chmod 664 "
+          }
+        ]
+      },
+      {
+        "heading": "Unix Permission Bit Math & Common Umask Defaults",
+        "columns": [
+          "Code / Bit",
+          "Binary",
+          "Meaning"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "4 (r)",
+              "100",
+              "Read file contents or list directory filenames"
+            ]
+          },
+          {
+            "cells": [
+              "2 (w)",
+              "010",
+              "Modify file contents or create/delete entries in a directory"
+            ]
+          },
+          {
+            "cells": [
+              "1 (x)",
+              "001",
+              "Execute a binary/script or traverse (cd into) a directory"
+            ]
+          },
+          {
+            "cells": [
+              "umask 022",
+              "644 files / 755 dirs",
+              "Standard single-user Linux default mask"
+            ]
+          },
+          {
+            "cells": [
+              "umask 002",
+              "664 files / 775 dirs",
+              "Shared team/group collaboration default mask"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

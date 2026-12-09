@@ -1178,16 +1178,16 @@
       "runtimeStack": "PapaParse RFC 4180 CSV parser, js-yaml, JSONPath evaluator, plus MCP json_transform & csv_transform.",
       "comparisonRows": [
         {
-          "task": "Format, sort, flatten, JSONPath query & YAML/TS export",
-          "toolSlug": "json-studio",
-          "toolTitle": "JSON Studio",
+          "task": "Format, validate, sort keys & convert JSON",
+          "toolSlug": "json-formatter",
+          "toolTitle": "JSON Formatter",
           "formats": "JSON, YAML, TypeScript",
           "mcpTool": "json_transform"
         },
         {
-          "task": "Clean rows, dedupe, summarize columns & convert CSV",
-          "toolSlug": "csv-studio",
-          "toolTitle": "CSV Studio",
+          "task": "Clean rows, dedupe, trim whitespace & convert CSV",
+          "toolSlug": "csv-cleaner",
+          "toolTitle": "CSV Cleaner",
           "formats": "CSV, TSV, JSON, SQL",
           "mcpTool": "csv_transform"
         },
