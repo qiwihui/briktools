@@ -54,7 +54,7 @@ export const LanguageSwitcher: React.FC<{
         <ChevronDown className="h-3 w-3" />
       </button>
       {open && (
-        <div className="brutal-card animate-pop-in absolute end-0 top-full z-50 mt-2 w-44 overflow-hidden p-1.5">
+        <div className="brutal-card animate-pop-in absolute end-0 top-full z-50 mt-2 max-h-[75vh] w-44 overflow-y-auto p-1.5">
           {LOCALES.map((l) => (
             <button
               key={l.code}

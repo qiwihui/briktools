@@ -717,6 +717,62 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
       },
     ],
   },
+  pt: {
+    badge: 'CÓDIGO ABERTO MIT · SEM CONTA',
+    intro:
+      'Estes Termos de Serviço regem o uso dos utilitários web do BrikTools em https://briktools.com e do servidor @qiwihui/briktools-mcp (stdio local e Streamable HTTP sem estado em https://mcp.briktools.com/mcp).',
+    updated: 'Última atualização: 2026-12-04',
+    sections: [
+      {
+        title: '1. Escopo do serviço e acesso gratuito',
+        body: 'O BrikTools disponibiliza gratuitamente 271 utilitários locais no navegador e 24 ferramentas MCP somente leitura para fluxos de desenvolvimento, dados, segurança, texto, design e conversões, sem registro nem cotas.',
+      },
+      {
+        title: '2. Execução no cliente e MCP sem estado',
+        body: 'Todas as ferramentas web rodam localmente na aba do seu navegador via Web APIs e IndexedDB. O endpoint HTTP hospedado é sem estado e não armazena cargas enviadas; para segredos ou chaves privadas, use o navegador ou execute npx -y @qiwihui/briktools-mcp localmente via stdio.',
+      },
+      {
+        title: '3. Uso aceitável',
+        body: 'Você concorda em não sobrecarregar, varrer, abusar ou interromper o endpoint https://mcp.briktools.com/mcp nem utilizar o serviço para atividades ilícitas ou tráfego automatizado de negação de serviço.',
+      },
+      {
+        title: '4. Licença MIT e ausência de garantias',
+        body: 'O software é fornecido sob a Licença MIT "NO ESTADO EM QUE SE ENCONTRA" ("AS IS"), sem garantias expressas ou implícitas. Valide resultados criptográficos, financeiros, jurídicos ou de produção de forma independente.',
+      },
+      {
+        title: '5. Alterações e contato',
+        body: 'Estes termos podem ser atualizados conforme novas ferramentas ou endpoints forem adicionados. Dúvidas ou relatos de abuso podem ser enviados para hi@qiwihui.com ou pelo repositório no GitHub.',
+      },
+    ],
+  },
+  ko: {
+    badge: 'MIT 오픈소스 · 가입 불필요',
+    intro:
+      '본 이용약관은 https://briktools.com의 BrikTools 웹 유틸리티와 @qiwihui/briktools-mcp 서버(로컬 stdio 및 https://mcp.briktools.com/mcp의 무상태 Streamable HTTP) 이용에 적용됩니다.',
+    updated: '최종 업데이트: 2026-12-04',
+    sections: [
+      {
+        title: '1. 서비스 범위 및 무료 이용',
+        body: 'BrikTools는 회원가입이나 사용량 제한 없이 개발, 데이터, 보안, 텍스트, 디자인 및 단위 변환 작업을 위한 271개 로컬 브라우저 유틸리티와 24개 읽기 전용 MCP 도구를 무료로 제공합니다.',
+      },
+      {
+        title: '2. 클라이언트 로컬 실행 및 무상태 MCP',
+        body: '모든 웹 도구는 Web API와 IndexedDB를 통해 브라우저 탭 내부에서 로컬로 실행됩니다. 호스팅된 Streamable HTTP 엔드포인트는 무상태이며 요청 페이로드를 저장하지 않습니다. 민감한 비밀 키는 브라우저 로컬 도구 또는 로컬 stdio(npx -y @qiwihui/briktools-mcp)로 처리하세요.',
+      },
+      {
+        title: '3. 허용되는 이용 범위',
+        body: 'https://mcp.briktools.com/mcp 엔드포인트에 과도한 부하, 무단 스캔, 서비스 방해를 일으키거나 불법 행위 및 자동화된 서비스 거부 공격에 도구를 사용할 수 없습니다.',
+      },
+      {
+        title: '4. MIT 라이선스 및 보증 부인',
+        body: '본 소프트웨어는 MIT 라이선스에 따라 명시적 또는 묵시적 보증 없이 "있는 그대로(AS IS)" 제공됩니다. 중요한 암호화, 재무, 법률 또는 운영 환경 출력은 별도로 검증해 주세요.',
+      },
+      {
+        title: '5. 약관 변경 및 문의',
+        body: '새로운 도구나 엔드포인트가 추가됨에 따라 본 약관은 업데이트될 수 있습니다. 문의 및 악용 신고는 hi@qiwihui.com 또는 GitHub 저장소로 연락해 주세요.',
+      },
+    ],
+  },
 };
 
 export const TermsPage: React.FC = () => {

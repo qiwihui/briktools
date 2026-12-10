@@ -46,6 +46,8 @@ const LOCALES = [
   { code: 'ar', name: 'العربية', dir: 'rtl' },
   { code: 'he', name: 'עברית', dir: 'rtl' },
   { code: 'tr', name: 'Türkçe', dir: 'ltr' },
+  { code: 'pt', name: 'Português', dir: 'ltr' },
+  { code: 'ko', name: '한국어', dir: 'ltr' },
 ];
 
 const CATEGORIES = [
@@ -376,7 +378,7 @@ async function main() {
     }
   };
 
-  // 1. All 10 locales × (Home, 12 categories, 8 static pages)
+  // 1. All 12 locales × (Home, 12 categories, 8 static pages)
   for (const locale of LOCALES) {
     const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
     const locCategories = locContent.categories || {};
@@ -674,7 +676,7 @@ async function main() {
     }
   }
 
-  // 2. All 546 tools × 10 locales (5,460 HTML files)
+  // 2. All 546 tools × 12 locales (6,552 HTML files)
   for (const tool of tools) {
     const cat = catMap.get(tool.primaryCategory) || { id: tool.primaryCategory, name: tool.primaryCategory };
     const summaryText = tool.answerSummary || tool.description;
@@ -861,7 +863,7 @@ async function main() {
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
-  // 5. Write sitemap-index.xml + sitemap.xml + 10 locale sitemaps (564 indexable URLs each, with xhtml:link alternates)
+  // 5. Write sitemap-index.xml + sitemap.xml + 12 locale sitemaps (with xhtml:link alternates)
   const sitemapIndexEntries = LOCALES.map(
     (l) => `  <sitemap>\n    <loc>${SITE_URL}/sitemap-${l.code}.xml</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
   ).join('\n');
@@ -908,12 +910,12 @@ async function main() {
   const llmsTxt = [
     `# ${BRAND.name}`,
     '',
-    `> ${BRAND.description} Available in 10 languages (en, zh, ja, es, fr, de, hi, ar, he, tr) and via Model Context Protocol (MCP) for AI agents.`,
+    `> ${BRAND.description} Available in ${LOCALES.length} languages (${LOCALES.map((l) => l.code).join(', ')}) and via Model Context Protocol (MCP) for AI agents.`,
     '',
     '## Quick Facts',
     `- Canonical URL: ${SITE_URL}/`,
     `- Total Web Tools: ${canonicalTools.length} across 12 categories`,
-    `- Languages: 10 (en, zh, ja, es, fr, de, hi, ar, he, tr — including RTL Arabic & Hebrew)`,
+    `- Languages: ${LOCALES.length} (${LOCALES.map((l) => l.code).join(', ')} — including RTL Arabic & Hebrew)`,
     `- MCP Tools: 24 deterministic tools via \`${BRAND.mcpNpmPackage}\``,
     `- Author: ${BRAND.authorName} (${BRAND.xUrl})`,
     `- Source Repository: ${BRAND.githubUrl}`,

@@ -1070,6 +1070,220 @@
           "description": "Görsel boyutlandırma + EXIF silme + WebP, HTML/metin temizleme ve JSON-YAML/CSV dönüşümlerini tarayıcıda tek tıkla çalıştırın."
         }
       }
+    },
+    "pt": {
+      "ogLocale": "pt_BR",
+      "tagline": "271 Ferramentas Online Gratuitas, Sem Upload",
+      "siteDescription": "Tudo o que você precisa, direto no seu navegador. 271 ferramentas gratuitas em 12 categorias. Seus arquivos nunca saem do dispositivo.",
+      "toolTitleSuffix": "Ferramenta Online Gratuita, Sem Upload",
+      "toolDescSuffix": "Funciona 100% localmente no seu navegador sem enviar arquivos.",
+      "categoryToolsLabel": "Ferramentas",
+      "howToHeading": "Como usar",
+      "faqHeading": "Perguntas frequentes",
+      "relatedHeading": "Ferramentas relacionadas",
+      "specsHeading": "Especificações técnicas",
+      "comparisonHeading": "Ferramentas populares e comparação de formatos",
+      "zeroUploadNote": "Execução 100% no navegador, sem uploads nem necessidade de conta.",
+      "mcpBadgeLabel": "Servidor MCP (24 Ferramentas de Agente)",
+      "categories": {
+        "images": {
+          "name": "Imagens",
+          "description": "Edite, converta, otimize e transforme imagens localmente no navegador."
+        },
+        "pdf": {
+          "name": "PDF",
+          "description": "Trabalhe com PDFs com privacidade: junte, divida, organize, assine e converta."
+        },
+        "data": {
+          "name": "Dados",
+          "description": "Explore, limpe, gere gráficos e converta arquivos CSV, JSON e YAML."
+        },
+        "developer": {
+          "name": "Desenvolvedor",
+          "description": "Formatadores, codificadores, decodificadores, geradores, Regex e JWT."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "Escreva, limpe, conte palavras, compare e transforme textos e Markdown."
+        },
+        "design": {
+          "name": "Design",
+          "description": "Cores, gradientes, efeitos CSS, SVG e tipografia."
+        },
+        "files": {
+          "name": "Arquivos",
+          "description": "Inspecione, compacte em ZIP, renomeie em lote e compare arquivos."
+        },
+        "utilities": {
+          "name": "Utilitários",
+          "description": "Conversores de unidade, calculadoras financeiras, relógios e códigos QR."
+        },
+        "business": {
+          "name": "Negócios",
+          "description": "Faturas, orçamentos, recibos e calculadoras financeiras."
+        },
+        "social": {
+          "name": "Redes Sociais",
+          "description": "Criadores de imagens para redes sociais, legendas e divisores de threads."
+        },
+        "security": {
+          "name": "Segurança",
+          "description": "Senhas, chaves, hashes, TOTP e criptografia local de arquivos."
+        },
+        "media": {
+          "name": "Mídia",
+          "description": "Processadores de áudio, ferramentas de vídeo, gravadores e Web Audio."
+        }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "Servidor MCP e Integração com Agentes de IA — BrikTools",
+          "h1": "BrikTools MCP Server",
+          "description": "Conecte Claude Desktop, Cursor, ChatGPT e Manus às 24 ferramentas MCP locais do BrikTools via stdio (@qiwihui/briktools-mcp) ou Streamable HTTP."
+        },
+        "privacy": {
+          "title": "Central de Privacidade — BrikTools",
+          "h1": "Central de Privacidade",
+          "description": "Arquitetura sem upload: todas as 271 ferramentas do BrikTools rodam estritamente dentro da aba do seu navegador."
+        },
+        "contact": {
+          "title": "Contato e Suporte — BrikTools",
+          "h1": "Contato e Suporte",
+          "description": "Fale com Qiwihui, reporte bugs ou sugira novas ferramentas locais para o BrikTools."
+        },
+        "settings": {
+          "title": "Configurações — BrikTools",
+          "h1": "Configurações",
+          "description": "Preferências de tema, idioma e armazenamento local IndexedDB no BrikTools."
+        },
+        "recent": {
+          "title": "Recentes — BrikTools",
+          "h1": "Arquivos e Ferramentas Recentes",
+          "description": "Arquivos e ferramentas usados recentemente no seu navegador no BrikTools."
+        },
+        "favorites": {
+          "title": "Favoritos — BrikTools",
+          "h1": "Favoritos",
+          "description": "Suas ferramentas favoritas salvas localmente no IndexedDB do navegador."
+        },
+        "terms": {
+          "title": "Termos de Serviço — BrikTools",
+          "h1": "Termos de Serviço",
+          "description": "Termos de serviço para as ferramentas locais do BrikTools e o servidor @qiwihui/briktools-mcp."
+        },
+        "pipelines": {
+          "title": "Fluxos Pipelines — Cadeias Locais de Ferramentas | BrikTools",
+          "h1": "Fluxos de Trabalho Pipelines",
+          "description": "Encadeie redimensionamento + remoção de EXIF + WebP, limpeza de HTML/texto e conversão JSON-YAML/CSV em um clique local."
+        }
+      }
+    },
+    "ko": {
+      "ogLocale": "ko_KR",
+      "tagline": "업로드 없는 271개 무료 온라인 도구",
+      "siteDescription": "필요한 모든 도구를 브라우저에서 바로 사용하세요. 12개 카테고리의 271개 무료 로컬 도구가 기기 밖으로 파일을 보내지 않고 실행됩니다.",
+      "toolTitleSuffix": "무료 온라인 도구 · 업로드 없음",
+      "toolDescSuffix": "파일 업로드 없이 브라우저에서 100% 로컬로 실행됩니다.",
+      "categoryToolsLabel": "개 도구",
+      "howToHeading": "사용 방법",
+      "faqHeading": "자주 묻는 질문",
+      "relatedHeading": "관련 도구",
+      "specsHeading": "기술 사양",
+      "comparisonHeading": "인기 도구 및 형식 비교",
+      "zeroUploadNote": "서버 업로드나 계정 없이 브라우저에서 100% 로컬 실행됩니다.",
+      "mcpBadgeLabel": "MCP 서버 (24개 에이전트 도구)",
+      "categories": {
+        "images": {
+          "name": "이미지",
+          "description": "이미지를 로컬 브라우저에서 편집, 변환, 최적화 및 크기 조정합니다."
+        },
+        "pdf": {
+          "name": "PDF",
+          "description": "PDF 병합, 분할, 정리, 서명 및 변환을 기기 내에서 비공개로 처리합니다."
+        },
+        "data": {
+          "name": "데이터",
+          "description": "CSV, JSON 및 YAML 데이터를 탐색, 정리, 차트화 및 변환합니다."
+        },
+        "developer": {
+          "name": "개발자",
+          "description": "포매터, 인코더, 디코더, 생성기, 정규식 및 네트워크 도구."
+        },
+        "text": {
+          "name": "텍스트",
+          "description": "텍스트 작성, 정리, 글자 수 세기, 비교 및 Markdown 변환."
+        },
+        "design": {
+          "name": "디자인",
+          "description": "색상, 그라데이션, CSS 효과, SVG 및 타이포그래피 도구."
+        },
+        "files": {
+          "name": "파일",
+          "description": "파일 검사, ZIP 압축, 일괄 이름 변경 및 비교 분석."
+        },
+        "utilities": {
+          "name": "유틸리티",
+          "description": "단위 변환기, 금융 계산기, 시계, QR 코드 및 생성기."
+        },
+        "business": {
+          "name": "비즈니스",
+          "description": "인보이스, 견적서, 영수증 및 수익 계산기."
+        },
+        "social": {
+          "name": "소셜",
+          "description": "소셜 미디어 이미지 제작, 캡션 포매터 및 스레드 분할 도구."
+        },
+        "security": {
+          "name": "보안",
+          "description": "비밀번호, 키, 해시, TOTP 및 로컬 파일 암호화."
+        },
+        "media": {
+          "name": "미디어",
+          "description": "오디오 처리, 비디오 편집, 녹음기 및 Web Audio 신디사이저."
+        }
+      },
+      "staticPages": {
+        "mcp": {
+          "title": "MCP 서버 및 AI 에이전트 연동 — BrikTools",
+          "h1": "BrikTools MCP Server",
+          "description": "Claude Desktop, Cursor, ChatGPT, Manus를 업로드 없는 24개 BrikTools MCP 도구와 로컬 stdio 또는 Streamable HTTP로 연결하세요."
+        },
+        "privacy": {
+          "title": "개인정보 보호 센터 — BrikTools",
+          "h1": "개인정보 보호 센터",
+          "description": "제로 업로드 아키텍처: BrikTools의 271개 모든 도구는 브라우저 탭 내부에서만 실행됩니다."
+        },
+        "contact": {
+          "title": "문의 및 지원 — BrikTools",
+          "h1": "문의 및 지원",
+          "description": "Qiwihui에게 문의하거나 버그 제보 및 새로운 로컬 브라우저 도구를 요청하세요."
+        },
+        "settings": {
+          "title": "설정 — BrikTools",
+          "h1": "설정",
+          "description": "BrikTools의 테마, 언어 및 로컬 IndexedDB 저장소 설정."
+        },
+        "recent": {
+          "title": "최근 사용 — BrikTools",
+          "h1": "최근 파일 및 도구",
+          "description": "이 브라우저에서 최근에 사용한 파일과 BrikTools 도구 목록."
+        },
+        "favorites": {
+          "title": "즐겨찾기 — BrikTools",
+          "h1": "즐겨찾기",
+          "description": "브라우저 IndexedDB에 로컬로 저장된 즐겨찾는 BrikTools 도구."
+        },
+        "terms": {
+          "title": "이용약관 — BrikTools",
+          "h1": "이용약관",
+          "description": "BrikTools 로컬 브라우저 도구 및 @qiwihui/briktools-mcp 서버 이용약관."
+        },
+        "pipelines": {
+          "title": "워크플로우 Pipelines — 로컬 다중 도구 체인 | BrikTools",
+          "h1": "다중 도구 워크플로우 Pipelines",
+          "description": "이미지 크기 조정 + EXIF 제거 + WebP 변환, HTML/텍스트 정리, JSON-YAML/CSV 변환을 브라우저에서 한 번의 클릭으로 연속 실행하세요."
+        }
+      }
     }
   },
   "categoryGeo": {

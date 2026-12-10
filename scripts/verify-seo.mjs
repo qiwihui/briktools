@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://briktools.com').replace(/\/+$/, '');
 
-const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar', 'he', 'tr'];
+const LOCALES = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'hi', 'ar', 'he', 'tr', 'pt', 'ko'];
 const CATEGORIES = [
   'images', 'pdf', 'data', 'developer', 'text', 'design',
   'files', 'utilities', 'business', 'social', 'security', 'media',
@@ -335,7 +335,7 @@ if (cname !== expectedHost) {
   fail(`CNAME expected "${expectedHost}", got "${cname}"`);
 }
 
-// 3. Verify all expected HTML files exist (10 locales × (home + 12 cats + 8 static + 546 tools) = 5,670)
+// 3. Verify all expected HTML files exist (12 locales × (home + 12 cats + 8 static + 546 tools) = 6,804)
 let checkedHtmlCount = 0;
 for (const loc of LOCALES) {
   const prefix = loc === 'en' ? '' : `${loc}/`;
@@ -354,8 +354,9 @@ for (const loc of LOCALES) {
     checkedHtmlCount++;
   }
 }
-if (checkedHtmlCount !== 5670) {
-  fail(`Expected 5670 prerendered HTML files, got ${checkedHtmlCount}`);
+const expectedHtmlCount = LOCALES.length * (1 + CATEGORIES.length + STATIC_PAGES.length + tools.length);
+if (checkedHtmlCount !== expectedHtmlCount) {
+  fail(`Expected ${expectedHtmlCount} prerendered HTML files, got ${checkedHtmlCount}`);
 }
 
 // 4. Verify sitemaps (562 URLs per locale, xhtml:link alternates, no noindex/canonical-redirect routes)
@@ -409,11 +410,15 @@ const samples = [
   ['ar/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/`, expectedOgImage: '/og/default.png', requiredHref: '/ar/images/' }],
   ['he/index.html', { expectedLang: 'he', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/he/`, expectedOgImage: '/og/default.png', requiredHref: '/he/images/' }],
   ['tr/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/`, expectedOgImage: '/og/default.png', requiredHref: '/tr/images/' }],
+  ['pt/index.html', { expectedLang: 'pt', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pt/`, expectedOgImage: '/og/default.png', requiredHref: '/pt/images/' }],
+  ['ko/index.html', { expectedLang: 'ko', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ko/`, expectedOgImage: '/og/default.png', requiredHref: '/ko/images/' }],
   ['mcp/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/mcp/`, expectedOgImage: '/og/mcp.png' }],
   ['ar/mcp/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/mcp/`, expectedOgImage: '/og/mcp.png' }],
   ['pipelines/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pipelines/`, expectedOgImage: '/og/default.png', requiredHref: '/tools/image-resize/' }],
   ['zh/pipelines/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/pipelines/`, expectedOgImage: '/og/default.png', requiredHref: '/zh/tools/image-resize/' }],
   ['ar/pipelines/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/pipelines/`, expectedOgImage: '/og/default.png', requiredHref: '/ar/tools/image-resize/' }],
+  ['pt/pipelines/index.html', { expectedLang: 'pt', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pt/pipelines/`, expectedOgImage: '/og/default.png', requiredHref: '/pt/tools/image-resize/' }],
+  ['ko/pipelines/index.html', { expectedLang: 'ko', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ko/pipelines/`, expectedOgImage: '/og/default.png', requiredHref: '/ko/tools/image-resize/' }],
   ['terms/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/terms/`, expectedOgImage: '/og/default.png' }],
   ['zh/terms/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/terms/`, expectedOgImage: '/og/default.png' }],
   ['recent/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/recent/`, expectedRobots: 'noindex, follow', expectedOgImage: '/og/default.png' }],
@@ -454,6 +459,8 @@ const samples = [
   ['zh/tools/image-compress/index.html', { expectedLang: 'zh', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/zh/tools/image-compress/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: '图片压缩', requiredBodyIncludes: ['<h1>图片压缩</h1>'] }],
   ['ar/tools/pdf-merge/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'دمج PDF', requiredBodyIncludes: ['<h1>دمج PDF</h1>'] }],
   ['tr/tools/pdf-merge/index.html', { expectedLang: 'tr', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tr/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'PDF Birleştirme', requiredBodyIncludes: ['<h1>PDF Birleştirme</h1>'] }],
+  ['pt/tools/pdf-merge/index.html', { expectedLang: 'pt', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pt/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'Juntar PDF', requiredBodyIncludes: ['<h1>Juntar PDF</h1>'] }],
+  ['ko/tools/image-compress/index.html', { expectedLang: 'ko', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ko/tools/image-compress/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: '이미지 압축', requiredBodyIncludes: ['<h1>이미지 압축</h1>'] }],
   ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'QR コード生成', requiredBodyIncludes: ['<h1>QR コード生成</h1>'] }],
 ];
 

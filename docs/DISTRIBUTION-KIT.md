@@ -131,7 +131,7 @@ gh workflow run deploy-pages.yml --repo qiwihui/briktools
 ## 五、冷启动首发与外链草稿
 
 ### 1. X / Twitter (`@qiwihuix`)
-> Built **BrikTools** — 546 free utilities (PDF merge/redact, image compression, JSON/CSV, AES-256-GCM, regex, JWT, subnets, audio/video) running 100% locally inside your browser tab. Zero uploads, offline PWA, 10 languages (including RTL Arabic & Hebrew), free forever.
+> Built **BrikTools** — 546 free utilities (PDF merge/redact, image compression, JSON/CSV, AES-256-GCM, regex, JWT, subnets, audio/video) running 100% locally inside your browser tab. Zero uploads, offline PWA, 12 languages (including RTL Arabic & Hebrew), free forever.
 >
 > Also ships with an open-source MCP server (local stdio + stateless Cloudflare Workers HTTP):
 > `npx -y @qiwihui/briktools-mcp`
@@ -145,7 +145,7 @@ gh workflow run deploy-pages.yml --repo qiwihui/briktools
 - **Text**:
   > Hey HN, I built BrikTools (https://briktools.com), a collection of 546 client-side tools across 12 categories (PDF, images, CSV/JSON, dev encoders, Web Crypto, audio/video) where files never leave the browser tab.
   >
-  > You can verify zero uploads directly in DevTools -> Network: processing runs via Canvas 2D, pdf-lib, locally bundled pdfjs-dist, Web Audio, Web Crypto (AES-256-GCM), and IndexedDB. It installs as a standalone PWA backed by a versioned Service Worker for offline use and supports 10 languages (including RTL Arabic and Hebrew).
+  > You can verify zero uploads directly in DevTools -> Network: processing runs via Canvas 2D, pdf-lib, locally bundled pdfjs-dist, Web Audio, Web Crypto (AES-256-GCM), and IndexedDB. It installs as a standalone PWA backed by a versioned Service Worker for offline use and supports 12 languages (including RTL Arabic and Hebrew).
   >
   > For coding agents (Claude Desktop, Cursor, Codex), the same core utilities ship as a read-only MIT MCP server on npm (`npx -y @qiwihui/briktools-mcp`) exposing 24 deterministic tools, 3 catalog Resources, and 4 Prompts over stdio, self-hosted HTTP (`--http`), or a stateless Cloudflare Worker endpoint (`https://mcp.briktools.com/mcp`).
   >
@@ -155,7 +155,7 @@ gh workflow run deploy-pages.yml --repo qiwihui/briktools
 - **标题**：`做了一个 546 款工具的纯本地浏览器工具箱 BrikTools（离线 PWA + 开源 MCP Server）`
 - **正文要点**：
   - 所有 PDF 合并/脱敏/签章、图片批处理、CSV/JSON、加解密与音视频剪辑 100% 跑在本地浏览器（Canvas 2D / pdf-lib / 本地 pdf.js Worker / Web Crypto / Web Audio），DevTools Network 可自证零上传。
-  - 已支持离线 PWA 安装与 Service Worker 缓存，支持包含简中、日、阿（RTL）、希伯来（RTL）、土耳其在内的 10 种语言与浅/深色切换，构建输出 5,670 个静态页面。
+  - 已支持离线 PWA 安装与 Service Worker 缓存，支持包含简中、日、阿（RTL）、希伯来（RTL）、土耳其、葡萄牙语、韩语在内的 12 种语言与浅/深色切换，构建输出 6,804 个静态页面。
   - 提供开源 MCP Server：`npx -y @qiwihui/briktools-mcp`（或远程无状态 Streamable HTTP `https://mcp.briktools.com/mcp`），含 24 个确定性只读工具 + 546 工具目录检索，适合接 Claude Desktop / Cursor / Codex，也可 `--http` Docker 自托管。
   - 在线地址：`https://briktools.com` | GitHub：`https://github.com/qiwihui/briktools`
 
@@ -166,12 +166,12 @@ gh workflow run deploy-pages.yml --repo qiwihui/briktools
   >
   > - **100% client-side:** PDF editing/redaction, batch image compression/conversion, JSON/CSV transforms, AES-256-GCM, and audio/video utilities execute strictly in the browser (verifiable in DevTools Network).
   > - **Offline PWA:** Installable via `manifest.webmanifest` with Service Worker asset caching once loaded.
-  > - **10 languages:** English, Chinese, Japanese, Spanish, French, German, Hindi, Arabic (RTL), Hebrew (RTL), and Turkish.
+  > - **12 languages:** English, Chinese, Japanese, Spanish, French, German, Hindi, Arabic (RTL), Hebrew (RTL), Turkish, Portuguese, and Korean.
   > - **MCP ready:** Ships `@qiwihui/briktools-mcp` (MIT) with 24 read-only tools over local `stdio` (`npx -y @qiwihui/briktools-mcp`), Docker/HTTP (`--http`), or hosted stateless Cloudflare Workers (`https://mcp.briktools.com/mcp`).
 
 ### 5. GitHub Profile README (`qiwihui/qiwihui`) 实体外链片段
 ```markdown
-- **[BrikTools](https://briktools.com)** ([GitHub](https://github.com/qiwihui/briktools) · [npm](https://www.npmjs.com/package/@qiwihui/briktools-mcp)) — 546 free zero-upload offline-capable browser utilities in 10 languages + 24-tool MCP server (`npx -y @qiwihui/briktools-mcp`).
+- **[BrikTools](https://briktools.com)** ([GitHub](https://github.com/qiwihui/briktools) · [npm](https://www.npmjs.com/package/@qiwihui/briktools-mcp)) — 546 free zero-upload offline-capable browser utilities in 12 languages + 24-tool MCP server (`npx -y @qiwihui/briktools-mcp`).
 ```
 
 ---

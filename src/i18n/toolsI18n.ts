@@ -246,6 +246,34 @@ export function getCategoryGeoLocalized(catId: CategoryId, locale: LocaleCode, t
         a: `Yukarıdaki tabloda MCP sütununda belirtilen araçlar @qiwihui/briktools-mcp üzerinden çağrılabilir.`,
       },
     ],
+    pt: [
+      {
+        q: `As ferramentas de ${catMeta.name} enviam arquivos para algum servidor?`,
+        a: `Não. Todas as operações rodam localmente na memória da aba do seu navegador sem sair do dispositivo.`,
+      },
+      {
+        q: `As ferramentas são gratuitas e aceitam lotes?`,
+        a: `Sim, todas são totalmente gratuitas, sem cadastro nem marca d’água, com exportação imediata.`,
+      },
+      {
+        q: `Posso acionar esses recursos com agentes de IA via MCP?`,
+        a: `As ferramentas marcadas na coluna MCP estão disponíveis em @qiwihui/briktools-mcp para uso local ou auto-hospedado.`,
+      },
+    ],
+    ko: [
+      {
+        q: `${catMeta.name} 도구는 파일을 서버로 업로드하나요?`,
+        a: `아니요. 모든 작업은 브라우저 탭 메모리 내부에서 로컬로 실행되며 파일이 기기를 떠나지 않습니다.`,
+      },
+      {
+        q: `도구는 무료이며 일괄 처리를 지원하나요?`,
+        a: `네. 모든 도구는 완전히 무료이며 가입이나 워터마크 없이 즉시 내보낼 수 있습니다.`,
+      },
+      {
+        q: `AI 에이전트가 MCP를 통해 이 기능을 호출할 수 있나요?`,
+        a: `표의 MCP 열에 표시된 도구는 @qiwihui/briktools-mcp를 통해 로컬 또는 자체 호스팅 환경에서 호출할 수 있습니다.`,
+      },
+    ],
   };
 
   return {
