@@ -105,6 +105,91 @@ const PIPELINE_PRERENDER_PRESETS = [
       { title: 'Convert to YAML / CSV / JSON', toolSlug: 'yaml-json' },
     ],
   },
+  {
+    title: 'Social Cover 16:9 WebP',
+    subtitle: 'Crop 16:9 -> Resize 1600px -> Strip EXIF -> Convert WebP',
+    steps: [
+      { title: 'Center-Crop 16:9', toolSlug: 'image-crop' },
+      { title: 'Resize 1600px Max Width', toolSlug: 'image-resize' },
+      { title: 'Strip EXIF & GPS Metadata', toolSlug: 'remove-metadata' },
+      { title: 'Encode WebP', toolSlug: 'image-compress' },
+    ],
+  },
+  {
+    title: 'Square Avatar 512px',
+    subtitle: 'Crop 1:1 -> Resize 512px -> Strip EXIF -> Convert WebP',
+    steps: [
+      { title: 'Center-Crop 1:1', toolSlug: 'image-crop' },
+      { title: 'Resize 512px Max Width', toolSlug: 'image-resize' },
+      { title: 'Strip EXIF & GPS Metadata', toolSlug: 'remove-metadata' },
+      { title: 'Encode WebP', toolSlug: 'image-compress' },
+    ],
+  },
+  {
+    title: 'Watermarked Client Proof JPG',
+    subtitle: 'Resize 1400px -> Tiled Watermark -> Strip EXIF -> Convert JPEG',
+    steps: [
+      { title: 'Resize 1400px Max Width', toolSlug: 'image-resize' },
+      { title: 'Stamp Tiled Watermark', toolSlug: 'image-watermark' },
+      { title: 'Strip EXIF & GPS Metadata', toolSlug: 'remove-metadata' },
+      { title: 'Encode JPEG', toolSlug: 'image-compress' },
+    ],
+  },
+  {
+    title: 'Extract Unique Contacts',
+    subtitle: 'Strip HTML -> Extract Emails -> Lowercase -> Sort A-Z',
+    steps: [
+      { title: 'Strip HTML Tags & Entities', toolSlug: 'text-cleaner' },
+      { title: 'Extract Unique Emails', toolSlug: 'extract-emails' },
+      { title: 'Lowercase Output', toolSlug: 'case-converter' },
+      { title: 'Sort Lines A-Z', toolSlug: 'sort-lines' },
+    ],
+  },
+  {
+    title: 'Markdown to Clean HTML',
+    subtitle: 'Normalize Whitespace -> Render GFM HTML',
+    steps: [
+      { title: 'Normalize Whitespace', toolSlug: 'text-cleaner' },
+      { title: 'Render GFM HTML', toolSlug: 'markdown-to-html' },
+    ],
+  },
+  {
+    title: 'CSV Clean to Sorted JSON',
+    subtitle: 'Normalize -> Deduplicate Rows -> CSV to JSON -> Sort Keys',
+    steps: [
+      { title: 'Normalize Whitespace', toolSlug: 'text-cleaner' },
+      { title: 'Deduplicate Rows', toolSlug: 'remove-duplicate-lines' },
+      { title: 'Convert CSV to JSON', toolSlug: 'csv-to-json' },
+      { title: 'Deep Sort JSON Keys', toolSlug: 'json-formatter' },
+    ],
+  },
+  {
+    title: 'YAML to Canonical JSON',
+    subtitle: 'YAML to JSON -> Deep Sort Keys -> Format JSON',
+    steps: [
+      { title: 'Convert YAML to JSON', toolSlug: 'yaml-json' },
+      { title: 'Deep Sort JSON Keys', toolSlug: 'json-formatter' },
+      { title: 'Format JSON', toolSlug: 'json-formatter' },
+    ],
+  },
+  {
+    title: 'Redact Server Logs PII',
+    subtitle: 'Normalize -> Redact Emails/Phones/IPv4/Tokens -> Dedupe',
+    steps: [
+      { title: 'Normalize Whitespace', toolSlug: 'text-cleaner' },
+      { title: 'Redact Emails, Phones, IPv4 & Tokens', toolSlug: 'text-redactor' },
+      { title: 'Deduplicate Log Lines', toolSlug: 'remove-duplicate-lines' },
+    ],
+  },
+  {
+    title: 'Canonical JSON SHA-256',
+    subtitle: 'Sort Keys -> Minify JSON -> Compute SHA-256 Digest',
+    steps: [
+      { title: 'Deep Sort JSON Keys', toolSlug: 'json-formatter' },
+      { title: 'Minify JSON', toolSlug: 'json-formatter' },
+      { title: 'Compute SHA-256 Digest', toolSlug: 'hash-generator' },
+    ],
+  },
 ];
 
 const NOINDEX_ROUTES = new Set(['/recent/', '/favorites/', '/settings/']);
@@ -625,7 +710,7 @@ async function main() {
                   name: 'What workflows are included in Pipelines?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Web-Ready Image Pack (Resize -> Strip EXIF -> WebP), Clean Text Pipeline (Strip HTML -> Normalize -> Dedup -> Word Count), and Dev JSON Pipeline (Validate -> Deep Sort Keys -> YAML/CSV/JSON).',
+                    text: 'Includes 3 flagship presets — Web-Ready Image Pack, Clean Text Pipeline, and Dev JSON Pipeline — plus 9 ready-to-run workflow templates across Images (Social Cover 16:9 WebP, Square Avatar 512px, Watermarked Client Proof JPG), Text (Extract Unique Contacts, Markdown to Clean HTML), Data (CSV Clean to Sorted JSON, YAML to Canonical JSON), and Security (Redact Server Logs PII, Canonical JSON SHA-256), plus a 25-step Custom Workflow Builder.',
                   },
                 },
               ],

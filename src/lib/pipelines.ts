@@ -512,7 +512,7 @@ function decodeHtmlEntities(input: string): string {
     .replace(/&([a-z][a-z0-9]+);/gi, (full, name: string) => NAMED_HTML_ENTITIES[name.toLowerCase()] ?? full);
 }
 
-function stripHtmlSafely(raw: string): { text: string; strippedCount: number } {
+export function stripHtmlSafely(raw: string): { text: string; strippedCount: number } {
   let strippedCount = 0;
   let next = raw
     .replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, () => {
@@ -690,7 +690,7 @@ export const DEFAULT_JSON_SAMPLE = JSON.stringify(
   2
 );
 
-function deepSortValue(value: unknown): { sorted: unknown; keyCount: number } {
+export function deepSortValue(value: unknown): { sorted: unknown; keyCount: number } {
   if (Array.isArray(value)) {
     let totalKeys = 0;
     const mapped = value.map((item) => {
@@ -727,7 +727,7 @@ function escapeCsvCell(value: unknown): string {
   return str;
 }
 
-function toRfc4180Csv(value: unknown): string {
+export function toRfc4180Csv(value: unknown): string {
   if (Array.isArray(value)) {
     if (value.length === 0) return '';
     const allObjects = value.every(

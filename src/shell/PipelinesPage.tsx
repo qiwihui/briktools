@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
-  ArrowRight,
   ChevronDown,
   Download,
   FileCode2,
@@ -11,6 +10,7 @@ import {
   Play,
   RotateCcw,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Terminal,
   Upload,
@@ -20,6 +20,13 @@ import { CopyButton, DownloadButton, triggerBlobDownload } from '../components/u
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { localePath } from '../i18n/translations';
+import {
+  WORKFLOW_TEMPLATES,
+  createCustomFromPreset,
+  isValidTemplateId,
+  type CustomPipelineDefinition,
+  type WorkflowTemplateId,
+} from '../lib/customPipelines';
 import {
   DEFAULT_JSON_SAMPLE,
   DEFAULT_TEXT_SAMPLE,
@@ -33,14 +40,21 @@ import {
   type ImagePipelineResult,
   type JsonPipelineResult,
   type JsonTargetFormat,
-  type PipelineKpi,
   type PipelinePresetId,
-  type PipelineStepTrace,
   type TextInputMode,
   type TextPipelineResult,
 } from '../lib/pipelines';
 import { useApp } from '../store/AppContext';
 import type { LocaleCode } from '../types/tool';
+import {
+  CustomPipelineBuilder,
+  PipelineKpiStrip,
+  PipelineTraceList,
+  WORKFLOW_TEMPLATE_CATEGORY_LABELS,
+  getLocalizedStepName,
+  getLocalizedTemplateCopy,
+  type TemplateCategoryFilter,
+} from './CustomPipelineBuilder';
 import { useDocumentMeta } from './useDocumentMeta';
 
 interface PipelinesCopy {
@@ -77,7 +91,13 @@ interface PipelinesCopy {
   calloutTitle: string;
   calloutBody: string;
   includedHeading: string;
+  templatesHeading: string;
+  templatesSubheading: string;
+  useTemplateBtn: string;
   faqHeading: string;
+  customTabTitle: string;
+  customTabSubtitle: string;
+  customizePresetBtn: string;
   faqs: Array<{ q: string; a: string }>;
 }
 
@@ -117,7 +137,13 @@ const EN_PIPELINES_COPY: PipelinesCopy = {
   calloutBody:
     'Every step passes buffers strictly in browser RAM via Canvas 2D, deterministic TypeScript text processors, and local js-yaml. Files and snippets never touch a remote server.',
   includedHeading: 'Included 1-click local pipelines',
+  templatesHeading: 'Popular Workflow Templates (9 Ready-to-Use Chains)',
+  templatesSubheading: 'Click any curated workflow to load its steps, sample payload, and instant local output.',
+  useTemplateBtn: 'Use Template',
   faqHeading: 'Frequently asked questions',
+  customTabTitle: 'Custom Pipeline',
+  customTabSubtitle: 'Chain 25+ image, text, CSV, Markdown, JSON, YAML & security steps in your own sequence',
+  customizePresetBtn: 'Customize',
   faqs: [
     {
       q: 'Do my images, HTML snippets, or JSON payloads ever get uploaded?',
@@ -169,7 +195,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     calloutTitle: '为什么纯浏览器串联管线优于云端工具站',
     calloutBody: '所有中间结果直接在浏览器内存传递（Canvas 2D、纯本地文本清洗与 js-yaml），图片和敏感配置无需重复上传下载。',
     includedHeading: '内置 3 条一键本地工作流',
+    templatesHeading: '常用工作流模板（9 条即用串联链路）',
+    templatesSubheading: '点击任意模板即可一键载入步骤链路与示例数据，文本与数据类模板会立即运行并输出结果。',
+    useTemplateBtn: '使用模板',
     faqHeading: '常见问题',
+    customTabTitle: '自定义工作流',
+    customTabSubtitle: '自由编排 25 种图片、文本、CSV、Markdown、JSON、YAML 与安全脱敏步骤',
+    customizePresetBtn: '基于此预设自定义',
   },
   ja: {
     heroTitle: 'マルチツール・ワークフロー Pipelines',
@@ -182,7 +214,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run3Step: '3ステップを実行',
     openSingleTool: '単体ツールを開く',
     includedHeading: '収録パイプライン',
+    templatesHeading: 'よく使うワークフローテンプレート（9選）',
+    templatesSubheading: 'クリックするだけで手順とサンプルを読み込み、テキスト処理は即座に実行します。',
+    useTemplateBtn: 'テンプレートを使う',
     faqHeading: 'よくある質問',
+    customTabTitle: 'カスタムワークフロー',
+    customTabSubtitle: '25種類の画像・テキスト・CSV・Markdown・JSON・YAML・セキュリティ処理を連結',
+    customizePresetBtn: 'カスタマイズ',
   },
   es: {
     heroTitle: 'Flujos de Trabajo Pipelines',
@@ -194,6 +232,12 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run4Step: 'Ejecutar 4 pasos',
     run3Step: 'Ejecutar 3 pasos',
     openSingleTool: 'Abrir herramienta',
+    templatesHeading: 'Plantillas de flujo populares (9 listas para usar)',
+    templatesSubheading: 'Haz clic para cargar pasos y datos de ejemplo en el constructor.',
+    useTemplateBtn: 'Usar plantilla',
+    customTabTitle: 'Flujo personalizado',
+    customTabSubtitle: 'Encadena 25+ pasos de imagen, texto, CSV, Markdown, JSON, YAML y seguridad',
+    customizePresetBtn: 'Personalizar',
   },
   fr: {
     heroTitle: 'Pipelines multi-outils locaux',
@@ -205,6 +249,12 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run4Step: 'Exécuter 4 étapes',
     run3Step: 'Exécuter 3 étapes',
     openSingleTool: 'Ouvrir l’outil',
+    templatesHeading: 'Modèles de pipelines populaires (9 prêts à l’emploi)',
+    templatesSubheading: 'Cliquez pour charger les étapes et un exemple dans l’éditeur.',
+    useTemplateBtn: 'Utiliser ce modèle',
+    customTabTitle: 'Pipeline personnalisé',
+    customTabSubtitle: 'Enchaînez 25+ étapes image, texte, CSV, Markdown, JSON, YAML et sécurité',
+    customizePresetBtn: 'Personnaliser',
   },
   de: {
     heroTitle: 'Multi-Tool-Workflow-Pipelines',
@@ -216,6 +266,12 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run4Step: '4 Schritte ausführen',
     run3Step: '3 Schritte ausführen',
     openSingleTool: 'Einzeltool öffnen',
+    templatesHeading: 'Beliebte Workflow-Vorlagen (9 sofort nutzbare Ketten)',
+    templatesSubheading: 'Klicken, um Schritte samt Beispieldaten direkt im Builder zu laden.',
+    useTemplateBtn: 'Vorlage nutzen',
+    customTabTitle: 'Eigene Pipeline',
+    customTabSubtitle: '25+ Bild-, Text-, CSV-, Markdown-, JSON-, YAML- & Security-Schritte verketten',
+    customizePresetBtn: 'Anpassen',
   },
   hi: {
     heroTitle: 'मल्टी-टूल वर्कफ़्लो Pipelines',
@@ -225,6 +281,12 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     chooseImage: 'इमेज चुनें',
     trySample: 'सैंपल आज़माएं (2200px PNG)',
     openSingleTool: 'सिंगल टूल खोलें',
+    templatesHeading: 'लोकप्रिय वर्कफ़्लो टेम्पलेट्स (9 तैयार श्रृंखलाएं)',
+    templatesSubheading: 'बिल्डर में चरण और सैंपल डेटा तुरंत लोड करने के लिए किसी भी कार्ड पर क्लिक करें।',
+    useTemplateBtn: 'टेम्पलेट उपयोग करें',
+    customTabTitle: 'कस्टम पाइपलाइन',
+    customTabSubtitle: '25+ इमेज, टेक्स्ट, CSV, Markdown, JSON, YAML और सुरक्षा चरणों को जोड़ें',
+    customizePresetBtn: 'कस्टमाइज़ करें',
   },
   ar: {
     badge: 'مسارات عمل متعددة · 0 بايت مرفوعة',
@@ -243,7 +305,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run3Step: 'تشغيل المسار (3 خطوات)',
     openSingleTool: 'فتح الأداة المفردة',
     includedHeading: 'المسارات المحلية المضمنة',
+    templatesHeading: 'قوالب مسارات العمل الشائعة (9 مسارات جاهزة)',
+    templatesSubheading: 'انقر على أي قالب لتحميل الخطوات والنموذج التجريبي وتشغيله فوراً.',
+    useTemplateBtn: 'استخدام القالب',
     faqHeading: 'الأسئلة الشائعة',
+    customTabTitle: 'مسار مخصص',
+    customTabSubtitle: 'رتّب أكثر من 25 خطوة للصور والنصوص وCSV وMarkdown وJSON وYAML والأمان',
+    customizePresetBtn: 'تخصيص',
   },
   he: {
     badge: 'תהליכי עבודה מקומיים · 0 העלאות',
@@ -262,7 +330,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run3Step: 'הרצת 3 שלבים',
     openSingleTool: 'פתיחת כלי בודד',
     includedHeading: 'תהליכי עבודה מקומיים כלולים',
+    templatesHeading: 'תבניות עבודה פופולריות (9 שרשראות מוכנות)',
+    templatesSubheading: 'לחצו על כל תבנית כדי לטעון את השלבים ונתוני הדוגמה ישירות לבונה.',
+    useTemplateBtn: 'טען תבנית',
     faqHeading: 'שאלות נפוצות',
+    customTabTitle: 'תהליך מותאם',
+    customTabSubtitle: 'שרשרו מעל 25 שלבי תמונה, טקסט, CSV, Markdown, JSON, YAML ואבטחה',
+    customizePresetBtn: 'התאמה אישית',
   },
   tr: {
     badge: 'ÇOKLU ARAÇ İŞ AKIŞLARI · 0 BAYT YÜKLEME',
@@ -281,7 +355,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     run3Step: '3 Adımı Çalıştır',
     openSingleTool: 'Tekli aracı aç',
     includedHeading: 'Yerleşik yerel iş akışları',
+    templatesHeading: 'Popüler İş Akışı Şablonları (9 Hazır Zincir)',
+    templatesSubheading: 'Adımları ve örnek veriyi tek tıkla düzenleyiciye yükleyip anında çalıştırın.',
+    useTemplateBtn: 'Şablonu Kullan',
     faqHeading: 'Sık sorulan sorular',
+    customTabTitle: 'Özel İş Akışı',
+    customTabSubtitle: '25+ görsel, metin, CSV, Markdown, JSON, YAML ve güvenlik adımını zincirleyin',
+    customizePresetBtn: 'Özelleştir',
   },
   pt: {
     badge: 'FLUXOS MULTI-FERRAMENTA · 0 BYTES ENVIADOS',
@@ -316,7 +396,13 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     calloutTitle: 'Por que encadear no navegador supera ferramentas na nuvem',
     calloutBody: 'Cada etapa passa os dados diretamente pela memória (Canvas 2D, limpeza sem DOM e js-yaml), sem reenviar imagens ou configurações sensíveis.',
     includedHeading: '3 fluxos locais integrados',
+    templatesHeading: 'Modelos Populares de Fluxo (9 Cadeias Prontas)',
+    templatesSubheading: 'Clique em qualquer modelo para carregar as etapas e dados de exemplo no construtor.',
+    useTemplateBtn: 'Usar modelo',
     faqHeading: 'Perguntas frequentes',
+    customTabTitle: 'Fluxo personalizado',
+    customTabSubtitle: 'Encadeie 25+ etapas de imagem, texto, CSV, Markdown, JSON, YAML e segurança',
+    customizePresetBtn: 'Personalizar',
   },
   ko: {
     badge: '다중 도구 워크플로우 · 0바이트 업로드',
@@ -351,73 +437,23 @@ const PIPELINES_COPY: Partial<Record<LocaleCode, Partial<PipelinesCopy>>> = {
     calloutTitle: '브라우저 내 로컬 파이프라인이 클라우드 도구보다 나은 이유',
     calloutBody: '모든 중간 결과가 메모리(Canvas 2D, 로컬 텍스트 정제, js-yaml)에서 바로 전달되어 이미지나 민감한 설정을 반복 업로드할 필요가 없습니다.',
     includedHeading: '내장된 3가지 원클릭 로컬 파이프라인',
+    templatesHeading: '자주 쓰는 워크플로우 템플릿 (9개 즉시 실행 체인)',
+    templatesSubheading: '카드를 클릭하면 단계와 샘플 데이터가 빌더에 로드되며 텍스트/데이터 흐름은 바로 실행됩니다.',
+    useTemplateBtn: '템플릿 사용',
     faqHeading: '자주 묻는 질문',
+    customTabTitle: '사용자 정의 워크플로우',
+    customTabSubtitle: '25개 이상의 이미지, 텍스트, CSV, Markdown, JSON, YAML 및 보안 단계 연결',
+    customizePresetBtn: '맞춤 편집',
   },
 };
+
+type ActivePipelineTab = PipelinePresetId | 'custom';
 
 function getPresetIcon(id: PipelinePresetId) {
   if (id === 'web-ready-image-pack') return ImageIcon;
   if (id === 'clean-text-pipeline') return FileText;
   return FileCode2;
 }
-
-const KpiStrip: React.FC<{ kpis: PipelineKpi[] }> = ({ kpis }) => (
-  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    {kpis.map((kpi) => (
-      <div
-        key={kpi.label}
-        className="rounded-[12px] border border-[var(--line-mid)] bg-[var(--field)] px-3.5 py-2.5"
-      >
-        <div
-          className={`font-mono text-sm font-bold tabular-nums sm:text-base ${
-            kpi.accent === 'success'
-              ? 'text-emerald-700 [[data-theme=dark]_&]:text-emerald-300'
-              : 'text-[var(--ink)]'
-          }`}
-        >
-          {kpi.value}
-        </div>
-        <div className="mono-label mt-0.5 text-[var(--ink-3)]">{kpi.label}</div>
-      </div>
-    ))}
-  </div>
-);
-
-const TraceList: React.FC<{
-  traces: PipelineStepTrace[];
-  locale: LocaleCode;
-  openSingleToolLabel: string;
-}> = ({ traces, locale, openSingleToolLabel }) => (
-  <div className="space-y-2">
-    {traces.map((tr) => (
-      <div
-        key={`${tr.index}-${tr.title}`}
-        className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--line-mid)] bg-[var(--surface-2)] px-3.5 py-2.5"
-      >
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] font-mono text-[11px] font-bold text-[var(--surface)]">
-            {tr.index}
-          </span>
-          <div className="min-w-0">
-            <div className="text-xs font-bold text-[var(--ink)] sm:text-sm">
-              {tr.title}{' '}
-              <span className="font-mono text-[11px] font-medium text-[var(--ink-2)]">
-                · {tr.summary} ({tr.durationMs} ms)
-              </span>
-            </div>
-          </div>
-        </div>
-        <Link
-          to={localePath(locale, `/tools/${tr.toolSlug}/`)}
-          className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
-        >
-          <span>{openSingleToolLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-    ))}
-  </div>
-);
 
 export const PipelinesPage: React.FC = () => {
   const { settings, showToast } = useApp();
@@ -426,9 +462,38 @@ export const PipelinesPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const rawPreset = searchParams.get('preset');
-  const activePreset: PipelinePresetId = isValidPresetId(rawPreset)
-    ? rawPreset
-    : 'web-ready-image-pack';
+  const rawTemplate = searchParams.get('template');
+  const validTemplateId = isValidTemplateId(rawTemplate) ? rawTemplate : null;
+  const activePreset: ActivePipelineTab =
+    rawPreset === 'custom' || validTemplateId !== null
+      ? 'custom'
+      : isValidPresetId(rawPreset)
+        ? rawPreset
+        : 'web-ready-image-pack';
+
+  const [forkedCustom, setForkedCustom] = useState<{
+    definition: CustomPipelineDefinition;
+    nonce: number;
+  } | null>(null);
+  const [selectedTemplate, setSelectedTemplate] = useState<{
+    id: WorkflowTemplateId;
+    nonce: number;
+  } | null>(() => (validTemplateId ? { id: validTemplateId, nonce: 1 } : null));
+  const [galleryCategory, setGalleryCategory] = useState<TemplateCategoryFilter>('all');
+  const lastHandledUrlTemplateRef = useRef<WorkflowTemplateId | null>(validTemplateId);
+
+  useEffect(() => {
+    if (validTemplateId && validTemplateId !== lastHandledUrlTemplateRef.current) {
+      lastHandledUrlTemplateRef.current = validTemplateId;
+      setForkedCustom(null);
+      setSelectedTemplate((prev) => ({
+        id: validTemplateId,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+    } else if (!validTemplateId) {
+      lastHandledUrlTemplateRef.current = null;
+    }
+  }, [validTemplateId]);
 
   const pageMeta =
     seoContent.locales[locale]?.staticPages?.pipelines ??
@@ -562,13 +627,51 @@ export const PipelinesPage: React.FC = () => {
     [showToast]
   );
 
-  const selectPreset = (id: PipelinePresetId) => {
+  const selectPreset = (id: ActivePipelineTab) => {
+    if (id !== 'custom') {
+      setForkedCustom(null);
+      setSelectedTemplate(null);
+      lastHandledUrlTemplateRef.current = null;
+    }
     if (id === 'web-ready-image-pack') {
       setSearchParams({}, { replace: false });
     } else {
       setSearchParams({ preset: id }, { replace: false });
     }
   };
+
+  const handleCustomizePreset = (presetId: PipelinePresetId) => {
+    const forked = createCustomFromPreset(presetId);
+    setSelectedTemplate(null);
+    lastHandledUrlTemplateRef.current = null;
+    setForkedCustom((prev) => ({
+      definition: forked,
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
+    selectPreset('custom');
+  };
+
+  const handleSelectTemplate = (templateId: WorkflowTemplateId) => {
+    lastHandledUrlTemplateRef.current = templateId;
+    setForkedCustom(null);
+    setSelectedTemplate((prev) => ({
+      id: templateId,
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
+    setSearchParams({ preset: 'custom', template: templateId }, { replace: false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBuilderTemplateApplied = useCallback(
+    (templateId: WorkflowTemplateId) => {
+      lastHandledUrlTemplateRef.current = templateId;
+      setSearchParams({ preset: 'custom', template: templateId }, { replace: false });
+    },
+    [setSearchParams]
+  );
+
+  const galleryCategoryLabels =
+    WORKFLOW_TEMPLATE_CATEGORY_LABELS[locale] ?? WORKFLOW_TEMPLATE_CATEGORY_LABELS.en;
 
   const activePresetMeta = PIPELINE_PRESETS.find((p) => p.id === activePreset) ?? PIPELINE_PRESETS[0];
 
@@ -600,7 +703,11 @@ export const PipelinesPage: React.FC = () => {
       {/* Preset Selector Tabs */}
       <section className="space-y-3">
         <div className="mono-label text-[var(--ink-3)]">{copy.choosePreset}</div>
-        <div role="tablist" aria-label={copy.choosePreset} className="grid gap-3 md:grid-cols-3">
+        <div
+          role="tablist"
+          aria-label={copy.choosePreset}
+          className="grid gap-3 md:grid-cols-2 lg:grid-cols-4"
+        >
           {PIPELINE_PRESETS.map((preset) => {
             const Icon = getPresetIcon(preset.id);
             const selected = preset.id === activePreset;
@@ -633,6 +740,33 @@ export const PipelinesPage: React.FC = () => {
               </button>
             );
           })}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activePreset === 'custom'}
+            onClick={() => selectPreset('custom')}
+            className={`cursor-pointer rounded-[16px] border p-4 text-start transition-all ${
+              activePreset === 'custom'
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] shadow-[var(--sh)]'
+                : 'border-[var(--line-mid)] bg-[var(--surface)] shadow-[var(--sh-sm)] hover:-translate-y-0.5 hover:border-[var(--accent)]'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] border ${
+                  activePreset === 'custom'
+                    ? 'border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                    : 'border-[var(--line-mid)] bg-[var(--field)] text-[var(--ink-2)]'
+                }`}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </span>
+              <span className="text-sm font-bold text-[var(--ink)]">{copy.customTabTitle}</span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--ink-2)]">
+              {copy.customTabSubtitle}
+            </p>
+          </button>
         </div>
       </section>
 
@@ -676,6 +810,14 @@ export const PipelinesPage: React.FC = () => {
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{sampleGenerating ? copy.generatingSample : copy.trySample}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCustomizePreset('web-ready-image-pack')}
+                  className="brutal-btn text-xs"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>{copy.customizePresetBtn}</span>
                 </button>
               </div>
             </div>
@@ -769,8 +911,8 @@ export const PipelinesPage: React.FC = () => {
 
             {imageResult && !imageError && (
               <div className="space-y-4">
-                <KpiStrip kpis={imageResult.kpis} />
-                <TraceList
+                <PipelineKpiStrip kpis={imageResult.kpis} />
+                <PipelineTraceList
                   traces={imageResult.traces}
                   locale={locale}
                   openSingleToolLabel={copy.openSingleTool}
@@ -863,6 +1005,14 @@ export const PipelinesPage: React.FC = () => {
                   <Play className="h-3.5 w-3.5" />
                   <span>{copy.run4Step}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => handleCustomizePreset('clean-text-pipeline')}
+                  className="brutal-btn text-xs"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>{copy.customizePresetBtn}</span>
+                </button>
               </div>
             </div>
 
@@ -949,8 +1099,8 @@ export const PipelinesPage: React.FC = () => {
               </div>
             </div>
 
-            <KpiStrip kpis={textResult.kpis} />
-            <TraceList
+            <PipelineKpiStrip kpis={textResult.kpis} />
+            <PipelineTraceList
               traces={textResult.traces}
               locale={locale}
               openSingleToolLabel={copy.openSingleTool}
@@ -1010,6 +1160,14 @@ export const PipelinesPage: React.FC = () => {
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>{copy.run3Step}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCustomizePreset('dev-json-pipeline')}
+                  className="brutal-btn text-xs"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>{copy.customizePresetBtn}</span>
                 </button>
               </div>
             </div>
@@ -1095,8 +1253,8 @@ export const PipelinesPage: React.FC = () => {
 
             {jsonResult && !jsonError && (
               <>
-                <KpiStrip kpis={jsonResult.kpis} />
-                <TraceList
+                <PipelineKpiStrip kpis={jsonResult.kpis} />
+                <PipelineTraceList
                   traces={jsonResult.traces}
                   locale={locale}
                   openSingleToolLabel={copy.openSingleTool}
@@ -1104,6 +1262,16 @@ export const PipelinesPage: React.FC = () => {
               </>
             )}
           </>
+        )}
+
+        {/* Custom Pipeline Builder */}
+        {activePreset === 'custom' && (
+          <CustomPipelineBuilder
+            locale={locale}
+            externalFork={forkedCustom}
+            externalTemplate={selectedTemplate}
+            onTemplateApplied={handleBuilderTemplateApplied}
+          />
         )}
       </section>
 
@@ -1170,6 +1338,73 @@ export const PipelinesPage: React.FC = () => {
               </button>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Popular Workflow Templates Gallery (9 Ready-to-Use Chains) */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">
+              {copy.templatesHeading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--ink-2)]">{copy.templatesSubheading}</p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(['all', 'images', 'text', 'data', 'security'] as const).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setGalleryCategory(cat)}
+                className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
+                  galleryCategory === cat
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                    : 'border-[var(--line-mid)] bg-[var(--field)] text-[var(--ink-2)] hover:border-[var(--accent)]'
+                }`}
+              >
+                {galleryCategoryLabels[cat]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {WORKFLOW_TEMPLATES.filter(
+            (tpl) => galleryCategory === 'all' || tpl.category === galleryCategory
+          ).map((tpl) => {
+            const tplCopy = getLocalizedTemplateCopy(locale, tpl.id);
+            return (
+              <div key={tpl.id} className="brutal-card flex flex-col justify-between gap-4 p-4">
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[var(--ink)]">{tplCopy.title}</h3>
+                    <span className="shrink-0 rounded-full border border-[var(--line-mid)] bg-[var(--field)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-2)]">
+                      {galleryCategoryLabels[tpl.category]}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--ink-2)]">{tplCopy.subtitle}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {tpl.steps.map((st, idx) => (
+                      <span
+                        key={`${tpl.id}-chip-${idx}`}
+                        className="rounded-[8px] border border-[var(--line-soft)] bg-[var(--field)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-2)]"
+                      >
+                        {idx + 1}. {getLocalizedStepName(locale, st.type)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTemplate(tpl.id)}
+                  className="brutal-btn brutal-btn-primary w-full justify-center text-xs"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  <span>{copy.useTemplateBtn}</span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 
