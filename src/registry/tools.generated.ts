@@ -6,6 +6,8 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "photo-editor",
     "title": "Photo Editor",
     "description": "Retouch exposure, crop frames, apply filters, and annotate raster photos locally on an HTML5 canvas.",
+    "seoTitle": "Free Online Photo Editor — Crop, Retouch & Annotate Locally | BrikTools",
+    "seoDescription": "Edit photos free online with zero uploads or signup. Crop, adjust exposure, apply filters, and annotate PNG, JPG, WebP, or AVIF images privately inside your browser.",
     "answerSummary": "BrikTools Photo Editor is a browser-based raster workstation for retouching photos without cloud uploads. Load PNG, JPG, WebP, AVIF, or BMP images from disk or your clipboard, then adjust brightness, contrast, saturation, crop bounds, and drawing annotations in real time. Full-resolution Canvas 2D rendering preserves image sharpness while letting you compare edits immediately. Export finished photos as PNG, JPG, or WebP directly to your device with zero account sign-up or server transfer.",
     "supportedFormats": [
       "PNG",
@@ -26,10 +28,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "screenshot-studio",
       "image-compress",
+      "webcam-photo",
+      "noise-texture-generator",
       "image-convert",
-      "image-resize",
-      "pdf-to-images",
-      "remove-metadata"
+      "image-resize"
     ],
     "engineId": "photo-editor",
     "preset": {
@@ -75,12 +77,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 2,
     "recommendedRank": 2,
     "relatedSlugs": [
-      "photo-editor",
       "image-compress",
       "image-convert",
+      "photo-editor",
+      "webcam-photo",
       "image-resize",
-      "pdf-to-images",
-      "remove-metadata"
+      "pdf-to-images"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -127,10 +129,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 4,
     "recommendedRank": 3,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-convert",
       "image-resize",
+      "screenshot-studio",
+      "photo-editor",
       "pdf-to-images",
       "remove-metadata"
     ],
@@ -179,11 +181,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 24,
     "recommendedRank": 4,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-resize",
       "pdf-to-images",
+      "screenshot-studio",
+      "photo-editor",
       "remove-metadata"
     ],
     "engineId": "image-convert-compress",
@@ -231,12 +233,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 25,
     "recommendedRank": 5,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
       "pdf-to-images",
-      "remove-metadata"
+      "remove-metadata",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -286,12 +288,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 26,
     "recommendedRank": 6,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
+      "images-to-pdf",
+      "pdf-to-text",
+      "remove-metadata",
       "image-resize",
-      "remove-metadata"
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -341,12 +343,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 27,
     "recommendedRank": 7,
     "relatedSlugs": [
+      "image-metadata",
+      "color-extractor",
+      "images-to-pdf",
+      "image-crop",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -396,12 +398,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 28,
     "recommendedRank": 8,
     "relatedSlugs": [
+      "pdf-to-images",
+      "pdf-to-text",
+      "image-crop",
+      "image-rotate",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -447,12 +449,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 29,
     "recommendedRank": 9,
     "relatedSlugs": [
+      "image-rotate",
+      "image-combine",
+      "image-metadata",
+      "images-to-pdf",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -498,12 +500,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 30,
     "recommendedRank": 10,
     "relatedSlugs": [
+      "image-crop",
+      "image-combine",
+      "image-metadata",
+      "image-pixelate",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -552,12 +554,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 31,
     "recommendedRank": 11,
     "relatedSlugs": [
+      "remove-metadata",
+      "color-extractor",
+      "image-pixelate",
+      "image-combine",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -605,12 +607,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 32,
     "recommendedRank": 12,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -658,12 +660,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 33,
     "recommendedRank": 13,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -711,12 +713,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 34,
     "recommendedRank": 14,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -764,12 +766,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 35,
     "recommendedRank": 15,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -817,12 +819,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 36,
     "recommendedRank": 16,
     "relatedSlugs": [
-      "photo-editor",
+      "image-pixelate",
+      "image-watermark",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -868,12 +870,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 37,
     "recommendedRank": 17,
     "relatedSlugs": [
+      "image-watermark",
+      "remove-background",
+      "image-combine",
+      "color-extractor",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -920,12 +922,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 38,
     "recommendedRank": 18,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -971,12 +973,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 39,
     "recommendedRank": 19,
     "relatedSlugs": [
+      "image-crop",
+      "image-rotate",
+      "color-extractor",
+      "image-compare",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -1024,12 +1026,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 40,
     "recommendedRank": 20,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -1078,12 +1080,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 41,
     "recommendedRank": 21,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "image-compare",
+      "image-watermark",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -1133,12 +1135,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 42,
     "recommendedRank": 22,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -1187,12 +1189,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 43,
     "recommendedRank": 23,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -1240,12 +1242,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 44,
     "recommendedRank": 24,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "image-watermark",
+      "image-filters",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -1291,12 +1293,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 45,
     "recommendedRank": 25,
     "relatedSlugs": [
+      "image-pixelate",
+      "remove-background",
+      "image-filters",
+      "grayscale-image",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -1342,12 +1344,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 46,
     "recommendedRank": 26,
     "relatedSlugs": [
+      "grayscale-image",
+      "threshold-image",
+      "image-watermark",
+      "image-compare",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1394,12 +1396,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 47,
     "recommendedRank": 27,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1445,12 +1447,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 48,
     "recommendedRank": 28,
     "relatedSlugs": [
+      "image-filters",
+      "threshold-image",
+      "edge-detection",
+      "image-watermark",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1497,12 +1499,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 49,
     "recommendedRank": 29,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1549,12 +1551,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 50,
     "recommendedRank": 30,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1601,12 +1603,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 51,
     "recommendedRank": 31,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1653,12 +1655,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 52,
     "recommendedRank": 32,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1687,9 +1689,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "threshold-image",
     "title": "Threshold Image",
-    "description": "Threshold Image directly in your browser using Canvas 2D with zero uploads.",
-    "canonicalSlug": "image-filters",
-    "answerSummary": "Threshold Image is a free online tool that applies real-time threshold image color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Convert photos, sketches, and scanned documents to crisp black-and-white via adjustable threshold.",
+    "seoTitle": "Free Image Threshold Tool Online — Black & White Binarize | BrikTools",
+    "seoDescription": "Convert images to crisp high-contrast black and white using adjustable threshold sliders free online. Runs 100% locally in your browser with zero file uploads.",
+    "answerSummary": "Threshold Image transforms raster photos, scanned documents, and handwritten signatures into pure high-contrast black and white pixels directly on an HTML5 Canvas. Adjust the luminance threshold slider from 0 to 255 in real time to separate ink or foreground subjects from noisy backgrounds without uploading sensitive scans to any cloud server. Export clean PNG, JPG, or WebP output instantly with zero watermarks and no sign-up.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -1705,34 +1708,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 53,
     "recommendedRank": 33,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "edge-detection",
+      "pixel-art-maker",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
       "effect": "threshold-image"
     },
     "howToSteps": [
-      "Load any PNG, JPG, or WebP image into Threshold Image by dragging or choosing a local file.",
-      "Adjust intensity, threshold, or color balance sliders while comparing the live preview.",
-      "Save the processed image locally as a lossless PNG or compressed WebP/JPG."
+      "Drop a PNG, JPG, WebP, or AVIF image onto Threshold Image or paste from your clipboard.",
+      "Drag the Threshold level slider to tune the black-and-white cutoff point with live Canvas preview.",
+      "Download the binarized high-contrast image locally in your preferred format."
     ],
     "faqs": [
       {
-        "q": "How does Threshold Image process pixels without a backend?",
-        "a": "It reads RGBA pixel arrays via Canvas getImageData(), applies deterministic math transforms in memory, and renders the result live."
+        "q": "What is image thresholding best used for?",
+        "a": "Thresholding isolates dark ink on scanned receipts, documents, line art, and signatures by snapping pixels above or below a brightness cutoff to pure white or black."
       },
       {
-        "q": "Can I preview before-and-after results?",
-        "a": "Yes. Adjusting any effect parameter updates the canvas immediately so you can dial in the exact look."
+        "q": "Does Threshold Image upload scanned documents?",
+        "a": "No. Every pixel luminance comparison runs locally in browser memory via Canvas 2D."
       },
       {
-        "q": "Does applying effects strip hidden EXIF camera metadata?",
-        "a": "Yes. Exporting through Canvas 2D writes fresh pixel data without carrying over GPS or device EXIF tags."
+        "q": "Are exports watermarked or resolution-capped?",
+        "a": "No. Outputs export cleanly at original pixel resolution with zero watermarks."
       }
     ]
   },
@@ -1757,12 +1760,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 54,
     "recommendedRank": 34,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1791,9 +1794,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "edge-detection",
     "title": "Edge Detection",
-    "description": "Sobel edges: outlines of an image",
-    "canonicalSlug": "image-filters",
-    "answerSummary": "Edge Detection is a free online tool that applies real-time edge detection color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Extract sharp object contours and outlines from images using a live client-side Sobel filter.",
+    "seoTitle": "Free Edge Detection Online — Sobel Contour Filter in Browser | BrikTools",
+    "seoDescription": "Detect edges and extract sharp contours from photos using a real-time Sobel operator free online. 100% local Canvas processing with zero uploads or signup.",
+    "answerSummary": "Edge Detection applies a real-time Sobel gradient convolution filter to photos and graphics directly inside your browser via Canvas 2D. Drop any PNG, JPG, or WebP image to isolate structural contours, architectural lines, and silhouette edges instantaneously, tune intensity or invert modes, and download crisp line-art output. All pixel matrix math executes locally on your device with zero uploads, no watermarks, and no account required.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -1809,34 +1813,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 55,
     "recommendedRank": 35,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "pixel-art-maker",
+      "blur-image",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
       "effect": "edge-detection"
     },
     "howToSteps": [
-      "Load any PNG, JPG, or WebP image into Edge Detection by dragging or choosing a local file.",
-      "Adjust intensity, threshold, or color balance sliders while comparing the live preview.",
-      "Save the processed image locally as a lossless PNG or compressed WebP/JPG."
+      "Load any PNG, JPG, WebP, or AVIF image into Edge Detection.",
+      "Preview the Sobel edge map in real time and adjust sensitivity or contrast parameters.",
+      "Export the detected contour image directly to your device as PNG, JPG, or WebP."
     ],
     "faqs": [
       {
-        "q": "How does Edge Detection process pixels without a backend?",
-        "a": "It reads RGBA pixel arrays via Canvas getImageData(), applies deterministic math transforms in memory, and renders the result live."
+        "q": "How does the Edge Detection filter work?",
+        "a": "It computes horizontal and vertical luminance gradients across neighboring pixels using a 3×3 Sobel convolution kernel to highlight sharp boundaries."
       },
       {
-        "q": "Can I preview before-and-after results?",
-        "a": "Yes. Adjusting any effect parameter updates the canvas immediately so you can dial in the exact look."
+        "q": "Can I turn a photo into a black-on-white sketch outline?",
+        "a": "Yes. Adjust the edge strength or combine with invert/threshold controls to export clean line outlines."
       },
       {
-        "q": "Does applying effects strip hidden EXIF camera metadata?",
-        "a": "Yes. Exporting through Canvas 2D writes fresh pixel data without carrying over GPS or device EXIF tags."
+        "q": "Are my photos uploaded for server GPU processing?",
+        "a": "No. All convolution math runs locally inside your browser tab."
       }
     ]
   },
@@ -1861,12 +1865,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 56,
     "recommendedRank": 36,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1913,12 +1917,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 57,
     "recommendedRank": 37,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -1964,12 +1968,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 58,
     "recommendedRank": 38,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "blur-image",
+      "hue-shift",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2016,12 +2020,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 59,
     "recommendedRank": 39,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2068,12 +2072,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 60,
     "recommendedRank": 40,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2120,12 +2124,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 61,
     "recommendedRank": 41,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2171,12 +2175,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 62,
     "recommendedRank": 42,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "hue-shift",
+      "rounded-corners",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2223,12 +2227,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 63,
     "recommendedRank": 43,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2275,12 +2279,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 64,
     "recommendedRank": 44,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2309,9 +2313,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "hue-shift",
     "title": "Hue Shift",
-    "description": "Rotate every color around the color wheel",
-    "canonicalSlug": "image-filters",
-    "answerSummary": "Hue Shift is a free online tool that applies real-time hue shift color matrices and pixel kernels directly in your browser. It supports PNG, JPG, WebP inputs and outputs using Canvas 2D per-pixel ImageData buffers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Rotate image colors across a full 360° hue wheel with live Canvas preview and zero uploads.",
+    "seoTitle": "Free Hue Shift Online — Change Image Colors & Tint Locally | BrikTools",
+    "seoDescription": "Shift image hue across 360° and tune saturation free online with live preview. Zero uploads, no watermarks, and instant PNG/JPG/WebP export in your browser.",
+    "answerSummary": "Hue Shift rotates the color spectrum of photos, UI assets, icons, and illustrations smoothly across 360 degrees directly inside your browser. Fine-tune hue angle, saturation, and brightness with real-time HTML5 Canvas rendering so you can recolor product shots, badges, or backgrounds in seconds without opening heavy desktop editors. Every pixel edit stays on your device with zero server uploads, no watermarks, and free full-resolution export.",
     "supportedFormats": [
       "PNG",
       "JPG",
@@ -2327,34 +2332,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 65,
     "recommendedRank": 45,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "rounded-corners",
+      "jpg-to-png",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
       "effect": "hue-shift"
     },
     "howToSteps": [
-      "Load any PNG, JPG, or WebP image into Hue Shift by dragging or choosing a local file.",
-      "Adjust intensity, threshold, or color balance sliders while comparing the live preview.",
-      "Save the processed image locally as a lossless PNG or compressed WebP/JPG."
+      "Drop or paste a PNG, JPG, WebP, or AVIF image into Hue Shift.",
+      "Slide the Hue Shift angle (-180° to +180°) and tune saturation or lightness while watching the live preview.",
+      "Download the recolored image locally as PNG, JPG, or WebP without watermarks."
     ],
     "faqs": [
       {
-        "q": "How does Hue Shift process pixels without a backend?",
-        "a": "It reads RGBA pixel arrays via Canvas getImageData(), applies deterministic math transforms in memory, and renders the result live."
+        "q": "Does Hue Shift preserve PNG transparency?",
+        "a": "Yes. Alpha transparency channels remain intact when exporting recolored graphics or icons as PNG or WebP."
       },
       {
-        "q": "Can I preview before-and-after results?",
-        "a": "Yes. Adjusting any effect parameter updates the canvas immediately so you can dial in the exact look."
+        "q": "Can I recolor logos or UI illustrations quickly?",
+        "a": "Yes. Rotating the hue wheel shifts every non-neutral color consistently while keeping luminance contrast balanced."
       },
       {
-        "q": "Does applying effects strip hidden EXIF camera metadata?",
-        "a": "Yes. Exporting through Canvas 2D writes fresh pixel data without carrying over GPS or device EXIF tags."
+        "q": "Is Hue Shift free with no uploads?",
+        "a": "Yes. All color-space transforms run strictly inside your browser tab."
       }
     ]
   },
@@ -2379,12 +2384,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 66,
     "recommendedRank": 46,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2431,12 +2436,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 67,
     "recommendedRank": 47,
     "relatedSlugs": [
-      "photo-editor",
+      "image-filters",
+      "grayscale-image",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -2485,12 +2490,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 68,
     "recommendedRank": 48,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -2537,12 +2542,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 69,
     "recommendedRank": 49,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2589,12 +2594,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 70,
     "recommendedRank": 50,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2641,12 +2646,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 71,
     "recommendedRank": 51,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2693,12 +2698,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 72,
     "recommendedRank": 52,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2745,12 +2750,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 73,
     "recommendedRank": 53,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2796,12 +2801,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 74,
     "recommendedRank": 54,
     "relatedSlugs": [
+      "image-crop",
+      "image-rotate",
+      "jpg-to-png",
+      "png-to-jpg",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2848,12 +2853,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 75,
     "recommendedRank": 55,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2900,12 +2905,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 76,
     "recommendedRank": 56,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -2952,12 +2957,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 77,
     "recommendedRank": 57,
     "relatedSlugs": [
-      "photo-editor",
+      "image-crop",
+      "image-rotate",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-geometry",
     "preset": {
@@ -3004,12 +3009,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 78,
     "recommendedRank": 58,
     "relatedSlugs": [
-      "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webcam-photo",
+      "noise-texture-generator",
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -3056,12 +3061,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 79,
     "recommendedRank": 59,
     "relatedSlugs": [
-      "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webcam-photo",
+      "noise-texture-generator",
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -3108,12 +3113,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 80,
     "recommendedRank": 60,
     "relatedSlugs": [
-      "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webcam-photo",
+      "noise-texture-generator",
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -3160,12 +3165,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 81,
     "recommendedRank": 61,
     "relatedSlugs": [
-      "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webcam-photo",
+      "noise-texture-generator",
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -3212,12 +3217,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 82,
     "recommendedRank": 62,
     "relatedSlugs": [
-      "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webcam-photo",
+      "noise-texture-generator",
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "screenshot-studio",
     "preset": {
@@ -3264,12 +3269,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 83,
     "recommendedRank": 63,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "png-to-jpg",
+      "jpg-to-webp",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3316,12 +3321,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 84,
     "recommendedRank": 64,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "jpg-to-webp",
+      "png-to-webp",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3368,12 +3373,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 85,
     "recommendedRank": 65,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "png-to-webp",
+      "webp-to-jpg",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3420,12 +3425,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 86,
     "recommendedRank": 66,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webp-to-jpg",
+      "webp-to-png",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3472,12 +3477,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 87,
     "recommendedRank": 67,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "webp-to-png",
+      "gif-maker",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3526,12 +3531,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 88,
     "recommendedRank": 68,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "gif-maker",
+      "favicon-generator",
+      "photo-editor",
+      "screenshot-studio"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3619,12 +3624,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 89,
     "recommendedRank": 69,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3672,12 +3677,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 90,
     "recommendedRank": 70,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3725,12 +3730,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 91,
     "recommendedRank": 71,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3777,12 +3782,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 92,
     "recommendedRank": 72,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -3830,12 +3835,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 93,
     "recommendedRank": 73,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "favicon-generator",
+      "image-to-ico",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -3884,12 +3889,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 94,
     "recommendedRank": 74,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "image-to-ico",
+      "remove-background",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -3938,12 +3943,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 95,
     "recommendedRank": 75,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -3989,12 +3994,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 96,
     "recommendedRank": 76,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "remove-background",
+      "meme-generator",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4043,12 +4048,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 97,
     "recommendedRank": 77,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4094,12 +4099,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 98,
     "recommendedRank": 78,
     "relatedSlugs": [
+      "image-pixelate",
+      "image-watermark",
+      "meme-generator",
+      "add-text-to-image",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4146,12 +4151,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 99,
     "recommendedRank": 79,
     "relatedSlugs": [
-      "photo-editor",
+      "image-pixelate",
+      "image-watermark",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4199,12 +4204,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 100,
     "recommendedRank": 80,
     "relatedSlugs": [
-      "photo-editor",
+      "image-pixelate",
+      "image-watermark",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4251,12 +4256,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 101,
     "recommendedRank": 81,
     "relatedSlugs": [
-      "photo-editor",
+      "image-pixelate",
+      "image-watermark",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4303,12 +4308,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 102,
     "recommendedRank": 82,
     "relatedSlugs": [
+      "image-pixelate",
+      "image-watermark",
+      "add-text-to-image",
+      "image-to-ascii",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4356,12 +4361,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 103,
     "recommendedRank": 83,
     "relatedSlugs": [
-      "photo-editor",
+      "image-pixelate",
+      "image-watermark",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4407,12 +4412,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 104,
     "recommendedRank": 84,
     "relatedSlugs": [
+      "image-pixelate",
+      "image-watermark",
+      "image-to-ascii",
+      "placeholder-image",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-annotate-bg",
     "preset": {
@@ -4461,12 +4466,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 105,
     "recommendedRank": 85,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "placeholder-image",
+      "image-to-base64",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4518,12 +4523,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 106,
     "recommendedRank": 86,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4573,12 +4578,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 107,
     "recommendedRank": 87,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "image-to-base64",
+      "svg-to-png",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4627,12 +4632,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 108,
     "recommendedRank": 88,
     "relatedSlugs": [
+      "remove-metadata",
+      "image-metadata",
+      "svg-to-png",
+      "color-blindness-simulator",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -4681,12 +4686,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 109,
     "recommendedRank": 89,
     "relatedSlugs": [
-      "photo-editor",
-      "screenshot-studio",
       "image-compress",
       "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio",
+      "webcam-photo",
+      "photo-editor",
+      "image-resize"
     ],
     "engineId": "image-convert-compress",
     "preset": {
@@ -4737,12 +4742,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 110,
     "recommendedRank": 90,
     "relatedSlugs": [
-      "photo-editor",
+      "pdf-to-images",
+      "images-to-pdf",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -4791,12 +4796,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 111,
     "recommendedRank": 91,
     "relatedSlugs": [
+      "clamp-generator",
+      "px-to-rem",
+      "color-blindness-simulator",
+      "pattern-generator",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -4843,12 +4848,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 112,
     "recommendedRank": 92,
     "relatedSlugs": [
+      "image-filters",
+      "grayscale-image",
+      "pattern-generator",
+      "noise-texture-generator",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "image-effects",
     "preset": {
@@ -4897,12 +4902,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 113,
     "recommendedRank": 93,
     "relatedSlugs": [
-      "photo-editor",
+      "pattern-generator",
+      "noise-texture-generator",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -4951,12 +4956,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 114,
     "recommendedRank": 94,
     "relatedSlugs": [
-      "photo-editor",
+      "pattern-generator",
+      "noise-texture-generator",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -5004,12 +5009,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 115,
     "recommendedRank": 95,
     "relatedSlugs": [
+      "noise-texture-generator",
+      "gradient-generator",
+      "webcam-photo",
+      "color-blindness-simulator",
       "photo-editor",
-      "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "screenshot-studio"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -5057,12 +5062,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 116,
     "recommendedRank": 96,
     "relatedSlugs": [
+      "pattern-generator",
+      "gradient-generator",
+      "webcam-photo",
       "photo-editor",
       "screenshot-studio",
-      "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "image-compress"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -5111,12 +5116,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 117,
     "recommendedRank": 97,
     "relatedSlugs": [
-      "photo-editor",
+      "pattern-generator",
+      "noise-texture-generator",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -5165,12 +5170,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 118,
     "recommendedRank": 98,
     "relatedSlugs": [
-      "photo-editor",
+      "remove-metadata",
+      "image-metadata",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "photo-editor",
+      "image-convert"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -5218,12 +5223,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 119,
     "recommendedRank": 99,
     "relatedSlugs": [
+      "screen-recorder",
+      "webcam-recorder",
       "photo-editor",
       "screenshot-studio",
       "image-compress",
-      "image-convert",
-      "image-resize",
-      "pdf-to-images"
+      "image-convert"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -5268,12 +5273,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 120,
     "recommendedRank": 100,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5318,11 +5323,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 101,
     "relatedSlugs": [
       "pdf-merge",
-      "pdf-editor",
       "pdf-split",
+      "pdf-editor",
+      "pdf-resize",
       "pdf-unlock",
-      "pdf-to-images",
-      "pdf-redact"
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5367,11 +5372,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 102,
     "relatedSlugs": [
       "pdf-compress",
-      "pdf-editor",
       "pdf-split",
+      "pdf-editor",
+      "pdf-resize",
       "pdf-unlock",
-      "pdf-to-images",
-      "pdf-redact"
+      "pdf-to-images"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5401,7 +5406,8 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "pdf-editor",
     "title": "PDF Editor",
     "description": "Inspect, reorder, rotate, extract, annotate, and sign PDF pages visually in your browser without uploading documents.",
-    "seoTitle": "PDF Editor — Organize, Rotate, Annotate & Sign PDFs | BrikTools",
+    "seoTitle": "Free PDF Editor Online — Organize, Rotate, Annotate & Sign | BrikTools",
+    "seoDescription": "Edit PDFs free online with no signup and zero file uploads. Reorder, rotate, delete, annotate, and sign PDF pages locally in your browser using pdf-lib.",
     "answerSummary": "PDF Editor gives you a visual page workspace to organize, rotate, duplicate, reverse, extract, annotate, and sign PDF documents completely client-side. Built on PDF.js for crisp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when rearranging or extracting pages. Whether you need to drop blank pages, apply a signature, or reorder a contract deck, every byte stays in browser memory with zero uploads.",
     "supportedFormats": [
       "PDF"
@@ -5416,12 +5422,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 3,
     "recommendedRank": 103,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
+      "pdf-viewer",
+      "pdf-extract",
       "pdf-split",
       "pdf-unlock",
-      "pdf-to-images",
-      "pdf-redact"
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5467,9 +5473,9 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
-      "pdf-editor",
       "pdf-unlock",
       "pdf-to-images",
+      "pdf-editor",
       "pdf-redact"
     ],
     "engineId": "pdf-assembly",
@@ -5517,10 +5523,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
       "pdf-to-images",
-      "pdf-redact"
+      "pdf-redact",
+      "pdf-editor",
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5567,10 +5573,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "images-to-pdf",
+      "pdf-viewer",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -5614,12 +5620,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 127,
     "recommendedRank": 107,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-extract",
+      "pdf-delete-pages",
+      "images-to-pdf",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5663,12 +5669,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 128,
     "recommendedRank": 108,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-delete-pages",
+      "pdf-reorder",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5712,12 +5718,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 129,
     "recommendedRank": 109,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-reorder",
+      "pdf-rotate",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5761,12 +5767,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 130,
     "recommendedRank": 110,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-rotate",
+      "pdf-annotate",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5810,12 +5816,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 131,
     "recommendedRank": 111,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-annotate",
+      "pdf-sign",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5860,12 +5866,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 132,
     "recommendedRank": 112,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5910,12 +5916,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 133,
     "recommendedRank": 113,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -5960,12 +5966,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 134,
     "recommendedRank": 114,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6009,12 +6015,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 135,
     "recommendedRank": 115,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-sign",
+      "pdf-to-text",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6058,12 +6064,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 136,
     "recommendedRank": 116,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-compress",
+      "pdf-merge"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6113,12 +6119,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 137,
     "recommendedRank": 117,
     "relatedSlugs": [
+      "pdf-inspector",
+      "pdf-remove-metadata",
+      "pdf-sign",
+      "pdf-annotate",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6167,12 +6173,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 138,
     "recommendedRank": 118,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-remove-metadata",
+      "pdf-watermark",
+      "pdf-sign",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6222,12 +6228,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 139,
     "recommendedRank": 119,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-watermark",
+      "pdf-page-numbers",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6277,12 +6283,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 140,
     "recommendedRank": 120,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6328,10 +6334,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-page-numbers",
+      "pdf-compare",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6377,10 +6383,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-compare",
+      "pdf-flatten",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6425,12 +6431,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 143,
     "recommendedRank": 123,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6475,12 +6481,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 144,
     "recommendedRank": 124,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -6529,12 +6535,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 145,
     "recommendedRank": 125,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-flatten",
+      "text-to-pdf",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6582,9 +6588,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6632,9 +6638,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6682,9 +6688,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6730,10 +6736,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "text-to-pdf",
+      "markdown-to-pdf",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -6783,12 +6789,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 150,
     "recommendedRank": 130,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6838,12 +6844,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 151,
     "recommendedRank": 131,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6893,12 +6899,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 152,
     "recommendedRank": 132,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -6948,12 +6954,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 153,
     "recommendedRank": 133,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7003,12 +7009,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 154,
     "recommendedRank": 134,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7058,12 +7064,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 155,
     "recommendedRank": 135,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7113,12 +7119,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 156,
     "recommendedRank": 136,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7169,12 +7175,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 157,
     "recommendedRank": 137,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "markdown-to-pdf",
+      "docx-to-pdf",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7221,12 +7227,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 158,
     "recommendedRank": 138,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "docx-to-pdf",
+      "pptx-to-pdf",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7272,12 +7278,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 159,
     "recommendedRank": 139,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pptx-to-pdf",
+      "html-to-pdf",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7327,12 +7333,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 160,
     "recommendedRank": 140,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "html-to-pdf",
+      "pdf-to-html",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7383,12 +7389,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 161,
     "recommendedRank": 141,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-to-html",
+      "pdf-to-jpg",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7438,12 +7444,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 162,
     "recommendedRank": 142,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7492,12 +7498,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 163,
     "recommendedRank": 143,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-to-jpg",
+      "pdf-to-png",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7542,12 +7548,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 164,
     "recommendedRank": 144,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -7597,12 +7603,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 165,
     "recommendedRank": 145,
     "relatedSlugs": [
-      "pdf-compress",
+      "pdf-to-text",
+      "pdf-inspector",
       "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7651,12 +7657,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 166,
     "recommendedRank": 146,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-to-png",
+      "pdf-protect",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7705,12 +7711,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 167,
     "recommendedRank": 147,
     "relatedSlugs": [
+      "pdf-to-text",
+      "pdf-inspector",
+      "pdf-protect",
+      "pdf-booklet",
       "pdf-compress",
-      "pdf-merge",
-      "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-merge"
     ],
     "engineId": "pdf-convert-inspect",
     "preset": {
@@ -7755,12 +7761,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 168,
     "recommendedRank": 148,
     "relatedSlugs": [
-      "pdf-compress",
-      "pdf-merge",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-viewer",
+      "pdf-merge",
+      "pdf-resize",
+      "pdf-compress",
+      "pdf-split"
     ],
     "engineId": "pdf-studio",
     "preset": {
@@ -7807,10 +7813,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-booklet",
+      "pdf-crop",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7859,9 +7865,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7910,9 +7916,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -7960,9 +7966,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8008,10 +8014,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-crop",
+      "pdf-resize",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8057,10 +8063,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-resize",
+      "pdf-booklet",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8106,10 +8112,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "pdf-compress",
       "pdf-merge",
+      "pdf-crop",
+      "pdf-booklet",
       "pdf-editor",
-      "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-split"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8157,9 +8163,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8207,9 +8213,9 @@ export const TOOLS: ToolDefinition[] = [
       "pdf-compress",
       "pdf-merge",
       "pdf-editor",
+      "pdf-resize",
       "pdf-split",
-      "pdf-unlock",
-      "pdf-to-images"
+      "pdf-unlock"
     ],
     "engineId": "pdf-assembly",
     "preset": {
@@ -8261,12 +8267,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 5,
     "recommendedRank": 158,
     "relatedSlugs": [
+      "json-validator",
+      "json-viewer",
       "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv",
-      "json-validator"
+      "csv-to-json"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8314,12 +8320,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 179,
     "recommendedRank": 159,
     "relatedSlugs": [
-      "json-formatter",
+      "statistics-calculator",
+      "standard-deviation",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv",
-      "json-validator"
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -8369,12 +8375,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 180,
     "recommendedRank": 160,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8426,11 +8432,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 161,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
       "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-to-json"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -8481,10 +8487,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 6,
     "recommendedRank": 162,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-sort-filter",
       "csv-to-json",
+      "mock-data-generator",
+      "json-formatter",
       "json-to-csv",
       "json-validator"
     ],
@@ -8536,12 +8542,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 183,
     "recommendedRank": 163,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8590,12 +8596,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 184,
     "recommendedRank": 164,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8645,12 +8651,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 185,
     "recommendedRank": 165,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8700,12 +8706,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 186,
     "recommendedRank": 166,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8755,12 +8761,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 187,
     "recommendedRank": 167,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8810,12 +8816,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 188,
     "recommendedRank": 168,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8864,11 +8870,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 189,
     "recommendedRank": 169,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-to-json",
       "json-to-csv",
+      "mock-data-generator",
+      "json-formatter",
       "json-validator"
     ],
     "engineId": "csv-studio",
@@ -8920,12 +8926,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 190,
     "recommendedRank": 170,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
       "json-to-csv",
-      "json-validator"
+      "json-validator",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -8976,12 +8982,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 191,
     "recommendedRank": 171,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-validator"
+      "json-validator",
+      "json-viewer",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9034,11 +9040,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 172,
     "relatedSlugs": [
       "json-formatter",
+      "json-viewer",
+      "json-schema",
+      "json-to-csv",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9091,11 +9097,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 173,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-schema",
+      "json-diff",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9148,11 +9154,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 174,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-diff",
+      "tsv-to-csv",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9205,11 +9211,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 175,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "tsv-to-csv",
+      "csv-delimiter-converter",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9260,12 +9266,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 196,
     "recommendedRank": 176,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-delimiter-converter",
+      "csv-validator",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9315,12 +9321,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 197,
     "recommendedRank": 177,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9369,12 +9375,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 198,
     "recommendedRank": 178,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-validator",
+      "csv-formatter",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9425,12 +9431,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 199,
     "recommendedRank": 179,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-formatter",
+      "statistics-calculator",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9479,12 +9485,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 200,
     "recommendedRank": 180,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "statistics-calculator",
+      "standard-deviation",
+      "json-formatter",
+      "mock-data-generator"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -9532,12 +9538,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 201,
     "recommendedRank": 181,
     "relatedSlugs": [
-      "json-formatter",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "standard-deviation",
+      "percentile-calculator",
+      "csv-formatter",
+      "json-formatter",
+      "csv-analyzer"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9584,12 +9590,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 202,
     "recommendedRank": 182,
     "relatedSlugs": [
-      "json-formatter",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "statistics-calculator",
+      "percentile-calculator",
+      "yaml-json",
+      "json-formatter",
+      "csv-analyzer"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9636,12 +9642,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 203,
     "recommendedRank": 183,
     "relatedSlugs": [
-      "json-formatter",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "statistics-calculator",
+      "yaml-json",
+      "json-minifier",
+      "json-formatter",
+      "csv-analyzer"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -9694,11 +9700,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 184,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-minifier",
+      "json-escape",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9751,11 +9757,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 185,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-escape",
+      "json-unescape",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9807,11 +9813,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 186,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
       "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-to-json"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9863,11 +9869,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 187,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
       "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-to-json"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9919,11 +9925,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 188,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
       "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-to-json"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -9976,11 +9982,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 189,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-unescape",
+      "json-path",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -10033,11 +10039,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 190,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-path",
+      "json-to-typescript",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -10090,11 +10096,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 191,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "json-to-typescript",
+      "csv-to-sql",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -10147,11 +10153,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 192,
     "relatedSlugs": [
       "json-formatter",
+      "json-validator",
+      "csv-to-sql",
+      "json-path",
       "mock-data-generator",
-      "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-analyzer"
     ],
     "engineId": "json-studio",
     "preset": {
@@ -10203,10 +10209,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 213,
     "recommendedRank": 193,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
+      "json-formatter",
+      "mock-data-generator",
       "csv-to-json",
       "json-to-csv"
     ],
@@ -10259,12 +10265,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 214,
     "recommendedRank": 194,
     "relatedSlugs": [
-      "json-formatter",
-      "mock-data-generator",
       "csv-analyzer",
       "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "mock-data-generator",
+      "csv-to-sql",
+      "json-formatter",
+      "csv-to-json"
     ],
     "engineId": "csv-studio",
     "preset": {
@@ -10313,12 +10319,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 215,
     "recommendedRank": 195,
     "relatedSlugs": [
-      "json-formatter",
       "mock-data-generator",
+      "statistics-calculator",
       "csv-analyzer",
-      "csv-sort-filter",
-      "csv-to-json",
-      "json-to-csv"
+      "csv-to-sql",
+      "json-formatter",
+      "csv-sort-filter"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -10369,12 +10375,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 216,
     "recommendedRank": 196,
     "relatedSlugs": [
-      "json-formatter",
-      "base64",
       "timestamp-converter",
+      "jwt-decoder",
+      "base64",
+      "json-formatter",
       "color-tools",
-      "mock-data-generator",
-      "contrast-checker"
+      "mock-data-generator"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -10425,12 +10431,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 217,
     "recommendedRank": 197,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
+      "base64-decode",
+      "url-encoder",
       "timestamp-converter",
       "color-tools",
-      "mock-data-generator",
-      "contrast-checker"
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -10480,12 +10486,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 218,
     "recommendedRank": 198,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
+      "jwt-decoder",
       "color-tools",
       "mock-data-generator",
-      "contrast-checker"
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -10535,12 +10541,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 7,
     "recommendedRank": 199,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
+      "contrast-checker",
+      "palette-generator",
       "mock-data-generator",
-      "contrast-checker"
+      "timestamp-converter",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "color-suite",
     "preset": {
@@ -10590,12 +10596,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 220,
     "recommendedRank": 200,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
       "color-tools",
-      "mock-data-generator"
+      "palette-generator",
+      "url-cleaner",
+      "regex-tester",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "color-suite",
     "preset": {
@@ -10645,12 +10651,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 221,
     "recommendedRank": 201,
     "relatedSlugs": [
+      "http-status",
+      "mime-lookup",
+      "regex-tester",
+      "diff-checker",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -10697,12 +10703,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 13,
     "recommendedRank": 202,
     "relatedSlugs": [
+      "diff-checker",
+      "jwt-decoder",
+      "url-cleaner",
+      "contrast-checker",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "regex-suite",
     "preset": {
@@ -10750,12 +10756,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 223,
     "recommendedRank": 203,
     "relatedSlugs": [
-      "json-formatter",
+      "regex-tester",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "regex-suite",
     "preset": {
@@ -10805,12 +10811,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 224,
     "recommendedRank": 204,
     "relatedSlugs": [
+      "sql-formatter",
+      "yaml-formatter",
+      "jwt-decoder",
+      "base64-decode",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -10863,12 +10869,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 225,
     "recommendedRank": 205,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "url-encoder",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -10967,12 +10973,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 226,
     "recommendedRank": 206,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "url-encoder",
+      "html-entities",
+      "jwt-decoder",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -11075,12 +11081,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 227,
     "recommendedRank": 207,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "html-entities",
+      "hash-generator",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -11131,12 +11137,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 228,
     "recommendedRank": 208,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -11186,12 +11192,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 229,
     "recommendedRank": 209,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "hash-generator",
+      "nanoid-generator",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -11242,12 +11248,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 230,
     "recommendedRank": 210,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -11296,12 +11302,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 231,
     "recommendedRank": 211,
     "relatedSlugs": [
+      "file-hash",
+      "totp-generator",
+      "nanoid-generator",
+      "sql-formatter",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -11351,12 +11357,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 232,
     "recommendedRank": 212,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "sql-formatter",
+      "yaml-formatter",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -11406,12 +11412,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 233,
     "recommendedRank": 213,
     "relatedSlugs": [
+      "diff-checker",
+      "yaml-formatter",
+      "yaml-json",
+      "nanoid-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -11462,12 +11468,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 234,
     "recommendedRank": 214,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -11517,12 +11523,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 235,
     "recommendedRank": 215,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "yaml-json",
+      "xml-formatter",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -11571,12 +11577,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 236,
     "recommendedRank": 216,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "xml-validator",
+      "cron-helper",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -11605,9 +11611,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "xml-validator",
     "title": "XML Validator",
-    "description": "Check that XML is well-formed",
-    "canonicalSlug": "xml-formatter",
-    "answerSummary": "XML Validator is a free online tool that provides xml validator formatting, minification, diffing, or live sandboxed execution directly in your browser. It supports HTML, CSS, JS, SQL, XML, YAML inputs and outputs using sql-formatter, DOMPurify, diff, and sandboxed iframe preview with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Validate XML syntax, detect unclosed or mismatched tags, and pretty-print XML locally.",
+    "seoTitle": "Free XML Validator Online — Check Syntax & Format XML Locally | BrikTools",
+    "seoDescription": "Validate XML syntax free online with no uploads. Catch unclosed tags, mismatched elements, and parse errors locally in your browser with instant pretty-printing.",
+    "answerSummary": "XML Validator checks XML documents, SOAP payloads, RSS feeds, and SVG files for well-formed syntax directly inside your browser. Paste or upload XML to catch unclosed tags, mismatched closing elements, invalid attribute quotes, and stray ampersands with clear diagnostic messages, then format or minify the output in one click. Because parsing runs strictly client-side via DOMParser, sensitive configuration files and API schemas never leave your computer.",
     "supportedFormats": [
       "HTML",
       "CSS",
@@ -11626,34 +11633,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 237,
     "recommendedRank": 217,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "cron-helper",
+      "http-status",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
       "mode": "xml-validator"
     },
     "howToSteps": [
-      "Paste source code, SQL queries, XML, or comparison snippets into XML Validator.",
-      "Choose indentation, SQL dialect, minification, or live sandbox preview options.",
-      "Copy the formatted code, inspect line diffs, or download the result locally."
+      "Paste raw XML or load a local .xml, .xsd, or .svg file into XML Validator.",
+      "Inspect instant well-formedness validation results and pinpoint any malformed tags or syntax errors.",
+      "Pretty-print with 2-space or 4-space indentation, or minify and copy the clean XML locally."
     ],
     "faqs": [
       {
-        "q": "Which SQL dialects does XML Validator support?",
-        "a": "SQL formatting powered by sql-formatter supports Standard SQL, PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL."
+        "q": "Are private XML config files or sitemaps sent to an external server?",
+        "a": "No. Validation and formatting run 100% locally in your browser using native DOMParser and client-side serialization."
       },
       {
-        "q": "Is the HTML/JS playground isolated safely?",
-        "a": "Yes. Live HTML/CSS/JS previews render inside a sandboxed iframe and HTML previews sanitize untrusted markup."
+        "q": "What errors can XML Validator catch?",
+        "a": "It detects missing closing tags, mismatched tag names, unescaped special characters, duplicate attributes, and malformed XML declarations."
       },
       {
-        "q": "Does proprietary source code leave my machine?",
-        "a": "No. Formatting, minifying, and diffing run 100% locally in your browser."
+        "q": "Can I both validate and format XML in one tool?",
+        "a": "Yes. Valid XML can be beautified with custom indentation or minified right after checking syntax."
       }
     ]
   },
@@ -11683,12 +11690,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 238,
     "recommendedRank": 218,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "http-status",
+      "mime-lookup",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -11830,12 +11837,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 239,
     "recommendedRank": 219,
     "relatedSlugs": [
+      "url-cleaner",
+      "mime-lookup",
+      "user-agent",
+      "cron-helper",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -11884,12 +11891,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 240,
     "recommendedRank": 220,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "user-agent",
+      "keyboard-tester",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -11938,12 +11945,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 241,
     "recommendedRank": 221,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "keyboard-tester",
+      "hex-encoder",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -11993,12 +12000,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 242,
     "recommendedRank": 222,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -12047,12 +12054,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 243,
     "recommendedRank": 223,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "hex-encoder",
+      "binary-converter",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -12102,12 +12109,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 244,
     "recommendedRank": 224,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "binary-converter",
+      "ascii-converter",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12158,12 +12165,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 245,
     "recommendedRank": 225,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12213,12 +12220,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 246,
     "recommendedRank": 226,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "ascii-converter",
+      "unicode-converter",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12268,12 +12275,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 247,
     "recommendedRank": 227,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "unicode-converter",
+      "base32-encoder",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12324,12 +12331,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 248,
     "recommendedRank": 228,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12379,12 +12386,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 249,
     "recommendedRank": 229,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "base32-encoder",
+      "rot13",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12435,12 +12442,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 250,
     "recommendedRank": 230,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12490,12 +12497,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 251,
     "recommendedRank": 231,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "rot13",
+      "morse-code",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12545,12 +12552,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 252,
     "recommendedRank": 232,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "morse-code",
+      "json-minifier",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12600,12 +12607,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 253,
     "recommendedRank": 233,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "json-minifier",
+      "json-escape",
+      "json-formatter",
+      "uuid-generator"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12657,12 +12664,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 254,
     "recommendedRank": 234,
     "relatedSlugs": [
-      "json-formatter",
-      "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64-decode",
+      "uuid-generator",
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "encoding-bytes",
     "preset": {
@@ -12710,12 +12717,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 255,
     "recommendedRank": 235,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "utm-builder",
+      "http-client",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -12764,12 +12771,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 256,
     "recommendedRank": 236,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -12818,12 +12825,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 257,
     "recommendedRank": 237,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -12872,12 +12879,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 258,
     "recommendedRank": 238,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -12927,12 +12934,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 259,
     "recommendedRank": 239,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "http-client",
+      "curl-converter",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -12980,12 +12987,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 260,
     "recommendedRank": 240,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "curl-converter",
+      "curl-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -13033,12 +13040,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 261,
     "recommendedRank": 241,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "curl-generator",
+      "fetch-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -13067,9 +13074,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "curl-generator",
     "title": "cURL Generator",
-    "description": "Build a cURL command from a request form",
-    "canonicalSlug": "curl-converter",
-    "answerSummary": "cURL Generator is a free online tool that handles curl generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Construct properly escaped cURL commands with headers, auth tokens, and JSON payloads locally.",
+    "seoTitle": "Free cURL Generator Online — Build API cURL Commands Locally | BrikTools",
+    "seoDescription": "Build cURL commands free online with custom HTTP methods, headers, bearer tokens, and JSON bodies. Runs 100% locally in your browser so API keys stay private.",
+    "answerSummary": "cURL Generator builds clean, copy-ready terminal cURL commands from your HTTP method, endpoint URL, query parameters, custom headers, Bearer authentication, and JSON request body. Proper single-quote shell escaping prevents syntax errors when pasting commands into bash or zsh. Designed for backend engineers and API debugging, every token, header, and payload stays strictly inside your browser tab with zero server transmission and no sign-up.",
     "supportedFormats": [
       "URL",
       "CIDR",
@@ -13087,43 +13095,44 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 262,
     "recommendedRank": 242,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "fetch-generator",
+      "git-commands",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
       "mode": "curl-generator"
     },
     "howToSteps": [
-      "Input a URL, IP/CIDR block, cURL command, or permission flags into cURL Generator.",
-      "Adjust parameters, query parameters, or target client language (fetch, axios, HTTPie).",
-      "Copy the calculated network ranges, octal/symbolic permissions, or generated code."
+      "Select an HTTP method (GET, POST, PUT, PATCH, DELETE) and enter your target endpoint URL.",
+      "Add HTTP headers, Bearer or Basic auth fields, and an optional JSON or form request body.",
+      "Copy the properly escaped terminal cURL command directly to your clipboard."
     ],
     "faqs": [
       {
-        "q": "Does cURL Generator calculate exact CIDR netmasks and host ranges?",
-        "a": "Yes. Bitwise IPv4 and IPv6 calculators compute network address, broadcast address, wildcard mask, and usable host counts."
+        "q": "Are my API keys or Bearer tokens safe in cURL Generator?",
+        "a": "Yes. Commands are assembled purely in local browser JavaScript with zero backend logging or external network requests."
       },
       {
-        "q": "Can URL tools strip UTM tracking parameters in bulk?",
-        "a": "Yes. URL and UTM cleaners parse query strings cleanly and remove tracking keys while preserving core parameters."
+        "q": "Does it automatically escape quotes in JSON payloads?",
+        "a": "Yes. JSON bodies and header strings are shell-escaped so commands run cleanly in macOS, Linux, and Windows terminals."
       },
       {
-        "q": "Do HTTP snippet generators make live network calls?",
-        "a": "No, code and cURL generators format request snippets locally unless you explicitly trigger a browser fetch in HTTP Client."
+        "q": "Can I also convert existing cURL commands to Fetch?",
+        "a": "Yes. You can switch between cURL builder and Fetch/Axios conversion in the same workspace."
       }
     ]
   },
   {
     "slug": "fetch-generator",
     "title": "Fetch Generator",
-    "description": "Fetch Generator client-side with instant live output and one-click copy.",
-    "canonicalSlug": "curl-converter",
-    "answerSummary": "Fetch Generator is a free online tool that handles fetch generator parsing, subnet/CIDR math, Unix chmod permissions, and HTTP/cURL snippet generation. It supports URL, CIDR, IPv4/IPv6, cURL, JSON inputs and outputs using client-side bitwise IP/CIDR math and URL/cURL parsers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Convert cURL commands or HTTP parameters into clean JavaScript fetch() snippets locally.",
+    "seoTitle": "Free Fetch Generator Online — cURL to JavaScript fetch() | BrikTools",
+    "seoDescription": "Generate clean JavaScript and TypeScript fetch() requests from cURL commands or HTTP inputs free online. 100% local in your browser with zero token uploads.",
+    "answerSummary": "Fetch Generator converts cURL commands or structured HTTP parameters into modern async JavaScript and TypeScript fetch() code in real time. Paste a cURL snippet from Chrome DevTools or API docs to extract the URL, method, headers, and JSON body into clean browser-ready or Node 20+ fetch() code. Because parsing happens 100% client-side, authorization headers and staging URLs never leave your workstation.",
     "supportedFormats": [
       "URL",
       "CIDR",
@@ -13141,34 +13150,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 263,
     "recommendedRank": 243,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "git-commands",
+      "ascii-table",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
       "mode": "fetch-generator"
     },
     "howToSteps": [
-      "Input a URL, IP/CIDR block, cURL command, or permission flags into Fetch Generator.",
-      "Adjust parameters, query parameters, or target client language (fetch, axios, HTTPie).",
-      "Copy the calculated network ranges, octal/symbolic permissions, or generated code."
+      "Paste a cURL command or enter your HTTP method, URL, headers, and body in Fetch Generator.",
+      "Inspect the generated async fetch() snippet with headers, method, and JSON.stringify() payload.",
+      "Copy the ready-to-run JavaScript or TypeScript code directly into your project."
     ],
     "faqs": [
       {
-        "q": "Does Fetch Generator calculate exact CIDR netmasks and host ranges?",
-        "a": "Yes. Bitwise IPv4 and IPv6 calculators compute network address, broadcast address, wildcard mask, and usable host counts."
+        "q": "Can Fetch Generator parse Chrome DevTools \"Copy as cURL\" commands?",
+        "a": "Yes. Paste any standard bash cURL command to automatically extract headers, method, and payload into fetch() options."
       },
       {
-        "q": "Can URL tools strip UTM tracking parameters in bulk?",
-        "a": "Yes. URL and UTM cleaners parse query strings cleanly and remove tracking keys while preserving core parameters."
+        "q": "Are authorization tokens sent to a server during conversion?",
+        "a": "Never. All cURL parsing and code generation execute locally inside your browser tab."
       },
       {
-        "q": "Do HTTP snippet generators make live network calls?",
-        "a": "No, code and cURL generators format request snippets locally unless you explicitly trigger a browser fetch in HTTP Client."
+        "q": "Is Fetch Generator free without creating an account?",
+        "a": "Yes. It is completely free, instant, and works offline once loaded."
       }
     ]
   },
@@ -13195,12 +13204,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 264,
     "recommendedRank": 244,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -13249,12 +13258,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 265,
     "recommendedRank": 245,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -13303,12 +13312,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 266,
     "recommendedRank": 246,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -13357,12 +13366,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 267,
     "recommendedRank": 247,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "ascii-table",
+      "gitignore-generator",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13411,12 +13420,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 268,
     "recommendedRank": 248,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "gitignore-generator",
+      "semver-calculator",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13465,12 +13474,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 269,
     "recommendedRank": 249,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "semver-calculator",
+      "csv-to-sql",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13520,12 +13529,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 270,
     "recommendedRank": 250,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13575,12 +13584,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 271,
     "recommendedRank": 251,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13630,12 +13639,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 272,
     "recommendedRank": 252,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "csv-to-sql",
+      "html-formatter",
+      "json-formatter",
+      "base64"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13686,12 +13695,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 273,
     "recommendedRank": 253,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13741,12 +13750,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 274,
     "recommendedRank": 254,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -13797,12 +13806,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 275,
     "recommendedRank": 255,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -13853,12 +13862,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 276,
     "recommendedRank": 256,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -13906,12 +13915,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 277,
     "recommendedRank": 257,
     "relatedSlugs": [
-      "json-formatter",
+      "mock-data-generator",
+      "statistics-calculator",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "stats-mock-data",
     "preset": {
@@ -13960,12 +13969,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 278,
     "recommendedRank": 258,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "css-formatter",
+      "html-playground",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14015,12 +14024,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 279,
     "recommendedRank": 259,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14070,12 +14079,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 280,
     "recommendedRank": 260,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "html-playground",
+      "javascript-playground",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14125,12 +14134,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 281,
     "recommendedRank": 261,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14179,12 +14188,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 282,
     "recommendedRank": 262,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "javascript-playground",
+      "subnet-calculator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14235,12 +14244,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 283,
     "recommendedRank": 263,
     "relatedSlugs": [
-      "json-formatter",
+      "diff-checker",
+      "sql-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14289,12 +14298,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 284,
     "recommendedRank": 264,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "subnet-calculator",
+      "chmod-calculator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -14342,12 +14351,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 285,
     "recommendedRank": 265,
     "relatedSlugs": [
-      "json-formatter",
+      "regex-tester",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "regex-suite",
     "preset": {
@@ -14395,12 +14404,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 286,
     "recommendedRank": 266,
     "relatedSlugs": [
-      "json-formatter",
+      "regex-tester",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "regex-suite",
     "preset": {
@@ -14448,12 +14457,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 287,
     "recommendedRank": 267,
     "relatedSlugs": [
-      "json-formatter",
+      "regex-tester",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "og-image-maker",
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "regex-suite",
     "preset": {
@@ -14505,12 +14514,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 288,
     "recommendedRank": 268,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -14559,12 +14568,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 289,
     "recommendedRank": 269,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "chmod-calculator",
+      "code-to-image",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -14614,12 +14623,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 290,
     "recommendedRank": 270,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -14669,12 +14678,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 291,
     "recommendedRank": 271,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -14724,12 +14733,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 292,
     "recommendedRank": 272,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -14779,12 +14788,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 293,
     "recommendedRank": 273,
     "relatedSlugs": [
-      "json-formatter",
+      "url-cleaner",
+      "http-status",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -14835,12 +14844,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 294,
     "recommendedRank": 274,
     "relatedSlugs": [
+      "url-cleaner",
+      "http-status",
+      "code-to-image",
+      "favicon-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "http-url-network",
     "preset": {
@@ -15013,12 +15022,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 295,
     "recommendedRank": 275,
     "relatedSlugs": [
+      "diff-checker",
+      "sql-formatter",
+      "favicon-generator",
+      "placeholder-image",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "code-format-playground",
     "preset": {
@@ -15069,12 +15078,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 296,
     "recommendedRank": 276,
     "relatedSlugs": [
-      "json-formatter",
       "uuid-generator",
-      "base64",
       "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64",
+      "og-image-maker",
+      "json-formatter",
+      "color-tools"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -15122,12 +15131,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 297,
     "recommendedRank": 277,
     "relatedSlugs": [
+      "snake-case",
+      "slug-generator",
+      "json-diff",
+      "json-schema",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15176,12 +15185,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 298,
     "recommendedRank": 278,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15229,12 +15238,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 299,
     "recommendedRank": 279,
     "relatedSlugs": [
+      "camel-case",
+      "slug-generator",
+      "clamp-generator",
+      "json-diff",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15283,12 +15292,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 300,
     "recommendedRank": 280,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15336,12 +15345,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 301,
     "recommendedRank": 281,
     "relatedSlugs": [
+      "camel-case",
+      "snake-case",
+      "clamp-generator",
+      "hex-viewer",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15390,12 +15399,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 302,
     "recommendedRank": 282,
     "relatedSlugs": [
-      "json-formatter",
+      "text-cleaner",
+      "remove-duplicate-lines",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -15444,12 +15453,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 303,
     "recommendedRank": 283,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15498,12 +15507,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 304,
     "recommendedRank": 284,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15552,12 +15561,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 305,
     "recommendedRank": 285,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15606,12 +15615,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 306,
     "recommendedRank": 286,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15660,12 +15669,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 307,
     "recommendedRank": 287,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15714,12 +15723,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 308,
     "recommendedRank": 288,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15768,12 +15777,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 309,
     "recommendedRank": 289,
     "relatedSlugs": [
-      "json-formatter",
+      "camel-case",
+      "snake-case",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -15821,12 +15830,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 310,
     "recommendedRank": 290,
     "relatedSlugs": [
+      "px-to-rem",
+      "svg-to-png",
+      "hex-viewer",
+      "slug-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -15855,8 +15864,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "hex-viewer",
     "title": "Hex Viewer",
-    "description": "Raw bytes of any file in hex and ASCII, with search and an inspector",
-    "answerSummary": "Hex Viewer is a free online tool that handles hex viewer tasks for creating, browsing, and inspecting ZIP archives, magic bytes, hex dumps, and file comparisons. It supports ZIP, Binary, Any File inputs and outputs using JSZip archive engine and FileReader ArrayBuffer inspection with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Inspect raw binary bytes, magic signatures, offsets, and ASCII columns locally in your browser.",
+    "seoTitle": "Hex Viewer Online Free — Inspect Binary Hex & ASCII Locally | BrikTools",
+    "seoDescription": "Open and inspect any binary file in hex dump and ASCII columns free online. Zero uploads—files are read locally in your browser memory via FileReader.",
+    "answerSummary": "Hex Viewer lets developers, security analysts, and reverse engineers inspect the raw hexadecimal bytes, offset addresses, and printable ASCII representation of any local file right inside the browser. Drop firmware dumps, executables, PNGs, PDFs, or unknown binaries to check magic-byte file headers and byte offsets without installing desktop tools or uploading sensitive binaries to remote servers. Runs 100% locally with zero file uploads and instant search.",
     "supportedFormats": [
       "ZIP",
       "Binary",
@@ -15873,34 +15884,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 311,
     "recommendedRank": 291,
     "relatedSlugs": [
+      "file-inspector",
+      "zip-create",
+      "px-to-rem",
+      "number-base-converter",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "zip-file-tools",
     "preset": {
       "mode": "hex-viewer"
     },
     "howToSteps": [
-      "Drop files, folders, or a .zip archive into Hex Viewer.",
-      "Browse archive contents, inspect hex offsets and magic bytes, or compare file sizes and hashes.",
-      "Extract individual files or download a newly compressed ZIP archive locally."
+      "Drop any local file onto Hex Viewer to read its raw bytes directly in browser memory.",
+      "Browse offset addresses, 16-byte hexadecimal columns, and side-by-side ASCII decoding.",
+      "Inspect magic-byte headers or jump to offsets without uploading the file anywhere."
     ],
     "faqs": [
       {
-        "q": "How does Hex Viewer detect true file types?",
-        "a": "File type detectors inspect leading magic bytes in the ArrayBuffer rather than trusting filename extensions alone."
+        "q": "Are binary files uploaded to inspect their hex dump?",
+        "a": "Never. Hex Viewer reads bytes locally via browser ArrayBuffer APIs so proprietary binaries stay strictly on your machine."
       },
       {
-        "q": "Can I extract a single file from a multi-file ZIP without extracting everything?",
-        "a": "Yes. The ZIP browser lists every entry with compressed/uncompressed sizes and lets you download individual files."
+        "q": "Can Hex Viewer identify file types by magic bytes?",
+        "a": "Yes. The leading header bytes immediately reveal signatures like PNG, PDF, ZIP, ELF, or Mach-O alongside ASCII text."
       },
       {
-        "q": "Are large local archives ever uploaded?",
-        "a": "No. JSZip and ArrayBuffer inspection run strictly in browser memory."
+        "q": "Is there any file upload limit or account needed?",
+        "a": "No login is required and files never leave your device."
       }
     ]
   },
@@ -15927,12 +15938,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 312,
     "recommendedRank": 292,
     "relatedSlugs": [
+      "clamp-generator",
+      "svg-to-png",
+      "number-base-converter",
+      "secret-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -15982,12 +15993,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 313,
     "recommendedRank": 293,
     "relatedSlugs": [
-      "json-formatter",
+      "clamp-generator",
+      "px-to-rem",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -16037,12 +16048,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 314,
     "recommendedRank": 294,
     "relatedSlugs": [
-      "json-formatter",
+      "clamp-generator",
+      "px-to-rem",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -16092,12 +16103,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 315,
     "recommendedRank": 295,
     "relatedSlugs": [
-      "json-formatter",
+      "clamp-generator",
+      "px-to-rem",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -16145,12 +16156,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 316,
     "recommendedRank": 296,
     "relatedSlugs": [
+      "aspect-ratio",
+      "dpi-calculator",
+      "secret-generator",
+      "file-hash",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -16200,12 +16211,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 317,
     "recommendedRank": 297,
     "relatedSlugs": [
-      "json-formatter",
+      "secret-generator",
+      "password-generator",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -16234,9 +16245,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "secret-generator",
     "title": "Secret Generator",
-    "description": "Secret Generator client-side with instant live output and one-click copy.",
-    "canonicalSlug": "password-generator",
-    "answerSummary": "Secret Generator is a free online tool that generates cryptographically strong secret generator credentials using your browser's hardware-backed CSPRNG. It supports Plain Text, Hex, Base64, PIN inputs and outputs using Web Crypto crypto.getRandomValues() CSPRNG with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the password_generate MCP tool.",
+    "description": "Generate CSPRNG API secrets, JWT HMAC keys, hex strings, and Base64 tokens locally.",
+    "seoTitle": "Generate Secret & API Key Online — CSPRNG Local Tool | BrikTools",
+    "seoDescription": "Generate cryptographically secure API secrets, JWT signing keys, hex tokens, and Base64 secrets free online with Web Crypto CSPRNG. Zero network calls or logging.",
+    "answerSummary": "Secret Generator produces high-entropy API keys, JWT HS256/HS512 signing secrets, webhook tokens, hex strings, and URL-safe Base64 secrets locally using your browser’s Web Crypto crypto.getRandomValues() CSPRNG. Choose bit strength or character length, generate single or batch keys, and inspect exact entropy bits before copying. Ideal for .env configs and production credentials, nothing is ever logged, stored, or sent across the network.",
     "supportedFormats": [
       "Plain Text",
       "Hex",
@@ -16255,34 +16267,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 318,
     "recommendedRank": 298,
     "relatedSlugs": [
+      "password-generator",
+      "passphrase-generator",
+      "file-hash",
+      "totp-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "password-secret",
     "preset": {
       "mode": "secret-generator"
     },
     "howToSteps": [
-      "Choose length, character sets, word count, or encoding format in Secret Generator.",
-      "Inspect the calculated entropy bits and strength indicator in real time.",
-      "Copy the generated secret to your clipboard locally with zero network transmission."
+      "Choose secret format (API key, JWT secret, Hex, or Base64) and set your desired byte or character length.",
+      "Inspect the computed entropy bits and generate one or multiple random secrets locally.",
+      "Copy individual keys to your clipboard or download a local .txt batch without server exposure."
     ],
     "faqs": [
       {
-        "q": "Why is Web Crypto getRandomValues() required for Secret Generator?",
-        "a": "Unlike Math.random(), crypto.getRandomValues() pulls from your OS entropy pool and avoids modulo bias via rejection sampling."
+        "q": "How random are keys from Secret Generator?",
+        "a": "All secrets derive from window.crypto.getRandomValues(), backed by your operating system’s cryptographically secure entropy source."
       },
       {
-        "q": "Are generated passwords or API secrets ever logged or sent over the network?",
-        "a": "Never. Generation occurs strictly inside browser memory and disappears when you close the tab."
+        "q": "Is it safe to generate production JWT or webhook secrets here?",
+        "a": "Yes. Keys are generated exclusively inside volatile browser memory with zero network calls or analytics on secret values."
       },
       {
-        "q": "Can I generate batch secrets or hex/Base64 keys?",
-        "a": "Yes. You can adjust bit lengths and generate multiple cryptographically random tokens at once."
+        "q": "Can I generate secrets via CLI or MCP?",
+        "a": "Yes. The password_generate MCP tool supports local CSPRNG hex, Base64, and secret generation."
       }
     ]
   },
@@ -16310,12 +16322,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 319,
     "recommendedRank": 299,
     "relatedSlugs": [
+      "hash-generator",
+      "totp-generator",
+      "ssh-key-generator",
+      "secret-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -16364,12 +16376,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 320,
     "recommendedRank": 300,
     "relatedSlugs": [
+      "hash-generator",
+      "file-hash",
+      "ssh-key-generator",
+      "rsa-key-generator",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -16418,12 +16430,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 321,
     "recommendedRank": 301,
     "relatedSlugs": [
-      "json-formatter",
+      "hash-generator",
+      "file-hash",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "json-formatter",
+      "timestamp-converter"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -16471,12 +16483,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 322,
     "recommendedRank": 302,
     "relatedSlugs": [
+      "hash-generator",
+      "file-hash",
+      "rsa-key-generator",
+      "og-image-maker",
       "json-formatter",
-      "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "uuid-generator"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -16524,12 +16536,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 323,
     "recommendedRank": 303,
     "relatedSlugs": [
+      "hash-generator",
+      "file-hash",
+      "og-image-maker",
       "json-formatter",
       "uuid-generator",
-      "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "base64"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -16576,12 +16588,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 324,
     "recommendedRank": 304,
     "relatedSlugs": [
+      "social-image-maker",
+      "youtube-thumbnail-image",
       "json-formatter",
       "uuid-generator",
       "base64",
-      "timestamp-converter",
-      "color-tools",
-      "mock-data-generator"
+      "timestamp-converter"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -16628,12 +16640,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 12,
     "recommendedRank": 305,
     "relatedSlugs": [
-      "text-cleaner",
       "word-counter",
-      "case-converter",
       "character-counter",
-      "remove-duplicate-lines",
-      "sort-lines"
+      "text-cleaner",
+      "encrypt-text",
+      "case-converter",
+      "remove-duplicate-lines"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16680,12 +16692,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 326,
     "recommendedRank": 306,
     "relatedSlugs": [
-      "markdown-editor",
+      "remove-duplicate-lines",
+      "sort-lines",
       "word-counter",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines",
-      "sort-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -16733,9 +16745,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 307,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
-      "case-converter",
       "character-counter",
+      "case-converter",
+      "text-cleaner",
       "remove-duplicate-lines",
       "sort-lines"
     ],
@@ -16784,12 +16796,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 328,
     "recommendedRank": 308,
     "relatedSlugs": [
-      "markdown-editor",
-      "text-cleaner",
-      "word-counter",
+      "fancy-text-generator",
+      "camel-case",
       "character-counter",
       "remove-duplicate-lines",
-      "sort-lines"
+      "markdown-editor",
+      "text-cleaner"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -16838,11 +16850,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 309,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16891,11 +16903,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 310,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16943,11 +16955,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 311,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
-      "case-converter",
       "remove-duplicate-lines",
-      "sort-lines"
+      "sort-lines",
+      "text-cleaner",
+      "case-converter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -16996,11 +17008,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 312,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17047,12 +17059,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 333,
     "recommendedRank": 313,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
+      "sort-lines",
+      "extract-urls",
       "character-counter",
-      "sort-lines"
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17099,12 +17111,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 334,
     "recommendedRank": 314,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "remove-duplicate-lines",
+      "extract-urls",
+      "extract-emails",
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17152,12 +17164,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 335,
     "recommendedRank": 315,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17205,12 +17217,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 336,
     "recommendedRank": 316,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17257,12 +17269,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 337,
     "recommendedRank": 317,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "remove-duplicate-lines",
+      "extract-emails",
+      "camel-case",
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17309,12 +17321,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 338,
     "recommendedRank": 318,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "remove-duplicate-lines",
+      "camel-case",
+      "snake-case",
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17363,12 +17375,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 339,
     "recommendedRank": 319,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17417,12 +17429,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 340,
     "recommendedRank": 320,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17470,11 +17482,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 321,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "find-replace",
+      "markdown-to-html",
+      "text-cleaner",
+      "case-converter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17523,11 +17535,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 322,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17574,12 +17586,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 343,
     "recommendedRank": 323,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "remove-duplicate-lines",
+      "markdown-to-html",
+      "html-to-markdown",
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17627,12 +17639,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 344,
     "recommendedRank": 324,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17680,11 +17692,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 325,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "html-to-markdown",
+      "strip-html-tags",
+      "text-cleaner",
+      "case-converter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17732,11 +17744,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 326,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "strip-html-tags",
+      "fancy-text-generator",
+      "text-cleaner",
+      "case-converter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17785,11 +17797,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 327,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17838,11 +17850,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 328,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17891,11 +17903,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 329,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -17943,12 +17955,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 350,
     "recommendedRank": 330,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -17996,12 +18008,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 351,
     "recommendedRank": 331,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18049,12 +18061,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 352,
     "recommendedRank": 332,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18102,12 +18114,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 353,
     "recommendedRank": 333,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18155,12 +18167,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 354,
     "recommendedRank": 334,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18207,12 +18219,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 355,
     "recommendedRank": 335,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
-      "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "remove-duplicate-lines",
+      "fancy-text-generator",
+      "image-to-ascii",
+      "markdown-editor",
+      "word-counter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18260,12 +18272,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 356,
     "recommendedRank": 336,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18313,12 +18325,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 357,
     "recommendedRank": 337,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18366,12 +18378,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 358,
     "recommendedRank": 338,
     "relatedSlugs": [
-      "markdown-editor",
       "text-cleaner",
+      "remove-duplicate-lines",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "encrypt-text",
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "text-cleaner-extractor",
     "preset": {
@@ -18420,11 +18432,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 339,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18473,11 +18485,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 340,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18526,11 +18538,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 341,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18579,11 +18591,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 342,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -18630,12 +18642,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 363,
     "recommendedRank": 343,
     "relatedSlugs": [
-      "markdown-editor",
-      "text-cleaner",
-      "word-counter",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "camel-case",
+      "image-to-ascii",
+      "pdf-to-text",
+      "markdown-editor",
+      "text-cleaner"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18683,12 +18695,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 364,
     "recommendedRank": 344,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18736,12 +18748,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 365,
     "recommendedRank": 345,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18789,12 +18801,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 366,
     "recommendedRank": 346,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18842,12 +18854,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 367,
     "recommendedRank": 347,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18895,12 +18907,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 368,
     "recommendedRank": 348,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -18948,12 +18960,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 369,
     "recommendedRank": 349,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -19001,12 +19013,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 370,
     "recommendedRank": 350,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -19053,12 +19065,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 371,
     "recommendedRank": 351,
     "relatedSlugs": [
-      "markdown-editor",
+      "case-converter",
+      "fancy-text-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "character-counter"
     ],
     "engineId": "case-unicode-text",
     "preset": {
@@ -19107,11 +19119,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 352,
     "relatedSlugs": [
       "markdown-editor",
-      "text-cleaner",
       "word-counter",
+      "text-cleaner",
+      "encrypt-text",
       "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "character-counter"
     ],
     "engineId": "word-markdown-suite",
     "preset": {
@@ -19160,12 +19172,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 373,
     "recommendedRank": 353,
     "relatedSlugs": [
+      "hash-generator",
+      "file-hash",
       "markdown-editor",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "case-converter"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -19215,12 +19227,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 374,
     "recommendedRank": 354,
     "relatedSlugs": [
-      "markdown-editor",
+      "encrypt-text",
+      "hash-generator",
       "text-cleaner",
       "word-counter",
-      "case-converter",
-      "character-counter",
-      "remove-duplicate-lines"
+      "markdown-editor",
+      "case-converter"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -19267,12 +19279,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 8,
     "recommendedRank": 355,
     "relatedSlugs": [
-      "color-tools",
+      "pattern-generator",
+      "noise-texture-generator",
       "contrast-checker",
       "palette-generator",
-      "css-shadow",
-      "border-radius",
-      "type-scale"
+      "color-tools",
+      "css-shadow"
     ],
     "engineId": "gradient-background",
     "preset": {
@@ -19321,12 +19333,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 376,
     "recommendedRank": 356,
     "relatedSlugs": [
-      "color-tools",
+      "type-scale",
+      "font-pairing",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19377,10 +19389,10 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 357,
     "relatedSlugs": [
       "color-tools",
-      "gradient-generator",
       "contrast-checker",
       "css-shadow",
       "border-radius",
+      "gradient-generator",
       "type-scale"
     ],
     "engineId": "color-suite",
@@ -19429,12 +19441,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 378,
     "recommendedRank": 358,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "border-radius",
-      "type-scale"
+      "text-shadow-generator",
+      "type-scale",
+      "palette-generator",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19579,12 +19591,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 379,
     "recommendedRank": 359,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "css-shadow",
-      "type-scale"
+      "text-shadow-generator",
+      "type-scale",
+      "font-pairing",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19632,12 +19644,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 380,
     "recommendedRank": 360,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
+      "font-pairing",
+      "font-inspector",
+      "border-radius",
       "css-shadow",
-      "border-radius"
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19685,12 +19697,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 381,
     "recommendedRank": 361,
     "relatedSlugs": [
+      "type-scale",
+      "font-inspector",
+      "svg-optimizer",
+      "border-radius",
       "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "gradient-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19737,12 +19749,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 382,
     "recommendedRank": 362,
     "relatedSlugs": [
+      "type-scale",
+      "font-pairing",
+      "svg-optimizer",
+      "svg-to-png",
       "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "gradient-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19790,12 +19802,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 383,
     "recommendedRank": 363,
     "relatedSlugs": [
+      "type-scale",
+      "font-pairing",
+      "svg-to-png",
+      "spacing-calculator",
       "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "gradient-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19844,12 +19856,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 384,
     "recommendedRank": 364,
     "relatedSlugs": [
-      "color-tools",
+      "type-scale",
+      "font-pairing",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -19878,8 +19890,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "spacing-calculator",
     "title": "Spacing Calculator",
-    "description": "Spacing Calculator with live interactive preview and production-ready CSS/SVG export.",
-    "answerSummary": "Spacing Calculator is a free online tool that handles spacing calculator workflows for SVG optimization/conversion, font inspection, modular type scales, and fluid CSS layout. It supports SVG, PNG, CSS, OTF/TTF/WOFF inputs and outputs using opentype.js font parsing, SVG DOM/Canvas rendering, and CSS clamp math with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Generate harmonious 4px and 8px UI spacing scales with pixel, rem, and CSS custom property exports.",
+    "seoTitle": "Free UI Spacing Calculator — 4px & 8px Grid CSS Tokens | BrikTools",
+    "seoDescription": "Generate consistent 4px and 8px UI spacing scales, rem values, and CSS custom properties free online. Ideal for design systems with instant copyable tokens and no signup.",
+    "answerSummary": "Spacing Calculator helps UI designers and frontend engineers build consistent margin, padding, and gap scales based on 4px or 8px spatial grids. Configure your base unit, root font size, and step multipliers to preview visual spacing bars alongside exact pixel and rem equivalents, then copy ready-to-paste CSS custom properties or Tailwind spacing tokens. Runs 100% locally in your browser with zero sign-up and instant live previews.",
     "supportedFormats": [
       "SVG",
       "PNG",
@@ -19897,34 +19911,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 385,
     "recommendedRank": 365,
     "relatedSlugs": [
+      "type-scale",
+      "font-pairing",
+      "text-shadow-generator",
+      "glassmorphism-generator",
       "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "gradient-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
       "mode": "spacing-calculator"
     },
     "howToSteps": [
-      "Drop an SVG/font file or enter base typography/viewport sizes in Spacing Calculator.",
-      "Adjust ratio steps, optimization flags, or breakpoint bounds while checking the live preview.",
-      "Copy generated CSS clamp() rules, inspect glyph metrics, or download optimized SVG/PNG assets."
+      "Choose a base spacing unit (such as 4px or 8px) and set your root rem size in Spacing Calculator.",
+      "Adjust scale multipliers or step count to inspect visual spacing bars in pixels and rem.",
+      "Copy the generated CSS custom properties or token values directly into your stylesheet."
     ],
     "faqs": [
       {
-        "q": "What font formats can Font Inspector read?",
-        "a": "Powered by opentype.js, it inspects TTF, OTF, and WOFF files locally to show family metadata, metrics, and glyph counts."
+        "q": "Why use a 4px or 8px spacing scale in UI design?",
+        "a": "Multiples of 4px and 8px align cleanly with common device pixel ratios and create predictable visual rhythm across layouts."
       },
       {
-        "q": "How does Spacing Calculator compute fluid CSS clamp() values?",
-        "a": "It interpolates linear slope and intercept across your min and max viewport widths into a valid rem + vw clamp() expression."
+        "q": "Does Spacing Calculator convert pixel steps to rem automatically?",
+        "a": "Yes. Every step displays both px and rem units based on your configured root font size (16px by default)."
       },
       {
-        "q": "Does SVG to PNG preserve sharp vector edges?",
-        "a": "Yes. Vector paths rasterize onto a scaled Canvas at your chosen pixel width or multiplier."
+        "q": "Is any registration required to export CSS tokens?",
+        "a": "No. Everything runs locally in your browser for free with one-click copy."
       }
     ]
   },
@@ -19948,12 +19962,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 386,
     "recommendedRank": 366,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "glassmorphism-generator",
+      "neumorphism-generator",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -19999,12 +20013,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 387,
     "recommendedRank": 367,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "neumorphism-generator",
+      "css-button-generator",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20050,12 +20064,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 388,
     "recommendedRank": 368,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "css-button-generator",
+      "clamp-generator",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20102,12 +20116,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 389,
     "recommendedRank": 369,
     "relatedSlugs": [
-      "color-tools",
+      "css-shadow",
+      "border-radius",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20153,12 +20167,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 390,
     "recommendedRank": 370,
     "relatedSlugs": [
-      "color-tools",
-      "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
       "css-shadow",
-      "border-radius"
+      "border-radius",
+      "clamp-generator",
+      "color-blindness-simulator",
+      "color-tools",
+      "gradient-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20205,12 +20219,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 391,
     "recommendedRank": 371,
     "relatedSlugs": [
-      "color-tools",
+      "css-shadow",
+      "border-radius",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20257,12 +20271,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 392,
     "recommendedRank": 372,
     "relatedSlugs": [
-      "color-tools",
+      "css-shadow",
+      "border-radius",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "css-effects",
     "preset": {
@@ -20311,12 +20325,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 393,
     "recommendedRank": 373,
     "relatedSlugs": [
-      "color-tools",
+      "type-scale",
+      "font-pairing",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "color-tools",
+      "palette-generator"
     ],
     "engineId": "typography-svg-layout",
     "preset": {
@@ -20364,12 +20378,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 394,
     "recommendedRank": 374,
     "relatedSlugs": [
+      "dpi-calculator",
+      "number-base-converter",
       "color-tools",
+      "lorem-ipsum",
       "gradient-generator",
-      "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "contrast-checker"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -20417,12 +20431,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 395,
     "recommendedRank": 375,
     "relatedSlugs": [
+      "aspect-ratio",
+      "number-base-converter",
       "color-tools",
       "gradient-generator",
       "contrast-checker",
-      "palette-generator",
-      "css-shadow",
-      "border-radius"
+      "palette-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -20471,10 +20485,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "zip-create",
       "batch-rename",
+      "encrypt-file",
+      "file-hash",
       "file-compare",
-      "zip-browser",
-      "hex-viewer",
-      "mime-lookup"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20525,9 +20539,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "zip-create",
       "batch-rename",
+      "encrypt-file",
       "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20577,9 +20591,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "batch-rename",
       "file-compare",
+      "encrypt-file",
       "zip-browser",
-      "hex-viewer",
-      "mime-lookup"
+      "hex-viewer"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20629,9 +20643,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "zip-create",
       "batch-rename",
+      "encrypt-file",
       "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20681,9 +20695,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "zip-create",
       "batch-rename",
+      "encrypt-file",
       "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20784,9 +20798,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "zip-create",
       "batch-rename",
+      "encrypt-file",
       "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20834,9 +20848,9 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "file-inspector",
       "zip-create",
-      "batch-rename",
       "zip-browser",
       "hex-viewer",
+      "batch-rename",
       "mime-lookup"
     ],
     "engineId": "zip-file-tools",
@@ -20887,9 +20901,9 @@ export const TOOLS: ToolDefinition[] = [
       "file-inspector",
       "zip-create",
       "batch-rename",
+      "encrypt-file",
       "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "zip-browser"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20938,10 +20952,10 @@ export const TOOLS: ToolDefinition[] = [
     "relatedSlugs": [
       "file-inspector",
       "zip-create",
-      "batch-rename",
-      "file-compare",
       "hex-viewer",
-      "mime-lookup"
+      "mime-lookup",
+      "batch-rename",
+      "file-compare"
     ],
     "engineId": "zip-file-tools",
     "preset": {
@@ -20990,12 +21004,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 406,
     "recommendedRank": 386,
     "relatedSlugs": [
+      "hash-generator",
+      "file-hash",
       "file-inspector",
       "zip-create",
       "batch-rename",
-      "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "file-compare"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -21045,12 +21059,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 407,
     "recommendedRank": 387,
     "relatedSlugs": [
-      "file-inspector",
+      "encrypt-file",
+      "hash-generator",
       "zip-create",
       "batch-rename",
-      "file-compare",
-      "zip-browser",
-      "hex-viewer"
+      "file-inspector",
+      "file-compare"
     ],
     "engineId": "crypto-hash-auth",
     "preset": {
@@ -21080,6 +21094,8 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "unit-converter",
     "title": "Unit Converter",
     "description": "Convert length, mass, temperature, area, volume, speed, and SI/IEC data bytes with precision.",
+    "seoTitle": "Free Online Unit Converter — Metric, Imperial & SI/IEC Bytes | BrikTools",
+    "seoDescription": "Convert length, weight, temperature, speed, area, volume, and data units online free. Instant metric, imperial, and locale-friendly conversions with no signup.",
     "answerSummary": "Unit Converter translates measurements across metric, imperial, scientific, and digital storage scales in real time. Switch between length, mass, temperature, speed, area, volume, and data categories, type any number, and compare simultaneous conversions across every unit in that group without intermediate rounding loss. Data conversions distinguish decimal SI units (KB/MB) from binary IEC units (KiB/MiB). Offline conversion tables run locally and are exposed to agents via the unit_convert MCP tool.",
     "supportedFormats": [
       "Numeric",
@@ -21099,10 +21115,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 14,
     "recommendedRank": 388,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "length-converter",
       "weight-converter",
+      "aspect-ratio",
+      "timestamp-converter",
       "temperature-converter",
       "speed-converter"
     ],
@@ -21133,8 +21149,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "length-converter",
     "title": "Length Converter",
-    "description": "Convert length units instantly",
-    "answerSummary": "Length Converter is a free online tool that converts measurements accurately across metric, imperial, scientific, and digital length converter units. It supports Numeric, Metric, Imperial, SI/IEC inputs and outputs using high-precision JavaScript conversion tables with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the unit_convert MCP tool.",
+    "description": "Convert meters, centimeters, millimeters, kilometers, inches, feet, yards, and miles instantly.",
+    "seoTitle": "Free Length Converter Online — cm, mm, m, km, Inches, Feet | BrikTools",
+    "seoDescription": "Convert length units free online between meters, cm, mm, km, inches, feet, yards, and miles. Instant metric and imperial conversions in your browser with no signup.",
+    "answerSummary": "Length Converter translates distances across metric and imperial systems simultaneously in your browser. Type a measurement in millimeters, centimeters, meters, kilometers, inches, feet, yards, miles, or nautical miles to compare exact converted values across every unit at once without intermediate rounding. Useful for engineering, construction, shipping, and classroom math, it works offline after page load with zero server requests, no sign-up, and MCP support via unit_convert.",
     "supportedFormats": [
       "Numeric",
       "Metric",
@@ -21153,11 +21171,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 409,
     "recommendedRank": 389,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "weight-converter",
       "temperature-converter",
+      "aspect-ratio",
+      "timestamp-converter",
       "speed-converter"
     ],
     "engineId": "unit-converter",
@@ -21165,22 +21183,22 @@ export const TOOLS: ToolDefinition[] = [
       "category": "Length"
     },
     "howToSteps": [
-      "Enter a numeric value in Length Converter and pick your source unit.",
-      "Compare simultaneous conversions across all related units or pick a specific target unit.",
-      "Copy any converted value with full precision in one click."
+      "Enter your length measurement in the numeric input box.",
+      "Select your starting unit such as meters, centimeters, inches, feet, or miles.",
+      "Read simultaneous conversions for all length units and copy any exact value in one click."
     ],
     "faqs": [
       {
-        "q": "Does Bytes Converter support both decimal (KB/MB) and binary (KiB/MiB) units?",
-        "a": "Yes. Data size conversions distinguish base-1000 SI prefixes from base-1024 IEC prefixes."
+        "q": "Are inch-to-centimeter conversions exact?",
+        "a": "Yes. Calculations follow the international yard and pound definition where 1 inch equals exactly 2.54 centimeters."
       },
       {
-        "q": "How accurate are temperature and scientific conversions?",
-        "a": "Conversions apply exact affine and SI definitions without rounding intermediate steps."
+        "q": "Can I view metric and imperial results side by side?",
+        "a": "Yes. Typing a single value updates millimeters, centimeters, meters, kilometers, inches, feet, yards, and miles together."
       },
       {
-        "q": "Does Length Converter work offline?",
-        "a": "Yes. All conversion factors are bundled locally with zero API lookups."
+        "q": "Does Length Converter work offline without an account?",
+        "a": "Yes. Once loaded, all conversion math runs locally in JavaScript with zero server dependency."
       }
     ]
   },
@@ -21207,12 +21225,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 410,
     "recommendedRank": 390,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
       "temperature-converter",
-      "speed-converter"
+      "speed-converter",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21261,12 +21279,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 411,
     "recommendedRank": 391,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter",
-      "speed-converter"
+      "speed-converter",
+      "area-converter",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21315,12 +21333,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 412,
     "recommendedRank": 392,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "area-converter",
+      "volume-converter",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21369,12 +21387,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 413,
     "recommendedRank": 393,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "volume-converter",
+      "bytes-converter",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21423,12 +21441,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 414,
     "recommendedRank": 394,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "bytes-converter",
+      "percentage-calculator",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21477,12 +21495,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 415,
     "recommendedRank": 395,
     "relatedSlugs": [
-      "timestamp-converter",
-      "aspect-ratio",
       "unit-converter",
       "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "percentage-calculator",
+      "ratio-calculator",
+      "timestamp-converter",
+      "aspect-ratio"
     ],
     "engineId": "unit-converter",
     "preset": {
@@ -21530,12 +21548,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 416,
     "recommendedRank": 396,
     "relatedSlugs": [
+      "ratio-calculator",
+      "compound-interest",
+      "bytes-converter",
+      "volume-converter",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21584,12 +21602,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 417,
     "recommendedRank": 397,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21618,8 +21636,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "ratio-calculator",
     "title": "Ratio Calculator",
-    "description": "Simplify ratios and solve a : b = c : x",
-    "answerSummary": "Ratio Calculator is a free online tool that computes accurate ratio calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Simplify A:B ratios using GCD and scale proportions accurately in real time.",
+    "seoTitle": "Free Ratio Calculator Online — Simplify & Scale Ratios Fast | BrikTools",
+    "seoDescription": "Simplify ratios (A:B) and solve equivalent proportions free online with no signup. Scale dimensions or recipes accurately inside your browser.",
+    "answerSummary": "Ratio Calculator simplifies any A:B ratio to lowest whole-number terms using the Greatest Common Divisor and solves missing values in proportional equations (A:B = C:X). Enter two sides of a ratio and a target width or height to scale screen dimensions, photography crops, mixing ratios, or financial splits accurately in real time. All math executes locally in your browser with zero server uploads, no sign-up, and instant copyable results.",
     "supportedFormats": [
       "Numeric",
       "Percent",
@@ -21636,34 +21656,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 418,
     "recommendedRank": 398,
     "relatedSlugs": [
+      "percentage-calculator",
+      "compound-interest",
+      "cagr-calculator",
+      "bytes-converter",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
       "calcId": "ratio-calculator"
     },
     "howToSteps": [
-      "Enter your input values into the labeled fields of Ratio Calculator.",
-      "Adjust sliders or parameters to see immediate recalculations and intermediate breakdowns.",
-      "Copy the computed summary or export figures directly from your browser."
+      "Enter the two values of your base ratio (A and B) into Ratio Calculator.",
+      "Optionally enter a target numerator or denominator to solve the equivalent scaled value.",
+      "Review the simplified lowest-term ratio, decimal factor, and scaled proportion, then copy the result."
     ],
     "faqs": [
       {
-        "q": "Does Ratio Calculator update results automatically as I type?",
-        "a": "Yes. Every input change recalculates totals, ratios, or amortization figures immediately."
+        "q": "How does Ratio Calculator simplify ratios to lowest terms?",
+        "a": "It divides both terms by their Greatest Common Divisor (GCD) to display the cleanest equivalent integer ratio."
       },
       {
-        "q": "Are financial or personal numbers stored on a server?",
-        "a": "No. All calculations execute locally inside your browser tab."
+        "q": "Can I use it to resize images or video aspect ratios?",
+        "a": "Yes. Enter the original width and height as A:B, then supply a new target width or height to find the exact proportional dimension."
       },
       {
-        "q": "Can I verify the exact formula used?",
-        "a": "Yes. Calculator outputs display clear breakdowns of intermediate terms alongside the final answer."
+        "q": "Is Ratio Calculator free and private?",
+        "a": "Yes. Every calculation runs locally in browser memory with zero network calls or accounts."
       }
     ]
   },
@@ -21689,12 +21709,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 419,
     "recommendedRank": 399,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "cagr-calculator",
+      "loan-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21742,12 +21762,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 420,
     "recommendedRank": 400,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "loan-calculator",
+      "emi-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21795,12 +21815,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 421,
     "recommendedRank": 401,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "emi-calculator",
+      "discount-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21848,12 +21868,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 422,
     "recommendedRank": 402,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "discount-calculator",
+      "tip-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21901,12 +21921,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 423,
     "recommendedRank": 403,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "tip-calculator",
+      "time-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -21935,8 +21955,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "tip-calculator",
     "title": "Tip Calculator",
-    "description": "Tip and split the bill",
-    "answerSummary": "Tip Calculator is a free online tool that computes accurate tip calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
+    "description": "Calculate tip percentage, total bill, and exact per-person split in real time inside your browser.",
+    "seoTitle": "Free Tip Calculator Online — Split Bills & Tip % Instantly | BrikTools",
+    "seoDescription": "Calculate tip amounts, total bills, and per-person splits free online with no signup. Adjust tip percentage and group size privately in your browser.",
+    "answerSummary": "Tip Calculator computes gratuity amounts, combined totals, and equal per-person bill splits instantly inside your browser. Enter your subtotal, pick a preset tip percentage or custom rate, and set the number of diners to see exact per-person tip and total figures without mental math. Ideal for restaurants, delivery orders, and group travel expenses, it runs 100% locally on desktop or mobile with zero tracking, no sign-up, and instant copyable summaries.",
     "supportedFormats": [
       "Numeric",
       "Percent",
@@ -21954,34 +21976,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 424,
     "recommendedRank": 404,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "time-calculator",
+      "date-difference",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
       "calcId": "tip-calculator"
     },
     "howToSteps": [
-      "Enter your input values into the labeled fields of Tip Calculator.",
-      "Adjust sliders or parameters to see immediate recalculations and intermediate breakdowns.",
-      "Copy the computed summary or export figures directly from your browser."
+      "Enter your pre-tip bill amount into Tip Calculator.",
+      "Select a tip percentage (10%, 15%, 18%, 20%, or custom) and enter the number of people splitting the check.",
+      "Read the live tip total, grand total, and per-person split, then copy the breakdown in one click."
     ],
     "faqs": [
       {
-        "q": "Does Tip Calculator update results automatically as I type?",
-        "a": "Yes. Every input change recalculates totals, ratios, or amortization figures immediately."
+        "q": "Can Tip Calculator split the total evenly across a group?",
+        "a": "Yes. Setting the people count automatically calculates both the total per person and each diner’s share of the tip."
       },
       {
-        "q": "Are financial or personal numbers stored on a server?",
-        "a": "No. All calculations execute locally inside your browser tab."
+        "q": "Can I enter a custom tip percentage?",
+        "a": "Yes. You can adjust the tip slider or type any exact percentage to fit local dining customs."
       },
       {
-        "q": "Can I verify the exact formula used?",
-        "a": "Yes. Calculator outputs display clear breakdowns of intermediate terms alongside the final answer."
+        "q": "Are my bill amounts saved or sent anywhere?",
+        "a": "No. All calculations happen transiently in browser memory with zero uploads or tracking."
       }
     ]
   },
@@ -22006,12 +22028,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 425,
     "recommendedRank": 405,
     "relatedSlugs": [
+      "date-difference",
+      "timezone-converter",
+      "tip-calculator",
+      "discount-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -22058,12 +22080,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 426,
     "recommendedRank": 406,
     "relatedSlugs": [
+      "time-calculator",
+      "timezone-converter",
+      "dpi-calculator",
+      "tip-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -22092,8 +22114,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "timezone-converter",
     "title": "Timezone Converter",
-    "description": "Timezone Converter with accurate real-time browser calculations and copyable results.",
-    "answerSummary": "Timezone Converter is a free online tool that handles timezone converter calculations across timezones, ISO 8601 strings, date differences, working days, and live timers. It supports ISO 8601, Unix, IANA Timezone inputs and outputs using Intl.DateTimeFormat and monotonic browser timers with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Convert dates and meeting times across global IANA timezones and UTC with DST accuracy.",
+    "seoTitle": "Free Timezone Converter Online — UTC, Local & World Time | BrikTools",
+    "seoDescription": "Convert meeting times across UTC, US, Europe, Asia, and global IANA timezones free online. Automatic daylight saving adjustments in your browser with no signup.",
+    "answerSummary": "Timezone Converter translates dates and clock times across global IANA timezones (UTC, America/New_York, Europe/London, Asia/Tokyo, America/Sao_Paulo, and Asia/Dubai) using your browser’s built-in Intl.DateTimeFormat rules with automatic Daylight Saving Time handling. Compare multiple cities side by side to schedule international meetings, check remote team overlap, or convert server log timestamps accurately. Runs 100% offline-ready inside your browser tab with zero server calls, no tracking, and no sign-up.",
     "supportedFormats": [
       "ISO 8601",
       "Unix",
@@ -22110,34 +22134,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 427,
     "recommendedRank": 407,
     "relatedSlugs": [
+      "time-calculator",
+      "date-difference",
+      "dpi-calculator",
+      "scientific-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
       "mode": "timezone-converter"
     },
     "howToSteps": [
-      "Pick dates, timezones, or timer durations in Timezone Converter.",
-      "Inspect live converted timestamps, business-day counts, or countdown progress.",
-      "Copy formatted ISO 8601/RFC timestamps or timer logs locally."
+      "Pick a date, time, and source timezone or UTC offset in Timezone Converter.",
+      "Select or add target global cities and IANA timezones to compare side by side.",
+      "Verify DST-aware local times and copy formatted timestamps in one click."
     ],
     "faqs": [
       {
-        "q": "Does Timezone Converter respect Daylight Saving Time across IANA timezones?",
-        "a": "Yes. Timezone converters use the browser's Intl.DateTimeFormat IANA database for accurate DST offsets."
+        "q": "Does Timezone Converter account for Daylight Saving Time (DST)?",
+        "a": "Yes. It uses standard IANA timezone databases via browser Intl APIs to adjust DST transitions automatically for any selected date."
       },
       {
-        "q": "Can working-day calculators exclude weekends automatically?",
-        "a": "Yes. Date range tools count Monday–Friday business days cleanly across months and years."
+        "q": "Can I convert UTC timestamps to local city time?",
+        "a": "Yes. Set UTC as the source zone and compare Tokyo, London, New York, São Paulo, or Dubai simultaneously."
       },
       {
-        "q": "Do timers and stopwatches keep running offline?",
-        "a": "Yes. Timers rely on browser monotonic clocks and work without an internet connection."
+        "q": "Does it work without an account or server calls?",
+        "a": "Yes. All timezone math executes locally inside your browser."
       }
     ]
   },
@@ -22163,12 +22187,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 428,
     "recommendedRank": 408,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22215,12 +22239,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 429,
     "recommendedRank": 409,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "sip-calculator",
+      "vat-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22270,12 +22294,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 430,
     "recommendedRank": 410,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22304,8 +22328,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "sip-calculator",
     "title": "SIP Calculator",
-    "description": "Future value of a monthly investment plan",
-    "answerSummary": "SIP Calculator is a free online tool that computes accurate sip calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support, plus direct AI agent access via the finance_calculate MCP tool.",
+    "description": "Project Systematic Investment Plan (SIP) returns, total invested amount, and compound gains.",
+    "seoTitle": "Free SIP Calculator Online — Monthly Investment & Returns | BrikTools",
+    "seoDescription": "Calculate Systematic Investment Plan (SIP) future value, total invested capital, and wealth gained free online. Instant compounding breakdown in your browser, no signup.",
+    "answerSummary": "SIP Calculator estimates the future value of recurring monthly investments using standard periodic compounding formulas right in your browser. Enter your monthly SIP contribution, expected annual return rate, and investment horizon in years to view total invested capital, estimated wealth gain, and final maturity value side by side. Designed for personal finance planning, all numbers compute locally with zero data collection, no sign-up, and MCP finance_calculate support.",
     "supportedFormats": [
       "Numeric",
       "Percent",
@@ -22323,34 +22349,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 431,
     "recommendedRank": 411,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "vat-calculator",
+      "average-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
       "calcId": "sip-calculator"
     },
     "howToSteps": [
-      "Enter your input values into the labeled fields of SIP Calculator.",
-      "Adjust sliders or parameters to see immediate recalculations and intermediate breakdowns.",
-      "Copy the computed summary or export figures directly from your browser."
+      "Enter your monthly SIP investment amount, expected annual return rate (%), and duration in years.",
+      "Review the instant breakdown of total amount invested, estimated capital gains, and maturity value.",
+      "Adjust rate or tenure sliders to compare long-term compounding scenarios and copy the summary."
     ],
     "faqs": [
       {
-        "q": "Does SIP Calculator update results automatically as I type?",
-        "a": "Yes. Every input change recalculates totals, ratios, or amortization figures immediately."
+        "q": "What formula does SIP Calculator use?",
+        "a": "It uses the standard monthly compounding future-value annuity formula FV = P × [((1 + i)^n − 1) / i] × (1 + i) where i is monthly rate."
       },
       {
-        "q": "Are financial or personal numbers stored on a server?",
-        "a": "No. All calculations execute locally inside your browser tab."
+        "q": "Can I test different return rates and time horizons?",
+        "a": "Yes. Changing monthly amount, expected return %, or years recalculates every metric immediately."
       },
       {
-        "q": "Can I verify the exact formula used?",
-        "a": "Yes. Calculator outputs display clear breakdowns of intermediate terms alongside the final answer."
+        "q": "Are my financial planning figures private?",
+        "a": "Yes. All calculations run locally in your browser without accounts or server storage."
       }
     ]
   },
@@ -22377,12 +22403,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 432,
     "recommendedRank": 412,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22431,12 +22457,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 433,
     "recommendedRank": 413,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22485,12 +22511,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 434,
     "recommendedRank": 414,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22539,12 +22565,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 435,
     "recommendedRank": 415,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22593,12 +22619,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 436,
     "recommendedRank": 416,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "average-calculator",
+      "prime-checker",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22645,12 +22671,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 437,
     "recommendedRank": 417,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "prime-checker",
+      "gcd-lcm",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22698,12 +22724,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 438,
     "recommendedRank": 418,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22731,10 +22757,11 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     "slug": "prime-checker",
-    "title": "Prime Checker",
-    "description": "Prime Checker with accurate real-time browser calculations and copyable results.",
-    "canonicalSlug": "gcd-lcm",
-    "answerSummary": "Prime Checker is a free online tool that computes accurate prime checker results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "title": "Prime Number Checker",
+    "description": "Check primality instantly, factorize composite numbers, count divisors, and find neighboring primes locally.",
+    "seoTitle": "Prime Number Checker Online — Free Prime & Factor Tool | BrikTools",
+    "seoDescription": "Check if any number is prime free online with instant prime factorization, divisor count, and nearest primes. 100% local browser calculation with no signup.",
+    "answerSummary": "Prime Number Checker tests whether any integer is prime or composite directly inside your browser using fast deterministic trial division. Enter a number to immediately view its primality verdict, complete prime factorization, total divisor count, and the nearest lower and higher prime numbers. Designed for students, developers, and math verification workflows, all calculations execute locally in milliseconds with zero server calls, no sign-up, and one-click copyable breakdowns.",
     "supportedFormats": [
       "Numeric",
       "Percent",
@@ -22751,34 +22778,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 439,
     "recommendedRank": 419,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "gcd-lcm",
+      "quadratic-solver",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
       "calcId": "prime-checker"
     },
     "howToSteps": [
-      "Enter your input values into the labeled fields of Prime Checker.",
-      "Adjust sliders or parameters to see immediate recalculations and intermediate breakdowns.",
-      "Copy the computed summary or export figures directly from your browser."
+      "Type any positive integer into the Prime Number Checker input field.",
+      "View instant primality verification, prime factor decomposition, divisor count, and nearest neighboring primes.",
+      "Copy the computed factorization or test additional integers offline in your browser."
     ],
     "faqs": [
       {
-        "q": "Does Prime Checker update results automatically as I type?",
-        "a": "Yes. Every input change recalculates totals, ratios, or amortization figures immediately."
+        "q": "How does Prime Number Checker verify large integers?",
+        "a": "It uses optimized 6k ± 1 trial division inside your browser to test primality and extract every prime factor in real time."
       },
       {
-        "q": "Are financial or personal numbers stored on a server?",
-        "a": "No. All calculations execute locally inside your browser tab."
+        "q": "Does it also show prime factorization and divisors?",
+        "a": "Yes. Composite numbers automatically display their full prime factor breakdown alongside the total divisor count."
       },
       {
-        "q": "Can I verify the exact formula used?",
-        "a": "Yes. Calculator outputs display clear breakdowns of intermediate terms alongside the final answer."
+        "q": "Is Prime Number Checker free without login?",
+        "a": "Yes. Every calculation runs locally in your browser tab with no sign-up, limits, or server tracking."
       }
     ]
   },
@@ -22803,12 +22830,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 440,
     "recommendedRank": 420,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "quadratic-solver",
+      "fraction-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22856,12 +22883,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 441,
     "recommendedRank": 421,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22909,12 +22936,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 442,
     "recommendedRank": 422,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -22962,12 +22989,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 443,
     "recommendedRank": 423,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23015,12 +23042,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 444,
     "recommendedRank": 424,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23067,12 +23094,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 445,
     "recommendedRank": 425,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "fraction-calculator",
+      "mortgage-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23101,8 +23128,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "fraction-calculator",
     "title": "Fraction Calculator",
-    "description": "Add, subtract, multiply and divide fractions",
-    "answerSummary": "Fraction Calculator is a free online tool that computes accurate fraction calculator results with live formula breakdowns and instant sensitivity updates. It supports Numeric, Percent, Currency inputs and outputs using deterministic client-side mathematical formulas with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support. Ideal for fast everyday workflows where privacy, speed, and zero installation matter most.",
+    "description": "Add, subtract, multiply, and divide two fractions with reduced, mixed, and decimal results.",
+    "seoTitle": "Free Fraction Calculator Online — Add, Subtract, Multiply, Divide | BrikTools",
+    "seoDescription": "Add, subtract, multiply, and divide fractions free online with automatic GCD simplification, mixed numbers, and decimal equivalents. Runs locally with no signup.",
+    "answerSummary": "Fraction Calculator adds, subtracts, multiplies, and divides any two fractions in real time while automatically reducing the answer to lowest terms using the Greatest Common Divisor. View the exact simplified improper fraction, mixed-number form, and decimal equivalent simultaneously without manual common-denominator arithmetic. Useful for homework verification, woodworking measurements, and baking conversions, it runs 100% locally in your browser with zero ads or sign-up.",
     "supportedFormats": [
       "Numeric",
       "Percent",
@@ -23119,34 +23148,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 446,
     "recommendedRank": 426,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "mortgage-calculator",
+      "world-clock",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
       "calcId": "fraction-calculator"
     },
     "howToSteps": [
-      "Enter your input values into the labeled fields of Fraction Calculator.",
-      "Adjust sliders or parameters to see immediate recalculations and intermediate breakdowns.",
-      "Copy the computed summary or export figures directly from your browser."
+      "Enter the numerator and denominator for both fractions in Fraction Calculator.",
+      "Pick an operation (+, −, ×, ÷) to compute the exact answer immediately.",
+      "Read the reduced fraction, mixed number, and decimal result, then copy in one click."
     ],
     "faqs": [
       {
-        "q": "Does Fraction Calculator update results automatically as I type?",
-        "a": "Yes. Every input change recalculates totals, ratios, or amortization figures immediately."
+        "q": "Does Fraction Calculator automatically simplify answers?",
+        "a": "Yes. Every result is reduced by the Greatest Common Divisor of its numerator and denominator and shown as both an improper and mixed fraction."
       },
       {
-        "q": "Are financial or personal numbers stored on a server?",
-        "a": "No. All calculations execute locally inside your browser tab."
+        "q": "Can I enter improper fractions or negative numbers?",
+        "a": "Yes. Both proper and improper numerators and signed integers are supported directly."
       },
       {
-        "q": "Can I verify the exact formula used?",
-        "a": "Yes. Calculator outputs display clear breakdowns of intermediate terms alongside the final answer."
+        "q": "Is Fraction Calculator free with no login?",
+        "a": "Yes. All calculations run client-side in your browser tab with zero sign-up."
       }
     ]
   },
@@ -23173,12 +23202,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 447,
     "recommendedRank": 427,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23226,12 +23255,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 448,
     "recommendedRank": 428,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23280,12 +23309,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 449,
     "recommendedRank": 429,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "world-clock",
+      "qr-generator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -23332,12 +23361,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 450,
     "recommendedRank": 430,
     "relatedSlugs": [
+      "time-calculator",
+      "date-difference",
+      "qr-generator",
+      "wifi-qr",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23388,12 +23417,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 9,
     "recommendedRank": 431,
     "relatedSlugs": [
+      "wifi-qr",
+      "vcard-qr",
+      "world-clock",
+      "mortgage-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23442,12 +23471,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 452,
     "recommendedRank": 432,
     "relatedSlugs": [
+      "qr-generator",
+      "vcard-qr",
+      "qr-scanner",
+      "world-clock",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23497,12 +23526,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 453,
     "recommendedRank": 433,
     "relatedSlugs": [
+      "qr-generator",
+      "wifi-qr",
+      "qr-scanner",
+      "barcode-generator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23549,12 +23578,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 454,
     "recommendedRank": 434,
     "relatedSlugs": [
+      "qr-generator",
+      "wifi-qr",
+      "barcode-generator",
+      "random-number",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23603,12 +23632,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 455,
     "recommendedRank": 435,
     "relatedSlugs": [
+      "qr-generator",
+      "wifi-qr",
+      "random-number",
+      "random-name",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23657,12 +23686,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 456,
     "recommendedRank": 436,
     "relatedSlugs": [
-      "timestamp-converter",
+      "qr-generator",
+      "wifi-qr",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23711,12 +23740,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 457,
     "recommendedRank": 437,
     "relatedSlugs": [
-      "timestamp-converter",
+      "qr-generator",
+      "wifi-qr",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -23764,12 +23793,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 458,
     "recommendedRank": 438,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23817,12 +23846,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 459,
     "recommendedRank": 439,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23870,12 +23899,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 460,
     "recommendedRank": 440,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23923,12 +23952,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 461,
     "recommendedRank": 441,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -23976,12 +24005,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 462,
     "recommendedRank": 442,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24029,12 +24058,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 463,
     "recommendedRank": 443,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24082,12 +24111,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 464,
     "recommendedRank": 444,
     "relatedSlugs": [
-      "timestamp-converter",
+      "time-calculator",
+      "date-difference",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24135,12 +24164,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 465,
     "recommendedRank": 445,
     "relatedSlugs": [
+      "qr-generator",
+      "wifi-qr",
+      "random-name",
+      "number-base-converter",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24189,12 +24218,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 466,
     "recommendedRank": 446,
     "relatedSlugs": [
-      "timestamp-converter",
+      "qr-generator",
+      "wifi-qr",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24242,12 +24271,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 467,
     "recommendedRank": 447,
     "relatedSlugs": [
+      "qr-generator",
+      "wifi-qr",
+      "number-base-converter",
+      "roman-numerals",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24296,12 +24325,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 468,
     "recommendedRank": 448,
     "relatedSlugs": [
-      "timestamp-converter",
+      "qr-generator",
+      "wifi-qr",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24350,12 +24379,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 469,
     "recommendedRank": 449,
     "relatedSlugs": [
-      "timestamp-converter",
+      "qr-generator",
+      "wifi-qr",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "qr-barcode-random",
     "preset": {
@@ -24402,12 +24431,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 470,
     "recommendedRank": 450,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "number-to-words",
+      "stopwatch",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24454,12 +24483,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 471,
     "recommendedRank": 451,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "stopwatch",
+      "timer",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24508,12 +24537,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 472,
     "recommendedRank": 452,
     "relatedSlugs": [
-      "timestamp-converter",
+      "percentage-calculator",
+      "ratio-calculator",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "timestamp-converter",
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24560,12 +24589,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 473,
     "recommendedRank": 453,
     "relatedSlugs": [
+      "time-calculator",
+      "date-difference",
+      "timer",
+      "pomodoro-timer",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24612,12 +24641,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 474,
     "recommendedRank": 454,
     "relatedSlugs": [
+      "time-calculator",
+      "date-difference",
+      "pomodoro-timer",
+      "bmi-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24664,12 +24693,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 475,
     "recommendedRank": 455,
     "relatedSlugs": [
+      "time-calculator",
+      "date-difference",
+      "bmi-calculator",
+      "calorie-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "datetime-clock",
     "preset": {
@@ -24716,12 +24745,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 476,
     "recommendedRank": 456,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "calorie-calculator",
+      "age-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24768,12 +24797,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 477,
     "recommendedRank": 457,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "age-calculator",
+      "fuel-cost-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24820,12 +24849,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 478,
     "recommendedRank": 458,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "fuel-cost-calculator",
+      "electricity-cost-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24872,12 +24901,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 479,
     "recommendedRank": 459,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "electricity-cost-calculator",
+      "pace-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24924,12 +24953,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 480,
     "recommendedRank": 460,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "pace-calculator",
+      "statistics-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -24976,12 +25005,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 481,
     "recommendedRank": 461,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "statistics-calculator",
+      "px-to-rem",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25029,12 +25058,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 16,
     "recommendedRank": 462,
     "relatedSlugs": [
+      "noise-generator",
+      "metronome",
+      "px-to-rem",
+      "statistics-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -25082,12 +25111,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 483,
     "recommendedRank": 463,
     "relatedSlugs": [
+      "tone-generator",
+      "metronome",
+      "salary-calculator",
+      "px-to-rem",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -25135,12 +25164,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 484,
     "recommendedRank": 464,
     "relatedSlugs": [
+      "tone-generator",
+      "noise-generator",
+      "salary-calculator",
+      "roi-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -25189,12 +25218,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 485,
     "recommendedRank": 465,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "roi-calculator",
+      "freelance-rate-calculator",
       "timestamp-converter",
-      "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "aspect-ratio"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25243,12 +25272,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 486,
     "recommendedRank": 466,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
+      "freelance-rate-calculator",
       "timestamp-converter",
       "aspect-ratio",
-      "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "unit-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25297,12 +25326,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 487,
     "recommendedRank": 467,
     "relatedSlugs": [
+      "percentage-calculator",
+      "ratio-calculator",
       "timestamp-converter",
       "aspect-ratio",
       "unit-converter",
-      "length-converter",
-      "weight-converter",
-      "temperature-converter"
+      "length-converter"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25349,12 +25378,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 10,
     "recommendedRank": 468,
     "relatedSlugs": [
-      "qr-generator",
       "receipt-generator",
       "quote-generator",
+      "qr-generator",
+      "barcode-generator",
       "profit-margin",
-      "markup-calculator",
-      "break-even-calculator"
+      "markup-calculator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25401,10 +25430,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 489,
     "recommendedRank": 469,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "quote-generator",
       "profit-margin",
+      "qr-generator",
       "markup-calculator",
       "break-even-calculator"
     ],
@@ -25453,11 +25482,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 490,
     "recommendedRank": 470,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
       "profit-margin",
       "markup-calculator",
+      "qr-generator",
       "break-even-calculator"
     ],
     "engineId": "invoice-document",
@@ -25506,12 +25535,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 491,
     "recommendedRank": 471,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25559,12 +25588,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 492,
     "recommendedRank": 472,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25612,12 +25641,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 493,
     "recommendedRank": 473,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -25665,12 +25694,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 494,
     "recommendedRank": 474,
     "relatedSlugs": [
-      "qr-generator",
-      "invoice-generator",
-      "receipt-generator",
-      "quote-generator",
       "markup-calculator",
-      "break-even-calculator"
+      "break-even-calculator",
+      "quote-generator",
+      "receipt-generator",
+      "qr-generator",
+      "invoice-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25718,12 +25747,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 495,
     "recommendedRank": 475,
     "relatedSlugs": [
-      "qr-generator",
-      "invoice-generator",
-      "receipt-generator",
-      "quote-generator",
       "profit-margin",
-      "break-even-calculator"
+      "break-even-calculator",
+      "salary-calculator",
+      "quote-generator",
+      "qr-generator",
+      "invoice-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25771,12 +25800,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 496,
     "recommendedRank": 476,
     "relatedSlugs": [
-      "qr-generator",
-      "invoice-generator",
-      "receipt-generator",
-      "quote-generator",
       "profit-margin",
-      "markup-calculator"
+      "markup-calculator",
+      "salary-calculator",
+      "roi-calculator",
+      "qr-generator",
+      "invoice-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25825,12 +25854,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 497,
     "recommendedRank": 477,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25879,12 +25908,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 498,
     "recommendedRank": 478,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25932,12 +25961,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 499,
     "recommendedRank": 479,
     "relatedSlugs": [
-      "qr-generator",
-      "invoice-generator",
-      "receipt-generator",
-      "quote-generator",
       "profit-margin",
-      "markup-calculator"
+      "markup-calculator",
+      "purchase-order",
+      "freelance-rate-calculator",
+      "qr-generator",
+      "invoice-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -25986,12 +26015,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 500,
     "recommendedRank": 480,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -26040,12 +26069,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 501,
     "recommendedRank": 481,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -26094,12 +26123,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 502,
     "recommendedRank": 482,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -26148,12 +26177,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 503,
     "recommendedRank": 483,
     "relatedSlugs": [
-      "qr-generator",
+      "profit-margin",
+      "markup-calculator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "formula-calculator",
     "preset": {
@@ -26201,12 +26230,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 504,
     "recommendedRank": 484,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26253,12 +26282,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 505,
     "recommendedRank": 485,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "freelance-rate-calculator",
+      "utm-builder",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26306,12 +26335,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 506,
     "recommendedRank": 486,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26359,12 +26388,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 507,
     "recommendedRank": 487,
     "relatedSlugs": [
-      "qr-generator",
       "invoice-generator",
       "receipt-generator",
-      "quote-generator",
-      "profit-margin",
-      "markup-calculator"
+      "barcode-generator",
+      "vcard-qr",
+      "qr-generator",
+      "quote-generator"
     ],
     "engineId": "invoice-document",
     "preset": {
@@ -26410,10 +26439,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 15,
     "recommendedRank": 488,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "youtube-thumbnail-image",
       "og-image-maker",
+      "url-cleaner",
+      "qr-generator",
       "social-character-counter",
       "thread-splitter"
     ],
@@ -26462,12 +26491,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 509,
     "recommendedRank": 489,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26514,12 +26543,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 510,
     "recommendedRank": 490,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26566,12 +26595,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 511,
     "recommendedRank": 491,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26618,12 +26647,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 512,
     "recommendedRank": 492,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26670,12 +26699,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 513,
     "recommendedRank": 493,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26722,12 +26751,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 514,
     "recommendedRank": 494,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26774,12 +26803,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 515,
     "recommendedRank": 495,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26825,11 +26854,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 516,
     "recommendedRank": 496,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "og-image-maker",
       "social-character-counter",
+      "url-cleaner",
+      "qr-generator",
       "thread-splitter"
     ],
     "engineId": "social-image-maker",
@@ -26877,12 +26906,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 517,
     "recommendedRank": 497,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26929,12 +26958,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 518,
     "recommendedRank": 498,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
       "social-image-maker",
       "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "url-cleaner",
+      "fancy-text-generator",
+      "qr-generator",
+      "og-image-maker"
     ],
     "engineId": "social-image-maker",
     "preset": {
@@ -26980,12 +27009,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 519,
     "recommendedRank": 499,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
-      "social-image-maker",
-      "youtube-thumbnail-image",
+      "thread-splitter",
+      "meme-generator",
       "og-image-maker",
-      "thread-splitter"
+      "youtube-thumbnail-image",
+      "qr-generator",
+      "url-cleaner"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27032,12 +27061,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 520,
     "recommendedRank": 500,
     "relatedSlugs": [
-      "qr-generator",
+      "social-character-counter",
+      "thread-splitter",
       "url-cleaner",
       "social-image-maker",
-      "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "qr-generator",
+      "youtube-thumbnail-image"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27084,12 +27113,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 521,
     "recommendedRank": 501,
     "relatedSlugs": [
-      "qr-generator",
+      "social-character-counter",
+      "thread-splitter",
       "url-cleaner",
       "social-image-maker",
-      "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "qr-generator",
+      "youtube-thumbnail-image"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27136,12 +27165,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 522,
     "recommendedRank": 502,
     "relatedSlugs": [
-      "qr-generator",
+      "social-character-counter",
+      "thread-splitter",
       "url-cleaner",
       "social-image-maker",
-      "youtube-thumbnail-image",
-      "og-image-maker",
-      "social-character-counter"
+      "qr-generator",
+      "youtube-thumbnail-image"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27187,12 +27216,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 523,
     "recommendedRank": 503,
     "relatedSlugs": [
-      "qr-generator",
-      "url-cleaner",
-      "social-image-maker",
-      "youtube-thumbnail-image",
+      "social-character-counter",
+      "meme-generator",
+      "utm-builder",
       "og-image-maker",
-      "social-character-counter"
+      "qr-generator",
+      "url-cleaner"
     ],
     "engineId": "social-text-tools",
     "preset": {
@@ -27222,6 +27251,8 @@ export const TOOLS: ToolDefinition[] = [
     "slug": "password-generator",
     "title": "Password Generator",
     "description": "Generate unbiased random passwords, passphrases, API secrets, hex, Base64, and PINs with Web Crypto.",
+    "seoTitle": "Free Password & Secret Generator — Web Crypto CSPRNG | BrikTools",
+    "seoDescription": "Generate secure passwords, passphrases, API secrets, hex keys, and PINs free online with Web Crypto CSPRNG. Runs 100% locally in your browser with zero logging.",
     "answerSummary": "Password Generator creates cryptographically strong credentials using your browser's Web Crypto crypto.getRandomValues() CSPRNG with rejection sampling to avoid modulo bias. Customize password length from 4 to 128 characters, toggle uppercase, lowercase, digits, and symbols, exclude lookalike characters like 0/O and 1/l/I, or switch tabs for Diceware passphrases, API secrets, hex keys, Base64 tokens, and PINs. Live entropy meters score strength in bits. Also exposed via the password_generate MCP tool.",
     "supportedFormats": [
       "Plain Text",
@@ -27240,12 +27271,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 11,
     "recommendedRank": 504,
     "relatedSlugs": [
+      "passphrase-generator",
+      "secret-generator",
+      "hash-generator",
+      "pdf-redact",
       "pdf-unlock",
-      "uuid-generator",
-      "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "uuid-generator"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -27293,12 +27324,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 525,
     "recommendedRank": 505,
     "relatedSlugs": [
+      "password-generator",
+      "secret-generator",
+      "file-hash",
+      "hash-generator",
       "pdf-unlock",
-      "uuid-generator",
-      "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "uuid-generator"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -27347,12 +27378,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 526,
     "recommendedRank": 506,
     "relatedSlugs": [
-      "pdf-unlock",
+      "remove-metadata",
+      "image-metadata",
       "uuid-generator",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "pdf-unlock",
+      "jwt-decoder"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -27401,12 +27432,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 527,
     "recommendedRank": 507,
     "relatedSlugs": [
-      "pdf-unlock",
+      "remove-metadata",
+      "image-metadata",
       "uuid-generator",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "pdf-unlock",
+      "jwt-decoder"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -27457,12 +27488,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 528,
     "recommendedRank": 508,
     "relatedSlugs": [
-      "pdf-unlock",
       "uuid-generator",
+      "timestamp-converter",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "file-inspector",
+      "pdf-unlock",
+      "remove-metadata"
     ],
     "engineId": "dev-ref-generators",
     "preset": {
@@ -27511,12 +27542,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 529,
     "recommendedRank": 509,
     "relatedSlugs": [
-      "pdf-unlock",
+      "password-generator",
+      "passphrase-generator",
       "uuid-generator",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "pdf-unlock",
+      "remove-metadata"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -27565,12 +27596,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 530,
     "recommendedRank": 510,
     "relatedSlugs": [
-      "pdf-unlock",
+      "password-generator",
+      "passphrase-generator",
       "uuid-generator",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "pdf-unlock",
+      "remove-metadata"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -27619,12 +27650,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 531,
     "recommendedRank": 511,
     "relatedSlugs": [
-      "pdf-unlock",
+      "password-generator",
+      "passphrase-generator",
       "uuid-generator",
       "base64",
-      "remove-metadata",
-      "jwt-decoder",
-      "url-cleaner"
+      "pdf-unlock",
+      "remove-metadata"
     ],
     "engineId": "password-secret",
     "preset": {
@@ -27672,10 +27703,10 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 532,
     "recommendedRank": 512,
     "relatedSlugs": [
-      "audio-waveform",
-      "audio-trimmer",
       "video-frames",
       "video-to-gif",
+      "audio-waveform",
+      "audio-trimmer",
       "extract-audio",
       "video-crop"
     ],
@@ -27726,12 +27757,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 533,
     "recommendedRank": 513,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -27779,11 +27810,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 534,
     "recommendedRank": 514,
     "relatedSlugs": [
-      "video-trim",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
       "extract-audio",
+      "video-frames",
+      "video-trim",
+      "video-to-gif",
       "video-crop"
     ],
     "engineId": "audio-processor",
@@ -27832,11 +27863,11 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 535,
     "recommendedRank": 515,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
+      "extract-audio",
       "video-frames",
       "video-to-gif",
-      "extract-audio",
+      "video-trim",
       "video-crop"
     ],
     "engineId": "audio-processor",
@@ -27887,9 +27918,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 516,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -27940,10 +27971,10 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 517,
     "relatedSlugs": [
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
       "video-to-gif",
       "extract-audio",
+      "audio-trimmer",
+      "audio-waveform",
       "video-crop"
     ],
     "engineId": "video-suite",
@@ -27994,9 +28025,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 518,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -28047,11 +28078,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 519,
     "relatedSlugs": [
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
       "video-frames",
       "extract-audio",
-      "video-crop"
+      "video-crop",
+      "audio-waveform",
+      "audio-trimmer"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28100,12 +28131,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 540,
     "recommendedRank": 520,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28153,12 +28184,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 541,
     "recommendedRank": 521,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "video-crop"
+      "video-crop",
+      "video-compress",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28207,12 +28238,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 542,
     "recommendedRank": 522,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28261,12 +28292,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 543,
     "recommendedRank": 523,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28315,11 +28346,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 524,
     "relatedSlugs": [
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
       "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "video-compress",
+      "screen-recorder",
+      "audio-waveform",
+      "audio-trimmer"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28368,11 +28399,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 525,
     "relatedSlugs": [
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
       "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "screen-recorder",
+      "webcam-recorder",
+      "audio-waveform",
+      "audio-trimmer"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -28422,9 +28453,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 526,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -28476,9 +28507,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 527,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -28528,12 +28559,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 548,
     "recommendedRank": 528,
     "relatedSlugs": [
-      "video-trim",
+      "remove-metadata",
+      "image-metadata",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "image-inspect-assets",
     "preset": {
@@ -28580,12 +28611,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 549,
     "recommendedRank": 529,
     "relatedSlugs": [
+      "webcam-recorder",
+      "voice-recorder",
+      "video-compress",
+      "video-crop",
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "audio-waveform"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28632,12 +28663,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 550,
     "recommendedRank": 530,
     "relatedSlugs": [
+      "screen-recorder",
+      "voice-recorder",
+      "webcam-photo",
+      "video-compress",
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "audio-waveform"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28684,12 +28715,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 551,
     "recommendedRank": 531,
     "relatedSlugs": [
+      "screen-recorder",
+      "webcam-recorder",
+      "webcam-photo",
+      "audio-speed",
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "audio-waveform"
     ],
     "engineId": "media-recorder",
     "preset": {
@@ -28737,12 +28768,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 552,
     "recommendedRank": 532,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "normalize-audio",
+      "audio-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28791,12 +28822,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 553,
     "recommendedRank": 533,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28845,12 +28876,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 554,
     "recommendedRank": 534,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28899,12 +28930,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 555,
     "recommendedRank": 535,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -28933,9 +28964,10 @@ export const TOOLS: ToolDefinition[] = [
   {
     "slug": "normalize-audio",
     "title": "Normalize Audio",
-    "description": "Raise the level so the loudest peak hits a target",
-    "canonicalSlug": "audio-trimmer",
-    "answerSummary": "Normalize Audio is a free online tool that performs normalize audio editing, inspection, normalization, speed/pitch adjustment, and waveform analysis locally. It supports WAV, MP3, OGG, WebM, FLAC inputs and outputs using Web Audio API AudioBuffer decoding and PCM WAV encoding with live previews and instant export. All processing runs locally inside your browser tab with zero server uploads, no sign-up, and full offline support.",
+    "description": "Normalize peak audio volume across MP3, WAV, and OGG files locally in your browser and export WAV.",
+    "seoTitle": "Normalize Audio Online Free — Local Peak Loudness | BrikTools",
+    "seoDescription": "Normalize audio volume for MP3, WAV, OGG, and WebM files free online with zero uploads. Adjust target peak dBFS locally in your browser and export clean WAV.",
+    "answerSummary": "Normalize Audio analyzes peak amplitude in your browser using the Web Audio API and scales gain cleanly to hit your target dBFS ceiling without clipping. Drop MP3, WAV, OGG, FLAC, or WebM tracks directly into the workspace to inspect source RMS and peak levels before rendering a normalized PCM WAV file. Ideal for podcasts, voice memos, and video narration, every audio buffer stays strictly on your device with zero uploads or sign-up.",
     "supportedFormats": [
       "WAV",
       "MP3",
@@ -28953,34 +28985,34 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 556,
     "recommendedRank": 536,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "audio-converter",
+      "audio-joiner",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
       "mode": "normalize-audio"
     },
     "howToSteps": [
-      "Drop an audio or video file into Normalize Audio to decode its PCM waveform in memory.",
-      "Inspect the waveform/spectrogram or dial in trim points, gain, fade, or playback speed.",
-      "Preview the result live and export a clean PCM WAV file without uploading."
+      "Drop an MP3, WAV, OGG, FLAC, or WebM audio file into Normalize Audio to decode its waveform locally.",
+      "Set your target peak ceiling in dBFS and preview the before/after loudness metrics live.",
+      "Export the normalized track directly to disk as a clean uncompressed PCM WAV file."
     ],
     "faqs": [
       {
-        "q": "Which audio formats can Normalize Audio open?",
-        "a": "It decodes any format supported by your browser's AudioContext, including MP3, WAV, OGG, AAC/M4A, WebM, and FLAC."
+        "q": "Does normalizing audio upload large recordings to a server?",
+        "a": "Never. Decoding, peak detection, gain scaling, and WAV encoding run 100% inside your browser tab via Web Audio."
       },
       {
-        "q": "Can I extract audio tracks from local video files?",
-        "a": "Yes. Dropping an MP4 or WebM video decodes the audio track directly in memory for trimming or WAV export."
+        "q": "Can Normalize Audio prevent digital clipping?",
+        "a": "Yes. Peak normalization measures the highest sample in your track and scales volume strictly up to your chosen dBFS ceiling."
       },
       {
-        "q": "Are recordings or voice memos uploaded to a cloud studio?",
-        "a": "No. Decoding, DSP transforms, and WAV export execute 100% client-side."
+        "q": "What audio formats are supported for input and export?",
+        "a": "You can load any browser-supported audio or video track (MP3, WAV, OGG, M4A, FLAC, WebM) and download lossless PCM WAV."
       }
     ]
   },
@@ -29007,12 +29039,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 557,
     "recommendedRank": 537,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -29061,12 +29093,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 558,
     "recommendedRank": 538,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "video-converter",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -29114,12 +29146,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 559,
     "recommendedRank": 539,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "audio-joiner",
+      "tone-generator",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -29167,12 +29199,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 560,
     "recommendedRank": 540,
     "relatedSlugs": [
-      "video-trim",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "tone-generator",
+      "noise-generator",
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "audio-processor",
     "preset": {
@@ -29220,12 +29252,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 561,
     "recommendedRank": 541,
     "relatedSlugs": [
-      "video-trim",
+      "tone-generator",
+      "noise-generator",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -29273,12 +29305,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 562,
     "recommendedRank": 542,
     "relatedSlugs": [
-      "video-trim",
+      "tone-generator",
+      "noise-generator",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -29326,12 +29358,12 @@ export const TOOLS: ToolDefinition[] = [
     "popularRank": 563,
     "recommendedRank": 543,
     "relatedSlugs": [
-      "video-trim",
+      "tone-generator",
+      "noise-generator",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "video-trim",
+      "video-frames"
     ],
     "engineId": "webaudio-synth",
     "preset": {
@@ -29381,9 +29413,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 544,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -29435,9 +29467,9 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 545,
     "relatedSlugs": [
       "video-trim",
+      "video-frames",
       "audio-waveform",
       "audio-trimmer",
-      "video-frames",
       "video-to-gif",
       "extract-audio"
     ],
@@ -29488,11 +29520,11 @@ export const TOOLS: ToolDefinition[] = [
     "recommendedRank": 546,
     "relatedSlugs": [
       "video-trim",
-      "audio-waveform",
-      "audio-trimmer",
       "video-frames",
-      "video-to-gif",
-      "extract-audio"
+      "gif-maker",
+      "metronome",
+      "audio-waveform",
+      "audio-trimmer"
     ],
     "engineId": "video-suite",
     "preset": {
@@ -30258,4 +30290,23 @@ export const MOST_USED_SLUGS: string[] = [
   "unit-converter",
   "social-image-maker",
   "tone-generator"
+];
+
+export const FEATURED_RISING_SLUGS: string[] = [
+  "prime-checker",
+  "tip-calculator",
+  "normalize-audio",
+  "length-converter",
+  "xml-validator",
+  "spacing-calculator",
+  "ratio-calculator",
+  "curl-generator",
+  "fetch-generator",
+  "threshold-image",
+  "edge-detection",
+  "hue-shift",
+  "sip-calculator",
+  "hex-viewer",
+  "secret-generator",
+  "fraction-calculator"
 ];

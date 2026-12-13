@@ -1,7 +1,7 @@
 import type { CategoryId, CategoryMeta, ToolDefinition } from '../types/tool';
-import { CATEGORY_LISTINGS, MOST_USED_SLUGS, TOOLS } from './tools.generated';
+import { CATEGORY_LISTINGS, FEATURED_RISING_SLUGS, MOST_USED_SLUGS, TOOLS } from './tools.generated';
 
-export { CATEGORY_LISTINGS, MOST_USED_SLUGS, TOOLS };
+export { CATEGORY_LISTINGS, FEATURED_RISING_SLUGS, MOST_USED_SLUGS, TOOLS };
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -119,6 +119,12 @@ export function getToolsForCategory(catId: CategoryId): ToolDefinition[] {
 
 export function getMostUsedTools(): ToolDefinition[] {
   return MOST_USED_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(
+    (t): t is ToolDefinition => Boolean(t && !t.canonicalSlug)
+  );
+}
+
+export function getFeaturedRisingTools(): ToolDefinition[] {
+  return FEATURED_RISING_SLUGS.map((s) => TOOL_BY_SLUG[s]).filter(
     (t): t is ToolDefinition => Boolean(t && !t.canonicalSlug)
   );
 }

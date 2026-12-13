@@ -462,6 +462,27 @@ const samples = [
   ['pt/tools/pdf-merge/index.html', { expectedLang: 'pt', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pt/tools/pdf-merge/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'Juntar PDF', requiredBodyIncludes: ['<h1>Juntar PDF</h1>'] }],
   ['ko/tools/image-compress/index.html', { expectedLang: 'ko', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ko/tools/image-compress/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: '이미지 압축', requiredBodyIncludes: ['<h1>이미지 압축</h1>'] }],
   ['ja/tools/qr-generator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/qr-generator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'QR コード生成', requiredBodyIncludes: ['<h1>QR コード生成</h1>'] }],
+  ['tools/prime-checker/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/prime-checker/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Prime Number Checker Online', requiredBodyIncludes: ['<h1>Prime Number Checker</h1>'] }],
+  ['ja/tools/prime-checker/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/prime-checker/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: '素数判定', forbiddenTitleIncludes: 'Prime Checker', requiredBodyIncludes: ['<h1>素数判定・素因数分解ツール</h1>'] }],
+  ['ja/tools/tip-calculator/index.html', { expectedLang: 'ja', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/ja/tools/tip-calculator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'チップ', forbiddenTitleIncludes: 'Tip計算ツール', requiredBodyIncludes: ['<h1>チップ・割り勘計算ツール</h1>'] }],
+  ['tools/normalize-audio/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/normalize-audio/`, expectedOgImage: '/og/media.png', requireToolSchema: true, requiredTitleIncludes: 'Normalize Audio Online Free' }],
+  ['tools/xml-validator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/xml-validator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Free XML Validator Online' }],
+  ['tools/curl-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/curl-generator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Free cURL Generator Online' }],
+  ['tools/fetch-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/fetch-generator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Free Fetch Generator Online' }],
+  ['tools/threshold-image/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/threshold-image/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: 'Free Image Threshold Tool Online' }],
+  ['tools/edge-detection/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/edge-detection/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: 'Free Edge Detection Online' }],
+  ['tools/hue-shift/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/hue-shift/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: 'Free Hue Shift Online' }],
+  ['tools/secret-generator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/secret-generator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Generate Secret & API Key Online' }],
+  ['tools/hex-viewer/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/hex-viewer/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Hex Viewer Online Free' }],
+  ['tools/fraction-calculator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/fraction-calculator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Free Fraction Calculator Online' }],
+  ['tools/spacing-calculator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/spacing-calculator/`, expectedOgImage: '/og/design.png', requireToolSchema: true, requiredTitleIncludes: 'Free UI Spacing Calculator' }],
+  ['tools/ratio-calculator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/ratio-calculator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Free Ratio Calculator Online' }],
+  ['tools/length-converter/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/length-converter/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Free Length Converter Online' }],
+  ['tools/sip-calculator/index.html', { expectedLang: 'en', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/tools/sip-calculator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Free SIP Calculator Online' }],
+  ['es/tools/fetch-generator/index.html', { expectedLang: 'es', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/es/tools/fetch-generator/`, expectedOgImage: '/og/developer.png', requireToolSchema: true, requiredTitleIncludes: 'Generador de Código Fetch' }],
+  ['es/tools/sip-calculator/index.html', { expectedLang: 'es', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/es/tools/sip-calculator/`, expectedOgImage: '/og/utilities.png', requireToolSchema: true, requiredTitleIncludes: 'Calculadora SIP' }],
+  ['ar/tools/photo-editor/index.html', { expectedLang: 'ar', expectedDir: 'rtl', expectedCanonical: `${SITE_URL}/ar/tools/photo-editor/`, expectedOgImage: '/og/images.png', requireToolSchema: true, requiredTitleIncludes: 'محرر الصور' }],
+  ['pt/tools/pdf-editor/index.html', { expectedLang: 'pt', expectedDir: 'ltr', expectedCanonical: `${SITE_URL}/pt/tools/pdf-editor/`, expectedOgImage: '/og/pdf.png', requireToolSchema: true, requiredTitleIncludes: 'Editor de PDF' }],
 ];
 
 for (const [relPath, opts] of samples) {
@@ -479,6 +500,61 @@ for (const cat of CATEGORIES) {
       fail(`${cat}/index.html must not contain link to canonicalized slug /tools/${redirSlug}/`);
     }
   }
+}
+
+// 6. Full-catalog non-EN bleed audit across ja, ar, es, pt + homepage rising links + category JSON-LD FAQ check
+const BLEED_LOCALES = ['ja', 'ar', 'es', 'pt'];
+for (const loc of BLEED_LOCALES) {
+  const prefix = `${loc}/`;
+  for (const tool of canonicalTools) {
+    const rel = `${prefix}tools/${tool.slug}/index.html`;
+    const html = fs.readFileSync(assertExists(rel), 'utf8');
+    const h1Match = html.match(/<h1>([^<]+)<\/h1>/i);
+    if (!h1Match || h1Match[1].trim() === tool.title) {
+      fail(`${rel}: <h1> still equals English title "${tool.title}"`);
+    }
+    if (html.includes('。. ')) {
+      fail(`${rel}: found double-period punctuation leak "。. "`);
+    }
+    if (/<dt>(Category|Formats|Runtime|Engine)<\/dt>/i.test(html)) {
+      fail(`${rel}: found unlocalized English specs <dt> label`);
+    }
+    const ldMatch = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    if (ldMatch) {
+      const ld = JSON.parse(ldMatch[1]);
+      const app = (ld['@graph'] || []).find((n) => n['@type'] === 'SoftwareApplication');
+      const fl = JSON.stringify(app?.featureList || []);
+      if (
+        fl.includes('Supported formats:') ||
+        fl.includes('100% client-side browser execution') ||
+        fl.includes('Enter your input values')
+      ) {
+        fail(`${rel}: SoftwareApplication.featureList contains English leak`);
+      }
+    }
+  }
+}
+
+const RISING_SLUGS = [
+  'prime-checker', 'tip-calculator', 'normalize-audio', 'length-converter',
+  'xml-validator', 'spacing-calculator', 'ratio-calculator', 'curl-generator',
+  'fetch-generator', 'threshold-image', 'edge-detection', 'hue-shift',
+  'sip-calculator', 'hex-viewer', 'secret-generator', 'fraction-calculator',
+];
+for (const loc of ['en', 'ja', 'es', 'ar', 'pt']) {
+  const rel = loc === 'en' ? 'index.html' : `${loc}/index.html`;
+  const homeHtml = fs.readFileSync(assertExists(rel), 'utf8');
+  const urlPrefix = loc === 'en' ? '' : `/${loc}`;
+  for (const slug of RISING_SLUGS) {
+    if (!homeHtml.includes(`href="${urlPrefix}/tools/${slug}/"`)) {
+      fail(`${rel}: missing homepage link to featured rising tool ${urlPrefix}/tools/${slug}/`);
+    }
+  }
+}
+
+const jaUtilHtml = fs.readFileSync(assertExists('ja/utilities/index.html'), 'utf8');
+if (jaUtilHtml.includes('Are Wi-Fi and vCard QR codes')) {
+  fail('ja/utilities/index.html: contains unlocalized English FAQ leak');
 }
 
 console.log(

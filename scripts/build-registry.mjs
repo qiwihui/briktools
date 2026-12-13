@@ -564,6 +564,13 @@ const MOST_USED_SLUGS = [
   'regex-tester', 'unit-converter', 'social-image-maker', 'tone-generator',
 ];
 
+const FEATURED_RISING_SLUGS = [
+  'prime-checker', 'tip-calculator', 'normalize-audio', 'length-converter',
+  'xml-validator', 'spacing-calculator', 'ratio-calculator', 'curl-generator',
+  'fetch-generator', 'threshold-image', 'edge-detection', 'hue-shift',
+  'sip-calculator', 'hex-viewer', 'secret-generator', 'fraction-calculator',
+];
+
 function inferInputTypes(slug, primaryCategory, engineId) {
   if (engineId === 'pdf-studio' || engineId === 'pdf-assembly' || (primaryCategory === 'pdf' && !slug.startsWith('images-to') && !slug.includes('text-to') && !slug.includes('markdown-to') && !slug.includes('docx-to') && !slug.includes('pptx-to') && !slug.includes('html-to'))) {
     return ['pdf'];
@@ -1324,7 +1331,27 @@ for (const rec of slugMap.values()) {
   const sameCatSlugs = (CATEGORY_SLUGS[rec.primaryCategory] || []).filter(
     (s) => s !== rec.slug && !CANONICAL_SLUG_MAP[s]
   );
-  const relatedSlugs = sameCatSlugs.slice(0, 6);
+  const sameEngineCanonical = Array.from(slugMap.values())
+    .filter((other) => other.slug !== rec.slug && !CANONICAL_SLUG_MAP[other.slug] && ASSIGNMENTS[other.slug].engineId === engineId)
+    .sort((a, b) => Number(b.primaryCategory === rec.primaryCategory) - Number(a.primaryCategory === rec.primaryCategory))
+    .map((other) => other.slug)
+    .slice(0, 2);
+
+  const relatedSet = new Set(sameEngineCanonical);
+  if (sameCatSlugs.length > 0) {
+    const fullCatList = (CATEGORY_SLUGS[rec.primaryCategory] || []).filter((s) => !CANONICAL_SLUG_MAP[s]);
+    const myIdx = Math.max(0, fullCatList.indexOf(rec.slug));
+    for (const offset of [1, 2, -1, -2]) {
+      const idx = (myIdx + offset + fullCatList.length) % fullCatList.length;
+      const cand = fullCatList[idx];
+      if (cand && cand !== rec.slug && relatedSet.size < 4) relatedSet.add(cand);
+    }
+    for (const s of sameCatSlugs) {
+      if (relatedSet.size >= 6) break;
+      relatedSet.add(s);
+    }
+  }
+  const relatedSlugs = Array.from(relatedSet).slice(0, 6);
 
   const mcpTool = MCP_TOOL_BY_SLUG[rec.slug];
   const profile = ENGINE_SEO[engineId];
@@ -1379,6 +1406,8 @@ export const TOOLS: ToolDefinition[] = ${JSON.stringify(tools, null, 2)};
 export const CATEGORY_LISTINGS: Record<CategoryId, string[]> = ${JSON.stringify(categoryListingsMap, null, 2)};
 
 export const MOST_USED_SLUGS: string[] = ${JSON.stringify(MOST_USED_SLUGS, null, 2)};
+
+export const FEATURED_RISING_SLUGS: string[] = ${JSON.stringify(FEATURED_RISING_SLUGS, null, 2)};
 `;
 
 fs.writeFileSync(OUT_FILE, output, 'utf8');

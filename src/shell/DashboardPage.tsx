@@ -7,6 +7,7 @@ import { getToolDescription, getToolTitle } from '../i18n/toolsI18n';
 import { getCategoryMeta, localePath, t, type TranslationDict } from '../i18n/translations';
 import {
   CATEGORIES,
+  getFeaturedRisingTools,
   getMostUsedTools,
   getToolsForCategory,
   TOOL_BY_SLUG,
@@ -37,6 +38,7 @@ export const DashboardPage: React.FC = () => {
   const { settings, favorites, isFavorite, toggleFavorite, recentTools, recentFiles, setPendingFile } = useApp();
   const locale = settings.locale;
   const mostUsed = getMostUsedTools();
+  const featuredRising = getFeaturedRisingTools();
   const localeSeo = seoContent.locales[locale] ?? seoContent.locales.en;
 
   useDocumentMeta({
@@ -78,7 +80,7 @@ export const DashboardPage: React.FC = () => {
             {/* Embedded 3-cell Bento Metric Strip */}
             <div className="grid grid-cols-3 divide-x divide-[var(--line-mid)] overflow-hidden rounded-[14px] border border-[var(--line-mid)] bg-[var(--surface-2)]">
               <div className="px-4 py-3">
-                <div className="font-mono text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">271</div>
+                <div className="font-mono text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">280</div>
                 <div className="mono-label mt-0.5 text-[var(--ink-3)]">{t(locale, 'toolsCountLabel')}</div>
               </div>
               <div className="px-4 py-3">
@@ -306,7 +308,30 @@ export const DashboardPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Browse 271 Tools Category Grid */}
+      {/* Featured Rising Calculators, Converters & Media Tools */}
+      <section className="space-y-3">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'featuredPicksHeading')}</h2>
+          <span className="font-mono text-[11px] text-[var(--ink-3)]">
+            {String(featuredRising.length).padStart(2, '0')}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {featuredRising.map((tool) => (
+            <Link
+              key={tool.slug}
+              to={localePath(locale, `/tools/${tool.slug}/`)}
+              data-cat={tool.primaryCategory}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-mid)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-[var(--sh)]"
+            >
+              <ToolIcon tool={tool} className="h-3.5 w-3.5 shrink-0 text-[var(--cat)]" />
+              <span>{getToolTitle(tool, locale)}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Browse 280 Tools Category Grid */}
       <section className="space-y-3.5">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">{t(locale, 'browseAll')}</h2>

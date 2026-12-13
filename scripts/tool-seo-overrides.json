@@ -21,7 +21,9 @@
         "q": "Are edited photos ever uploaded to a remote server?",
         "a": "Never. Pixel operations and file exports execute strictly inside your browser tab via Canvas 2D."
       }
-    ]
+    ],
+    "seoTitle": "Free Online Photo Editor — Crop, Retouch & Annotate Locally | BrikTools",
+    "seoDescription": "Edit photos free online with zero uploads or signup. Crop, adjust exposure, apply filters, and annotate PNG, JPG, WebP, or AVIF images privately inside your browser."
   },
   "screenshot-studio": {
     "title": "Screenshot Studio",
@@ -49,7 +51,7 @@
   },
   "pdf-editor": {
     "title": "PDF Editor",
-    "seoTitle": "PDF Editor — Organize, Rotate, Annotate & Sign PDFs | BrikTools",
+    "seoTitle": "Free PDF Editor Online — Organize, Rotate, Annotate & Sign | BrikTools",
     "description": "Inspect, reorder, rotate, extract, annotate, and sign PDF pages visually in your browser without uploading documents.",
     "answerSummary": "PDF Editor gives you a visual page workspace to organize, rotate, duplicate, reverse, extract, annotate, and sign PDF documents completely client-side. Built on PDF.js for crisp page thumbnails and pdf-lib for structural page rewriting, it keeps vector text and embedded fonts intact when rearranging or extracting pages. Whether you need to drop blank pages, apply a signature, or reorder a contract deck, every byte stays in browser memory with zero uploads.",
     "howToSteps": [
@@ -70,7 +72,8 @@
         "q": "Can I duplicate or reverse PDF page order inside PDF Editor?",
         "a": "Yes. Built-in page controls let you duplicate, reverse, rotate, extract, or drop pages before exporting."
       }
-    ]
+    ],
+    "seoDescription": "Edit PDFs free online with no signup and zero file uploads. Reorder, rotate, delete, annotate, and sign PDF pages locally in your browser using pdf-lib."
   },
   "pdf-studio": {
     "title": "PDF Studio",
@@ -286,7 +289,9 @@
         "q": "Can AI scripts generate random secrets through MCP?",
         "a": "Yes. The password_generate MCP tool produces CSPRNG passwords, passphrases, hex, and Base64 strings locally."
       }
-    ]
+    ],
+    "seoTitle": "Free Password & Secret Generator — Web Crypto CSPRNG | BrikTools",
+    "seoDescription": "Generate secure passwords, passphrases, API secrets, hex keys, and PINs free online with Web Crypto CSPRNG. Runs 100% locally in your browser with zero logging."
   },
   "markdown-editor": {
     "title": "Markdown Editor",
@@ -358,7 +363,9 @@
         "q": "Can I run unit conversions via MCP?",
         "a": "Yes. The unit_convert MCP tool converts values programmatically across all supported categories."
       }
-    ]
+    ],
+    "seoTitle": "Free Online Unit Converter — Metric, Imperial & SI/IEC Bytes | BrikTools",
+    "seoDescription": "Convert length, weight, temperature, speed, area, volume, and data units online free. Instant metric, imperial, and locale-friendly conversions with no signup."
   },
   "social-image-maker": {
     "title": "Social Image Maker",
@@ -1938,6 +1945,448 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  "prime-checker": {
+    "title": "Prime Number Checker",
+    "seoTitle": "Prime Number Checker Online — Free Prime & Factor Tool | BrikTools",
+    "seoDescription": "Check if any number is prime free online with instant prime factorization, divisor count, and nearest primes. 100% local browser calculation with no signup.",
+    "description": "Check primality instantly, factorize composite numbers, count divisors, and find neighboring primes locally.",
+    "answerSummary": "Prime Number Checker tests whether any integer is prime or composite directly inside your browser using fast deterministic trial division. Enter a number to immediately view its primality verdict, complete prime factorization, total divisor count, and the nearest lower and higher prime numbers. Designed for students, developers, and math verification workflows, all calculations execute locally in milliseconds with zero server calls, no sign-up, and one-click copyable breakdowns.",
+    "howToSteps": [
+      "Type any positive integer into the Prime Number Checker input field.",
+      "View instant primality verification, prime factor decomposition, divisor count, and nearest neighboring primes.",
+      "Copy the computed factorization or test additional integers offline in your browser."
+    ],
+    "faqs": [
+      {
+        "q": "How does Prime Number Checker verify large integers?",
+        "a": "It uses optimized 6k ± 1 trial division inside your browser to test primality and extract every prime factor in real time."
+      },
+      {
+        "q": "Does it also show prime factorization and divisors?",
+        "a": "Yes. Composite numbers automatically display their full prime factor breakdown alongside the total divisor count."
+      },
+      {
+        "q": "Is Prime Number Checker free without login?",
+        "a": "Yes. Every calculation runs locally in your browser tab with no sign-up, limits, or server tracking."
+      }
+    ]
+  },
+  "tip-calculator": {
+    "title": "Tip Calculator",
+    "seoTitle": "Free Tip Calculator Online — Split Bills & Tip % Instantly | BrikTools",
+    "seoDescription": "Calculate tip amounts, total bills, and per-person splits free online with no signup. Adjust tip percentage and group size privately in your browser.",
+    "description": "Calculate tip percentage, total bill, and exact per-person split in real time inside your browser.",
+    "answerSummary": "Tip Calculator computes gratuity amounts, combined totals, and equal per-person bill splits instantly inside your browser. Enter your subtotal, pick a preset tip percentage or custom rate, and set the number of diners to see exact per-person tip and total figures without mental math. Ideal for restaurants, delivery orders, and group travel expenses, it runs 100% locally on desktop or mobile with zero tracking, no sign-up, and instant copyable summaries.",
+    "howToSteps": [
+      "Enter your pre-tip bill amount into Tip Calculator.",
+      "Select a tip percentage (10%, 15%, 18%, 20%, or custom) and enter the number of people splitting the check.",
+      "Read the live tip total, grand total, and per-person split, then copy the breakdown in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Can Tip Calculator split the total evenly across a group?",
+        "a": "Yes. Setting the people count automatically calculates both the total per person and each diner’s share of the tip."
+      },
+      {
+        "q": "Can I enter a custom tip percentage?",
+        "a": "Yes. You can adjust the tip slider or type any exact percentage to fit local dining customs."
+      },
+      {
+        "q": "Are my bill amounts saved or sent anywhere?",
+        "a": "No. All calculations happen transiently in browser memory with zero uploads or tracking."
+      }
+    ]
+  },
+  "normalize-audio": {
+    "title": "Normalize Audio",
+    "seoTitle": "Normalize Audio Online Free — Local Peak Loudness | BrikTools",
+    "seoDescription": "Normalize audio volume for MP3, WAV, OGG, and WebM files free online with zero uploads. Adjust target peak dBFS locally in your browser and export clean WAV.",
+    "description": "Normalize peak audio volume across MP3, WAV, and OGG files locally in your browser and export WAV.",
+    "answerSummary": "Normalize Audio analyzes peak amplitude in your browser using the Web Audio API and scales gain cleanly to hit your target dBFS ceiling without clipping. Drop MP3, WAV, OGG, FLAC, or WebM tracks directly into the workspace to inspect source RMS and peak levels before rendering a normalized PCM WAV file. Ideal for podcasts, voice memos, and video narration, every audio buffer stays strictly on your device with zero uploads or sign-up.",
+    "howToSteps": [
+      "Drop an MP3, WAV, OGG, FLAC, or WebM audio file into Normalize Audio to decode its waveform locally.",
+      "Set your target peak ceiling in dBFS and preview the before/after loudness metrics live.",
+      "Export the normalized track directly to disk as a clean uncompressed PCM WAV file."
+    ],
+    "faqs": [
+      {
+        "q": "Does normalizing audio upload large recordings to a server?",
+        "a": "Never. Decoding, peak detection, gain scaling, and WAV encoding run 100% inside your browser tab via Web Audio."
+      },
+      {
+        "q": "Can Normalize Audio prevent digital clipping?",
+        "a": "Yes. Peak normalization measures the highest sample in your track and scales volume strictly up to your chosen dBFS ceiling."
+      },
+      {
+        "q": "What audio formats are supported for input and export?",
+        "a": "You can load any browser-supported audio or video track (MP3, WAV, OGG, M4A, FLAC, WebM) and download lossless PCM WAV."
+      }
+    ]
+  },
+  "length-converter": {
+    "title": "Length Converter",
+    "seoTitle": "Free Length Converter Online — cm, mm, m, km, Inches, Feet | BrikTools",
+    "seoDescription": "Convert length units free online between meters, cm, mm, km, inches, feet, yards, and miles. Instant metric and imperial conversions in your browser with no signup.",
+    "description": "Convert meters, centimeters, millimeters, kilometers, inches, feet, yards, and miles instantly.",
+    "answerSummary": "Length Converter translates distances across metric and imperial systems simultaneously in your browser. Type a measurement in millimeters, centimeters, meters, kilometers, inches, feet, yards, miles, or nautical miles to compare exact converted values across every unit at once without intermediate rounding. Useful for engineering, construction, shipping, and classroom math, it works offline after page load with zero server requests, no sign-up, and MCP support via unit_convert.",
+    "howToSteps": [
+      "Enter your length measurement in the numeric input box.",
+      "Select your starting unit such as meters, centimeters, inches, feet, or miles.",
+      "Read simultaneous conversions for all length units and copy any exact value in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Are inch-to-centimeter conversions exact?",
+        "a": "Yes. Calculations follow the international yard and pound definition where 1 inch equals exactly 2.54 centimeters."
+      },
+      {
+        "q": "Can I view metric and imperial results side by side?",
+        "a": "Yes. Typing a single value updates millimeters, centimeters, meters, kilometers, inches, feet, yards, and miles together."
+      },
+      {
+        "q": "Does Length Converter work offline without an account?",
+        "a": "Yes. Once loaded, all conversion math runs locally in JavaScript with zero server dependency."
+      }
+    ]
+  },
+  "xml-validator": {
+    "title": "XML Validator",
+    "seoTitle": "Free XML Validator Online — Check Syntax & Format XML Locally | BrikTools",
+    "seoDescription": "Validate XML syntax free online with no uploads. Catch unclosed tags, mismatched elements, and parse errors locally in your browser with instant pretty-printing.",
+    "description": "Validate XML syntax, detect unclosed or mismatched tags, and pretty-print XML locally.",
+    "answerSummary": "XML Validator checks XML documents, SOAP payloads, RSS feeds, and SVG files for well-formed syntax directly inside your browser. Paste or upload XML to catch unclosed tags, mismatched closing elements, invalid attribute quotes, and stray ampersands with clear diagnostic messages, then format or minify the output in one click. Because parsing runs strictly client-side via DOMParser, sensitive configuration files and API schemas never leave your computer.",
+    "howToSteps": [
+      "Paste raw XML or load a local .xml, .xsd, or .svg file into XML Validator.",
+      "Inspect instant well-formedness validation results and pinpoint any malformed tags or syntax errors.",
+      "Pretty-print with 2-space or 4-space indentation, or minify and copy the clean XML locally."
+    ],
+    "faqs": [
+      {
+        "q": "Are private XML config files or sitemaps sent to an external server?",
+        "a": "No. Validation and formatting run 100% locally in your browser using native DOMParser and client-side serialization."
+      },
+      {
+        "q": "What errors can XML Validator catch?",
+        "a": "It detects missing closing tags, mismatched tag names, unescaped special characters, duplicate attributes, and malformed XML declarations."
+      },
+      {
+        "q": "Can I both validate and format XML in one tool?",
+        "a": "Yes. Valid XML can be beautified with custom indentation or minified right after checking syntax."
+      }
+    ]
+  },
+  "spacing-calculator": {
+    "title": "Spacing Calculator",
+    "seoTitle": "Free UI Spacing Calculator — 4px & 8px Grid CSS Tokens | BrikTools",
+    "seoDescription": "Generate consistent 4px and 8px UI spacing scales, rem values, and CSS custom properties free online. Ideal for design systems with instant copyable tokens and no signup.",
+    "description": "Generate harmonious 4px and 8px UI spacing scales with pixel, rem, and CSS custom property exports.",
+    "answerSummary": "Spacing Calculator helps UI designers and frontend engineers build consistent margin, padding, and gap scales based on 4px or 8px spatial grids. Configure your base unit, root font size, and step multipliers to preview visual spacing bars alongside exact pixel and rem equivalents, then copy ready-to-paste CSS custom properties or Tailwind spacing tokens. Runs 100% locally in your browser with zero sign-up and instant live previews.",
+    "howToSteps": [
+      "Choose a base spacing unit (such as 4px or 8px) and set your root rem size in Spacing Calculator.",
+      "Adjust scale multipliers or step count to inspect visual spacing bars in pixels and rem.",
+      "Copy the generated CSS custom properties or token values directly into your stylesheet."
+    ],
+    "faqs": [
+      {
+        "q": "Why use a 4px or 8px spacing scale in UI design?",
+        "a": "Multiples of 4px and 8px align cleanly with common device pixel ratios and create predictable visual rhythm across layouts."
+      },
+      {
+        "q": "Does Spacing Calculator convert pixel steps to rem automatically?",
+        "a": "Yes. Every step displays both px and rem units based on your configured root font size (16px by default)."
+      },
+      {
+        "q": "Is any registration required to export CSS tokens?",
+        "a": "No. Everything runs locally in your browser for free with one-click copy."
+      }
+    ]
+  },
+  "ratio-calculator": {
+    "title": "Ratio Calculator",
+    "seoTitle": "Free Ratio Calculator Online — Simplify & Scale Ratios Fast | BrikTools",
+    "seoDescription": "Simplify ratios (A:B) and solve equivalent proportions free online with no signup. Scale dimensions or recipes accurately inside your browser.",
+    "description": "Simplify A:B ratios using GCD and scale proportions accurately in real time.",
+    "answerSummary": "Ratio Calculator simplifies any A:B ratio to lowest whole-number terms using the Greatest Common Divisor and solves missing values in proportional equations (A:B = C:X). Enter two sides of a ratio and a target width or height to scale screen dimensions, photography crops, mixing ratios, or financial splits accurately in real time. All math executes locally in your browser with zero server uploads, no sign-up, and instant copyable results.",
+    "howToSteps": [
+      "Enter the two values of your base ratio (A and B) into Ratio Calculator.",
+      "Optionally enter a target numerator or denominator to solve the equivalent scaled value.",
+      "Review the simplified lowest-term ratio, decimal factor, and scaled proportion, then copy the result."
+    ],
+    "faqs": [
+      {
+        "q": "How does Ratio Calculator simplify ratios to lowest terms?",
+        "a": "It divides both terms by their Greatest Common Divisor (GCD) to display the cleanest equivalent integer ratio."
+      },
+      {
+        "q": "Can I use it to resize images or video aspect ratios?",
+        "a": "Yes. Enter the original width and height as A:B, then supply a new target width or height to find the exact proportional dimension."
+      },
+      {
+        "q": "Is Ratio Calculator free and private?",
+        "a": "Yes. Every calculation runs locally in browser memory with zero network calls or accounts."
+      }
+    ]
+  },
+  "curl-generator": {
+    "title": "cURL Generator",
+    "seoTitle": "Free cURL Generator Online — Build API cURL Commands Locally | BrikTools",
+    "seoDescription": "Build cURL commands free online with custom HTTP methods, headers, bearer tokens, and JSON bodies. Runs 100% locally in your browser so API keys stay private.",
+    "description": "Construct properly escaped cURL commands with headers, auth tokens, and JSON payloads locally.",
+    "answerSummary": "cURL Generator builds clean, copy-ready terminal cURL commands from your HTTP method, endpoint URL, query parameters, custom headers, Bearer authentication, and JSON request body. Proper single-quote shell escaping prevents syntax errors when pasting commands into bash or zsh. Designed for backend engineers and API debugging, every token, header, and payload stays strictly inside your browser tab with zero server transmission and no sign-up.",
+    "howToSteps": [
+      "Select an HTTP method (GET, POST, PUT, PATCH, DELETE) and enter your target endpoint URL.",
+      "Add HTTP headers, Bearer or Basic auth fields, and an optional JSON or form request body.",
+      "Copy the properly escaped terminal cURL command directly to your clipboard."
+    ],
+    "faqs": [
+      {
+        "q": "Are my API keys or Bearer tokens safe in cURL Generator?",
+        "a": "Yes. Commands are assembled purely in local browser JavaScript with zero backend logging or external network requests."
+      },
+      {
+        "q": "Does it automatically escape quotes in JSON payloads?",
+        "a": "Yes. JSON bodies and header strings are shell-escaped so commands run cleanly in macOS, Linux, and Windows terminals."
+      },
+      {
+        "q": "Can I also convert existing cURL commands to Fetch?",
+        "a": "Yes. You can switch between cURL builder and Fetch/Axios conversion in the same workspace."
+      }
+    ]
+  },
+  "fetch-generator": {
+    "title": "Fetch Generator",
+    "seoTitle": "Free Fetch Generator Online — cURL to JavaScript fetch() | BrikTools",
+    "seoDescription": "Generate clean JavaScript and TypeScript fetch() requests from cURL commands or HTTP inputs free online. 100% local in your browser with zero token uploads.",
+    "description": "Convert cURL commands or HTTP parameters into clean JavaScript fetch() snippets locally.",
+    "answerSummary": "Fetch Generator converts cURL commands or structured HTTP parameters into modern async JavaScript and TypeScript fetch() code in real time. Paste a cURL snippet from Chrome DevTools or API docs to extract the URL, method, headers, and JSON body into clean browser-ready or Node 20+ fetch() code. Because parsing happens 100% client-side, authorization headers and staging URLs never leave your workstation.",
+    "howToSteps": [
+      "Paste a cURL command or enter your HTTP method, URL, headers, and body in Fetch Generator.",
+      "Inspect the generated async fetch() snippet with headers, method, and JSON.stringify() payload.",
+      "Copy the ready-to-run JavaScript or TypeScript code directly into your project."
+    ],
+    "faqs": [
+      {
+        "q": "Can Fetch Generator parse Chrome DevTools \"Copy as cURL\" commands?",
+        "a": "Yes. Paste any standard bash cURL command to automatically extract headers, method, and payload into fetch() options."
+      },
+      {
+        "q": "Are authorization tokens sent to a server during conversion?",
+        "a": "Never. All cURL parsing and code generation execute locally inside your browser tab."
+      },
+      {
+        "q": "Is Fetch Generator free without creating an account?",
+        "a": "Yes. It is completely free, instant, and works offline once loaded."
+      }
+    ]
+  },
+  "threshold-image": {
+    "title": "Threshold Image",
+    "seoTitle": "Free Image Threshold Tool Online — Black & White Binarize | BrikTools",
+    "seoDescription": "Convert images to crisp high-contrast black and white using adjustable threshold sliders free online. Runs 100% locally in your browser with zero file uploads.",
+    "description": "Convert photos, sketches, and scanned documents to crisp black-and-white via adjustable threshold.",
+    "answerSummary": "Threshold Image transforms raster photos, scanned documents, and handwritten signatures into pure high-contrast black and white pixels directly on an HTML5 Canvas. Adjust the luminance threshold slider from 0 to 255 in real time to separate ink or foreground subjects from noisy backgrounds without uploading sensitive scans to any cloud server. Export clean PNG, JPG, or WebP output instantly with zero watermarks and no sign-up.",
+    "howToSteps": [
+      "Drop a PNG, JPG, WebP, or AVIF image onto Threshold Image or paste from your clipboard.",
+      "Drag the Threshold level slider to tune the black-and-white cutoff point with live Canvas preview.",
+      "Download the binarized high-contrast image locally in your preferred format."
+    ],
+    "faqs": [
+      {
+        "q": "What is image thresholding best used for?",
+        "a": "Thresholding isolates dark ink on scanned receipts, documents, line art, and signatures by snapping pixels above or below a brightness cutoff to pure white or black."
+      },
+      {
+        "q": "Does Threshold Image upload scanned documents?",
+        "a": "No. Every pixel luminance comparison runs locally in browser memory via Canvas 2D."
+      },
+      {
+        "q": "Are exports watermarked or resolution-capped?",
+        "a": "No. Outputs export cleanly at original pixel resolution with zero watermarks."
+      }
+    ]
+  },
+  "edge-detection": {
+    "title": "Edge Detection",
+    "seoTitle": "Free Edge Detection Online — Sobel Contour Filter in Browser | BrikTools",
+    "seoDescription": "Detect edges and extract sharp contours from photos using a real-time Sobel operator free online. 100% local Canvas processing with zero uploads or signup.",
+    "description": "Extract sharp object contours and outlines from images using a live client-side Sobel filter.",
+    "answerSummary": "Edge Detection applies a real-time Sobel gradient convolution filter to photos and graphics directly inside your browser via Canvas 2D. Drop any PNG, JPG, or WebP image to isolate structural contours, architectural lines, and silhouette edges instantaneously, tune intensity or invert modes, and download crisp line-art output. All pixel matrix math executes locally on your device with zero uploads, no watermarks, and no account required.",
+    "howToSteps": [
+      "Load any PNG, JPG, WebP, or AVIF image into Edge Detection.",
+      "Preview the Sobel edge map in real time and adjust sensitivity or contrast parameters.",
+      "Export the detected contour image directly to your device as PNG, JPG, or WebP."
+    ],
+    "faqs": [
+      {
+        "q": "How does the Edge Detection filter work?",
+        "a": "It computes horizontal and vertical luminance gradients across neighboring pixels using a 3×3 Sobel convolution kernel to highlight sharp boundaries."
+      },
+      {
+        "q": "Can I turn a photo into a black-on-white sketch outline?",
+        "a": "Yes. Adjust the edge strength or combine with invert/threshold controls to export clean line outlines."
+      },
+      {
+        "q": "Are my photos uploaded for server GPU processing?",
+        "a": "No. All convolution math runs locally inside your browser tab."
+      }
+    ]
+  },
+  "hue-shift": {
+    "title": "Hue Shift",
+    "seoTitle": "Free Hue Shift Online — Change Image Colors & Tint Locally | BrikTools",
+    "seoDescription": "Shift image hue across 360° and tune saturation free online with live preview. Zero uploads, no watermarks, and instant PNG/JPG/WebP export in your browser.",
+    "description": "Rotate image colors across a full 360° hue wheel with live Canvas preview and zero uploads.",
+    "answerSummary": "Hue Shift rotates the color spectrum of photos, UI assets, icons, and illustrations smoothly across 360 degrees directly inside your browser. Fine-tune hue angle, saturation, and brightness with real-time HTML5 Canvas rendering so you can recolor product shots, badges, or backgrounds in seconds without opening heavy desktop editors. Every pixel edit stays on your device with zero server uploads, no watermarks, and free full-resolution export.",
+    "howToSteps": [
+      "Drop or paste a PNG, JPG, WebP, or AVIF image into Hue Shift.",
+      "Slide the Hue Shift angle (-180° to +180°) and tune saturation or lightness while watching the live preview.",
+      "Download the recolored image locally as PNG, JPG, or WebP without watermarks."
+    ],
+    "faqs": [
+      {
+        "q": "Does Hue Shift preserve PNG transparency?",
+        "a": "Yes. Alpha transparency channels remain intact when exporting recolored graphics or icons as PNG or WebP."
+      },
+      {
+        "q": "Can I recolor logos or UI illustrations quickly?",
+        "a": "Yes. Rotating the hue wheel shifts every non-neutral color consistently while keeping luminance contrast balanced."
+      },
+      {
+        "q": "Is Hue Shift free with no uploads?",
+        "a": "Yes. All color-space transforms run strictly inside your browser tab."
+      }
+    ]
+  },
+  "sip-calculator": {
+    "title": "SIP Calculator",
+    "seoTitle": "Free SIP Calculator Online — Monthly Investment & Returns | BrikTools",
+    "seoDescription": "Calculate Systematic Investment Plan (SIP) future value, total invested capital, and wealth gained free online. Instant compounding breakdown in your browser, no signup.",
+    "description": "Project Systematic Investment Plan (SIP) returns, total invested amount, and compound gains.",
+    "answerSummary": "SIP Calculator estimates the future value of recurring monthly investments using standard periodic compounding formulas right in your browser. Enter your monthly SIP contribution, expected annual return rate, and investment horizon in years to view total invested capital, estimated wealth gain, and final maturity value side by side. Designed for personal finance planning, all numbers compute locally with zero data collection, no sign-up, and MCP finance_calculate support.",
+    "howToSteps": [
+      "Enter your monthly SIP investment amount, expected annual return rate (%), and duration in years.",
+      "Review the instant breakdown of total amount invested, estimated capital gains, and maturity value.",
+      "Adjust rate or tenure sliders to compare long-term compounding scenarios and copy the summary."
+    ],
+    "faqs": [
+      {
+        "q": "What formula does SIP Calculator use?",
+        "a": "It uses the standard monthly compounding future-value annuity formula FV = P × [((1 + i)^n − 1) / i] × (1 + i) where i is monthly rate."
+      },
+      {
+        "q": "Can I test different return rates and time horizons?",
+        "a": "Yes. Changing monthly amount, expected return %, or years recalculates every metric immediately."
+      },
+      {
+        "q": "Are my financial planning figures private?",
+        "a": "Yes. All calculations run locally in your browser without accounts or server storage."
+      }
+    ]
+  },
+  "hex-viewer": {
+    "title": "Hex Viewer",
+    "seoTitle": "Hex Viewer Online Free — Inspect Binary Hex & ASCII Locally | BrikTools",
+    "seoDescription": "Open and inspect any binary file in hex dump and ASCII columns free online. Zero uploads—files are read locally in your browser memory via FileReader.",
+    "description": "Inspect raw binary bytes, magic signatures, offsets, and ASCII columns locally in your browser.",
+    "answerSummary": "Hex Viewer lets developers, security analysts, and reverse engineers inspect the raw hexadecimal bytes, offset addresses, and printable ASCII representation of any local file right inside the browser. Drop firmware dumps, executables, PNGs, PDFs, or unknown binaries to check magic-byte file headers and byte offsets without installing desktop tools or uploading sensitive binaries to remote servers. Runs 100% locally with zero file uploads and instant search.",
+    "howToSteps": [
+      "Drop any local file onto Hex Viewer to read its raw bytes directly in browser memory.",
+      "Browse offset addresses, 16-byte hexadecimal columns, and side-by-side ASCII decoding.",
+      "Inspect magic-byte headers or jump to offsets without uploading the file anywhere."
+    ],
+    "faqs": [
+      {
+        "q": "Are binary files uploaded to inspect their hex dump?",
+        "a": "Never. Hex Viewer reads bytes locally via browser ArrayBuffer APIs so proprietary binaries stay strictly on your machine."
+      },
+      {
+        "q": "Can Hex Viewer identify file types by magic bytes?",
+        "a": "Yes. The leading header bytes immediately reveal signatures like PNG, PDF, ZIP, ELF, or Mach-O alongside ASCII text."
+      },
+      {
+        "q": "Is there any file upload limit or account needed?",
+        "a": "No login is required and files never leave your device."
+      }
+    ]
+  },
+  "secret-generator": {
+    "title": "Secret Generator",
+    "seoTitle": "Generate Secret & API Key Online — CSPRNG Local Tool | BrikTools",
+    "seoDescription": "Generate cryptographically secure API secrets, JWT signing keys, hex tokens, and Base64 secrets free online with Web Crypto CSPRNG. Zero network calls or logging.",
+    "description": "Generate CSPRNG API secrets, JWT HMAC keys, hex strings, and Base64 tokens locally.",
+    "answerSummary": "Secret Generator produces high-entropy API keys, JWT HS256/HS512 signing secrets, webhook tokens, hex strings, and URL-safe Base64 secrets locally using your browser’s Web Crypto crypto.getRandomValues() CSPRNG. Choose bit strength or character length, generate single or batch keys, and inspect exact entropy bits before copying. Ideal for .env configs and production credentials, nothing is ever logged, stored, or sent across the network.",
+    "howToSteps": [
+      "Choose secret format (API key, JWT secret, Hex, or Base64) and set your desired byte or character length.",
+      "Inspect the computed entropy bits and generate one or multiple random secrets locally.",
+      "Copy individual keys to your clipboard or download a local .txt batch without server exposure."
+    ],
+    "faqs": [
+      {
+        "q": "How random are keys from Secret Generator?",
+        "a": "All secrets derive from window.crypto.getRandomValues(), backed by your operating system’s cryptographically secure entropy source."
+      },
+      {
+        "q": "Is it safe to generate production JWT or webhook secrets here?",
+        "a": "Yes. Keys are generated exclusively inside volatile browser memory with zero network calls or analytics on secret values."
+      },
+      {
+        "q": "Can I generate secrets via CLI or MCP?",
+        "a": "Yes. The password_generate MCP tool supports local CSPRNG hex, Base64, and secret generation."
+      }
+    ]
+  },
+  "fraction-calculator": {
+    "title": "Fraction Calculator",
+    "seoTitle": "Free Fraction Calculator Online — Add, Subtract, Multiply, Divide | BrikTools",
+    "seoDescription": "Add, subtract, multiply, and divide fractions free online with automatic GCD simplification, mixed numbers, and decimal equivalents. Runs locally with no signup.",
+    "description": "Add, subtract, multiply, and divide two fractions with reduced, mixed, and decimal results.",
+    "answerSummary": "Fraction Calculator adds, subtracts, multiplies, and divides any two fractions in real time while automatically reducing the answer to lowest terms using the Greatest Common Divisor. View the exact simplified improper fraction, mixed-number form, and decimal equivalent simultaneously without manual common-denominator arithmetic. Useful for homework verification, woodworking measurements, and baking conversions, it runs 100% locally in your browser with zero ads or sign-up.",
+    "howToSteps": [
+      "Enter the numerator and denominator for both fractions in Fraction Calculator.",
+      "Pick an operation (+, −, ×, ÷) to compute the exact answer immediately.",
+      "Read the reduced fraction, mixed number, and decimal result, then copy in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Does Fraction Calculator automatically simplify answers?",
+        "a": "Yes. Every result is reduced by the Greatest Common Divisor of its numerator and denominator and shown as both an improper and mixed fraction."
+      },
+      {
+        "q": "Can I enter improper fractions or negative numbers?",
+        "a": "Yes. Both proper and improper numerators and signed integers are supported directly."
+      },
+      {
+        "q": "Is Fraction Calculator free with no login?",
+        "a": "Yes. All calculations run client-side in your browser tab with zero sign-up."
+      }
+    ]
+  },
+  "timezone-converter": {
+    "title": "Timezone Converter",
+    "seoTitle": "Free Timezone Converter Online — UTC, Local & World Time | BrikTools",
+    "seoDescription": "Convert meeting times across UTC, US, Europe, Asia, and global IANA timezones free online. Automatic daylight saving adjustments in your browser with no signup.",
+    "description": "Convert dates and meeting times across global IANA timezones and UTC with DST accuracy.",
+    "answerSummary": "Timezone Converter translates dates and clock times across global IANA timezones (UTC, America/New_York, Europe/London, Asia/Tokyo, America/Sao_Paulo, and Asia/Dubai) using your browser’s built-in Intl.DateTimeFormat rules with automatic Daylight Saving Time handling. Compare multiple cities side by side to schedule international meetings, check remote team overlap, or convert server log timestamps accurately. Runs 100% offline-ready inside your browser tab with zero server calls, no tracking, and no sign-up.",
+    "howToSteps": [
+      "Pick a date, time, and source timezone or UTC offset in Timezone Converter.",
+      "Select or add target global cities and IANA timezones to compare side by side.",
+      "Verify DST-aware local times and copy formatted timestamps in one click."
+    ],
+    "faqs": [
+      {
+        "q": "Does Timezone Converter account for Daylight Saving Time (DST)?",
+        "a": "Yes. It uses standard IANA timezone databases via browser Intl APIs to adjust DST transitions automatically for any selected date."
+      },
+      {
+        "q": "Can I convert UTC timestamps to local city time?",
+        "a": "Yes. Set UTC as the source zone and compare Tokyo, London, New York, São Paulo, or Dubai simultaneously."
+      },
+      {
+        "q": "Does it work without an account or server calls?",
+        "a": "Yes. All timezone math executes locally inside your browser."
       }
     ]
   }

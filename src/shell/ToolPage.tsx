@@ -4,7 +4,13 @@ import { Check, Copy, GitFork, Loader2, Star, Terminal } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import seoContent from '../config/seo-content.json';
 import { getCategoryMeta, localePath, t } from '../i18n/translations';
-import { getToolDescription, getToolGuide, getToolTitle } from '../i18n/toolsI18n';
+import {
+  getToolDescription,
+  getToolGuide,
+  getToolSeoDescription,
+  getToolSeoTitle,
+  getToolTitle,
+} from '../i18n/toolsI18n';
 import { trackToolEvent } from '../lib/analytics';
 import { CATEGORY_MAP, getRelatedTools, TOOL_BY_SLUG } from '../registry';
 import { useApp } from '../store/AppContext';
@@ -80,14 +86,10 @@ export const ToolPage: React.FC = () => {
   const [copiedRefKey, setCopiedRefKey] = useState<string | null>(null);
 
   const metaTitle = tool
-    ? locale === 'en' && tool.seoTitle
-      ? tool.seoTitle
-      : `${toolTitle} — ${localeSeo.toolTitleSuffix} | ${BRAND.name}`
+    ? getToolSeoTitle(tool, locale, localeSeo.toolTitleSuffix, BRAND.name)
     : `${t(locale, 'toolNotFound')} — ${BRAND.name}`;
   const metaDescription = tool
-    ? locale === 'en' && tool.seoDescription
-      ? tool.seoDescription
-      : `${toolDesc} ${localeSeo.toolDescSuffix}`
+    ? getToolSeoDescription(tool, locale, localeSeo.toolDescSuffix)
     : localeSeo.siteDescription;
 
   useDocumentMeta({

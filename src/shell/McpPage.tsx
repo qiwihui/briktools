@@ -194,7 +194,7 @@ export const MCP_TOOL_CATALOG: McpToolEntry[] = [
   {
     name: 'catalog_search',
     category: 'Discovery',
-    description: `Search all 271 ${BRAND.name} browser tools by keyword, category, or input format and retrieve canonical tool URLs.`,
+    description: `Search all 280 ${BRAND.name} browser tools by keyword, category, or input format and retrieve canonical tool URLs.`,
     params: 'query, category?, inputType?, limit?',
     exampleSlug: 'photo-editor',
   },

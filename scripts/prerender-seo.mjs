@@ -239,7 +239,7 @@ const MCP_TOOLS = [
   { name: 'markdown_convert', category: 'Text', description: 'Convert Markdown/HTML, extract table of contents, extract links, and normalize Markdown spacing.', exampleSlug: 'markdown-editor', parameters: ['input', 'operation'], idempotentHint: true },
   { name: 'text_diff', category: 'Text', description: 'Compute unified patches, line-by-line diffs, or structural JSON diffs between two inputs.', exampleSlug: 'diff-checker', parameters: ['left', 'right', 'mode'], idempotentHint: true },
   { name: 'sql_format', category: 'Developer', description: 'Format or minify SQL across PostgreSQL, MySQL, SQLite, BigQuery, and T-SQL dialects.', exampleSlug: 'sql-formatter', parameters: ['sql', 'dialect', 'operation'], idempotentHint: true },
-  { name: 'catalog_search', category: 'Discovery', description: `Search all 271 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'], idempotentHint: true },
+  { name: 'catalog_search', category: 'Discovery', description: `Search all 280 ${BRAND.name} browser tools by keyword, category, or input format.`, exampleSlug: 'photo-editor', parameters: ['query', 'category', 'inputType', 'limit'], idempotentHint: true },
 ];
 
 function escHtml(str) {
@@ -286,14 +286,16 @@ function loadRegistry() {
   const toolsMatch = src.match(/export const TOOLS: ToolDefinition\[\] = (\[[\s\S]*?\n\]);\n\nexport const CATEGORY_LISTINGS/);
   const listingsMatch = src.match(/export const CATEGORY_LISTINGS: Record<CategoryId, string\[\]> = (\{[\s\S]*?\n\});/);
   const mostUsedMatch = src.match(/export const MOST_USED_SLUGS: string\[\] = (\[[\s\S]*?\n\]);/);
-  if (!toolsMatch || !listingsMatch || !mostUsedMatch) {
+  const featuredRisingMatch = src.match(/export const FEATURED_RISING_SLUGS: string\[\] = (\[[\s\S]*?\n\]);/);
+  if (!toolsMatch || !listingsMatch || !mostUsedMatch || !featuredRisingMatch) {
     throw new Error('Could not parse src/registry/tools.generated.ts');
   }
   const tools = JSON.parse(toolsMatch[1]);
   const listings = JSON.parse(listingsMatch[1]);
   const mostUsedSlugs = JSON.parse(mostUsedMatch[1]);
+  const featuredRisingSlugs = JSON.parse(featuredRisingMatch[1]);
   const toolBySlug = new Map(tools.map((t) => [t.slug, t]));
-  return { tools, listings, mostUsedSlugs, toolBySlug };
+  return { tools, listings, mostUsedSlugs, featuredRisingSlugs, toolBySlug };
 }
 
 function translateTitleWithGlossary(englishTitle, localeCode) {
@@ -316,6 +318,8 @@ function getLocalizedToolTitle(tool, localeCode) {
   if (localeCode === 'en') return tool.title;
   const flagship = toolsI18nData.flagshipTools?.[tool.slug]?.[localeCode];
   if (flagship?.title) return flagship.title;
+  const mappedTitle = toolsI18nData.localizedTitles?.[localeCode]?.[tool.slug];
+  if (mappedTitle) return mappedTitle;
   return translateTitleWithGlossary(tool.title, localeCode);
 }
 
@@ -350,18 +354,34 @@ function getLocalizedToolGuide(tool, localeCode, locCatName, locTitle, locDesc) 
       faqs: tool.faqs,
     };
   }
+  const flagship = toolsI18nData.flagshipTools?.[tool.slug]?.[localeCode];
   const formats = tool.supportedFormats?.length ? tool.supportedFormats.join(' / ') : 'Browser';
   const mcpNote = tool.mcpTool ? ` (MCP: ${tool.mcpTool})` : '';
   const vars = { title: locTitle, catName: locCatName, formats, desc: locDesc, mcpNote };
   const tpl = toolsI18nData.guideTemplates?.[localeCode] || toolsI18nData.guideTemplates?.zh;
   return {
-    summary: interpolateTemplate(tpl.summary, vars),
-    steps: tpl.steps.map((s) => interpolateTemplate(s, vars)),
-    faqs: tpl.faqs.map((f) => ({
-      q: interpolateTemplate(f.q, vars),
-      a: interpolateTemplate(f.a, vars),
-    })),
+    summary: flagship?.summary ? flagship.summary : interpolateTemplate(tpl.summary, vars),
+    steps:
+      Array.isArray(flagship?.steps) && flagship.steps.length === 3
+        ? flagship.steps
+        : tpl.steps.map((s) => interpolateTemplate(s, vars)),
+    faqs:
+      Array.isArray(flagship?.faqs) && flagship.faqs.length === 3
+        ? flagship.faqs
+        : tpl.faqs.map((f) => ({
+            q: interpolateTemplate(f.q, vars),
+            a: interpolateTemplate(f.a, vars),
+          })),
   };
+}
+
+function getLocalizedCategoryFaqs(localeCode, locCatName, enFaqs) {
+  if (localeCode === 'en') return enFaqs || [];
+  const tplList = toolsI18nData.categoryFaqs?.[localeCode] || [];
+  return tplList.map((f) => ({
+    q: String(f.q).replace(/\{catName\}/g, locCatName),
+    a: String(f.a).replace(/\{catName\}/g, locCatName),
+  }));
 }
 
 function buildHeadInjection({
@@ -448,7 +468,7 @@ async function main() {
     throw new Error('dist/index.html missing — run vite build before prerender-seo.mjs');
   }
   const template = normalizeTemplate(fs.readFileSync(templatePath, 'utf8'));
-  const { tools, listings, mostUsedSlugs, toolBySlug } = loadRegistry();
+  const { tools, listings, mostUsedSlugs, featuredRisingSlugs, toolBySlug } = loadRegistry();
   const catMap = new Map(CATEGORIES.map((c) => [c.id, c]));
 
   const jobs = [];
@@ -477,6 +497,16 @@ async function main() {
       return `<li><a href="${prefix}/${c.id}/">${escHtml(locCat.name)} (${catCount})</a>: ${escHtml(locCat.description)}</li>`;
     }).join('');
     const homeFeaturedLinks = mostUsedSlugs
+      .map((s) => toolBySlug.get(s))
+      .filter(Boolean)
+      .map((t) => {
+        const lt = getLocalizedToolTitle(t, locale.code);
+        const lcat = (locCategories[t.primaryCategory] || {}).name || t.primaryCategory;
+        const ld = getLocalizedToolDescription(t, locale.code, lcat, locContent);
+        return `<li><a href="${prefix}/tools/${t.slug}/">${escHtml(lt)}</a> — ${escHtml(ld)}</li>`;
+      })
+      .join('');
+    const homeRisingLinks = featuredRisingSlugs
       .map((s) => toolBySlug.get(s))
       .filter(Boolean)
       .map((t) => {
@@ -534,7 +564,9 @@ async function main() {
     };
     const privacyLabel = locStatic.privacy?.h1 || 'Privacy Center';
     const mcpLabel = locContent.mcpBadgeLabel || 'MCP Server (24 Agent Tools)';
-    const homeFallback = `<main><h1>${escHtml(homeTitle)}</h1><p>${escHtml(homeDesc)}</p><p>${escHtml(locContent.zeroUploadNote)}</p><nav aria-label="Primary"><a href="${prefix}/mcp/">${escHtml(mcpLabel)}</a> | <a href="${prefix}/privacy/">${escHtml(privacyLabel)}</a></nav><section><h2>12 Categories</h2><ul>${homeCatLinks}</ul></section><section><h2>${escHtml(locContent.relatedHeading)}</h2><ul>${homeFeaturedLinks}</ul></section></main>`;
+    const categoriesHeading = locContent.categoriesHeading || '12 Categories';
+    const featuredPicksHeading = locContent.featuredPicksHeading || 'Popular Calculators, Converters & Media Tools';
+    const homeFallback = `<main><h1>${escHtml(homeTitle)}</h1><p>${escHtml(homeDesc)}</p><p>${escHtml(locContent.zeroUploadNote)}</p><nav aria-label="Primary"><a href="${prefix}/mcp/">${escHtml(mcpLabel)}</a> | <a href="${prefix}/privacy/">${escHtml(privacyLabel)}</a></nav><section><h2>${escHtml(categoriesHeading)}</h2><ul>${homeCatLinks}</ul></section><section><h2>${escHtml(locContent.relatedHeading)}</h2><ul>${homeFeaturedLinks}</ul></section><section><h2>${escHtml(featuredPicksHeading)}</h2><ul>${homeRisingLinks}</ul></section></main>`;
     addJob(locale, '/', homeTitle, homeDesc, homeJsonLd, homeFallback);
 
     // 12 Categories
@@ -552,8 +584,18 @@ async function main() {
       const catDesc = `${locCat.description} ${catSlugs.length} ${locContent.categoryToolsLabel}. ${locContent.zeroUploadNote}`;
       const catUrl = `${SITE_URL}${localeRoutePath(locale.code, `/${cat.id}/`)}`;
       const catGeo = seoContent.categoryGeo?.[cat.id] || { summary: locCat.description, runtimeStack: '', comparisonRows: [], faqs: [] };
-      const comparisonRows = catGeo.comparisonRows || [];
-      const catFaqs = catGeo.faqs || [];
+      const locSummary = locale.code === 'en' ? (catGeo.summary || locCat.description) : locCat.description;
+      const comparisonRows = (catGeo.comparisonRows || []).map((r) => {
+        const rowTool = toolBySlug.get(r.toolSlug);
+        if (locale.code === 'en' || !rowTool) return r;
+        return {
+          ...r,
+          toolTitle: getLocalizedToolTitle(rowTool, locale.code),
+          task: getLocalizedToolDescription(rowTool, locale.code, locCat.name, locContent),
+        };
+      });
+      const catFaqs = getLocalizedCategoryFaqs(locale.code, locCat.name, catGeo.faqs || []);
+      const tblHdr = locContent.tableHeaders || { task: 'Task', tool: 'Tool', formats: 'Formats', mcp: 'MCP' };
 
       const catJsonLd = {
         '@context': 'https://schema.org',
@@ -603,13 +645,8 @@ async function main() {
         .join('');
 
       const comparisonHtml = comparisonRows.length
-        ? `<section><h2>${escHtml(locContent.comparisonHeading)}</h2><table><thead><tr><th>Task</th><th>Tool</th><th>Formats</th><th>MCP</th></tr></thead><tbody>${comparisonRows
-            .map((r) => {
-              const rowTool = toolBySlug.get(r.toolSlug);
-              const rowTitle = rowTool ? getLocalizedToolTitle(rowTool, locale.code) : r.toolTitle;
-              const rowTask = rowTool ? getLocalizedToolDescription(rowTool, locale.code, locCat.name, locContent) : r.task;
-              return `<tr><td>${escHtml(locale.code === 'en' ? r.task : rowTask)}</td><td><a href="${prefix}/tools/${r.toolSlug}/">${escHtml(rowTitle)}</a></td><td>${escHtml(r.formats)}</td><td>${r.mcpTool ? `<code>${escHtml(r.mcpTool)}</code>` : '—'}</td></tr>`;
-            })
+        ? `<section><h2>${escHtml(locContent.comparisonHeading)}</h2><table><thead><tr><th>${escHtml(tblHdr.task)}</th><th>${escHtml(tblHdr.tool)}</th><th>${escHtml(tblHdr.formats)}</th><th>${escHtml(tblHdr.mcp)}</th></tr></thead><tbody>${comparisonRows
+            .map((r) => `<tr><td>${escHtml(r.task)}</td><td><a href="${prefix}/tools/${r.toolSlug}/">${escHtml(r.toolTitle)}</a></td><td>${escHtml(r.formats)}</td><td>${r.mcpTool ? `<code>${escHtml(r.mcpTool)}</code>` : '—'}</td></tr>`)
             .join('')}</tbody></table></section>`
         : '';
 
@@ -619,7 +656,7 @@ async function main() {
             .join('')}</dl></section>`
         : '';
 
-      const catFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(locCat.name)}</span></nav><h1>${escHtml(catH1)}</h1><p>${escHtml(catDesc)}</p><p>${escHtml(catGeo.summary || '')}</p>${comparisonHtml}<ul>${catItemsHtml}</ul>${catFaqHtml}</main>`;
+      const catFallback = `<main><nav aria-label="Breadcrumb"><a href="${prefix}/">${escHtml(BRAND.name)}</a> / <span>${escHtml(locCat.name)}</span></nav><h1>${escHtml(catH1)}</h1><p>${escHtml(catDesc)}</p><p>${escHtml(locSummary)}</p>${comparisonHtml}<ul>${catItemsHtml}</ul>${catFaqHtml}</main>`;
       addJob(locale, `/${cat.id}/`, catTitle, catDesc, catJsonLd, catFallback, { categoryId: cat.id });
     }
 
@@ -764,38 +801,52 @@ async function main() {
   // 2. All 546 tools × 12 locales (6,552 HTML files)
   for (const tool of tools) {
     const cat = catMap.get(tool.primaryCategory) || { id: tool.primaryCategory, name: tool.primaryCategory };
-    const summaryText = tool.answerSummary || tool.description;
     const formatsText = tool.supportedFormats?.length ? tool.supportedFormats.join(', ') : 'Browser';
     const ogImageUrl = `${SITE_URL}/og/${cat.id}.png`;
-    const featureList = [
-      ...(tool.supportedFormats?.length ? [`Supported formats: ${tool.supportedFormats.join(', ')}`] : []),
-      ...tool.howToSteps,
-      ...(tool.mcpTool ? [`MCP Tool: ${tool.mcpTool}`] : []),
-      '100% client-side browser execution with zero server uploads',
-    ];
 
     for (const locale of LOCALES) {
       const locContent = seoContent.locales[locale.code] || seoContent.locales.en;
       const locCat = locContent.categories?.[cat.id] || cat;
+      const specsLabels = locContent.specsLabels || { category: 'Category', formats: 'Formats', runtime: 'Runtime', engine: 'Engine' };
       const prefix = locale.code === 'en' ? '' : `/${locale.code}`;
       const routePath = `/tools/${tool.slug}/`;
       const canonicalRoutePath = tool.canonicalSlug ? `/tools/${tool.canonicalSlug}/` : routePath;
       const isCanonicalRedirect = Boolean(tool.canonicalSlug);
+      const flagship = locale.code === 'en' ? null : toolsI18nData.flagshipTools?.[tool.slug]?.[locale.code];
       const locTitle = getLocalizedToolTitle(tool, locale.code);
       const locDesc = getLocalizedToolDescription(tool, locale.code, locCat.name, locContent);
       const locGuide = getLocalizedToolGuide(tool, locale.code, locCat.name, locTitle, locDesc);
       const toolTitle =
-        locale.code === 'en' && tool.seoTitle
-          ? tool.seoTitle
-          : `${locTitle} — ${locContent.toolTitleSuffix} | ${BRAND.name}`;
-      const baseDesc = locDesc.replace(/\.+$/, '');
-      const toolDesc =
-        locale.code === 'en' && tool.seoDescription
-          ? tool.seoDescription
+        locale.code === 'en'
+          ? tool.seoTitle || `${locTitle} — ${locContent.toolTitleSuffix} | ${BRAND.name}`
+          : flagship?.seoTitle || `${locTitle} — ${locContent.toolTitleSuffix} | ${BRAND.name}`;
+      const baseDesc = locDesc.replace(/[.。]+$/, '');
+      const defaultToolDesc =
+        locale.code === 'zh' || locale.code === 'ja'
+          ? `${baseDesc}。${locContent.toolDescSuffix}`
           : `${baseDesc}. ${locContent.toolDescSuffix}`;
+      const toolDesc =
+        locale.code === 'en'
+          ? tool.seoDescription || defaultToolDesc
+          : flagship?.seoDescription || defaultToolDesc;
       const toolUrl = `${SITE_URL}${localeRoutePath(locale.code, canonicalRoutePath)}`;
       const catUrl = `${SITE_URL}${localeRoutePath(locale.code, `/${cat.id}/`)}`;
       const homeUrl = `${SITE_URL}${prefix}/`;
+
+      const featureList =
+        locale.code === 'en'
+          ? [
+              ...(tool.supportedFormats?.length ? [`Supported formats: ${formatsText}`] : []),
+              ...tool.howToSteps,
+              ...(tool.mcpTool ? [`MCP Tool: ${tool.mcpTool}`] : []),
+              '100% client-side browser execution with zero server uploads',
+            ]
+          : [
+              ...(tool.supportedFormats?.length ? [`${specsLabels.formats}: ${formatsText}`] : []),
+              ...locGuide.steps,
+              ...(tool.mcpTool ? [`MCP: ${tool.mcpTool}`] : []),
+              locContent.zeroUploadNote,
+            ];
 
       const toolJsonLd = {
         '@context': 'https://schema.org',
@@ -809,7 +860,9 @@ async function main() {
             url: toolUrl,
             inLanguage: locale.code,
             isAccessibleForFree: true,
-            browserRequirements: 'Requires modern web browser with JavaScript enabled. 100% client-side, zero upload.',
+            browserRequirements:
+              locContent.browserRequirements ||
+              'Requires modern web browser with JavaScript enabled. 100% client-side, zero upload.',
             author: {
               '@type': 'Person',
               name: BRAND.authorName,
@@ -875,7 +928,7 @@ async function main() {
       const faqsHtml = `<section><h2>${escHtml(locContent.faqHeading)}</h2><dl>${locGuide.faqs
         .map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`)
         .join('')}</dl></section>`;
-      const specsHtml = `<section><h2>${escHtml(locContent.specsHeading)}</h2><dl><dt>Category</dt><dd>${escHtml(locCat.name)}</dd><dt>Formats</dt><dd>${escHtml(formatsText)}</dd><dt>Runtime</dt><dd>${escHtml(locContent.zeroUploadNote)}</dd><dt>Engine</dt><dd><code>${escHtml(tool.engineId)}</code></dd>${tool.mcpTool ? `<dt>MCP</dt><dd><a href="${prefix}/mcp/"><code>${escHtml(tool.mcpTool)}</code></a></dd>` : ''}</dl></section>`;
+      const specsHtml = `<section><h2>${escHtml(locContent.specsHeading)}</h2><dl><dt>${escHtml(specsLabels.category)}</dt><dd>${escHtml(locCat.name)}</dd><dt>${escHtml(specsLabels.formats)}</dt><dd>${escHtml(formatsText)}</dd><dt>${escHtml(specsLabels.runtime)}</dt><dd>${escHtml(locContent.zeroUploadNote)}</dd><dt>${escHtml(specsLabels.engine)}</dt><dd><code>${escHtml(tool.engineId)}</code></dd>${tool.mcpTool ? `<dt>MCP</dt><dd><a href="${prefix}/mcp/"><code>${escHtml(tool.mcpTool)}</code></a></dd>` : ''}</dl></section>`;
 
       const relatedLinks = tool.relatedSlugs
         .map((s) => toolBySlug.get(s))
@@ -984,6 +1037,11 @@ async function main() {
     .filter(Boolean)
     .map((t) => `- [${t.title}](${SITE_URL}/tools/${t.slug}/): ${t.description}${t.mcpTool ? ` (MCP: \`${t.mcpTool}\`)` : ''}`)
     .join('\n');
+  const risingLines = featuredRisingSlugs
+    .map((s) => toolBySlug.get(s))
+    .filter(Boolean)
+    .map((t) => `- [${t.title}](${SITE_URL}/tools/${t.slug}/): ${t.description}${t.mcpTool ? ` (MCP: \`${t.mcpTool}\`)` : ''}`)
+    .join('\n');
   const categoryLines = CATEGORIES.map(
     (c) =>
       `- [${c.name}](${SITE_URL}/${c.id}/) (${(listings[c.id] || []).filter((s) => !toolBySlug.get(s)?.canonicalSlug).length} tools): ${c.description}`
@@ -1032,6 +1090,9 @@ async function main() {
     '',
     '## Flagship Tools',
     flagshipLines,
+    '',
+    '## Popular Calculators, Converters & Media Tools',
+    risingLines,
     '',
   ].join('\n');
   await fsp.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
@@ -1200,7 +1261,7 @@ async function main() {
                       version: { type: 'string', example: '1.0.0' },
                       siteUrl: { type: 'string', example: SITE_URL },
                       tools: { type: 'integer', example: 24 },
-                      catalogTools: { type: 'integer', example: 271 },
+                      catalogTools: { type: 'integer', example: 280 },
                       activeSessions: { type: 'integer' },
                       transport: { type: 'string', example: 'streamable-http' },
                     },

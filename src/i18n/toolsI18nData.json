@@ -7,11 +7,15 @@
       },
       "ja": {
         "title": "写真エディター",
-        "description": "切り抜き、色調補正、フィルター、注釈をブラウザ内で編集"
+        "description": "切り抜き、色調補正、フィルター、注釈をブラウザ内で編集",
+        "seoTitle": "写真エディター（無料オンライン画像編集・アップロード不要） | BrikTools",
+        "seoDescription": "ブラウザ上で写真のトリミング、明るさ・コントラスト調整、フィルター加工や注釈追加を完結。サーバー送信ゼロ・透かしなしで無料保存。"
       },
       "es": {
         "title": "Editor de fotos",
-        "description": "Recorta, ajusta color, aplica filtros y anota imágenes localmente"
+        "description": "Recorta, ajusta color, aplica filtros y anota imágenes localmente",
+        "seoTitle": "Editor de Fotos Online Gratis — Sin Registro ni Subidas | BrikTools",
+        "seoDescription": "Edita fotos gratis en tu navegador: recorta, ajusta brillo y contraste, aplica filtros y anota sin marcas de agua ni subir archivos."
       },
       "fr": {
         "title": "Éditeur photo",
@@ -27,7 +31,9 @@
       },
       "ar": {
         "title": "محرر الصور",
-        "description": "قص الصور وتعديل الألوان والفلاتر وإضافة الشروحات محلياً"
+        "description": "قص الصور وتعديل الألوان والفلاتر وإضافة الشروحات محلياً",
+        "seoTitle": "محرر الصور أونلاين مجاناً — تعديل محلي بدون رفع | BrikTools",
+        "seoDescription": "عدّل الصور مجاناً داخل متصفحك: قص وتعديل الإضاءة والفلاتر والكتابة على الصور بدون علامة مائية أو رفع إلى خادم."
       },
       "he": {
         "title": "עורך תמונות",
@@ -39,7 +45,9 @@
       },
       "pt": {
         "title": "Editor de Fotos",
-        "description": "Recorte, ajuste cores, aplique filtros e anote imagens localmente"
+        "description": "Recorte, ajuste cores, aplique filtros e anote imagens localmente",
+        "seoTitle": "Editor de Fotos Online Grátis — Sem Cadastro nem Upload | BrikTools",
+        "seoDescription": "Edite fotos grátis direto no navegador: corte, ajuste brilho, aplique filtros e adicione anotações sem marca d’água e sem upload."
       },
       "ko": {
         "title": "사진 편집기",
@@ -52,7 +60,7 @@
         "description": "为截图添加系统窗口外框、阴影与背景渐变"
       },
       "ja": {
-        "title": "スクショスタジオ",
+        "title": "スクリーンショット加工スタジオ",
         "description": "スクリーンショットに背景・影・ウィンドウ枠を追加"
       },
       "es": {
@@ -102,7 +110,7 @@
         "description": "Canvas 2D を使ってブラウザ内で画像をローカル圧縮"
       },
       "es": {
-        "title": "Comprimir imagen",
+        "title": "Compresor de imágenes",
         "description": "Comprime imágenes localmente en tu navegador sin subirlas"
       },
       "fr": {
@@ -130,7 +138,7 @@
         "description": "Görselleri Canvas 2D ile yüklemesiz olarak tarayıcıda yerelde sıkıştırın"
       },
       "pt": {
-        "title": "Comprimir Imagem",
+        "title": "Compressor de Imagens",
         "description": "Comprima imagens localmente no navegador sem enviá-las"
       },
       "ko": {
@@ -144,7 +152,7 @@
         "description": "一站式整理页面、批注、签名与添加水印，PDF 不离设备"
       },
       "ja": {
-        "title": "PDF スタジオ",
+        "title": "PDFスタジオ",
         "description": "ページ整理・注釈・署名・透かし入れをブラウザ内で完結"
       },
       "es": {
@@ -190,7 +198,7 @@
         "description": "将多个 PDF 文档本地合并为一个完整文件，绝不上传"
       },
       "ja": {
-        "title": "PDF 結合",
+        "title": "PDF結合ツール",
         "description": "複数の PDF を端末内で安全に 1 つへ結合"
       },
       "es": {
@@ -236,7 +244,7 @@
         "description": "直接在浏览器本地减小 PDF 文件体积，文档留在本机"
       },
       "ja": {
-        "title": "PDF 圧縮",
+        "title": "PDF圧縮ツール",
         "description": "PDF ファイルを端末内でローカル圧縮"
       },
       "es": {
@@ -256,7 +264,7 @@
         "description": "ब्राउज़र में सुरक्षित रूप से PDF फ़ाइल का आकार घटाएँ"
       },
       "ar": {
-        "title": "ضغط PDF",
+        "title": "ضغط ملفات PDF",
         "description": "تقليل حجم ملفات PDF محلياً داخل متصفحك"
       },
       "he": {
@@ -328,7 +336,7 @@
         "description": "按指定缩进美化或压缩 JSON 数据并高亮语法错误"
       },
       "ja": {
-        "title": "JSON フォーマッタ",
+        "title": "JSON整形・フォーマッター",
         "description": "指定インデントで JSON を整形・圧縮・構文チェック"
       },
       "es": {
@@ -348,7 +356,7 @@
         "description": "सही इंडेंटेशन के साथ JSON को सुंदर या संक्षिप्त बनाएँ"
       },
       "ar": {
-        "title": "منسق JSON",
+        "title": "منسق ومرتب JSON",
         "description": "تنسيق أو ضغط بيانات JSON مع إبراز أخطاء الصياغة"
       },
       "he": {
@@ -420,11 +428,11 @@
         "description": "取色并实时互转 HEX、RGB、HSL、HSV 与 OKLCH 色值"
       },
       "ja": {
-        "title": "カラーピッカー",
+        "title": "カラーピッカー・変換ツール",
         "description": "HEX・RGB・HSL・HSV・OKLCH の取得と相互変換"
       },
       "es": {
-        "title": "Selector de color",
+        "title": "Selector de colores",
         "description": "Elige y convierte colores HEX, RGB, HSL, HSV y OKLCH"
       },
       "fr": {
@@ -440,7 +448,7 @@
         "description": "HEX, RGB, HSL, HSV और OKLCH रंग चुनें व बदलें"
       },
       "ar": {
-        "title": "منتقي الألوان",
+        "title": "منتقي ومحول الألوان",
         "description": "اختيار وتحويل ألوان HEX و RGB و HSL و OKLCH بدقة"
       },
       "he": {
@@ -466,11 +474,11 @@
         "description": "可视化构建线性、径向与锥形 CSS 渐变代码并导出图片"
       },
       "ja": {
-        "title": "グラデーション生成",
+        "title": "CSSグラデーション生成ツール",
         "description": "線形・放射状・扇形 CSS グラデーションをリアルタイム作成"
       },
       "es": {
-        "title": "Generador de degradados",
+        "title": "Generador de degradados CSS",
         "description": "Crea degradados CSS lineales, radiales y cónicos en vivo"
       },
       "fr": {
@@ -486,7 +494,7 @@
         "description": "लीनियर, रेडियल और कॉनिक CSS ग्रेडिएंट लाइव बनाएँ"
       },
       "ar": {
-        "title": "مولد التدرجات",
+        "title": "مولد التدرجات اللونية CSS",
         "description": "إنشاء تدرجات CSS الخطية والشعاعية والمخروطية مباشرة"
       },
       "he": {
@@ -498,7 +506,7 @@
         "description": "Canlı önizlemeyle doğrusal, dairesel ve konik CSS gradyanları oluşturun"
       },
       "pt": {
-        "title": "Gerador de Gradientes",
+        "title": "Gerador de Gradientes CSS",
         "description": "Crie gradientes CSS lineares, radiais e cônicos ao vivo"
       },
       "ko": {
@@ -512,11 +520,11 @@
         "description": "多层 CSS box-shadow 实时调节与代码一键复制"
       },
       "ja": {
-        "title": "CSS シャドウ生成",
+        "title": "CSSボックスシャドウ生成",
         "description": "多層 CSS box-shadow をプレビューしながら作成"
       },
       "es": {
-        "title": "Generador de sombras",
+        "title": "Generador de sombras CSS",
         "description": "Crea sombras CSS box-shadow multicapa en tiempo real"
       },
       "fr": {
@@ -532,7 +540,7 @@
         "description": "लाइव प्रीव्यू के साथ मल्टी-लेयर CSS शैडो बनाएँ"
       },
       "ar": {
-        "title": "مولد ظلال CSS",
+        "title": "مولد ظلال CSS (Box Shadow)",
         "description": "تصميم ظلال CSS متعددة الطبقات مع معاينة فورية"
       },
       "he": {
@@ -544,7 +552,7 @@
         "description": "Çok katmanlı CSS box-shadow efektlerini canlı önizlemeyle tasarlayın"
       },
       "pt": {
-        "title": "Gerador de Sombra CSS",
+        "title": "Gerador de Sombras CSS",
         "description": "Crie sombras CSS box-shadow em múltiplas camadas em tempo real"
       },
       "ko": {
@@ -562,7 +570,7 @@
         "description": "URL・Wi-Fi・テキスト向け QR コードを即時生成"
       },
       "es": {
-        "title": "Generador QR",
+        "title": "Generador de códigos QR",
         "description": "Crea códigos QR SVG o PNG en tiempo real sin rastreo"
       },
       "fr": {
@@ -578,7 +586,7 @@
         "description": "तुरंत बिना सर्वर के उच्च गुणवत्ता वाले QR कोड बनाएँ"
       },
       "ar": {
-        "title": "مولد رموز QR",
+        "title": "مولد رموز الاستجابة السريعة QR",
         "description": "إنشاء رموز QR بصيغ SVG و PNG محلياً وبسرعة"
       },
       "he": {
@@ -604,7 +612,7 @@
         "description": "含明细项、税率与折扣的专业发票编辑与 PDF 导出"
       },
       "ja": {
-        "title": "請求書ジェネレーター",
+        "title": "請求書（インボイス）PDF作成",
         "description": "明細・税率・割引付きの請求書を作成して PDF 保存"
       },
       "es": {
@@ -624,7 +632,7 @@
         "description": "टैक्स, डिस्काउंट और PDF एक्सपोर्ट के साथ बिल बनाएँ"
       },
       "ar": {
-        "title": "مولد الفواتير",
+        "title": "منشئ الفواتير الاحترافية",
         "description": "إنشاء فواتير احترافية مع البنود والضرائب وحفظها كـ PDF"
       },
       "he": {
@@ -650,7 +658,7 @@
         "description": "多币种项目报价单本地制作与 PDF 导出，数据不离开设备"
       },
       "ja": {
-        "title": "見積書ジェネレーター",
+        "title": "見積書作成ツール",
         "description": "多通貨対応の見積書をブラウザ内で作成・PDF出力"
       },
       "es": {
@@ -670,7 +678,7 @@
         "description": "मल्टी-करेंसी कोटेशन बनाएँ और PDF में सेव करें"
       },
       "ar": {
-        "title": "مولد عروض الأسعار",
+        "title": "منشئ عروض الأسعار",
         "description": "إعداد عروض أسعار بعملات متعددة وتصديرها كـ PDF محلياً"
       },
       "he": {
@@ -696,11 +704,11 @@
         "description": "纯本地毛利率、加成率与收益净额实时测算并导出 PDF"
       },
       "ja": {
-        "title": "利益率計算ツール",
+        "title": "利益率・粗利計算ツール",
         "description": "粗利率・マークアップ率をブラウザ内で即時算出"
       },
       "es": {
-        "title": "Calculadora de margen",
+        "title": "Calculadora de margen de beneficio",
         "description": "Calcula margen bruto y beneficio neto en tu navegador"
       },
       "fr": {
@@ -742,7 +750,7 @@
         "description": "基于浏览器加密随机源生成高强度密码并估算熵值比特"
       },
       "ja": {
-        "title": "パスワード生成",
+        "title": "強力パスワード生成ツール",
         "description": "暗号論的乱数で安全なパスワードとエントロピーを生成"
       },
       "es": {
@@ -762,7 +770,7 @@
         "description": "एंट्रॉपी अनुमान के साथ मज़बूत रैंडम पासवर्ड बनाएँ"
       },
       "ar": {
-        "title": "مولد كلمات المرور",
+        "title": "مولد كلمات المرور القوية",
         "description": "توليد كلمات مرور عشوائية قوية مع قياس الإنتروبيا محلياً"
       },
       "he": {
@@ -788,11 +796,11 @@
         "description": "浏览器端实时计算 SHA-256/384/512 与 HMAC 校验值"
       },
       "ja": {
-        "title": "ハッシュ生成",
+        "title": "ハッシュ生成（SHA-256等）",
         "description": "SHA-256/384/512 や HMAC をブラウザ内で即座に計算"
       },
       "es": {
-        "title": "Generador de hash",
+        "title": "Generador de Hash",
         "description": "Calcula SHA-256/384/512 y HMAC al instante sin subir datos"
       },
       "fr": {
@@ -834,11 +842,11 @@
         "description": "使用口令将明文在本地加密为带认证的 AES-256-GCM 密文"
       },
       "ja": {
-        "title": "テキスト暗号化",
+        "title": "テキストAES暗号化ツール",
         "description": "パスフレーズを使ってブラウザ内で AES-256-GCM 暗号化"
       },
       "es": {
-        "title": "Cifrar texto",
+        "title": "Encriptar texto",
         "description": "Cifra mensajes con contraseña localmente mediante AES-GCM"
       },
       "fr": {
@@ -854,7 +862,7 @@
         "description": "पासफ़्रेज़ से टेक्स्ट को AES-256-GCM में सुरक्षित बदलें"
       },
       "ar": {
-        "title": "تشفير النصوص",
+        "title": "تشفير النصوص محلياً",
         "description": "تشفير الرسائل بكلمة مرور محلياً عبر AES-256-GCM"
       },
       "he": {
@@ -880,7 +888,7 @@
         "description": "左侧撰写 Markdown，右侧实时呈现安全清洗后的预览"
       },
       "ja": {
-        "title": "Markdown エディター",
+        "title": "Markdownエディター・プレビュー",
         "description": "リアルタイムプレビュー付き Markdown 編集ツール"
       },
       "es": {
@@ -926,7 +934,7 @@
         "description": "输入或粘贴文本即时统计字数、字符、段落与预计阅读时长"
       },
       "ja": {
-        "title": "文字数・単語カウンター",
+        "title": "文字数・単語数カウント",
         "description": "入力や貼り付けと同時に文字数・単語数・読了時間を計測"
       },
       "es": {
@@ -946,7 +954,7 @@
         "description": "टाइप या पेस्ट करते ही शब्द, अक्षर और पढ़ने का समय गिनें"
       },
       "ar": {
-        "title": "عداد الكلمات والحروف",
+        "title": "عداد الكلمات والأحرف",
         "description": "عد الكلمات والحروف والفقرات ووقت القراءة فورياً"
       },
       "he": {
@@ -972,7 +980,7 @@
         "description": "修剪空白、去除重复行、排序与清理杂乱文本"
       },
       "ja": {
-        "title": "テキストクリーナー",
+        "title": "テキスト整形・クリーニング",
         "description": "空白整理・重複行削除・並び替えで文章を一括整形"
       },
       "es": {
@@ -1022,7 +1030,7 @@
         "description": "リアルタイム一致ハイライト・グループ抽出・置換テスト"
       },
       "es": {
-        "title": "Probador de Regex",
+        "title": "Probador de expresiones regulares",
         "description": "Coincidencias en vivo, grupos de captura y reemplazo"
       },
       "fr": {
@@ -1038,7 +1046,7 @@
         "description": "लाइव मैचिंग, कैप्चर ग्रुप और रिप्लेस परीक्षण"
       },
       "ar": {
-        "title": "مختبر التعابير النمطية Regex",
+        "title": "فاحص التعابير النمطية Regex",
         "description": "اختبار التطابقات والمجموعات والاستبدال فورياً"
       },
       "he": {
@@ -1064,7 +1072,7 @@
         "description": "解码 JWT Header 与 Claims，在本地验证 HMAC 签名"
       },
       "ja": {
-        "title": "JWT デコーダー",
+        "title": "JWTデコーダー・検証ツール",
         "description": "JWT ヘッダー・ペイロード解析と HMAC 署名検証"
       },
       "es": {
@@ -1084,7 +1092,7 @@
         "description": "JWT हेडर, क्लेम और HMAC सिग्नेचर लोकल सत्यापित करें"
       },
       "ar": {
-        "title": "محلل ومفكك JWT",
+        "title": "فاحص ومحلل رموز JWT",
         "description": "فك تشفير رأس ومحتوى JWT والتحقق من توقيع HMAC محلياً"
       },
       "he": {
@@ -1110,11 +1118,11 @@
         "description": "批量生成随机 UUID v4 与按时间排序的 UUID v7 标识"
       },
       "ja": {
-        "title": "UUID 生成ツール",
+        "title": "UUID生成ツール",
         "description": "UUID v4 および時系列順の UUID v7 を一括生成"
       },
       "es": {
-        "title": "Generador UUID",
+        "title": "Generador de UUID",
         "description": "Genera identificadores UUID v4 y UUID v7 ordenables"
       },
       "fr": {
@@ -1130,7 +1138,7 @@
         "description": "UUID v4 और समय-क्रमित UUID v7 आईडी बनाएँ"
       },
       "ar": {
-        "title": "مولد UUID",
+        "title": "مولد معرفات UUID",
         "description": "توليد معرفات UUID v4 و UUID v7 المرتبة زمنياً"
       },
       "he": {
@@ -1157,11 +1165,15 @@
       },
       "ja": {
         "title": "単位変換ツール",
-        "description": "長さ・重さ・温度・データ容量・速度などを正確に換算"
+        "description": "長さ・重さ・温度・データ容量・速度などを正確に換算",
+        "seoTitle": "単位変換ツール（長さ・重さ・温度・データ容量・無料） | BrikTools",
+        "seoDescription": "長さ・質量・温度・速度・面積・体積・データ容量（SI/IEC）を一括変換。完全無料・オフライン対応のブラウザ単位換算ツール。"
       },
       "es": {
         "title": "Conversor de unidades",
-        "description": "Convierte longitud, peso, temperatura, datos y velocidad"
+        "description": "Convierte longitud, peso, temperatura, datos y velocidad",
+        "seoTitle": "Conversor de Unidades Online Gratis (Longitud, Peso, Temperatura) | BrikTools",
+        "seoDescription": "Convierte longitud, masa, temperatura, velocidad, área, volumen y bytes gratis en tu navegador con resultados instantáneos sin registro."
       },
       "fr": {
         "title": "Convertisseur d’unités",
@@ -1176,8 +1188,10 @@
         "description": "लंबाई, भार, तापमान, डेटा और गति का सटीक रूपांतरण"
       },
       "ar": {
-        "title": "محول الوحدات",
-        "description": "تحويل الطول والوزن والحرارة وحجم البيانات والسرعة بدقة"
+        "title": "محول الوحدات الشامل",
+        "description": "تحويل الطول والوزن والحرارة وحجم البيانات والسرعة بدقة",
+        "seoTitle": "محول الوحدات الشامل مجاناً أونلاين (الطول، الوزن، الحرارة) | BrikTools",
+        "seoDescription": "حوّل وحدات الطول والوزن والحرارة والسرعة والمساحة والبيانات بدقة وفوراً داخل متصفحك مجاناً بدون تسجيل."
       },
       "he": {
         "title": "ממיר יחידות",
@@ -1189,7 +1203,9 @@
       },
       "pt": {
         "title": "Conversor de Unidades",
-        "description": "Converta comprimento, peso, temperatura, dados e velocidade"
+        "description": "Converta comprimento, peso, temperatura, dados e velocidade",
+        "seoTitle": "Conversor de Unidades Grátis Online (Comprimento, Peso, Temperatura) | BrikTools",
+        "seoDescription": "Converta comprimento, massa, temperatura, velocidade, área, volume e bytes grátis direto no navegador sem cadastro."
       },
       "ko": {
         "title": "단위 변환기",
@@ -1202,11 +1218,11 @@
         "description": "按年与按期定投复利增长明细及收益曲线"
       },
       "ja": {
-        "title": "複利計算ツール",
+        "title": "複利計算シミュレーター",
         "description": "積立投資を含む年次複利シミュレーション"
       },
       "es": {
-        "title": "Interés compuesto",
+        "title": "Calculadora de interés compuesto",
         "description": "Simula crecimiento año a año con aportaciones periódicas"
       },
       "fr": {
@@ -1294,7 +1310,7 @@
         "description": "检测任意文件的魔数签名、MIME 类型、元数据与十六进制头"
       },
       "ja": {
-        "title": "ファイル検査ツール",
+        "title": "ファイル形式・詳細検査",
         "description": "マジックバイト・MIME・メタデータ・先頭バイナリを解析"
       },
       "es": {
@@ -1314,7 +1330,7 @@
         "description": "किसी भी फ़ाइल का सिग्नेचर, मेटाडेटा और हेक्स जाँचें"
       },
       "ar": {
-        "title": "فاحص الملفات",
+        "title": "فاحص تفاصيل الملفات",
         "description": "فحص توقيع الملف ونوعه وبياناته الوصفية ومحتواه الست عشري"
       },
       "he": {
@@ -1340,12 +1356,16 @@
         "description": "以 Hex 与 ASCII 对照视图浏览任意文件原始字节并支持检索"
       },
       "ja": {
-        "title": "バイナリ / Hex ビューアー",
-        "description": "ファイルの生バイト列を Hex と ASCII で表示・検索"
+        "title": "バイナリ・Hexビューアー",
+        "description": "任意ファイルの16進数ダンプ・ASCII表示・マジックバイトをブラウザ内で解析します",
+        "seoTitle": "オンライン Hex ビューアー（バイナリダンプ解析・アップロード不要） | BrikTools",
+        "seoDescription": "バイナリファイルの16進数（Hex）とASCIIオフセットをブラウザ内で即座に閲覧。サーバーへのファイル送信ゼロで機密ファイルも安全。"
       },
       "es": {
-        "title": "Visor Hexadecimal",
-        "description": "Explora bytes sin procesar en Hex y ASCII con búsqueda"
+        "title": "Visor Hexadecimal Online",
+        "description": "Inspecciona volcados hexadecimales, bytes mágicos y columnas ASCII localmente sin subidas",
+        "seoTitle": "Visor Hexadecimal Online Gratis (Hex Viewer) — Sin Subidas | BrikTools",
+        "seoDescription": "Abre y analiza archivos binarios en hexadecimal y ASCII gratis directo en tu navegador sin subir archivos a ningún servidor."
       },
       "fr": {
         "title": "Visionneuse Hex",
@@ -1360,8 +1380,10 @@
         "description": "फ़ाइल के कच्चे बाइट्स को Hex और ASCII में देखें"
       },
       "ar": {
-        "title": "عارض الست عشري Hex",
-        "description": "استعراض البايتات الخام لأي ملف بصيغتي Hex و ASCII"
+        "title": "عارض الملفات الست عشري Hex",
+        "description": "افحص بايتات الملفات بالنظام الست عشري و ASCII محلياً داخل متصفحك بدون رفع",
+        "seoTitle": "عارض Hex للملفات الثنائية مجاناً أونلاين بدون رفع | BrikTools",
+        "seoDescription": "اعرض محتوى الملفات الثنائية بصيغة Hex و ASCII وتحقّق من ترويسة الملفات مجاناً في متصفحك دون رفع أي ملف."
       },
       "he": {
         "title": "מציג Hex ובינארי",
@@ -1373,7 +1395,9 @@
       },
       "pt": {
         "title": "Visualizador Hexadecimal",
-        "description": "Explore bytes brutos em Hex e ASCII com busca"
+        "description": "Inspecione dumps hexadecimais, bytes mágicos e texto ASCII localmente sem upload",
+        "seoTitle": "Visualizador Hexadecimal Online Grátis (Hex Viewer) | BrikTools",
+        "seoDescription": "Analise arquivos binários em hexadecimal e ASCII grátis direto no navegador, com zero envio de arquivos."
       },
       "ko": {
         "title": "Hex 뷰어",
@@ -1386,11 +1410,11 @@
         "description": "适配各大社交媒体的封面、头像、背景与标题排版工具"
       },
       "ja": {
-        "title": "SNS 画像メーカー",
+        "title": "SNS投稿用画像サイズ作成",
         "description": "各SNSの投稿サイズに合わせた画像・背景・文字入りバナー作成"
       },
       "es": {
-        "title": "Creador de imagen social",
+        "title": "Creador de imágenes para redes",
         "description": "Diseña gráficos con medidas exactas para cada red social"
       },
       "fr": {
@@ -1406,7 +1430,7 @@
         "description": "हर सोशल प्लेटफ़ॉर्म के लिए सही आकार की पोस्ट इमेज बनाएँ"
       },
       "ar": {
-        "title": "صانع صور التواصل",
+        "title": "صانع صور منصات التواصل",
         "description": "تصميم صور ومنشورات بمقاسات جميع منصات التواصل"
       },
       "he": {
@@ -1418,7 +1442,7 @@
         "description": "Tüm sosyal platformların tam ölçülerine uygun görseller tasarlayın"
       },
       "pt": {
-        "title": "Criador de Imagens Sociais",
+        "title": "Criador de Imagens para Redes Sociais",
         "description": "Crie gráficos nas dimensões exatas de cada rede social"
       },
       "ko": {
@@ -1432,11 +1456,11 @@
         "description": "将长文本按字数上限智能拆分为带编号的 X / Threads / Bluesky 串推"
       },
       "ja": {
-        "title": "スレッド分割ツール",
+        "title": "長文スレッド自動分割",
         "description": "長文を文字数制限に合わせて番号付き連投ポストへ自動分割"
       },
       "es": {
-        "title": "Divisor de hilos",
+        "title": "Divisor de hilos sociales",
         "description": "Divide textos largos en publicaciones numeradas por límite"
       },
       "fr": {
@@ -1452,7 +1476,7 @@
         "description": "लंबे टेक्स्ट को क्रमांकित सोशल पोस्ट में विभाजित करें"
       },
       "ar": {
-        "title": "مقسم السلاسل النصية",
+        "title": "مقسم النصوص لسلاسل التغريدات",
         "description": "تقسيم النصوص الطويلة إلى منشورات مرقمة حسب حد الحروف"
       },
       "he": {
@@ -1478,11 +1502,11 @@
         "description": "实时对照 X、Instagram、LinkedIn、TikTok 与 SEO 字符上限"
       },
       "ja": {
-        "title": "SNS 文字数チェッカー",
+        "title": "SNS文字数チェッカー",
         "description": "X・Instagram・LinkedIn・TikTok・SEO の上限を一覧チェック"
       },
       "es": {
-        "title": "Contador para redes",
+        "title": "Contador para redes sociales",
         "description": "Límites en tiempo real para X, Instagram, LinkedIn y SEO"
       },
       "fr": {
@@ -1498,7 +1522,7 @@
         "description": "X, Instagram, LinkedIn और SEO की शब्द सीमा लाइव जाँचें"
       },
       "ar": {
-        "title": "عداد حروف المنصات",
+        "title": "عداد أحرف منصات التواصل",
         "description": "التحقق من حدود الحروف لمنصات X و Instagram و LinkedIn و SEO"
       },
       "he": {
@@ -1510,7 +1534,7 @@
         "description": "X, Instagram, LinkedIn, TikTok ve SEO karakter sınırlarını anlık takip edin"
       },
       "pt": {
-        "title": "Contador para Redes Sociais",
+        "title": "Contador de Caracteres para Redes",
         "description": "Limites em tempo real para X, Instagram, LinkedIn e SEO"
       },
       "ko": {
@@ -1524,11 +1548,11 @@
         "description": "使用 Web Audio 实时合成正弦波、方波、锯齿波与三角波"
       },
       "ja": {
-        "title": "トーンジェネレーター",
+        "title": "周波数・トーン音生成",
         "description": "正弦波・矩形波・ノコギリ波・三角波を任意周波数で生成"
       },
       "es": {
-        "title": "Generador de tonos",
+        "title": "Generador de tonos y frecuencias",
         "description": "Ondas senoidales, cuadradas y triangulares a cualquier frecuencia"
       },
       "fr": {
@@ -1544,7 +1568,7 @@
         "description": "किसी भी फ़्रीक्वेंसी पर साइन, स्क्वायर और ट्राएंगल वेव बनाएँ"
       },
       "ar": {
-        "title": "مولد النغمات والترددات",
+        "title": "مولد النغمات والترددات الصوتية",
         "description": "توليد موجات صوتية بترددات مختلفة عبر Web Audio محلياً"
       },
       "he": {
@@ -1556,7 +1580,7 @@
         "description": "Web Audio ile gerçek zamanlı sinüs, kare ve üçgen ses dalgaları üretin"
       },
       "pt": {
-        "title": "Gerador de Tons",
+        "title": "Gerador de Tons e Frequências",
         "description": "Ondas senoidais, quadradas e triangulares em qualquer frequência"
       },
       "ko": {
@@ -1570,11 +1594,11 @@
         "description": "直接通过浏览器 Web Audio API 解析音频文件并绘制波形图"
       },
       "ja": {
-        "title": "音声波形ビジュアライザー",
+        "title": "音声波形ビューアー",
         "description": "Web Audio API で音声ファイルの波形をローカル解析・表示"
       },
       "es": {
-        "title": "Forma de onda de audio",
+        "title": "Visor de forma de onda de audio",
         "description": "Visualiza la forma de onda de audios directamente en el navegador"
       },
       "fr": {
@@ -1590,7 +1614,7 @@
         "description": "Web Audio API की मदद से ऑडियो की तरंग आकृति देखें"
       },
       "ar": {
-        "title": "راسم الموجة الصوتية",
+        "title": "عارض الموجات الصوتية",
         "description": "تحليل وعرض الموجة الصوتية للملفات عبر Web Audio محلياً"
       },
       "he": {
@@ -1602,7 +1626,7 @@
         "description": "Web Audio API ile ses dosyalarının dalga formunu tarayıcıda analiz edin"
       },
       "pt": {
-        "title": "Forma de Onda de Áudio",
+        "title": "Visualizador de Onda Sonora",
         "description": "Visualize a forma de onda de áudios diretamente no navegador"
       },
       "ko": {
@@ -1616,11 +1640,11 @@
         "description": "使用浏览器 Media API 本地截取视频片段，无需上传服务器"
       },
       "ja": {
-        "title": "動画トリミング",
+        "title": "動画トリミング・カット",
         "description": "サーバー送信なしでブラウザ上で動画をカット編集"
       },
       "es": {
-        "title": "Recortar vídeo",
+        "title": "Recortar video",
         "description": "Recorta clips de vídeo directamente en tu navegador"
       },
       "fr": {
@@ -1636,7 +1660,7 @@
         "description": "बिना अपलोड के ब्राउज़र में वीडियो क्लिप काटें"
       },
       "ar": {
-        "title": "قص الفيديو",
+        "title": "قص وتقليم الفيديو",
         "description": "قص مقاطع الفيديو محلياً داخل المتصفح دون رفع"
       },
       "he": {
@@ -1662,7 +1686,7 @@
         "description": "在线生成、解析 5 段 Cron 计划任务并预览未来运行时间"
       },
       "ja": {
-        "title": "Cron 式ジェネレーター",
+        "title": "Cron式生成・スケジュール解説",
         "description": "5 フィールドの Cron 式を作成・解説し、今後の実行予定時刻を確認"
       },
       "es": {
@@ -1682,7 +1706,7 @@
         "description": "5-फ़ील्ड Cron एक्सप्रेशन बनाएँ, समझें और आगामी रन समय देखें"
       },
       "ar": {
-        "title": "مولد تعبيرات Cron",
+        "title": "منشئ ومفسر تعابير Cron",
         "description": "إنشاء وشرح تعبيرات Cron ذات 5 حقول ومعاينة أوقات التشغيل"
       },
       "he": {
@@ -1708,11 +1732,11 @@
         "description": "在本地将 Base64 或 Data URI 解码为文本，或实时预览并下载图片"
       },
       "ja": {
-        "title": "Base64 画像・テキストデコーダー",
+        "title": "Base64デコード・画像復元",
         "description": "Base64 や Data URI をテキスト復元・画像プレビュー＆ダウンロード"
       },
       "es": {
-        "title": "Decodificador Base64 de imágenes",
+        "title": "Decodificador Base64",
         "description": "Decodifica Base64 y Data URI a texto o previsualiza y descarga imágenes"
       },
       "fr": {
@@ -1728,7 +1752,7 @@
         "description": "Base64 या Data URI को टेक्स्ट या डाउनलोड योग्य इमेज में बदलें"
       },
       "ar": {
-        "title": "مفكك تشفير صور Base64",
+        "title": "فك تشفير Base64 ومعاينة الصور",
         "description": "فك ترميز Base64 إلى نص أو معاينة الصور وتنزيلها محلياً"
       },
       "he": {
@@ -1740,7 +1764,7 @@
         "description": "Base64 ve Data URI verisini metne veya indirilebilir görsele dönüştürün"
       },
       "pt": {
-        "title": "Decodificador Base64 de Imagens",
+        "title": "Decodificador Base64",
         "description": "Decodifique Base64 e Data URIs para texto ou visualize e baixe imagens"
       },
       "ko": {
@@ -1754,11 +1778,11 @@
         "description": "在浏览器本地批量将 WebP 图片无损转为保留透明通道的 PNG"
       },
       "ja": {
-        "title": "WebP から PNG 変換",
+        "title": "WebPからPNGに変換",
         "description": "透過対応の WebP 画像をブラウザ内で一括して PNG へローカル変換"
       },
       "es": {
-        "title": "Convertidor WebP a PNG",
+        "title": "WebP a PNG",
         "description": "Convierte imágenes WebP a PNG transparente por lotes sin subir archivos"
       },
       "fr": {
@@ -1774,7 +1798,7 @@
         "description": "बिना अपलोड के बैच में WebP इमेज को पारदर्शी PNG में बदलें"
       },
       "ar": {
-        "title": "محول WebP إلى PNG",
+        "title": "تحويل WebP إلى PNG",
         "description": "تحويل صور WebP إلى PNG شفاف بالدفعات محلياً دون رفع"
       },
       "he": {
@@ -1786,7 +1810,7 @@
         "description": "Şeffaf WebP görsellerini yüklemesiz olarak toplu şekilde PNG’ye dönüştürün"
       },
       "pt": {
-        "title": "Conversor WebP para PNG",
+        "title": "WebP para PNG",
         "description": "Converta imagens WebP transparentes para PNG em lote sem upload"
       },
       "ko": {
@@ -1800,7 +1824,7 @@
         "description": "交互式勾选 Unix 文件权限，计算八进制、符号表示与 umask"
       },
       "ja": {
-        "title": "Chmod パーミッション計算",
+        "title": "Chmodパーミッション計算",
         "description": "Unix ファイル権限の 8 進数表記・記号表記・umask を計算"
       },
       "es": {
@@ -1820,7 +1844,7 @@
         "description": "ऑक्टल, सिंबॉलिक और umask सहित Unix फ़ाइल अनुमतियाँ गणना करें"
       },
       "ar": {
-        "title": "حاسبة أذونات Chmod",
+        "title": "حاسبة صلاحيات Unix Chmod",
         "description": "حساب أذونات ملفات Unix بالصيغة الثمانية والرمزية و umask"
       },
       "he": {
@@ -1892,11 +1916,11 @@
         "description": "在浏览器内分析列分布、清理空行与重复项、拆分合并列并绘制图表或导出 JSON/SQL"
       },
       "ja": {
-        "title": "CSV アナライザー・クリーナー",
+        "title": "CSV分析・クリーニングツール",
         "description": "CSV の列型・統計分析、重複削除、空白行整理、グラフ作成、JSON・SQL 変換をブラウザ内で完結"
       },
       "es": {
-        "title": "Analizador y Limpiador CSV",
+        "title": "Analizador y limpiador CSV",
         "description": "Analiza columnas, elimina duplicados, limpia filas vacías, grafica y exporta CSV, JSON o SQL"
       },
       "fr": {
@@ -1912,7 +1936,7 @@
         "description": "CSV कॉलम आँकड़े देखें, डुप्लिकेट व खाली पंक्तियाँ हटाएँ, चार्ट बनाएँ और JSON/SQL एक्सपोर्ट करें"
       },
       "ar": {
-        "title": "محلل ومنظف ملفات CSV",
+        "title": "محلل ومنظف CSV",
         "description": "تحليل الأعمدة وحذف التكرار وتنظيف الجداول ورسم المخططات وتصدير CSV أو JSON أو SQL محلياً"
       },
       "he": {
@@ -1938,12 +1962,16 @@
         "description": "一站式调整页面顺序、旋转、提取、批注与签名，PDF 全程不离设备"
       },
       "ja": {
-        "title": "PDF エディター",
-        "description": "ページの並び替え・回転・抽出・注釈・署名をブラウザ内で完結"
+        "title": "PDF編集エディター",
+        "description": "ページの並び替え・回転・抽出・注釈・署名をブラウザ内で完結",
+        "seoTitle": "PDF編集エディター（無料オンライン・登録不要・ローカル処理） | BrikTools",
+        "seoDescription": "PDFのページ整理・回転・削除・注釈・署名をブラウザ内で直接編集。機密書類も外部サーバーに送信せず安全に保存できます。"
       },
       "es": {
-        "title": "Editor PDF",
-        "description": "Reordena, rota, extrae, anota y firma páginas PDF en local"
+        "title": "Editor de PDF",
+        "description": "Reordena, rota, extrae, anota y firma páginas PDF en local",
+        "seoTitle": "Editor de PDF Online Gratis — Organiza, Anota y Firma Sin Subidas | BrikTools",
+        "seoDescription": "Edita archivos PDF gratis en tu navegador: reordena, rota, elimina páginas, anota y firma documentos con privacidad total sin subir archivos."
       },
       "fr": {
         "title": "Éditeur PDF",
@@ -1959,7 +1987,9 @@
       },
       "ar": {
         "title": "محرر PDF",
-        "description": "إعادة ترتيب صفحات PDF وتدويرها واستخراجها والتوقيع عليها محلياً"
+        "description": "إعادة ترتيب صفحات PDF وتدويرها واستخراجها والتوقيع عليها محلياً",
+        "seoTitle": "محرر PDF أونلاين مجاناً — تعديل وتوقيع محلي بدون رفع | BrikTools",
+        "seoDescription": "عدّل ملفات PDF مجاناً داخل متصفحك: ترتيب وتدوير وحذف الصفحات وإضافة التعليقات والتوقيع دون رفع الملف لأي خادم."
       },
       "he": {
         "title": "עורך PDF",
@@ -1971,7 +2001,9 @@
       },
       "pt": {
         "title": "Editor de PDF",
-        "description": "Reordene, gire, extraia, anote e assine páginas PDF localmente"
+        "description": "Reordene, gire, extraia, anote e assine páginas PDF localmente",
+        "seoTitle": "Editor de PDF Online Grátis — Organize, Anote e Assine Sem Upload | BrikTools",
+        "seoDescription": "Edite PDFs grátis direto no navegador: reorganize, gire, exclua páginas, adicione anotações e assine documentos com zero upload."
       },
       "ko": {
         "title": "PDF 편집기",
@@ -1984,7 +2016,7 @@
         "description": "直接在浏览器内将本地文件打包生成标准 ZIP 压缩包，零上传"
       },
       "ja": {
-        "title": "ZIP アーカイブ作成",
+        "title": "ZIPアーカイブ作成ツール",
         "description": "ブラウザ内で複数のローカルファイルを ZIP にまとめて作成"
       },
       "es": {
@@ -2004,7 +2036,7 @@
         "description": "बिना अपलोड के ब्राउज़र में कई फ़ाइलों का ZIP पैकेज बनाएँ"
       },
       "ar": {
-        "title": "إنشاء أرشيف ZIP",
+        "title": "ضغط الملفات في أرشيف ZIP",
         "description": "تجميع وضغط الملفات المحلية داخل ملف ZIP مباشرة في المتصفح دون رفع"
       },
       "he": {
@@ -2022,6 +2054,462 @@
       "ko": {
         "title": "ZIP 파일 만들기",
         "description": "여러 로컬 파일을 브라우저에서 표준 ZIP 아카이브로 묶으세요"
+      }
+    },
+    "prime-checker": {
+      "ja": {
+        "title": "素数判定・素因数分解ツール",
+        "description": "入力した数値が素数かを即座に判定し、素因数分解・約数個数・前後の素数をブラウザ内で計算します",
+        "seoTitle": "素数判定ツール（無料オンライン・素因数分解対応） | BrikTools",
+        "seoDescription": "数値を入力するだけで素数判定・素因数分解・約数の個数を瞬時に表示。完全無料・登録不要、ブラウザ内ローカル処理で高速に動作します。",
+        "summary": "入力した整数が素数かどうかを判定し、素因数分解、約数の数、最も近い前後の素数をリアルタイムで算出する無料オンライン素数チェッカーです。すべての計算はブラウザ内で完結します。",
+        "steps": [
+          "判定したい整数を「素数判定ツール」の入力欄に入力します。",
+          "素数・合成数の判定結果と素因数分解、約数、前後の素数が自動更新されます。",
+          "計算結果や分解式をワンクリックでコピーして利用できます。"
+        ],
+        "faqs": [
+          {
+            "q": "大きな整数でも素数判定できますか？",
+            "a": "はい。JavaScriptの安全な整数範囲内で高速な試行割り算により即座に判定します。"
+          },
+          {
+            "q": "素因数分解や約数も同時に確認できますか？",
+            "a": "はい。合成数の場合は素因数の積と約数カウントもあわせて表示します。"
+          },
+          {
+            "q": "無料・登録不要で使えますか？",
+            "a": "はい。サーバー送信なしで完全無料・ログイン不要です。"
+          }
+        ]
+      },
+      "es": {
+        "title": "Verificador de números primos",
+        "description": "Comprueba si un número es primo al instante, obtén su factorización y divisores en tu navegador",
+        "seoTitle": "Verificador de Números Primos Online Gratis — Sin Registro | BrikTools",
+        "seoDescription": "Comprueba gratis si cualquier número es primo, calcula su factorización prima y sus divisores al instante en tu navegador sin registro."
+      },
+      "ar": {
+        "title": "فاحص الأعداد الأولية",
+        "description": "تحقق من كون العدد أولياً فوراً مع التحليل إلى العوامل الأولية وحساب القواسم داخل المتصفح",
+        "seoTitle": "فاحص الأعداد الأولية مجاناً أونلاين — تحليل فوري | BrikTools",
+        "seoDescription": "اختبر الأعداد الأولية وحلّلها إلى عواملها الأولية مع عدد القواسم مباشرة في متصفحك مجاناً وبدون تسجيل."
+      },
+      "pt": {
+        "title": "Verificador de Números Primos",
+        "description": "Verifique se um número é primo na hora com fatoração prima e contagem de divisores no navegador",
+        "seoTitle": "Verificador de Números Primos Grátis Online — Sem Cadastro | BrikTools",
+        "seoDescription": "Descubra grátis se um número é primo, veja a fatoração em primos e divisores em tempo real direto no navegador, sem cadastro."
+      }
+    },
+    "tip-calculator": {
+      "ja": {
+        "title": "チップ・割り勘計算ツール",
+        "description": "会計金額・チップ率・人数を入力するだけでチップ額、合計金額、1人あたりの支払額を瞬時に計算します",
+        "seoTitle": "チップ・割り勘計算ツール（無料オンライン・登録不要） | BrikTools",
+        "seoDescription": "お会計のチップ率と割り勘金額を瞬時に計算。海外旅行やグループ会計に便利な無料オンライン計算機、登録不要でブラウザ内完結。",
+        "summary": "お会計総額、チップのパーセンテージ（10%・15%・18%・20%など）、参加人数から、チップ額と合計支払額、1人あたりの金額をリアルタイム計算する無料オンラインツールです。",
+        "steps": [
+          "会計金額、チップ率（%）、人数を「チップ・割り勘計算ツール」に入力します。",
+          "チップ金額、税込合計、1人あたりの負担額がリアルタイムで自動計算されます。",
+          "必要に応じて端数や割合を調整し、計算結果をコピーします。"
+        ],
+        "faqs": [
+          {
+            "q": "割り勘（人数分割）も同時に計算できますか？",
+            "a": "はい。人数を指定すると1人あたりのチップ額と支払総額を自動表示します。"
+          },
+          {
+            "q": "入力した金額データは外部に送信されますか？",
+            "a": "いいえ。すべての計算はブラウザ内のみで実行され、保存や送信は行われません。"
+          },
+          {
+            "q": "スマートフォンからでも利用できますか？",
+            "a": "はい。インストール不要でPC・スマホのブラウザから無料で使えます。"
+          }
+        ]
+      },
+      "es": {
+        "title": "Calculadora de propinas",
+        "description": "Calcula propinas y divide la cuenta entre varias personas al instante sin registro",
+        "seoTitle": "Calculadora de Propinas Online Gratis — Divide la Cuenta | BrikTools",
+        "seoDescription": "Calcula gratis el porcentaje de propina, el total a pagar y la división por persona en segundos directo en tu navegador y sin registro."
+      },
+      "ar": {
+        "title": "حاسبة البقشيش وتقسيم الفاتورة",
+        "description": "احسب نسبة البقشيش وإجمالي الفاتورة وحصة كل فرد فوراً داخل المتصفح بدون تسجيل",
+        "seoTitle": "حاسبة البقشيش وتقسيم الفاتورة مجاناً أونلاين | BrikTools",
+        "seoDescription": "احسب قيمة البقشيش وتكلفة الفرد بدقة في ثوانٍ مجاناً داخل متصفحك بدون تحميل أو إنشاء حساب."
+      },
+      "pt": {
+        "title": "Calculadora de Gorjeta",
+        "description": "Calcule a porcentagem de gorjeta e divida a conta por pessoa em tempo real no navegador",
+        "seoTitle": "Calculadora de Gorjeta e Divisão de Conta Grátis | BrikTools",
+        "seoDescription": "Calcule grátis o valor da gorjeta, o total da conta e quanto cada pessoa paga em segundos no navegador, sem cadastro."
+      }
+    },
+    "normalize-audio": {
+      "ja": {
+        "title": "音声音量正規化ツール",
+        "description": "MP3・WAV等の音声ファイルのピーク音量やラウドネスをブラウザ内で均一化し、WAVで書き出します",
+        "seoTitle": "音声音量正規化ツール（無料オンライン・アップロード不要） | BrikTools",
+        "seoDescription": "音声ファイルの音量レベルをブラウザ内で自動正規化（ノーマライズ）。サーバー送信ゼロ・完全無料で安全にWAV変換・書き出し可能。"
+      },
+      "es": {
+        "title": "Normalizador de audio",
+        "description": "Equilibra el volumen y picos de archivos MP3, WAV u OGG localmente sin subir audios",
+        "seoTitle": "Normalizar Audio Online Gratis — Sin Subir Archivos | BrikTools",
+        "seoDescription": "Normaliza el volumen de tus audios MP3, WAV o WebM gratis en el navegador con exportación WAV instantánea y privacidad total sin subir archivos."
+      },
+      "ar": {
+        "title": "موازن مستوى الصوت",
+        "description": "وازن مستوى الصوت والذروة لملفات MP3 و WAV محلياً في متصفحك دون رفع أي ملفات",
+        "seoTitle": "موازنة وتضخيم الصوت مجاناً أونلاين بدون رفع ملفات | BrikTools",
+        "seoDescription": "وحّد مستوى الصوت في ملفات MP3 و WAV و OGG محلياً في متصفحك مجاناً وبخصوصية كاملة دون رفع الملف للخادم."
+      },
+      "pt": {
+        "title": "Normalizador de Áudio",
+        "description": "Normalize o volume e os picos de arquivos MP3 e WAV localmente sem enviar áudios",
+        "seoTitle": "Normalizar Áudio Online Grátis — Sem Upload | BrikTools",
+        "seoDescription": "Normalize o volume de áudios MP3, WAV ou OGG grátis direto no navegador com exportação em WAV e privacidade total sem upload."
+      }
+    },
+    "length-converter": {
+      "ja": {
+        "title": "長さ単位変換ツール",
+        "description": "メートル・センチ・キロ・インチ・フィート・マイル等の長さ単位をリアルタイムで相互変換します",
+        "seoTitle": "長さ単位変換ツール（m・cm・インチ・フィート・マイル） | BrikTools",
+        "seoDescription": "メートル法とヤード・ポンド法（mm/cm/m/km/in/ft/yd/mile）をブラウザ内で瞬時に単位換算。完全無料・登録不要。"
+      },
+      "es": {
+        "title": "Conversor de longitud",
+        "description": "Convierte metros, centímetros, kilómetros, pulgadas, pies y millas al instante",
+        "seoTitle": "Conversor de Longitud Online Gratis (m, cm, pulgadas, pies) | BrikTools",
+        "seoDescription": "Convierte gratis entre metros, kilómetros, pulgadas, pies, yardas y millas en tiempo real dentro de tu navegador sin registro."
+      },
+      "ar": {
+        "title": "محول وحدات الطول",
+        "description": "حوّل بين المتر والسنتيمتر والكيلومتر والبوصة والقدم والميل بدقة وفوراً",
+        "seoTitle": "محول وحدات الطول مجاناً أونلاين (متر، بوصة، قدم) | BrikTools",
+        "seoDescription": "حوّل وحدات الطول والمسافة بين النظام المتري والإمبراطوري مجاناً وبشكل فوري داخل متصفحك دون تسجيل."
+      },
+      "pt": {
+        "title": "Conversor de Comprimento",
+        "description": "Converta metros, centímetros, quilômetros, polegadas, pés e milhas em tempo real",
+        "seoTitle": "Conversor de Comprimento Grátis (m, cm, polegadas, pés) | BrikTools",
+        "seoDescription": "Converta medidas de comprimento entre sistema métrico e imperial grátis no navegador em tempo real e sem cadastro."
+      }
+    },
+    "xml-validator": {
+      "ja": {
+        "title": "XML構文チェック・検証ツール",
+        "description": "XMLドキュメントの構文エラーや閉じタグ漏れをブラウザ内で即座に検証・整形します",
+        "seoTitle": "XML構文チェック・検証ツール（無料オンライン・ローカル処理） | BrikTools",
+        "seoDescription": "XMLのエラー行・タグ不整合を瞬時にチェックして整形。サーバー送信なしの完全ローカル動作で機密設定ファイルも安心。"
+      },
+      "es": {
+        "title": "Validador XML",
+        "description": "Valida la sintaxis XML, detecta etiquetas sin cerrar y formatea archivos en local",
+        "seoTitle": "Validador XML Online Gratis — Detecta Errores Sin Subir Archivos | BrikTools",
+        "seoDescription": "Valida y formatea documentos XML gratis en tu navegador detectando errores de línea y etiquetas sin cerrar con privacidad local total."
+      },
+      "ar": {
+        "title": "مدقق XML",
+        "description": "تحقق من صحة صياغة XML واكتشف أخطاء الوسوم محلياً داخل المتصفح دون رفع الملفات",
+        "seoTitle": "مدقق ومنسق XML مجاناً أونلاين بدون رفع | BrikTools",
+        "seoDescription": "افحص ملفات XML واكتشف أخطاء البنية والوسوم غير المغلقة فوراً داخل متصفحك مجاناً وبسرية تامة."
+      },
+      "pt": {
+        "title": "Validador XML",
+        "description": "Valide a sintaxe XML, identifique tags abertas e formate documentos localmente",
+        "seoTitle": "Validador XML Online Grátis — Verificar Erros Sem Upload | BrikTools",
+        "seoDescription": "Valide e formate arquivos XML grátis direto no navegador com detecção de linha/erro e zero envio de dados."
+      }
+    },
+    "spacing-calculator": {
+      "ja": {
+        "title": "デザイン余白・スペーシング計算",
+        "description": "UIデザインやCSS向けの4px/8px基準スペーシングスケールと余白値を瞬時に生成します",
+        "seoTitle": "スペーシング計算ツール（UI余白・4px/8pxスケール生成） | BrikTools",
+        "seoDescription": "UIデザインやTailwind/CSSに最適な余白スケール（4px・8pxベース）を自動計算してCSS変数をコピー。完全無料・登録不要。"
+      },
+      "es": {
+        "title": "Calculadora de espaciado",
+        "description": "Genera escalas de espaciado UI (base 4px/8px) y variables CSS al instante",
+        "seoTitle": "Calculadora de Espaciado UI y CSS Gratis Online | BrikTools",
+        "seoDescription": "Calcula escalas de espaciado y márgenes en base 4px/8px para diseño UI y CSS gratis en tu navegador y copia las variables al instante."
+      },
+      "ar": {
+        "title": "حاسبة المسافات والتباعد",
+        "description": "أنشئ سلالم التباعد والهوامش لتصميم الواجهات CSS بمضاعفات 4px و 8px محلياً",
+        "seoTitle": "حاسبة التباعد والهوامش لتصميم الواجهات CSS مجاناً | BrikTools",
+        "seoDescription": "احسب وانسخ متغيرات التباعد والهوامش لتصميم UI و CSS بمضاعفات دقيقة مجاناً داخل المتصفح."
+      },
+      "pt": {
+        "title": "Calculadora de Espaçamento",
+        "description": "Gere escalas de espaçamento UI (base 4px/8px) e variáveis CSS prontas para copiar",
+        "seoTitle": "Calculadora de Espaçamento UI e CSS Grátis Online | BrikTools",
+        "seoDescription": "Calcule escalas de margem e padding em base 4px/8px para interfaces e CSS grátis no navegador sem cadastro."
+      }
+    },
+    "ratio-calculator": {
+      "ja": {
+        "title": "比率・比例計算ツール",
+        "description": "A:Bの簡約化や指定サイズへの比例スケーリングをブラウザ内でリアルタイム計算します",
+        "seoTitle": "比率・比例計算ツール（無料オンライン・画像/画面比対応） | BrikTools",
+        "seoDescription": "比率の約分や「A:B = C:X」の比例計算を即座に算出。デザイン寸法やレシピ比率の計算に便利な無料オンラインツール。"
+      },
+      "es": {
+        "title": "Calculadora de proporciones",
+        "description": "Simplifica razones A:B y calcula proporciones equivalentes al instante en tu navegador",
+        "seoTitle": "Calculadora de Proporciones y Razones Gratis Online | BrikTools",
+        "seoDescription": "Simplifica proporciones A:B y resuelve reglas de tres y escalados exactos gratis en tu navegador sin registro."
+      },
+      "ar": {
+        "title": "حاسبة النسبة والتناسب",
+        "description": "بسّط النسب A:B واحسب القيم المتناسبة فوراً بدقة داخل المتصفح",
+        "seoTitle": "حاسبة النسبة والتناسب مجاناً أونلاين | BrikTools",
+        "seoDescription": "بسّط النسب الرياضية واحسب المقاسات المتناسبة فوراً مجاناً في متصفحك بدون تسجيل."
+      },
+      "pt": {
+        "title": "Calculadora de Proporção",
+        "description": "Simplifique razões A:B e calcule escalas proporcionais exatas em tempo real",
+        "seoTitle": "Calculadora de Proporção e Regra de Três Grátis Online | BrikTools",
+        "seoDescription": "Simplifique razões A:B e calcule proporções equivalentes grátis no navegador em segundos, sem cadastro."
+      }
+    },
+    "curl-generator": {
+      "ja": {
+        "title": "cURLコマンド生成ツール",
+        "description": "HTTPメソッド・URL・ヘッダー・JSONボディから実行可能なcURLコマンドを即座に生成します",
+        "seoTitle": "cURLコマンド生成ツール（無料オンライン・ローカル実行） | BrikTools",
+        "seoDescription": "APIテスト用のcURLコマンドをブラウザ内で安全に生成。トークンや機密ヘッダーを外部サーバーに一切送信しません。"
+      },
+      "es": {
+        "title": "Generador de cURL",
+        "description": "Construye comandos cURL con encabezados, autenticación y cuerpo JSON sin enviar datos",
+        "seoTitle": "Generador de cURL Online Gratis — Sin Subir Credenciales | BrikTools",
+        "seoDescription": "Genera comandos cURL listos para terminal con headers y JSON gratis en tu navegador sin exponer tus tokens en servidores externos."
+      },
+      "ar": {
+        "title": "مولد أوامر cURL",
+        "description": "أنشئ أوامر cURL مع الترويسات وجسم JSON محلياً دون إرسال مفاتيح API لأي خادم",
+        "seoTitle": "مولد أوامر cURL مجاناً أونلاين بخصوصية تامة | BrikTools",
+        "seoDescription": "أنشئ وانسخ أوامر cURL لاختبار واجهات API مع الترويسات والبيانات محلياً في متصفحك مجاناً."
+      },
+      "pt": {
+        "title": "Gerador de cURL",
+        "description": "Monte comandos cURL com cabeçalhos, autenticação e corpo JSON localmente no navegador",
+        "seoTitle": "Gerador de cURL Online Grátis — Privacidade Local | BrikTools",
+        "seoDescription": "Gere comandos cURL prontos para o terminal grátis no navegador sem expor tokens ou URLs em servidores externos."
+      }
+    },
+    "fetch-generator": {
+      "ja": {
+        "title": "Fetch APIコード生成ツール",
+        "description": "cURLコマンドやリクエスト設定からJavaScript/TypeScriptのfetch()コードを自動生成します",
+        "seoTitle": "Fetch APIコード生成ツール（JavaScript/TS対応・無料） | BrikTools",
+        "seoDescription": "cURLやHTTPパラメータからモダンなJavaScript fetch()コードを瞬時に生成。完全ローカル処理でAPIキーも安全です。"
+      },
+      "es": {
+        "title": "Generador de código Fetch",
+        "description": "Convierte peticiones cURL o parámetros HTTP en código JavaScript fetch() al instante",
+        "seoTitle": "Generador de Código Fetch API Online Gratis (JS/TS) | BrikTools",
+        "seoDescription": "Genera código JavaScript fetch() limpio desde comandos cURL o formularios HTTP gratis en tu navegador, sin subir tokens ni crear cuenta."
+      },
+      "ar": {
+        "title": "مولد كود Fetch API",
+        "description": "حوّل أوامر cURL وطلبات HTTP إلى كود JavaScript fetch() جاهز محلياً في المتصفح",
+        "seoTitle": "مولد كود Fetch API للجافاسكربت مجاناً أونلاين | BrikTools",
+        "seoDescription": "حوّل طلبات HTTP و cURL إلى كود JavaScript fetch() فوري ونظيف مجاناً دون إرسال أي بيانات للخادم."
+      },
+      "pt": {
+        "title": "Gerador de Código Fetch",
+        "description": "Converta comandos cURL ou requisições HTTP em código JavaScript fetch() localmente",
+        "seoTitle": "Gerador de Código Fetch API Online Grátis (JS/TS) | BrikTools",
+        "seoDescription": "Gere código JavaScript fetch() pronto a partir de cURL ou formulários HTTP grátis no navegador, sem upload."
+      }
+    },
+    "threshold-image": {
+      "ja": {
+        "title": "画像二値化（白黒しきい値）ツール",
+        "description": "しきい値をスライダーで調整し、画像をくっきりした白黒2値画像にブラウザ内で変換します",
+        "seoTitle": "画像二値化ツール（無料オンライン・白黒しきい値調整） | BrikTools",
+        "seoDescription": "画像のしきい値（閾値）を調整して白黒2値化。スキャン文書や署名画像のコントラスト強調に最適、アップロード不要で完全無料。"
+      },
+      "es": {
+        "title": "Umbralización de imagen",
+        "description": "Convierte fotos y documentos escaneados a blanco y negro puro ajustando el umbral local",
+        "seoTitle": "Umbralización de Imagen Online Gratis (Blanco y Negro) | BrikTools",
+        "seoDescription": "Aplica filtro de umbral (threshold) en blanco y negro a tus imágenes gratis en tu navegador sin subir archivos."
+      },
+      "ar": {
+        "title": "تحويل الصورة إلى أبيض وأسود بالعتبة",
+        "description": "حوّل الصور والمستندات إلى أبيض وأسود عالي التباين بالتحكم في العتبة محلياً",
+        "seoTitle": "تحويل الصورة إلى أبيض وأسود بالعتبة مجاناً بدون رفع | BrikTools",
+        "seoDescription": "طبّق تأثير العتبة الثنائية على الصور والوثائق الممسوحة داخل متصفحك مجاناً وبخصوصية كاملة."
+      },
+      "pt": {
+        "title": "Limiarização de Imagem",
+        "description": "Converta imagens e documentos em preto e branco ajustando o limiar localmente",
+        "seoTitle": "Limiarização de Imagem (Threshold) Grátis Online | BrikTools",
+        "seoDescription": "Converta fotos e documentos para preto e branco puro ajustando o limiar no navegador grátis e sem upload."
+      }
+    },
+    "edge-detection": {
+      "ja": {
+        "title": "画像エッジ検出ツール",
+        "description": "Sobelフィルターで画像の輪郭・エッジをブラウザ内でリアルタイム検出し、PNG等で書き出します",
+        "seoTitle": "画像エッジ検出ツール（Sobel輪郭抽出・無料オンライン） | BrikTools",
+        "seoDescription": "写真やイラストの輪郭線をSobelエッジ検出アルゴリズムで即座に抽出。アップロード不要・完全無料でブラウザ内処理。"
+      },
+      "es": {
+        "title": "Detector de bordes de imagen",
+        "description": "Extrae contornos y bordes con filtro Sobel directamente en el lienzo de tu navegador",
+        "seoTitle": "Detección de Bordes en Imagen Online Gratis (Sobel) | BrikTools",
+        "seoDescription": "Detecta bordes y contornos en cualquier foto con filtro Sobel en tiempo real gratis en tu navegador sin subir imágenes."
+      },
+      "ar": {
+        "title": "كشف حواف الصور",
+        "description": "استخرج حواف وحدود الصور بدقة باستخدام مرشح Sobel مباشرة في متصفحك دون رفع",
+        "seoTitle": "كشف حواف الصور أونلاين مجاناً (مرشح Sobel) | BrikTools",
+        "seoDescription": "استخرج الخطوط والحواف من الصور باستخدام خوارزمية Sobel في المتصفح مجاناً وبسرعة فائقة دون رفع الملف."
+      },
+      "pt": {
+        "title": "Detecção de Bordas em Imagem",
+        "description": "Extraia contornos e bordas de fotos com filtro Sobel em tempo real no navegador",
+        "seoTitle": "Detecção de Bordas em Imagem Online Grátis (Sobel) | BrikTools",
+        "seoDescription": "Aplique detecção de bordas Sobel em imagens direto no navegador grátis, com preview instantâneo e zero upload."
+      }
+    },
+    "hue-shift": {
+      "ja": {
+        "title": "画像色相（Hue）シフトツール",
+        "description": "画像の色相（Hue）・彩度・明度をスライダーで直感的に調整し、リアルタイムで変換・保存します",
+        "seoTitle": "画像色相（Hue）シフトツール（無料オンライン・色変更） | BrikTools",
+        "seoDescription": "写真やイラストの色味・色相を360度スライダーで自在にシフト。アップロード不要・透かしなしで高画質のまま保存できます。"
+      },
+      "es": {
+        "title": "Ajuste de tono (Hue) de imagen",
+        "description": "Rota el matiz y color de fotos e ilustraciones en 360° en tiempo real sin subir archivos",
+        "seoTitle": "Cambiar Tono (Hue) de Imagen Online Gratis — Sin Subidas | BrikTools",
+        "seoDescription": "Ajusta el tono (Hue Shift) y color de imágenes PNG, JPG o WebP gratis en tu navegador con vista previa en vivo y sin marca de agua."
+      },
+      "ar": {
+        "title": "تعديل درجة اللون (Hue) للصور",
+        "description": "غيّر تدرج الألوان (Hue) في الصور بزاوية 360 درجة فورياً داخل متصفحك بدون رفع",
+        "seoTitle": "تعديل درجة اللون Hue للصور مجاناً أونلاين بدون رفع | BrikTools",
+        "seoDescription": "عدّل ألوان ودرجة تشبع الصور مباشرة عبر المتصفح مجاناً وبدون علامة مائية أو رفع للملفات."
+      },
+      "pt": {
+        "title": "Ajuste de Matiz (Hue) de Imagem",
+        "description": "Altere o matiz e as cores de fotos em 360° em tempo real direto no navegador",
+        "seoTitle": "Ajuste de Matiz (Hue Shift) em Imagem Grátis Online | BrikTools",
+        "seoDescription": "Mude a tonalidade de fotos e gráficos em 360° grátis no navegador sem marca d’água e sem upload."
+      }
+    },
+    "sip-calculator": {
+      "ja": {
+        "title": "積立投資（SIP）計算ツール",
+        "description": "毎月の積立額・想定年利・積立期間から将来の資産評価額と元本・運用益をシミュレーションします",
+        "seoTitle": "積立投資（SIP）計算ツール（複利シミュレーション・無料） | BrikTools",
+        "seoDescription": "毎月の積立金額・利回り・積立年数から将来の受取総額と運用益を瞬時に計算。登録不要・完全無料の積立シミュレーション。"
+      },
+      "es": {
+        "title": "Calculadora SIP de inversión",
+        "description": "Simula el valor futuro de tus aportaciones periódicas mensuales con interés compuesto",
+        "seoTitle": "Calculadora SIP Online Gratis — Simulador de Inversión Periódica | BrikTools",
+        "seoDescription": "Calcula gratis el retorno futuro de tu plan de inversión periódica mensual (SIP) con desglose de capital y ganancias sin registro."
+      },
+      "ar": {
+        "title": "حاسبة الاستثمار الدوري (SIP)",
+        "description": "احسب القيمة المستقبلية لاستثماراتك الشهرية المنتظمة مع العائد التراكمي محلياً",
+        "seoTitle": "حاسبة الاستثمار الدوري SIP مجاناً أونلاين | BrikTools",
+        "seoDescription": "احسب عوائد خطة الاستثمار المنتظم الشهرية وإجمالي الأرباح مجاناً في متصفحك بدون تسجيل."
+      },
+      "pt": {
+        "title": "Calculadora SIP de Investimentos",
+        "description": "Simule o valor futuro de aportes mensais recorrentes com juros compostos no navegador",
+        "seoTitle": "Calculadora SIP Online Grátis — Simulador de Aportes Mensais | BrikTools",
+        "seoDescription": "Calcule grátis o rendimento futuro de investimentos periódicos mensais (SIP) com juros compostos direto no navegador."
+      }
+    },
+    "secret-generator": {
+      "ja": {
+        "title": "シークレット・APIキー生成ツール",
+        "description": "Web Crypto CSPRNGを用いて安全なAPIシークレット・署名キー・ランダムトークンをローカル生成します",
+        "seoTitle": "シークレット・APIキー生成ツール（暗号学的乱数・ローカル生成） | BrikTools",
+        "seoDescription": "JWT署名鍵・APIシークレット・暗号トークンをブラウザ内の暗号学的乱数（CSPRNG）で安全に生成。ネットワーク送信ゼロで安心です。"
+      },
+      "es": {
+        "title": "Generador de claves secretas",
+        "description": "Genera secretos API, tokens JWT y claves criptográficas CSPRNG en local sin conexión",
+        "seoTitle": "Generador de Secretos y Claves API Online Gratis (Local) | BrikTools",
+        "seoDescription": "Genera claves secretas, tokens JWT y llaves API criptográficas gratis usando Web Crypto local sin enviar nada por red."
+      },
+      "ar": {
+        "title": "مولد المفاتيح السرية و API",
+        "description": "أنشئ مفاتيح سرية وتوكنات API عشوائية مشفرة محلياً عبر Web Crypto دون أي اتصال شبكي",
+        "seoTitle": "مولد المفاتيح السرية ومفاتيح API مجاناً أونلاين | BrikTools",
+        "seoDescription": "ولّد مفاتيح سرية آمنة وتوكنات JWT و API محلياً عبر Web Crypto CSPRNG مجاناً دون إرسالها لأي خادم."
+      },
+      "pt": {
+        "title": "Gerador de Chaves Secretas",
+        "description": "Gere segredos de API, tokens JWT e chaves criptográficas CSPRNG localmente no navegador",
+        "seoTitle": "Gerador de Chaves Secretas e API Grátis Online | BrikTools",
+        "seoDescription": "Gere chaves secretas e tokens API seguros usando Web Crypto local grátis no navegador sem transmissão pela rede."
+      }
+    },
+    "fraction-calculator": {
+      "ja": {
+        "title": "分数計算ツール",
+        "description": "2つの分数の加減乗除を計算し、約分した分数・帯分数・小数の結果を瞬時に表示します",
+        "seoTitle": "分数計算ツール（足し算・引き算・掛け算・割り算・約分対応） | BrikTools",
+        "seoDescription": "分数の四則演算をブラウザ内で即座に計算。自動約分・帯分数・小数表示にも対応した完全無料・登録不要の分数電卓。"
+      },
+      "es": {
+        "title": "Calculadora de fracciones",
+        "description": "Suma, resta, multiplica y divide fracciones con simplificación y resultado mixto al instante",
+        "seoTitle": "Calculadora de Fracciones Online Gratis — Paso a Paso | BrikTools",
+        "seoDescription": "Suma, resta, multiplica y divide fracciones gratis con simplificación automática, número mixto y decimal directo en tu navegador."
+      },
+      "ar": {
+        "title": "حاسبة الكسور",
+        "description": "اجمع واطرح واضرب واقسم الكسور مع التبسيط التلقائي وعرض النتيجة العشرية محلياً",
+        "seoTitle": "حاسبة الكسور والعمليات عليها مجاناً أونلاين | BrikTools",
+        "seoDescription": "احسب جمع وطرح وضرب وقسمة الكسور مع التبسيط الفوري والتحويل العشري مجاناً داخل المتصفح."
+      },
+      "pt": {
+        "title": "Calculadora de Frações",
+        "description": "Some, subtraia, multiplique e divida frações com simplificação e número misto na hora",
+        "seoTitle": "Calculadora de Frações Online Grátis — Simplificação Automática | BrikTools",
+        "seoDescription": "Calcule soma, subtração, multiplicação e divisão de frações grátis com resultado simplificado e decimal no navegador."
+      }
+    },
+    "timezone-converter": {
+      "ja": {
+        "title": "タイムゾーン・時差変換",
+        "description": "世界主要都市やUTC/JSTの時差をブラウザ内で即座に変換し、会議時間を調整できます",
+        "seoTitle": "タイムゾーン・時差変換ツール（JST/UTC/世界時間・無料） | BrikTools",
+        "seoDescription": "日本時間（JST）とUTC・米国・欧州などのタイムゾーンを瞬時に変換。オンライン会議や海外との時間調整に便利な無料ツール。"
+      },
+      "es": {
+        "title": "Conversor de zona horaria",
+        "description": "Convierte horarios entre UTC y zonas horarias mundiales al instante en tu navegador",
+        "seoTitle": "Conversor de Zona Horaria Online Gratis (UTC y Hora Local) | BrikTools",
+        "seoDescription": "Convierte horas entre países y zonas horarias UTC al instante gratis en tu navegador sin registro."
+      },
+      "ar": {
+        "title": "محول المناطق الزمنية",
+        "description": "حوّل التوقيت بين المناطق الزمنية العالمية وتوقيت UTC محلياً داخل المتصفح",
+        "seoTitle": "محول التوقيت والمناطق الزمنية مجاناً أونلاين | BrikTools",
+        "seoDescription": "احسب فروق التوقيت وحوّل الساعات بين المدن العالمية وتوقيت UTC مجاناً في متصفحك بدون تسجيل."
+      },
+      "pt": {
+        "title": "Conversor de Fuso Horário",
+        "description": "Converta horários entre fusos mundiais e UTC em tempo real direto no navegador",
+        "seoTitle": "Conversor de Fuso Horário Online Grátis (UTC e Horário Local) | BrikTools",
+        "seoDescription": "Converta horários entre cidades e fusos horários UTC grátis no navegador em segundos, sem cadastro."
       }
     }
   },
@@ -2739,6 +3227,1618 @@
       "tr": "→",
       "pt": "para",
       "ko": "→"
+    },
+    "resizer": {
+      "zh": "尺寸调整",
+      "ja": "リサイズ",
+      "es": "Redimensionador",
+      "fr": "Redimensionneur",
+      "de": "Größenänderer",
+      "hi": "रिसाइज़र",
+      "ar": "تغيير الحجم",
+      "he": "משנה גודל",
+      "tr": "Yeniden Boyutlandırıcı",
+      "pt": "Redimensionador",
+      "ko": "크기 조정"
+    },
+    "cropper": {
+      "zh": "裁剪",
+      "ja": "切り抜き",
+      "es": "Recortador",
+      "fr": "Recadreur",
+      "de": "Zuschneider",
+      "hi": "क्रॉपर",
+      "ar": "أداة القص",
+      "he": "חותך",
+      "tr": "Kırpıcı",
+      "pt": "Cortador",
+      "ko": "자르기"
+    },
+    "compressor": {
+      "zh": "压缩",
+      "ja": "圧縮",
+      "es": "Compresor",
+      "fr": "Compresseur",
+      "de": "Komprimierer",
+      "hi": "कंप्रेसर",
+      "ar": "ضاغط",
+      "he": "דוחס",
+      "tr": "Sıkıştırıcı",
+      "pt": "Compressor",
+      "ko": "압축기"
+    },
+    "optimizer": {
+      "zh": "优化",
+      "ja": "最適化",
+      "es": "Optimizador",
+      "fr": "Optimiseur",
+      "de": "Optimierer",
+      "hi": "ऑप्टिमाइज़र",
+      "ar": "محسّن",
+      "he": "ממטב",
+      "tr": "İyileştirici",
+      "pt": "Otimizador",
+      "ko": "최적화"
+    },
+    "picker": {
+      "zh": "选择器",
+      "ja": "ピッカー",
+      "es": "Selector",
+      "fr": "Sélecteur",
+      "de": "Wähler",
+      "hi": "चयनकर्ता",
+      "ar": "منتقي",
+      "he": "בורר",
+      "tr": "Seçici",
+      "pt": "Seletor",
+      "ko": "선택기"
+    },
+    "checker": {
+      "zh": "检测器",
+      "ja": "チェッカー",
+      "es": "Comprobador",
+      "fr": "Vérificateur",
+      "de": "Prüfer",
+      "hi": "जाँचकर्ता",
+      "ar": "فاحص",
+      "he": "בודק",
+      "tr": "Denetleyici",
+      "pt": "Verificador",
+      "ko": "검사기"
+    },
+    "tester": {
+      "zh": "测试器",
+      "ja": "テスター",
+      "es": "Probador",
+      "fr": "Testeur",
+      "de": "Tester",
+      "hi": "परीक्षक",
+      "ar": "فاحص",
+      "he": "בודק",
+      "tr": "Test Aracı",
+      "pt": "Testador",
+      "ko": "테스터"
+    },
+    "maker": {
+      "zh": "生成器",
+      "ja": "作成",
+      "es": "Creador",
+      "fr": "Créateur",
+      "de": "Ersteller",
+      "hi": "निर्माता",
+      "ar": "صانع",
+      "he": "יוצר",
+      "tr": "Oluşturucu",
+      "pt": "Criador",
+      "ko": "제작기"
+    },
+    "builder": {
+      "zh": "构建器",
+      "ja": "ビルダー",
+      "es": "Constructor",
+      "fr": "Générateur",
+      "de": "Generator",
+      "hi": "निर्माता",
+      "ar": "منشئ",
+      "he": "בונה",
+      "tr": "Oluşturucu",
+      "pt": "Construtor",
+      "ko": "빌더"
+    },
+    "prime": {
+      "zh": "素数",
+      "ja": "素数",
+      "es": "Números primos",
+      "fr": "Nombres premiers",
+      "de": "Primzahlen",
+      "hi": "अभाज्य संख्या",
+      "ar": "الأعداد الأولية",
+      "he": "מספרים ראשוניים",
+      "tr": "Asal Sayı",
+      "pt": "Números Primos",
+      "ko": "소수"
+    },
+    "tip": {
+      "zh": "小费",
+      "ja": "チップ",
+      "es": "Propinas",
+      "fr": "Pourboire",
+      "de": "Trinkgeld",
+      "hi": "टिप",
+      "ar": "البقشيش",
+      "he": "טיפ",
+      "tr": "Bahşiş",
+      "pt": "Gorjeta",
+      "ko": "팁"
+    },
+    "length": {
+      "zh": "长度",
+      "ja": "長さ",
+      "es": "Longitud",
+      "fr": "Longueur",
+      "de": "Länge",
+      "hi": "लंबाई",
+      "ar": "الطول",
+      "he": "אורך",
+      "tr": "Uzunluk",
+      "pt": "Comprimento",
+      "ko": "길이"
+    },
+    "weight": {
+      "zh": "重量",
+      "ja": "重さ",
+      "es": "Peso",
+      "fr": "Poids",
+      "de": "Gewicht",
+      "hi": "वज़न",
+      "ar": "الوزن",
+      "he": "משקל",
+      "tr": "Ağırlık",
+      "pt": "Peso",
+      "ko": "무게"
+    },
+    "temperature": {
+      "zh": "温度",
+      "ja": "温度",
+      "es": "Temperatura",
+      "fr": "Température",
+      "de": "Temperatur",
+      "hi": "तापमान",
+      "ar": "الحرارة",
+      "he": "טמפרטורה",
+      "tr": "Sıcaklık",
+      "pt": "Temperatura",
+      "ko": "온도"
+    },
+    "speed": {
+      "zh": "速度",
+      "ja": "速度",
+      "es": "Velocidad",
+      "fr": "Vitesse",
+      "de": "Geschwindigkeit",
+      "hi": "गति",
+      "ar": "السرعة",
+      "he": "מהירות",
+      "tr": "Hız",
+      "pt": "Velocidade",
+      "ko": "속도"
+    },
+    "area": {
+      "zh": "面积",
+      "ja": "面積",
+      "es": "Área",
+      "fr": "Surface",
+      "de": "Fläche",
+      "hi": "क्षेत्रफल",
+      "ar": "المساحة",
+      "he": "שטח",
+      "tr": "Alan",
+      "pt": "Área",
+      "ko": "면적"
+    },
+    "volume": {
+      "zh": "体积",
+      "ja": "体積",
+      "es": "Volumen",
+      "fr": "Volume",
+      "de": "Volumen",
+      "hi": "आयतन",
+      "ar": "الحجم",
+      "he": "נפח",
+      "tr": "Hacim",
+      "pt": "Volume",
+      "ko": "부피"
+    },
+    "ratio": {
+      "zh": "比率",
+      "ja": "比率",
+      "es": "Proporción",
+      "fr": "Ratio",
+      "de": "Verhältnis",
+      "hi": "अनुपात",
+      "ar": "النسبة",
+      "he": "יחס",
+      "tr": "Oran",
+      "pt": "Proporção",
+      "ko": "비율"
+    },
+    "spacing": {
+      "zh": "间距",
+      "ja": "スペーシング",
+      "es": "Espaciado",
+      "fr": "Espacement",
+      "de": "Abstand",
+      "hi": "स्पेसिंग",
+      "ar": "التباعد",
+      "he": "ריווח",
+      "tr": "Boşluk",
+      "pt": "Espaçamento",
+      "ko": "간격"
+    },
+    "fraction": {
+      "zh": "分数",
+      "ja": "分数",
+      "es": "Fracciones",
+      "fr": "Fractions",
+      "de": "Bruch",
+      "hi": "भिन्न",
+      "ar": "الكسور",
+      "he": "שברים",
+      "tr": "Kesir",
+      "pt": "Frações",
+      "ko": "분수"
+    },
+    "normalize": {
+      "zh": "音量标准化",
+      "ja": "正規化",
+      "es": "Normalizar",
+      "fr": "Normaliser",
+      "de": "Normalisieren",
+      "hi": "नॉर्मलाइज़",
+      "ar": "موازنة",
+      "he": "נרמול",
+      "tr": "Normalleştir",
+      "pt": "Normalizar",
+      "ko": "정규화"
+    },
+    "threshold": {
+      "zh": "二值化",
+      "ja": "二値化",
+      "es": "Umbral",
+      "fr": "Seuillage",
+      "de": "Schwellenwert",
+      "hi": "थ्रेशोल्ड",
+      "ar": "العتبة",
+      "he": "סף",
+      "tr": "Eşik",
+      "pt": "Limiar",
+      "ko": "임계값"
+    },
+    "edge": {
+      "zh": "边缘",
+      "ja": "エッジ",
+      "es": "Bordes",
+      "fr": "Bords",
+      "de": "Kanten",
+      "hi": "किनारा",
+      "ar": "الحواف",
+      "he": "קצוות",
+      "tr": "Kenar",
+      "pt": "Bordas",
+      "ko": "윤곽선"
+    },
+    "detection": {
+      "zh": "检测",
+      "ja": "検出",
+      "es": "Detección",
+      "fr": "Détection",
+      "de": "Erkennung",
+      "hi": "पहचान",
+      "ar": "كشف",
+      "he": "זיהוי",
+      "tr": "Algılama",
+      "pt": "Detecção",
+      "ko": "감지"
+    },
+    "hue": {
+      "zh": "色相",
+      "ja": "色相",
+      "es": "Tono",
+      "fr": "Teinte",
+      "de": "Farbton",
+      "hi": "ह्यू",
+      "ar": "درجة اللون",
+      "he": "גוון",
+      "tr": "Renk Tonu",
+      "pt": "Matiz",
+      "ko": "색조"
+    },
+    "shift": {
+      "zh": "偏移",
+      "ja": "シフト",
+      "es": "Ajuste",
+      "fr": "Décalage",
+      "de": "Verschiebung",
+      "hi": "शिफ्ट",
+      "ar": "تعديل",
+      "he": "הזזה",
+      "tr": "Kaydırma",
+      "pt": "Ajuste",
+      "ko": "이동"
+    },
+    "secret": {
+      "zh": "密钥",
+      "ja": "シークレット",
+      "es": "Claves secretas",
+      "fr": "Secrets",
+      "de": "Geheimschlüssel",
+      "hi": "सीक्रेट",
+      "ar": "المفاتيح السرية",
+      "he": "מפתחות סודיים",
+      "tr": "Gizli Anahtar",
+      "pt": "Chaves Secretas",
+      "ko": "시크릿 키"
+    },
+    "password": {
+      "zh": "密码",
+      "ja": "パスワード",
+      "es": "Contraseña",
+      "fr": "Mot de passe",
+      "de": "Passwort",
+      "hi": "पासवर्ड",
+      "ar": "كلمة المرور",
+      "he": "סיסמה",
+      "tr": "Parola",
+      "pt": "Senha",
+      "ko": "비밀번호"
+    },
+    "passphrase": {
+      "zh": "密码短语",
+      "ja": "パスフレーズ",
+      "es": "Frase de contraseña",
+      "fr": "Phrase secrète",
+      "de": "Passphrase",
+      "hi": "पासफ़्रेज़",
+      "ar": "عبارة المرور",
+      "he": "ביטוי סיסמה",
+      "tr": "Parola Cümlesi",
+      "pt": "Frase-Senha",
+      "ko": "암호 구문"
+    },
+    "color": {
+      "zh": "颜色",
+      "ja": "カラー",
+      "es": "Color",
+      "fr": "Couleur",
+      "de": "Farbe",
+      "hi": "रंग",
+      "ar": "الألوان",
+      "he": "צבע",
+      "tr": "Renk",
+      "pt": "Cor",
+      "ko": "색상"
+    },
+    "gradient": {
+      "zh": "渐变",
+      "ja": "グラデーション",
+      "es": "Degradado",
+      "fr": "Dégradé",
+      "de": "Verlauf",
+      "hi": "ग्रेडिएंट",
+      "ar": "تدرج لوني",
+      "he": "מעבר צבע",
+      "tr": "Gradyan",
+      "pt": "Gradiente",
+      "ko": "그라데이션"
+    },
+    "palette": {
+      "zh": "调色板",
+      "ja": "パレット",
+      "es": "Paleta",
+      "fr": "Palette",
+      "de": "Palette",
+      "hi": "पैलेट",
+      "ar": "لوحة ألوان",
+      "he": "פלטת צבעים",
+      "tr": "Palet",
+      "pt": "Paleta",
+      "ko": "팔레트"
+    },
+    "contrast": {
+      "zh": "对比度",
+      "ja": "コントラスト",
+      "es": "Contraste",
+      "fr": "Contraste",
+      "de": "Kontrast",
+      "hi": "कंट्रास्ट",
+      "ar": "التباين",
+      "he": "ניגודיות",
+      "tr": "Kontrast",
+      "pt": "Contraste",
+      "ko": "대비"
+    },
+    "shadow": {
+      "zh": "阴影",
+      "ja": "シャドウ",
+      "es": "Sombra",
+      "fr": "Ombre",
+      "de": "Schatten",
+      "hi": "शैडो",
+      "ar": "الظلال",
+      "he": "צל",
+      "tr": "Gölge",
+      "pt": "Sombra",
+      "ko": "그림자"
+    },
+    "border": {
+      "zh": "边框",
+      "ja": "ボーダー",
+      "es": "Borde",
+      "fr": "Bordure",
+      "de": "Rahmen",
+      "hi": "बॉर्डर",
+      "ar": "الحدود",
+      "he": "גבול",
+      "tr": "Kenarlık",
+      "pt": "Borda",
+      "ko": "테두리"
+    },
+    "radius": {
+      "zh": "圆角",
+      "ja": "角丸",
+      "es": "Radio",
+      "fr": "Rayon",
+      "de": "Radius",
+      "hi": "त्रिज्या",
+      "ar": "تدوير",
+      "he": "רדיוס",
+      "tr": "Yarıçap",
+      "pt": "Raio",
+      "ko": "모서리 둥글기"
+    },
+    "blur": {
+      "zh": "模糊",
+      "ja": "ぼかし",
+      "es": "Desenfoque",
+      "fr": "Flou",
+      "de": "Weichzeichnen",
+      "hi": "ब्लर",
+      "ar": "تمويه",
+      "he": "טשטוש",
+      "tr": "Bulanıklık",
+      "pt": "Desfoque",
+      "ko": "흐리게"
+    },
+    "grayscale": {
+      "zh": "灰度",
+      "ja": "グレースケール",
+      "es": "Escala de grises",
+      "fr": "Niveaux de gris",
+      "de": "Graustufen",
+      "hi": "ग्रेस्केल",
+      "ar": "تدرج رمادي",
+      "he": "גווני אפור",
+      "tr": "Gri Tonlama",
+      "pt": "Escala de Cinza",
+      "ko": "흑백"
+    },
+    "pixel": {
+      "zh": "像素",
+      "ja": "ピクセル",
+      "es": "Píxel",
+      "fr": "Pixel",
+      "de": "Pixel",
+      "hi": "पिक्सेल",
+      "ar": "بكسل",
+      "he": "פיקסל",
+      "tr": "Piksel",
+      "pt": "Pixel",
+      "ko": "픽셀"
+    },
+    "pixelate": {
+      "zh": "像素化",
+      "ja": "モザイク",
+      "es": "Pixelar",
+      "fr": "Pixéliser",
+      "de": "Verpixeln",
+      "hi": "पिक्सलेट",
+      "ar": "تنقيط",
+      "he": "פיקסול",
+      "tr": "Pikselleştir",
+      "pt": "Pixelizar",
+      "ko": "모자이크"
+    },
+    "art": {
+      "zh": "艺术",
+      "ja": "アート",
+      "es": "Arte",
+      "fr": "Art",
+      "de": "Kunst",
+      "hi": "आर्ट",
+      "ar": "فن",
+      "he": "אמנות",
+      "tr": "Sanat",
+      "pt": "Arte",
+      "ko": "아트"
+    },
+    "combine": {
+      "zh": "合并拼接",
+      "ja": "結合",
+      "es": "Combinar",
+      "fr": "Combiner",
+      "de": "Kombinieren",
+      "hi": "संयोजित करें",
+      "ar": "دمج",
+      "he": "שילוב",
+      "tr": "Birleştir",
+      "pt": "Combinar",
+      "ko": "결합"
+    },
+    "filters": {
+      "zh": "滤镜",
+      "ja": "フィルター",
+      "es": "Filtros",
+      "fr": "Filtres",
+      "de": "Filter",
+      "hi": "फ़िल्टर",
+      "ar": "فلاتر",
+      "he": "מסננים",
+      "tr": "Filtreler",
+      "pt": "Filtros",
+      "ko": "필터"
+    },
+    "rounded": {
+      "zh": "圆角",
+      "ja": "角丸",
+      "es": "Redondeados",
+      "fr": "Arrondis",
+      "de": "Abgerundet",
+      "hi": "गोल",
+      "ar": "دائرية",
+      "he": "מעוגלות",
+      "tr": "Yuvarlatılmış",
+      "pt": "Arredondados",
+      "ko": "둥근"
+    },
+    "corners": {
+      "zh": "边角",
+      "ja": "角",
+      "es": "Esquinas",
+      "fr": "Coins",
+      "de": "Ecken",
+      "hi": "कोने",
+      "ar": "زوايا",
+      "he": "פינות",
+      "tr": "Köşeler",
+      "pt": "Cantos",
+      "ko": "모서리"
+    },
+    "background": {
+      "zh": "背景",
+      "ja": "背景",
+      "es": "Fondo",
+      "fr": "Arrière-plan",
+      "de": "Hintergrund",
+      "hi": "पृष्ठभूमि",
+      "ar": "خلفية",
+      "he": "רקע",
+      "tr": "Arka Plan",
+      "pt": "Fundo",
+      "ko": "배경"
+    },
+    "pattern": {
+      "zh": "图案",
+      "ja": "パターン",
+      "es": "Patrones",
+      "fr": "Motifs",
+      "de": "Muster",
+      "hi": "पैटर्न",
+      "ar": "أنماط",
+      "he": "דפוסים",
+      "tr": "Desen",
+      "pt": "Padrões",
+      "ko": "패턴"
+    },
+    "noise": {
+      "zh": "噪点",
+      "ja": "ノイズ",
+      "es": "Ruido",
+      "fr": "Bruit",
+      "de": "Rauschen",
+      "hi": "नॉइज़",
+      "ar": "ضوضاء",
+      "he": "רעש",
+      "tr": "Gürültü",
+      "pt": "Ruído",
+      "ko": "노이즈"
+    },
+    "texture": {
+      "zh": "纹理",
+      "ja": "テクスチャ",
+      "es": "Textura",
+      "fr": "Texture",
+      "de": "Textur",
+      "hi": "टेक्सचर",
+      "ar": "خامة",
+      "he": "מרקם",
+      "tr": "Doku",
+      "pt": "Textura",
+      "ko": "질감"
+    },
+    "simulator": {
+      "zh": "模拟器",
+      "ja": "シミュレーター",
+      "es": "Simulador",
+      "fr": "Simulateur",
+      "de": "Simulator",
+      "hi": "सिमुलेटर",
+      "ar": "محاكي",
+      "he": "סימולטור",
+      "tr": "Simülatör",
+      "pt": "Simulador",
+      "ko": "시뮬레이터"
+    },
+    "blindness": {
+      "zh": "色盲",
+      "ja": "色覚",
+      "es": "Daltonismo",
+      "fr": "Daltonisme",
+      "de": "Farbenblindheit",
+      "hi": "वर्णांधता",
+      "ar": "عمى الألوان",
+      "he": "עיוורון צבעים",
+      "tr": "Renk Körlüğü",
+      "pt": "Daltonismo",
+      "ko": "색각"
+    },
+    "delete": {
+      "zh": "删除",
+      "ja": "削除",
+      "es": "Eliminar",
+      "fr": "Supprimer",
+      "de": "Löschen",
+      "hi": "हटाएं",
+      "ar": "حذف",
+      "he": "מחיקה",
+      "tr": "Sil",
+      "pt": "Excluir",
+      "ko": "삭제"
+    },
+    "pages": {
+      "zh": "页面",
+      "ja": "ページ",
+      "es": "Páginas",
+      "fr": "Pages",
+      "de": "Seiten",
+      "hi": "पेज",
+      "ar": "صفحات",
+      "he": "עמודים",
+      "tr": "Sayfalar",
+      "pt": "Páginas",
+      "ko": "페이지"
+    },
+    "page": {
+      "zh": "页码",
+      "ja": "ページ",
+      "es": "Página",
+      "fr": "Page",
+      "de": "Seite",
+      "hi": "पेज",
+      "ar": "صفحة",
+      "he": "עמוד",
+      "tr": "Sayfa",
+      "pt": "Página",
+      "ko": "페이지"
+    },
+    "reorder": {
+      "zh": "重排",
+      "ja": "並べ替え",
+      "es": "Reordenar",
+      "fr": "Réorganiser",
+      "de": "Neu ordnen",
+      "hi": "पुनः क्रमबद्ध करें",
+      "ar": "إعادة ترتيب",
+      "he": "סידור מחדש",
+      "tr": "Yeniden Sırala",
+      "pt": "Reordenar",
+      "ko": "재정렬"
+    },
+    "annotate": {
+      "zh": "批注",
+      "ja": "注釈",
+      "es": "Anotar",
+      "fr": "Annoter",
+      "de": "Kommentieren",
+      "hi": "एनोटेट",
+      "ar": "تعليق",
+      "he": "הערות",
+      "tr": "Not Ekle",
+      "pt": "Anotar",
+      "ko": "주석"
+    },
+    "flatten": {
+      "zh": "扁平化",
+      "ja": "フラット化",
+      "es": "Aplanar",
+      "fr": "Aplatir",
+      "de": "Reduzieren",
+      "hi": "फ़्लैटन",
+      "ar": "تسطيح",
+      "he": "שיטוח",
+      "tr": "Düzleştir",
+      "pt": "Achatar",
+      "ko": "평면화"
+    },
+    "booklet": {
+      "zh": "小册子",
+      "ja": "小冊子",
+      "es": "Folleto",
+      "fr": "Livret",
+      "de": "Broschüre",
+      "hi": "बुकलेट",
+      "ar": "كتيب",
+      "he": "חוברת",
+      "tr": "Kitapçık",
+      "pt": "Livreto",
+      "ko": "소책자"
+    },
+    "numbers": {
+      "zh": "数字",
+      "ja": "番号",
+      "es": "Números",
+      "fr": "Numéros",
+      "de": "Nummern",
+      "hi": "संख्याएं",
+      "ar": "أرقام",
+      "he": "מספרים",
+      "tr": "Sayılar",
+      "pt": "Números",
+      "ko": "숫자"
+    },
+    "number": {
+      "zh": "数字",
+      "ja": "数値",
+      "es": "Número",
+      "fr": "Nombre",
+      "de": "Zahl",
+      "hi": "संख्या",
+      "ar": "رقم",
+      "he": "מספר",
+      "tr": "Sayı",
+      "pt": "Número",
+      "ko": "숫자"
+    },
+    "words": {
+      "zh": "文字",
+      "ja": "単語",
+      "es": "Palabras",
+      "fr": "Mots",
+      "de": "Wörter",
+      "hi": "शब्द",
+      "ar": "كلمات",
+      "he": "מילים",
+      "tr": "Kelimeler",
+      "pt": "Palavras",
+      "ko": "단어"
+    },
+    "word": {
+      "zh": "字词",
+      "ja": "単語",
+      "es": "Palabra",
+      "fr": "Mot",
+      "de": "Wort",
+      "hi": "शब्द",
+      "ar": "كلمة",
+      "he": "מילה",
+      "tr": "Kelime",
+      "pt": "Palavra",
+      "ko": "단어"
+    },
+    "character": {
+      "zh": "字符",
+      "ja": "文字",
+      "es": "Caracteres",
+      "fr": "Caractères",
+      "de": "Zeichen",
+      "hi": "अक्षर",
+      "ar": "أحرف",
+      "he": "תווים",
+      "tr": "Karakter",
+      "pt": "Caracteres",
+      "ko": "문자"
+    },
+    "lines": {
+      "zh": "行",
+      "ja": "行",
+      "es": "Líneas",
+      "fr": "Lignes",
+      "de": "Zeilen",
+      "hi": "पंक्तियाँ",
+      "ar": "أسطر",
+      "he": "שורות",
+      "tr": "Satırlar",
+      "pt": "Linhas",
+      "ko": "줄"
+    },
+    "sort": {
+      "zh": "排序",
+      "ja": "並べ替え",
+      "es": "Ordenar",
+      "fr": "Trier",
+      "de": "Sortieren",
+      "hi": "क्रमबद्ध करें",
+      "ar": "فرز",
+      "he": "מיון",
+      "tr": "Sırala",
+      "pt": "Ordenar",
+      "ko": "정렬"
+    },
+    "duplicate": {
+      "zh": "重复",
+      "ja": "重複",
+      "es": "Duplicadas",
+      "fr": "Doublons",
+      "de": "Duplikate",
+      "hi": "डुप्लिकेट",
+      "ar": "مكررة",
+      "he": "כפולות",
+      "tr": "Yinelenen",
+      "pt": "Duplicadas",
+      "ko": "중복"
+    },
+    "find": {
+      "zh": "查找",
+      "ja": "検索",
+      "es": "Buscar",
+      "fr": "Rechercher",
+      "de": "Suchen",
+      "hi": "खोजें",
+      "ar": "بحث",
+      "he": "חיפוש",
+      "tr": "Bul",
+      "pt": "Localizar",
+      "ko": "찾기"
+    },
+    "replace": {
+      "zh": "替换",
+      "ja": "置換",
+      "es": "Reemplazar",
+      "fr": "Remplacer",
+      "de": "Ersetzen",
+      "hi": "बदलें",
+      "ar": "استبدال",
+      "he": "החלפה",
+      "tr": "Değiştir",
+      "pt": "Substituir",
+      "ko": "바꾸기"
+    },
+    "strip": {
+      "zh": "去除",
+      "ja": "除去",
+      "es": "Eliminar",
+      "fr": "Supprimer",
+      "de": "Entfernen",
+      "hi": "हटाएं",
+      "ar": "إزالة",
+      "he": "הסרה",
+      "tr": "Kaldır",
+      "pt": "Remover",
+      "ko": "제거"
+    },
+    "tags": {
+      "zh": "标签",
+      "ja": "タグ",
+      "es": "Etiquetas",
+      "fr": "Balises",
+      "de": "Tags",
+      "hi": "टैग",
+      "ar": "وسوم",
+      "he": "תגיות",
+      "tr": "Etiketler",
+      "pt": "Tags",
+      "ko": "태그"
+    },
+    "case": {
+      "zh": "大小写",
+      "ja": "大文字小文字",
+      "es": "Mayúsculas",
+      "fr": "Casse",
+      "de": "Groß-/Kleinschreibung",
+      "hi": "केस",
+      "ar": "حالة الأحرف",
+      "he": "אותיות",
+      "tr": "Büyük/Küçük Harf",
+      "pt": "Maiúsculas",
+      "ko": "대소문자"
+    },
+    "slug": {
+      "zh": "Slug别名",
+      "ja": "スラッグ",
+      "es": "Slug",
+      "fr": "Slug",
+      "de": "Slug",
+      "hi": "स्लग",
+      "ar": "رابط نصي",
+      "he": "מזהה URL",
+      "tr": "Slug",
+      "pt": "Slug",
+      "ko": "슬러그"
+    },
+    "time": {
+      "zh": "时间",
+      "ja": "時間",
+      "es": "Tiempo",
+      "fr": "Temps",
+      "de": "Zeit",
+      "hi": "समय",
+      "ar": "الوقت",
+      "he": "זמן",
+      "tr": "Zaman",
+      "pt": "Tempo",
+      "ko": "시간"
+    },
+    "timezone": {
+      "zh": "时区",
+      "ja": "タイムゾーン",
+      "es": "Zona horaria",
+      "fr": "Fuseau horaire",
+      "de": "Zeitzone",
+      "hi": "समय क्षेत्र",
+      "ar": "المنطقة الزمنية",
+      "he": "אזור זמן",
+      "tr": "Saat Dilimi",
+      "pt": "Fuso Horário",
+      "ko": "시간대"
+    },
+    "timer": {
+      "zh": "计时器",
+      "ja": "タイマー",
+      "es": "Temporizador",
+      "fr": "Minuteur",
+      "de": "Timer",
+      "hi": "टाइमर",
+      "ar": "مؤقت",
+      "he": "טיימר",
+      "tr": "Zamanlayıcı",
+      "pt": "Temporizador",
+      "ko": "타이머"
+    },
+    "stopwatch": {
+      "zh": "秒表",
+      "ja": "ストップウォッチ",
+      "es": "Cronómetro",
+      "fr": "Chronomètre",
+      "de": "Stoppuhr",
+      "hi": "स्टॉपवॉच",
+      "ar": "ساعة إيقاف",
+      "he": "שעון עצר",
+      "tr": "Kronometre",
+      "pt": "Cronômetro",
+      "ko": "스톱워치"
+    },
+    "clock": {
+      "zh": "时钟",
+      "ja": "時計",
+      "es": "Reloj",
+      "fr": "Horloge",
+      "de": "Uhr",
+      "hi": "घड़ी",
+      "ar": "الساعة",
+      "he": "שעון",
+      "tr": "Saat",
+      "pt": "Relógio",
+      "ko": "시계"
+    },
+    "world": {
+      "zh": "世界",
+      "ja": "世界",
+      "es": "Mundial",
+      "fr": "Mondiale",
+      "de": "Welt",
+      "hi": "विश्व",
+      "ar": "عالمية",
+      "he": "עולמי",
+      "tr": "Dünya",
+      "pt": "Mundial",
+      "ko": "세계"
+    },
+    "date": {
+      "zh": "日期",
+      "ja": "日付",
+      "es": "Fecha",
+      "fr": "Date",
+      "de": "Datum",
+      "hi": "तारीख",
+      "ar": "التاريخ",
+      "he": "תאריך",
+      "tr": "Tarih",
+      "pt": "Data",
+      "ko": "날짜"
+    },
+    "difference": {
+      "zh": "差值",
+      "ja": "差",
+      "es": "Diferencia",
+      "fr": "Différence",
+      "de": "Differenz",
+      "hi": "अंतर",
+      "ar": "الفرق",
+      "he": "הפרש",
+      "tr": "Fark",
+      "pt": "Diferença",
+      "ko": "차이"
+    },
+    "age": {
+      "zh": "年龄",
+      "ja": "年齢",
+      "es": "Edad",
+      "fr": "Âge",
+      "de": "Alter",
+      "hi": "आयु",
+      "ar": "العمر",
+      "he": "גיל",
+      "tr": "Yaş",
+      "pt": "Idade",
+      "ko": "나이"
+    },
+    "loan": {
+      "zh": "贷款",
+      "ja": "ローン",
+      "es": "Préstamo",
+      "fr": "Prêt",
+      "de": "Kredit",
+      "hi": "ऋण",
+      "ar": "القرض",
+      "he": "הלוואה",
+      "tr": "Kredi",
+      "pt": "Empréstimo",
+      "ko": "대출"
+    },
+    "mortgage": {
+      "zh": "房贷",
+      "ja": "住宅ローン",
+      "es": "Hipoteca",
+      "fr": "Hypothèque",
+      "de": "Hypothek",
+      "hi": "होम लोन",
+      "ar": "الرهن العقاري",
+      "he": "משכנתא",
+      "tr": "Konut Kredisi",
+      "pt": "Financiamento",
+      "ko": "주택담보대출"
+    },
+    "discount": {
+      "zh": "折扣",
+      "ja": "割引",
+      "es": "Descuento",
+      "fr": "Remise",
+      "de": "Rabatt",
+      "hi": "छूट",
+      "ar": "الخصم",
+      "he": "הנחה",
+      "tr": "İndirim",
+      "pt": "Desconto",
+      "ko": "할인"
+    },
+    "salary": {
+      "zh": "薪资",
+      "ja": "給与",
+      "es": "Salario",
+      "fr": "Salaire",
+      "de": "Gehalt",
+      "hi": "वेतन",
+      "ar": "الراتب",
+      "he": "שכר",
+      "tr": "Maaş",
+      "pt": "Salário",
+      "ko": "급여"
+    },
+    "invoice": {
+      "zh": "发票",
+      "ja": "請求書",
+      "es": "Factura",
+      "fr": "Facture",
+      "de": "Rechnung",
+      "hi": "इनवॉइस",
+      "ar": "فاتورة",
+      "he": "חשבונית",
+      "tr": "Fatura",
+      "pt": "Fatura",
+      "ko": "인보이스"
+    },
+    "receipt": {
+      "zh": "收据",
+      "ja": "領収書",
+      "es": "Recibo",
+      "fr": "Reçu",
+      "de": "Quittung",
+      "hi": "रसीद",
+      "ar": "إيصال",
+      "he": "קבלה",
+      "tr": "Makbuz",
+      "pt": "Recibo",
+      "ko": "영수증"
+    },
+    "quote": {
+      "zh": "报价单",
+      "ja": "見積書",
+      "es": "Presupuesto",
+      "fr": "Devis",
+      "de": "Angebot",
+      "hi": "कोटेशन",
+      "ar": "عرض سعر",
+      "he": "הצעת מחיר",
+      "tr": "Teklif",
+      "pt": "Orçamento",
+      "ko": "견적서"
+    },
+    "profit": {
+      "zh": "利润",
+      "ja": "利益",
+      "es": "Beneficio",
+      "fr": "Bénéfice",
+      "de": "Gewinn",
+      "hi": "लाभ",
+      "ar": "الربح",
+      "he": "רווח",
+      "tr": "Kâr",
+      "pt": "Lucro",
+      "ko": "수익"
+    },
+    "margin": {
+      "zh": "利润率",
+      "ja": "利益率",
+      "es": "Margen",
+      "fr": "Marge",
+      "de": "Marge",
+      "hi": "मार्जिन",
+      "ar": "هامش",
+      "he": "מרווח",
+      "tr": "Marj",
+      "pt": "Margem",
+      "ko": "마진"
+    },
+    "trim": {
+      "zh": "剪辑",
+      "ja": "トリミング",
+      "es": "Recortar",
+      "fr": "Rogner",
+      "de": "Zuschneiden",
+      "hi": "ट्रिम",
+      "ar": "قص",
+      "he": "חיתוך",
+      "tr": "Kırp",
+      "pt": "Cortar",
+      "ko": "자르기"
+    },
+    "trimmer": {
+      "zh": "剪辑器",
+      "ja": "トリマー",
+      "es": "Recortador",
+      "fr": "Découpeur",
+      "de": "Trimmer",
+      "hi": "ट्रिमर",
+      "ar": "أداة قص",
+      "he": "חותך",
+      "tr": "Kırpıcı",
+      "pt": "Cortador",
+      "ko": "자르기"
+    },
+    "joiner": {
+      "zh": "拼接合并",
+      "ja": "結合",
+      "es": "Unificador",
+      "fr": "Fusionneur",
+      "de": "Zusammenfüger",
+      "hi": "जॉइनर",
+      "ar": "دمج",
+      "he": "מאחד",
+      "tr": "Birleştirici",
+      "pt": "Unificador",
+      "ko": "병합기"
+    },
+    "recorder": {
+      "zh": "录制器",
+      "ja": "レコーダー",
+      "es": "Grabador",
+      "fr": "Enregistreur",
+      "de": "Rekorder",
+      "hi": "रिकॉर्डर",
+      "ar": "مسجل",
+      "he": "מקליט",
+      "tr": "Kaydedici",
+      "pt": "Gravador",
+      "ko": "녹화/녹음기"
+    },
+    "screen": {
+      "zh": "屏幕",
+      "ja": "画面",
+      "es": "Pantalla",
+      "fr": "Écran",
+      "de": "Bildschirm",
+      "hi": "स्क्रीन",
+      "ar": "الشاشة",
+      "he": "מסך",
+      "tr": "Ekran",
+      "pt": "Tela",
+      "ko": "화면"
+    },
+    "webcam": {
+      "zh": "摄像头",
+      "ja": "Webカメラ",
+      "es": "Cámara web",
+      "fr": "Webcam",
+      "de": "Webcam",
+      "hi": "वेबकैम",
+      "ar": "الكاميرا",
+      "he": "מצלמת רשת",
+      "tr": "Web Kamerası",
+      "pt": "Webcam",
+      "ko": "웹캠"
+    },
+    "voice": {
+      "zh": "语音",
+      "ja": "音声",
+      "es": "Voz",
+      "fr": "Voix",
+      "de": "Stimme",
+      "hi": "आवाज़",
+      "ar": "الصوت",
+      "he": "קול",
+      "tr": "Ses",
+      "pt": "Voz",
+      "ko": "음성"
+    },
+    "waveform": {
+      "zh": "波形",
+      "ja": "波形",
+      "es": "Forma de onda",
+      "fr": "Forme d’onde",
+      "de": "Wellenform",
+      "hi": "वेवफ़ॉर्म",
+      "ar": "الموجة الصوتية",
+      "he": "צורת גל",
+      "tr": "Dalga Biçimi",
+      "pt": "Forma de Onda",
+      "ko": "파형"
+    },
+    "tone": {
+      "zh": "音调频率",
+      "ja": "トーン",
+      "es": "Tonos",
+      "fr": "Tonalité",
+      "de": "Ton",
+      "hi": "टोन",
+      "ar": "نغمات",
+      "he": "צליל",
+      "tr": "Ton",
+      "pt": "Tons",
+      "ko": "톤"
+    },
+    "scanner": {
+      "zh": "扫描仪",
+      "ja": "スキャナー",
+      "es": "Escáner",
+      "fr": "Scanner",
+      "de": "Scanner",
+      "hi": "स्कैनर",
+      "ar": "ماسح",
+      "he": "סורק",
+      "tr": "Tarayıcı",
+      "pt": "Leitor",
+      "ko": "스캐너"
+    },
+    "barcode": {
+      "zh": "条形码",
+      "ja": "バーコード",
+      "es": "Código de barras",
+      "fr": "Code-barres",
+      "de": "Barcode",
+      "hi": "बारकोड",
+      "ar": "الباركود",
+      "he": "ברקוד",
+      "tr": "Barkod",
+      "pt": "Código de Barras",
+      "ko": "바코드"
+    },
+    "random": {
+      "zh": "随机",
+      "ja": "ランダム",
+      "es": "Aleatorio",
+      "fr": "Aléatoire",
+      "de": "Zufällig",
+      "hi": "रैंडम",
+      "ar": "عشوائي",
+      "he": "אקראי",
+      "tr": "Rastgele",
+      "pt": "Aleatório",
+      "ko": "무작위"
+    },
+    "archive": {
+      "zh": "压缩包",
+      "ja": "アーカイブ",
+      "es": "Archivo",
+      "fr": "Archive",
+      "de": "Archiv",
+      "hi": "आर्काइव",
+      "ar": "أرشيف",
+      "he": "ארכיון",
+      "tr": "Arşiv",
+      "pt": "Arquivo",
+      "ko": "압축 파일"
+    },
+    "rename": {
+      "zh": "重命名",
+      "ja": "リネーム",
+      "es": "Renombrar",
+      "fr": "Renommer",
+      "de": "Umbenennen",
+      "hi": "नाम बदलें",
+      "ar": "إعادة تسمية",
+      "he": "שינוי שם",
+      "tr": "Yeniden Adlandır",
+      "pt": "Renomear",
+      "ko": "이름 바꾸기"
+    },
+    "lookup": {
+      "zh": "查询",
+      "ja": "検索",
+      "es": "Consulta",
+      "fr": "Recherche",
+      "de": "Suche",
+      "hi": "लुकअप",
+      "ar": "استعلام",
+      "he": "חיפוש",
+      "tr": "Sorgula",
+      "pt": "Consulta",
+      "ko": "조회"
+    },
+    "parser": {
+      "zh": "解析器",
+      "ja": "パーサー",
+      "es": "Analizador",
+      "fr": "Analyseur",
+      "de": "Parser",
+      "hi": "पार्सर",
+      "ar": "محلل",
+      "he": "מנתח",
+      "tr": "Ayrıştırıcı",
+      "pt": "Analisador",
+      "ko": "파서"
+    },
+    "playground": {
+      "zh": "演练场",
+      "ja": "プレイグラウンド",
+      "es": "Editor en vivo",
+      "fr": "Bac à sable",
+      "de": "Spielwiese",
+      "hi": "प्लेग्राउंड",
+      "ar": "ساحة تجربة",
+      "he": "מגרש משחקים",
+      "tr": "Deneme Alanı",
+      "pt": "Playground",
+      "ko": "플레이그라운드"
+    },
+    "minifier": {
+      "zh": "压缩器",
+      "ja": "圧縮",
+      "es": "Minificador",
+      "fr": "Minificateur",
+      "de": "Minifier",
+      "hi": "मिनिफ़ायर",
+      "ar": "مصغّر",
+      "he": "מצמצם",
+      "tr": "Küçültücü",
+      "pt": "Minificador",
+      "ko": "압축기"
+    },
+    "escape": {
+      "zh": "转义",
+      "ja": "エスケープ",
+      "es": "Escapar",
+      "fr": "Échapper",
+      "de": "Maskieren",
+      "hi": "एस्केप",
+      "ar": "تهريب المحارف",
+      "he": "Escape",
+      "tr": "Kaçış",
+      "pt": "Escapar",
+      "ko": "이스케이프"
+    },
+    "unescape": {
+      "zh": "反转义",
+      "ja": "アンエスケープ",
+      "es": "Desescapar",
+      "fr": "Déséchapper",
+      "de": "Demaskieren",
+      "hi": "अनएस्केप",
+      "ar": "فك الترميز",
+      "he": "Unescape",
+      "tr": "Kaçış Çöz",
+      "pt": "Desescapar",
+      "ko": "언이스케이프"
+    },
+    "table": {
+      "zh": "码表",
+      "ja": "一覧表",
+      "es": "Tabla",
+      "fr": "Tableau",
+      "de": "Tabelle",
+      "hi": "तालिका",
+      "ar": "جدول",
+      "he": "טבלה",
+      "tr": "Tablo",
+      "pt": "Tabela",
+      "ko": "표"
+    },
+    "reference": {
+      "zh": "参考手册",
+      "ja": "リファレンス",
+      "es": "Referencia",
+      "fr": "Référence",
+      "de": "Referenz",
+      "hi": "संदर्भ",
+      "ar": "مرجع",
+      "he": "מדריך",
+      "tr": "Başvuru",
+      "pt": "Referência",
+      "ko": "레퍼런스"
+    },
+    "status": {
+      "zh": "状态",
+      "ja": "ステータス",
+      "es": "Estado",
+      "fr": "Statut",
+      "de": "Status",
+      "hi": "स्थिति",
+      "ar": "الحالة",
+      "he": "סטטוס",
+      "tr": "Durum",
+      "pt": "Status",
+      "ko": "상태"
+    },
+    "codes": {
+      "zh": "代码",
+      "ja": "コード",
+      "es": "Códigos",
+      "fr": "Codes",
+      "de": "Codes",
+      "hi": "कोड",
+      "ar": "رموز",
+      "he": "קודים",
+      "tr": "Kodlar",
+      "pt": "Códigos",
+      "ko": "코드"
+    },
+    "subnet": {
+      "zh": "子网",
+      "ja": "サブネット",
+      "es": "Subred",
+      "fr": "Sous-réseau",
+      "de": "Subnetz",
+      "hi": "सबनेट",
+      "ar": "الشبكة الفرعية",
+      "he": "תת-רשת",
+      "tr": "Alt Ağ",
+      "pt": "Sub-rede",
+      "ko": "서브넷"
+    },
+    "percentage": {
+      "zh": "百分比",
+      "ja": "パーセント",
+      "es": "Porcentaje",
+      "fr": "Pourcentage",
+      "de": "Prozent",
+      "hi": "प्रतिशत",
+      "ar": "النسبة المئوية",
+      "he": "אחוזים",
+      "tr": "Yüzde",
+      "pt": "Porcentagem",
+      "ko": "백분율"
+    },
+    "average": {
+      "zh": "平均值",
+      "ja": "平均",
+      "es": "Promedio",
+      "fr": "Moyenne",
+      "de": "Durchschnitt",
+      "hi": "औसत",
+      "ar": "المتوسط",
+      "he": "ממוצע",
+      "tr": "Ortalama",
+      "pt": "Média",
+      "ko": "평균"
+    },
+    "compound": {
+      "zh": "复利",
+      "ja": "複利",
+      "es": "Compuesto",
+      "fr": "Composés",
+      "de": "Zinseszins",
+      "hi": "चक्रवृद्धि",
+      "ar": "مركبة",
+      "he": "ריבית דריבית",
+      "tr": "Bileşik",
+      "pt": "Compostos",
+      "ko": "복리"
+    },
+    "interest": {
+      "zh": "利息",
+      "ja": "金利",
+      "es": "Interés",
+      "fr": "Intérêts",
+      "de": "Zinsen",
+      "hi": "ब्याज",
+      "ar": "الفائدة",
+      "he": "ריבית",
+      "tr": "Faiz",
+      "pt": "Juros",
+      "ko": "이자"
+    },
+    "font": {
+      "zh": "字体",
+      "ja": "フォント",
+      "es": "Fuente",
+      "fr": "Police",
+      "de": "Schriftart",
+      "hi": "फ़ॉन्ट",
+      "ar": "الخطوط",
+      "he": "גופנים",
+      "tr": "Yazı Tipi",
+      "pt": "Fonte",
+      "ko": "폰트"
+    },
+    "scale": {
+      "zh": "比例尺",
+      "ja": "スケール",
+      "es": "Escala",
+      "fr": "Échelle",
+      "de": "Skala",
+      "hi": "स्केल",
+      "ar": "مقياس",
+      "he": "קנה מידה",
+      "tr": "Ölçek",
+      "pt": "Escala",
+      "ko": "스케일"
+    },
+    "pairing": {
+      "zh": "搭配",
+      "ja": "ペアリング",
+      "es": "Combinación",
+      "fr": "Association",
+      "de": "Kombination",
+      "hi": "पेयरिंग",
+      "ar": "تنسيق",
+      "he": "התאמה",
+      "tr": "Eşleştirme",
+      "pt": "Combinação",
+      "ko": "페어링"
+    },
+    "hash": {
+      "zh": "哈希",
+      "ja": "ハッシュ",
+      "es": "Hash",
+      "fr": "Hachage",
+      "de": "Hash",
+      "hi": "हैश",
+      "ar": "تجزئة",
+      "he": "גיבוב",
+      "tr": "Özet",
+      "pt": "Hash",
+      "ko": "해시"
+    },
+    "create": {
+      "zh": "创建",
+      "ja": "作成",
+      "es": "Crear",
+      "fr": "Créer",
+      "de": "Erstellen",
+      "hi": "बनाएं",
+      "ar": "إنشاء",
+      "he": "יצירה",
+      "tr": "Oluştur",
+      "pt": "Criar",
+      "ko": "생성"
     }
   },
   "guideTemplates": {
@@ -2760,7 +4860,7 @@
         },
         {
           "q": "是否免费且可离线使用？",
-          "a": "全部 271 个工具均完全免费、免注册、无水印；页面加载后即可在本地浏览器直接执行。"
+          "a": "全部 280 个工具均完全免费、免注册、无水印；页面加载后即可在本地浏览器直接执行。"
         }
       ]
     },
@@ -2782,7 +4882,7 @@
         },
         {
           "q": "アカウント登録や料金は必要ですか？",
-          "a": "不要です。全 271 ツールを無料・透かしなし・ログイン不要で利用できます。"
+          "a": "不要です。全 280 ツールを無料・透かしなし・ログイン不要で利用できます。"
         }
       ]
     },
@@ -2804,7 +4904,7 @@
         },
         {
           "q": "¿Es gratis y sin registro?",
-          "a": "Sí. Las 271 herramientas son gratuitas, sin marcas de agua ni cuenta."
+          "a": "Sí. Las 280 herramientas son gratuitas, sin marcas de agua ni cuenta."
         }
       ]
     },
@@ -2826,7 +4926,7 @@
         },
         {
           "q": "Est-ce gratuit et sans compte ?",
-          "a": "Oui, les 271 outils sont gratuits, sans filigrane ni inscription."
+          "a": "Oui, les 280 outils sont gratuits, sans filigrane ni inscription."
         }
       ]
     },
@@ -2848,7 +4948,7 @@
         },
         {
           "q": "Ist die Nutzung kostenlos und ohne Anmeldung?",
-          "a": "Ja. Alle 271 Tools sind kostenlos, ohne Wasserzeichen und ohne Konto nutzbar."
+          "a": "Ja. Alle 280 Tools sind kostenlos, ohne Wasserzeichen und ohne Konto nutzbar."
         }
       ]
     },
@@ -2870,7 +4970,7 @@
         },
         {
           "q": "क्या यह मुफ़्त और बिना लॉगिन उपलब्ध है?",
-          "a": "हाँ। सभी 271 टूल पूरी तरह मुफ़्त और बिना अकाउंट के उपलब्ध हैं।"
+          "a": "हाँ। सभी 280 टूल पूरी तरह मुफ़्त और बिना अकाउंट के उपलब्ध हैं।"
         }
       ]
     },
@@ -2892,7 +4992,7 @@
         },
         {
           "q": "هل الأداة مجانية وبدون حساب؟",
-          "a": "نعم، جميع الأدوات الـ 271 مجانية دون علامة مائية ودون تسجيل دخول."
+          "a": "نعم، جميع الأدوات الـ 280 مجانية دون علامة مائية ودون تسجيل دخول."
         }
       ]
     },
@@ -2914,7 +5014,7 @@
         },
         {
           "q": "האם הכלי חינמי וללא הרשמה?",
-          "a": "כן, כל 271 הכלים חינמיים לחלוטין ללא סימן מים וללא צורך בחשבון."
+          "a": "כן, כל 280 הכלים חינמיים לחלוטין ללא סימן מים וללא צורך בחשבון."
         }
       ]
     },
@@ -2936,7 +5036,7 @@
         },
         {
           "q": "Ücretsiz ve kayıtsız mı?",
-          "a": "Evet, 271 aracın tamamı ücretsiz, filigransız ve hesap gerektirmeden kullanılabilir."
+          "a": "Evet, 280 aracın tamamı ücretsiz, filigransız ve hesap gerektirmeden kullanılabilir."
         }
       ]
     },
@@ -2958,7 +5058,7 @@
         },
         {
           "q": "É gratuito e dispensa cadastro?",
-          "a": "Sim. Todas as 271 ferramentas são gratuitas, sem marca d’água e sem conta."
+          "a": "Sim. Todas as 280 ferramentas são gratuitas, sem marca d’água e sem conta."
         }
       ]
     },
@@ -2980,9 +5080,1299 @@
         },
         {
           "q": "무료이며 회원가입이 필요 없나요?",
-          "a": "네. 271개 모든 도구가 무료이며 워터마크나 계정 없이 바로 사용할 수 있습니다."
+          "a": "네. 280개 모든 도구가 무료이며 워터마크나 계정 없이 바로 사용할 수 있습니다."
         }
       ]
+    }
+  },
+  "categoryFaqs": {
+    "zh": [
+      {
+        "q": "{catName}工具如何保证文件隐私安全？",
+        "a": "所有操作均在当前浏览器标签页内存中执行，文件绝不上传至任何服务器。"
+      },
+      {
+        "q": "{catName}工具是否免费且支持批量处理？",
+        "a": "全部工具完全免费、免注册、无水印；支持浏览器内批量处理与即时导出。"
+      },
+      {
+        "q": "是否可以通过 AI Agent / MCP 调用相关能力？",
+        "a": "可参考上方表格中的 MCP 标识，使用 @qiwihui/briktools-mcp 在本地或自托管环境中调用。"
+      }
+    ],
+    "ja": [
+      {
+        "q": "{catName}ツールはファイルを外部へ送信しますか？",
+        "a": "いいえ。すべてブラウザタブ内のローカルメモリで処理され、端末から送信されません。"
+      },
+      {
+        "q": "無料で制限なく利用できますか？",
+        "a": "はい。アカウント登録や透かしなしでそのままご利用いただけます。"
+      },
+      {
+        "q": "AI エージェントから MCP 経由で利用できますか？",
+        "a": "表内の MCP 列に対応するツールは @qiwihui/briktools-mcp から呼び出せます。"
+      }
+    ],
+    "es": [
+      {
+        "q": "¿Las herramientas de {catName} suben archivos?",
+        "a": "No. Todo se ejecuta localmente en tu navegador sin transferencias a servidores."
+      },
+      {
+        "q": "¿Son gratuitas y sin marcas de agua?",
+        "a": "Sí, 100% gratuitas y listas para usar sin registro."
+      },
+      {
+        "q": "¿Se pueden usar mediante MCP con agentes IA?",
+        "a": "Las herramientas marcadas en la columna MCP están disponibles en @qiwihui/briktools-mcp."
+      }
+    ],
+    "fr": [
+      {
+        "q": "Les outils {catName} envoient-ils des fichiers ?",
+        "a": "Non. Tous les traitements restent strictement dans la mémoire du navigateur."
+      },
+      {
+        "q": "Sont-ils gratuits et sans filigrane ?",
+        "a": "Oui, sans compte ni limite d’export."
+      },
+      {
+        "q": "Sont-ils accessibles via MCP ?",
+        "a": "Les outils marqués dans la colonne MCP sont exposés par @qiwihui/briktools-mcp."
+      }
+    ],
+    "de": [
+      {
+        "q": "Werden Dateien in {catName}-Tools hochgeladen?",
+        "a": "Nein. Alle Schritte laufen lokal im Arbeitsspeicher deines Browsers."
+      },
+      {
+        "q": "Sind alle Tools kostenlos nutzbar?",
+        "a": "Ja, ohne Konto, ohne Wasserzeichen und ohne Server-Upload."
+      },
+      {
+        "q": "Gibt es eine MCP-Integration für KI-Agenten?",
+        "a": "Einträge mit MCP-Badge lassen sich direkt über @qiwihui/briktools-mcp aufrufen."
+      }
+    ],
+    "hi": [
+      {
+        "q": "क्या {catName} टूल फ़ाइलें अपलोड करते हैं?",
+        "a": "नहीं। सभी कार्य सीधे आपके ब्राउज़र में बिना सर्वर अपलोड के चलते हैं।"
+      },
+      {
+        "q": "क्या यह मुफ़्त और बिना लॉगिन उपलब्ध है?",
+        "a": "हाँ, सभी टूल मुफ़्त और बिना वॉटरमार्क के हैं।"
+      },
+      {
+        "q": "क्या AI एजेंट MCP के ज़रिए इन्हें उपयोग कर सकते हैं?",
+        "a": "तालिका में MCP कॉलम वाले टूल @qiwihui/briktools-mcp में उपलब्ध हैं।"
+      }
+    ],
+    "ar": [
+      {
+        "q": "هل ترفع أدوات {catName} الملفات إلى خادم؟",
+        "a": "لا. جميع العمليات تتم محلياً داخل متصفحك دون مغادرة الجهاز."
+      },
+      {
+        "q": "هل الأدوات مجانية وبدون قيود؟",
+        "a": "نعم، مجانية بالكامل دون تسجيل أو علامة مائية."
+      },
+      {
+        "q": "هل يمكن تشغيلها عبر MCP للوكلاء؟",
+        "a": "الأدوات الموضحة في عمود MCP متوفرة داخل حزمة @qiwihui/briktools-mcp."
+      }
+    ],
+    "he": [
+      {
+        "q": "האם כלי {catName} מעלים קבצים לשרת?",
+        "a": "לא. כל הפעולות רצות מקומית בזיכרון לשונית הדפדפן מבלי לצאת מהמכשיר."
+      },
+      {
+        "q": "האם הכלים חינמיים ומתאימים לעיבוד קבוצתי?",
+        "a": "כל הכלים חינמיים לחלוטין, ללא הרשמה וללא סימן מים, עם ייצוא מיידי."
+      },
+      {
+        "q": "האם ניתן להפעיל את היכולות דרך AI Agent / MCP?",
+        "a": "כלים המסומנים בעמודת MCP זמינים בחבילה @qiwihui/briktools-mcp לשימוש מקומי או מתארח."
+      }
+    ],
+    "tr": [
+      {
+        "q": "{catName} araçları dosyaları sunucuya yükler mi?",
+        "a": "Hayır. Tüm işlemler tarayıcı sekmenizin belleğinde yerelde gerçekleşir."
+      },
+      {
+        "q": "Araçlar ücretsiz ve toplu işleme uygun mu?",
+        "a": "Tüm araçlar tamamen ücretsiz, kayıtsız, filigransız ve anlık dışa aktarım desteklidir."
+      },
+      {
+        "q": "Yapay zekâ ajanları bu yetenekleri MCP ile çağırabilir mi?",
+        "a": "Yukarıdaki tabloda MCP sütununda belirtilen araçlar @qiwihui/briktools-mcp üzerinden çağrılabilir."
+      }
+    ],
+    "pt": [
+      {
+        "q": "As ferramentas de {catName} enviam arquivos para algum servidor?",
+        "a": "Não. Todas as operações rodam localmente na memória da aba do seu navegador sem sair do dispositivo."
+      },
+      {
+        "q": "As ferramentas são gratuitas e aceitam lotes?",
+        "a": "Sim, todas são totalmente gratuitas, sem cadastro nem marca d’água, com exportação imediata."
+      },
+      {
+        "q": "Posso acionar esses recursos com agentes de IA via MCP?",
+        "a": "As ferramentas marcadas na coluna MCP estão disponíveis em @qiwihui/briktools-mcp para uso local ou auto-hospedado."
+      }
+    ],
+    "ko": [
+      {
+        "q": "{catName} 도구는 파일을 서버로 업로드하나요?",
+        "a": "아니요. 모든 작업은 브라우저 탭 메모리 내부에서 로컬로 실행되며 파일이 기기를 떠나지 않습니다."
+      },
+      {
+        "q": "도구는 무료이며 일괄 처리를 지원하나요?",
+        "a": "네. 모든 도구는 완전히 무료이며 가입이나 워터마크 없이 즉시 내보낼 수 있습니다."
+      },
+      {
+        "q": "AI 에이전트가 MCP를 통해 이 기능을 호출할 수 있나요?",
+        "a": "표의 MCP 열에 표시된 도구는 @qiwihui/briktools-mcp를 통해 로컬 또는 자체 호스팅 환경에서 호출할 수 있습니다."
+      }
+    ]
+  },
+  "localizedTitles": {
+    "ja": {
+      "photo-editor": "写真エディター",
+      "screenshot-studio": "スクリーンショット加工スタジオ",
+      "image-compress": "画像圧縮",
+      "image-convert": "画像フォーマット変換",
+      "image-resize": "画像リサイズツール",
+      "pdf-to-images": "PDFから画像に変換",
+      "remove-metadata": "画像メタデータ（EXIF）削除",
+      "images-to-pdf": "画像をPDFに変換",
+      "image-crop": "画像トリミングツール",
+      "image-rotate": "画像回転・反転ツール",
+      "image-metadata": "画像メタデータ・EXIF確認",
+      "image-pixelate": "画像モザイク・ピクセル化",
+      "image-combine": "画像結合・連結ツール",
+      "color-extractor": "画像からカラー抽出",
+      "image-compare": "画像比較（ビフォーアフター）",
+      "image-watermark": "画像透かし・ウォーターマーク追加",
+      "image-filters": "画像フィルター加工",
+      "grayscale-image": "画像グレースケール（白黒）変換",
+      "threshold-image": "画像二値化（白黒しきい値）ツール",
+      "edge-detection": "画像エッジ検出ツール",
+      "pixel-art-maker": "ドット絵・ピクセルアート作成",
+      "blur-image": "画像ぼかしツール",
+      "hue-shift": "画像色相（Hue）シフトツール",
+      "rounded-corners": "画像角丸加工ツール",
+      "jpg-to-png": "JPGからPNGに変換",
+      "png-to-jpg": "PNGからJPGに変換",
+      "jpg-to-webp": "JPGからWebPに変換",
+      "png-to-webp": "PNGからWebPに変換",
+      "webp-to-jpg": "WebPからJPGに変換",
+      "webp-to-png": "WebPからPNGに変換",
+      "gif-maker": "GIFアニメーション作成ツール",
+      "favicon-generator": "ファビコン生成ツール",
+      "image-to-ico": "画像をICO形式に変換",
+      "remove-background": "画像背景透過・切り抜きツール",
+      "meme-generator": "ミーム画像作成ツール",
+      "add-text-to-image": "画像に文字入れツール",
+      "image-to-ascii": "画像をASCIIアートに変換",
+      "placeholder-image": "ダミー・プレースホルダー画像生成",
+      "image-to-base64": "画像をBase64に変換",
+      "svg-to-png": "SVGからPNGに変換",
+      "color-blindness-simulator": "色覚特性シミュレーター",
+      "pattern-generator": "CSS・SVGパターン背景生成",
+      "noise-texture-generator": "ノイズテクスチャ画像生成",
+      "webcam-photo": "Webカメラ写真撮影ツール",
+      "pdf-compress": "PDF圧縮ツール",
+      "pdf-merge": "PDF結合ツール",
+      "pdf-editor": "PDF編集エディター",
+      "pdf-studio": "PDFスタジオ",
+      "pdf-split": "PDF分割ツール",
+      "pdf-unlock": "PDFパスワード解除",
+      "pdf-redact": "PDF墨消し・機密情報削除",
+      "pdf-viewer": "PDFビューアー（ブラウザ閲覧）",
+      "pdf-extract": "PDFページ抽出ツール",
+      "pdf-delete-pages": "PDFページ削除ツール",
+      "pdf-reorder": "PDFページ並べ替えツール",
+      "pdf-rotate": "PDFページ回転ツール",
+      "pdf-annotate": "PDF注釈・書き込みツール",
+      "pdf-sign": "PDF電子署名ツール",
+      "pdf-to-text": "PDFからテキスト抽出",
+      "pdf-inspector": "PDF詳細情報・構造検査",
+      "pdf-remove-metadata": "PDFメタデータ削除",
+      "pdf-watermark": "PDF透かし追加ツール",
+      "pdf-page-numbers": "PDFページ番号追加",
+      "pdf-compare": "PDFファイル比較ツール",
+      "pdf-flatten": "PDFフラット化（注釈固定）",
+      "text-to-pdf": "テキストからPDF変換",
+      "markdown-to-pdf": "MarkdownからPDF変換",
+      "docx-to-pdf": "DOCX（Word）からPDF変換",
+      "pptx-to-pdf": "PPTX（PowerPoint）からPDF変換",
+      "html-to-pdf": "HTMLからPDF変換",
+      "pdf-to-html": "PDFからHTML変換",
+      "pdf-to-jpg": "PDFからJPG変換",
+      "pdf-to-png": "PDFからPNG変換",
+      "pdf-protect": "PDFパスワード保護・暗号化",
+      "pdf-booklet": "PDF小冊子（ブックレット）面付け",
+      "pdf-crop": "PDF余白トリミング",
+      "pdf-resize": "PDF用紙サイズ変更",
+      "json-formatter": "JSON整形・フォーマッター",
+      "mock-data-generator": "モック・ダミーデータ生成",
+      "csv-analyzer": "CSV分析・クリーニングツール",
+      "csv-sort-filter": "CSV並べ替え・フィルタリング",
+      "csv-to-json": "CSVからJSON変換",
+      "json-to-csv": "JSONからCSV変換",
+      "json-validator": "JSON構文検証ツール",
+      "json-viewer": "JSONツリービューアー",
+      "json-schema": "JSON Schema生成・検証",
+      "json-diff": "JSON差分比較ツール",
+      "tsv-to-csv": "TSVからCSV変換",
+      "csv-delimiter-converter": "CSV区切り文字変換",
+      "csv-validator": "CSV構文チェックツール",
+      "csv-formatter": "CSV整形・テーブル確認",
+      "statistics-calculator": "統計計算ツール",
+      "standard-deviation": "標準偏差・分散計算ツール",
+      "percentile-calculator": "パーセンタイル計算ツール",
+      "yaml-json": "YAML・JSON相互変換",
+      "json-minifier": "JSON圧縮・ミニファイ",
+      "json-escape": "JSON文字列エスケープ",
+      "json-unescape": "JSON文字列アンエスケープ",
+      "json-path": "JSONPathクエリ検索",
+      "json-to-typescript": "JSONからTypeScript型生成",
+      "csv-to-sql": "CSVからSQL INSERT生成",
+      "uuid-generator": "UUID生成ツール",
+      "base64": "Base64エンコード・デコード",
+      "timestamp-converter": "Unixタイムスタンプ変換",
+      "color-tools": "カラーピッカー・変換ツール",
+      "contrast-checker": "配色コントラスト比チェック",
+      "url-cleaner": "URLパラメータ・UTM削除",
+      "regex-tester": "正規表現テスター",
+      "diff-checker": "テキスト差分（Diff）比較",
+      "jwt-decoder": "JWTデコーダー・検証ツール",
+      "base64-decode": "Base64デコード・画像復元",
+      "url-encoder": "URLエンコード・デコード",
+      "html-entities": "HTMLエンティティ変換",
+      "hash-generator": "ハッシュ生成（SHA-256等）",
+      "nanoid-generator": "NanoID生成ツール",
+      "sql-formatter": "SQL整形・フォーマッター",
+      "yaml-formatter": "YAML整形・構文チェック",
+      "xml-formatter": "XML整形・フォーマッター",
+      "xml-validator": "XML構文チェック・検証ツール",
+      "cron-helper": "Cron式生成・スケジュール解説",
+      "http-status": "HTTPステータスコード一覧",
+      "mime-lookup": "MIMEタイプ検索ツール",
+      "user-agent": "User-Agent解析ツール",
+      "keyboard-tester": "キーボード入力・キーコード確認",
+      "hex-encoder": "16進数（Hex）エンコード",
+      "binary-converter": "2進数・テキスト変換",
+      "ascii-converter": "ASCIIコード変換ツール",
+      "unicode-converter": "Unicode・文字コード変換",
+      "base32-encoder": "Base32エンコード・デコード",
+      "rot13": "ROT13暗号変換ツール",
+      "morse-code": "モールス信号変換ツール",
+      "url-parser": "URL分解・クエリ解析",
+      "utm-builder": "UTMパラメータ生成ツール",
+      "http-client": "HTTPリクエスト作成ツール",
+      "curl-converter": "cURLコマンド変換ツール",
+      "curl-generator": "cURLコマンド生成ツール",
+      "fetch-generator": "Fetch APIコード生成ツール",
+      "git-commands": "Gitコマンド早見表",
+      "ascii-table": "ASCII文字コード表",
+      "gitignore-generator": ".gitignore自動生成ツール",
+      "semver-calculator": "SemVerバージョン比較・計算",
+      "html-formatter": "HTML整形・フォーマッター",
+      "css-formatter": "CSS整形・フォーマッター",
+      "html-playground": "HTML・CSSプレイグラウンド",
+      "javascript-playground": "JavaScript実行プレイグラウンド",
+      "subnet-calculator": "IPサブネット・CIDR計算",
+      "chmod-calculator": "Chmodパーミッション計算",
+      "code-to-image": "ソースコード画像化ツール",
+      "camel-case": "キャメルケース（camelCase）変換",
+      "snake-case": "スネークケース（snake_case）変換",
+      "slug-generator": "URLスラッグ生成ツール",
+      "clamp-generator": "CSS clamp() 流体サイズ生成",
+      "hex-viewer": "バイナリ・Hexビューアー",
+      "px-to-rem": "px・rem相互変換ツール",
+      "number-base-converter": "進数変換（2/8/10/16進数）",
+      "secret-generator": "シークレット・APIキー生成ツール",
+      "file-hash": "ファイルハッシュ値チェック",
+      "totp-generator": "TOTP二要素認証コード生成",
+      "ssh-key-generator": "SSHキーペア生成ツール",
+      "rsa-key-generator": "RSA公開鍵・秘密鍵生成",
+      "og-image-maker": "OGP画像（1200×630）作成",
+      "markdown-editor": "Markdownエディター・プレビュー",
+      "text-cleaner": "テキスト整形・クリーニング",
+      "word-counter": "文字数・単語数カウント",
+      "case-converter": "英字大文字・小文字変換",
+      "character-counter": "文字数・バイト数カウンター",
+      "remove-duplicate-lines": "重複行の削除ツール",
+      "sort-lines": "テキスト行並べ替えツール",
+      "extract-urls": "テキストからURL抽出",
+      "extract-emails": "メールアドレス抽出ツール",
+      "lorem-ipsum": "ダミーテキスト（Lorem Ipsum）生成",
+      "find-replace": "テキスト一括検索・置換",
+      "markdown-to-html": "MarkdownからHTML変換",
+      "html-to-markdown": "HTMLからMarkdown変換",
+      "strip-html-tags": "HTMLタグ除去ツール",
+      "fancy-text-generator": "装飾文字・特殊フォント生成",
+      "encrypt-text": "テキストAES暗号化ツール",
+      "gradient-generator": "CSSグラデーション生成ツール",
+      "palette-generator": "カラーパレット自動生成",
+      "css-shadow": "CSSボックスシャドウ生成",
+      "border-radius": "CSS角丸（border-radius）生成",
+      "type-scale": "タイポグラフィ比率計算",
+      "font-pairing": "フォント組み合わせプレビュー",
+      "font-inspector": "フォントファイル検査ツール",
+      "svg-optimizer": "SVG軽量化・最適化ツール",
+      "spacing-calculator": "デザイン余白・スペーシング計算",
+      "text-shadow-generator": "CSSテキストシャドウ生成",
+      "glassmorphism-generator": "グラスモーフィズムCSS生成",
+      "neumorphism-generator": "ニューモーフィズムCSS生成",
+      "css-button-generator": "CSSボタンデザイン生成",
+      "aspect-ratio": "アスペクト比計算ツール",
+      "dpi-calculator": "DPI・PPI解像度計算ツール",
+      "file-inspector": "ファイル形式・詳細検査",
+      "zip-create": "ZIPアーカイブ作成ツール",
+      "batch-rename": "ファイル一括リネーム",
+      "file-compare": "ファイル差分比較ツール",
+      "zip-browser": "ZIP解凍・中身ブラウザ閲覧",
+      "encrypt-file": "ファイルAES暗号化ツール",
+      "unit-converter": "単位変換ツール",
+      "length-converter": "長さ単位変換ツール",
+      "weight-converter": "重さ・質量単位変換",
+      "temperature-converter": "温度単位変換（摂氏・華氏）",
+      "speed-converter": "速度単位変換ツール",
+      "area-converter": "面積単位変換ツール",
+      "volume-converter": "体積・容積単位変換",
+      "bytes-converter": "データ容量（KB/MB/GB）変換",
+      "percentage-calculator": "パーセント・割合計算ツール",
+      "ratio-calculator": "比率・比例計算ツール",
+      "compound-interest": "複利計算シミュレーター",
+      "cagr-calculator": "年平均成長率（CAGR）計算",
+      "loan-calculator": "ローン返済計算ツール",
+      "emi-calculator": "月賦返済（EMI）計算ツール",
+      "discount-calculator": "割引・セール価格計算",
+      "tip-calculator": "チップ・割り勘計算ツール",
+      "time-calculator": "時間加算・時間計算ツール",
+      "date-difference": "日数・期間差計算ツール",
+      "timezone-converter": "タイムゾーン・時差変換",
+      "scientific-calculator": "関数電卓（オンライン）",
+      "sip-calculator": "積立投資（SIP）計算ツール",
+      "vat-calculator": "消費税・VAT計算ツール",
+      "average-calculator": "平均値・中央値計算",
+      "prime-checker": "素数判定・素因数分解ツール",
+      "gcd-lcm": "最大公約数・最小公倍数計算",
+      "quadratic-solver": "二次方程式ソルバー",
+      "fraction-calculator": "分数計算ツール",
+      "mortgage-calculator": "住宅ローン返済シミュレーター",
+      "world-clock": "世界時計（ワールドクロック）",
+      "qr-generator": "QR コード生成",
+      "wifi-qr": "Wi-Fi接続用QRコード生成",
+      "vcard-qr": "連絡先（vCard）QRコード生成",
+      "qr-scanner": "QRコード読み取りスキャナー",
+      "barcode-generator": "バーコード生成ツール",
+      "random-number": "乱数生成ツール",
+      "random-name": "ランダム抽選・名前ピッカー",
+      "roman-numerals": "ローマ数字変換ツール",
+      "number-to-words": "数字の英語表記変換",
+      "stopwatch": "オンラインストップウォッチ",
+      "timer": "オンラインタイマー",
+      "pomodoro-timer": "ポモドーロタイマー",
+      "bmi-calculator": "BMI（体格指数）計算ツール",
+      "calorie-calculator": "消費カロリー（TDEE）計算",
+      "age-calculator": "年齢計算・満年齢ツール",
+      "fuel-cost-calculator": "ガソリン代・燃費計算",
+      "electricity-cost-calculator": "電気代・消費電力計算",
+      "pace-calculator": "ランニングペース計算",
+      "tone-generator": "周波数・トーン音生成",
+      "noise-generator": "環境ノイズ（ホワイトノイズ）生成",
+      "metronome": "オンラインメトロノーム",
+      "salary-calculator": "給与・時給・年収換算ツール",
+      "roi-calculator": "投資対効果（ROI）計算",
+      "freelance-rate-calculator": "フリーランス時給・単価計算",
+      "invoice-generator": "請求書（インボイス）PDF作成",
+      "receipt-generator": "領収書作成ツール",
+      "quote-generator": "見積書作成ツール",
+      "profit-margin": "利益率・粗利計算ツール",
+      "markup-calculator": "値入率・マークアップ計算",
+      "break-even-calculator": "損益分岐点計算ツール",
+      "roas-calculator": "広告費用対効果（ROAS）計算",
+      "purchase-order": "発注書（PO）作成ツール",
+      "social-image-maker": "SNS投稿用画像サイズ作成",
+      "youtube-thumbnail-image": "YouTubeサムネイル画像作成",
+      "social-character-counter": "SNS文字数チェッカー",
+      "thread-splitter": "長文スレッド自動分割",
+      "password-generator": "強力パスワード生成ツール",
+      "passphrase-generator": "パスフレーズ生成ツール",
+      "video-trim": "動画トリミング・カット",
+      "audio-waveform": "音声波形ビューアー",
+      "audio-trimmer": "音声トリミング・カット",
+      "video-frames": "動画からフレーム画像抽出",
+      "video-to-gif": "動画からGIFアニメーション変換",
+      "extract-audio": "動画から音声抽出ツール",
+      "video-crop": "動画画面クロップ・切り抜き",
+      "video-compress": "動画圧縮・サイズ軽量化",
+      "screen-recorder": "画面録画ツール（インストール不要）",
+      "webcam-recorder": "Webカメラ動画録画ツール",
+      "voice-recorder": "オンライン音声録音ツール",
+      "audio-speed": "音声再生速度変更ツール",
+      "normalize-audio": "音声音量正規化ツール",
+      "audio-converter": "音声フォーマット変換（WAV等）",
+      "audio-joiner": "音声ファイル結合ツール",
+      "video-converter": "動画変換ツール（WebM / MP4）"
+    },
+    "ar": {
+      "photo-editor": "محرر الصور",
+      "screenshot-studio": "استوديو لقطات الشاشة",
+      "image-compress": "ضغط الصور",
+      "image-convert": "محول صيغ الصور",
+      "image-resize": "تغيير حجم الصور",
+      "pdf-to-images": "تحويل PDF إلى صور",
+      "remove-metadata": "إزالة بيانات EXIF والصور",
+      "images-to-pdf": "تحويل الصور إلى PDF",
+      "image-crop": "قص الصور",
+      "image-rotate": "تدوير الصور",
+      "image-metadata": "عارض بيانات EXIF للصور",
+      "image-pixelate": "تغبيش وتنقيط الصور",
+      "image-combine": "دمج الصور معاً",
+      "color-extractor": "استخراج الألوان من الصور",
+      "image-compare": "مقارنة صورتين",
+      "image-watermark": "إضافة علامة مائية للصور",
+      "image-filters": "فلاتر وتأثيرات الصور",
+      "grayscale-image": "تحويل الصورة إلى تدرج رمادي",
+      "threshold-image": "تحويل الصورة إلى أبيض وأسود بالعتبة",
+      "edge-detection": "كشف حواف الصور",
+      "pixel-art-maker": "صانع فن البكسل",
+      "blur-image": "تمويه الصور",
+      "hue-shift": "تعديل درجة اللون (Hue) للصور",
+      "rounded-corners": "تدوير زوايا الصور",
+      "jpg-to-png": "تحويل JPG إلى PNG",
+      "png-to-jpg": "تحويل PNG إلى JPG",
+      "jpg-to-webp": "تحويل JPG إلى WebP",
+      "png-to-webp": "تحويل PNG إلى WebP",
+      "webp-to-jpg": "تحويل WebP إلى JPG",
+      "webp-to-png": "تحويل WebP إلى PNG",
+      "gif-maker": "صانع صور GIF المتحركة",
+      "favicon-generator": "مولد أيقونات المواقع Favicon",
+      "image-to-ico": "تحويل الصورة إلى ICO",
+      "remove-background": "إزالة خلفية الصورة",
+      "meme-generator": "صانع الميمز",
+      "add-text-to-image": "إضافة نص إلى الصورة",
+      "image-to-ascii": "تحويل الصورة إلى فن ASCII",
+      "placeholder-image": "مولد صور مؤقتة (Placeholder)",
+      "image-to-base64": "تحويل الصورة إلى Base64",
+      "svg-to-png": "تحويل SVG إلى PNG",
+      "color-blindness-simulator": "محاكي عمى الألوان",
+      "pattern-generator": "مولد الأنماط والخلفيات",
+      "noise-texture-generator": "مولد خامات الضوضاء البصرية",
+      "webcam-photo": "التقاط صورة عبر الكاميرا",
+      "pdf-compress": "ضغط ملفات PDF",
+      "pdf-merge": "دمج PDF",
+      "pdf-editor": "محرر PDF",
+      "pdf-studio": "استوديو PDF",
+      "pdf-split": "تقسيم ملفات PDF",
+      "pdf-unlock": "فك قفل PDF",
+      "pdf-redact": "طمس وحذف البيانات من PDF",
+      "pdf-viewer": "عارض ملفات PDF",
+      "pdf-extract": "استخراج صفحات من PDF",
+      "pdf-delete-pages": "حذف صفحات من PDF",
+      "pdf-reorder": "إعادة ترتيب صفحات PDF",
+      "pdf-rotate": "تدوير صفحات PDF",
+      "pdf-annotate": "إضافة تعليقات على PDF",
+      "pdf-sign": "توقيع ملفات PDF",
+      "pdf-to-text": "تحويل PDF إلى نص",
+      "pdf-inspector": "فاحص ملفات PDF",
+      "pdf-remove-metadata": "إزالة بيانات تعريف PDF",
+      "pdf-watermark": "إضافة علامة مائية إلى PDF",
+      "pdf-page-numbers": "ترقيم صفحات PDF",
+      "pdf-compare": "مقارنة ملفات PDF",
+      "pdf-flatten": "تسطيح وتثبيت طبقات PDF",
+      "text-to-pdf": "تحويل النص إلى PDF",
+      "markdown-to-pdf": "تحويل Markdown إلى PDF",
+      "docx-to-pdf": "تحويل DOCX إلى PDF",
+      "pptx-to-pdf": "تحويل PPTX إلى PDF",
+      "html-to-pdf": "تحويل HTML إلى PDF",
+      "pdf-to-html": "تحويل PDF إلى HTML",
+      "pdf-to-jpg": "تحويل PDF إلى JPG",
+      "pdf-to-png": "تحويل PDF إلى PNG",
+      "pdf-protect": "حماية PDF بكلمة مرور",
+      "pdf-booklet": "تخطيط كتيب PDF للطباعة",
+      "pdf-crop": "قص هوامش صفحات PDF",
+      "pdf-resize": "تغيير حجم صفحات PDF",
+      "json-formatter": "منسق ومرتب JSON",
+      "mock-data-generator": "مولد بيانات تجريبية",
+      "csv-analyzer": "محلل ومنظف CSV",
+      "csv-sort-filter": "فرز وتصفية ملفات CSV",
+      "csv-to-json": "تحويل CSV إلى JSON",
+      "json-to-csv": "تحويل JSON إلى CSV",
+      "json-validator": "مدقق صحة JSON",
+      "json-viewer": "عارض JSON التفاعلي",
+      "json-schema": "مولد ومدقق JSON Schema",
+      "json-diff": "مقارنة ملفات JSON",
+      "tsv-to-csv": "تحويل TSV إلى CSV",
+      "csv-delimiter-converter": "محول فواصل CSV",
+      "csv-validator": "مدقق ملفات CSV",
+      "csv-formatter": "منسق جداول CSV",
+      "statistics-calculator": "حاسبة الإحصاء",
+      "standard-deviation": "حاسبة الانحراف المعياري",
+      "percentile-calculator": "حاسبة المئينات (Percentile)",
+      "yaml-json": "محول YAML إلى JSON وبالعكس",
+      "json-minifier": "ضغط وتصغير JSON",
+      "json-escape": "تشفير محارف JSON (Escape)",
+      "json-unescape": "فك ترميز نصوص JSON",
+      "json-path": "فاحص استعلامات JSONPath",
+      "json-to-typescript": "تحويل JSON إلى واجهات TypeScript",
+      "csv-to-sql": "تحويل CSV إلى استعلامات SQL",
+      "uuid-generator": "مولد معرفات UUID",
+      "base64": "تشفير وفك تشفير Base64",
+      "timestamp-converter": "محول الطابع الزمني Timestamp",
+      "color-tools": "منتقي ومحول الألوان",
+      "contrast-checker": "فاحص تباين الألوان WCAG",
+      "url-cleaner": "تنظيف الروابط وإزالة التتبع",
+      "regex-tester": "فاحص التعابير النمطية Regex",
+      "diff-checker": "مقارنة النصوص (Diff)",
+      "jwt-decoder": "فاحص ومحلل رموز JWT",
+      "base64-decode": "فك تشفير Base64 ومعاينة الصور",
+      "url-encoder": "ترميز وفك ترميز الروابط URL",
+      "html-entities": "ترميز كيانات HTML",
+      "hash-generator": "مولد التجزئة Hash",
+      "nanoid-generator": "مولد معرفات NanoID",
+      "sql-formatter": "منسق استعلامات SQL",
+      "yaml-formatter": "منسق ومدقق YAML",
+      "xml-formatter": "منسق ملفات XML",
+      "xml-validator": "مدقق صحة XML",
+      "cron-helper": "منشئ ومفسر تعابير Cron",
+      "http-status": "رموز حالة HTTP",
+      "mime-lookup": "دليل وباحث أنواع MIME",
+      "user-agent": "محلل وكيل المستخدم User-Agent",
+      "keyboard-tester": "فاحص أزرار لوحة المفاتيح",
+      "hex-encoder": "ترميز الست عشري Hex",
+      "binary-converter": "محول النظام الثنائي Binary",
+      "ascii-converter": "محول رموز ASCII",
+      "unicode-converter": "محول ترميز Unicode",
+      "base32-encoder": "ترميز وفك ترميز Base32",
+      "rot13": "تشفير ROT13 للنصوص",
+      "morse-code": "محول شفرة مورس",
+      "url-parser": "محلل الروابط ومعاملات URL",
+      "utm-builder": "منشئ روابط التتبع UTM",
+      "http-client": "أداة اختبار طلبات HTTP",
+      "curl-converter": "محول أوامر cURL",
+      "curl-generator": "مولد أوامر cURL",
+      "fetch-generator": "مولد كود Fetch API",
+      "git-commands": "مرجع أوامر Git",
+      "ascii-table": "جدول رموز ASCII",
+      "gitignore-generator": "مولد ملفات .gitignore",
+      "semver-calculator": "حاسبة وفاحص إصدارات Semver",
+      "html-formatter": "منسق كود HTML",
+      "css-formatter": "منسق كود CSS",
+      "html-playground": "ساحة تجربة أكواد HTML",
+      "javascript-playground": "ساحة تجربة أكواد JavaScript",
+      "subnet-calculator": "حاسبة الشبكات الفرعية CIDR",
+      "chmod-calculator": "حاسبة صلاحيات Unix Chmod",
+      "code-to-image": "تحويل الكود البرمجي إلى صورة",
+      "camel-case": "التحويل إلى camelCase",
+      "snake-case": "التحويل إلى snake_case",
+      "slug-generator": "مولد الروابط النصية (Slug)",
+      "clamp-generator": "مولد دوال CSS clamp()",
+      "hex-viewer": "عارض الملفات الست عشري Hex",
+      "px-to-rem": "محول وحدات px إلى rem",
+      "number-base-converter": "محول الأنظمة العددية",
+      "secret-generator": "مولد المفاتيح السرية و API",
+      "file-hash": "فاحص بصمة الملفات (Hash)",
+      "totp-generator": "مولد رموز المصادقة الثنائية TOTP",
+      "ssh-key-generator": "مولد مفاتيح SSH",
+      "rsa-key-generator": "مولد مفاتيح RSA المشفرة",
+      "og-image-maker": "صانع صور Open Graph للمشاركة",
+      "markdown-editor": "محرر Markdown",
+      "text-cleaner": "منظف النصوص",
+      "word-counter": "عداد الكلمات والأحرف",
+      "case-converter": "محول حالة الأحرف",
+      "character-counter": "عداد الأحرف والمسافات",
+      "remove-duplicate-lines": "حذف الأسطر المكررة",
+      "sort-lines": "ترتيب وفرز الأسطر",
+      "extract-urls": "استخراج الروابط من النص",
+      "extract-emails": "استخراج رسائل البريد من النص",
+      "lorem-ipsum": "مولد نصوص تجريبية Lorem Ipsum",
+      "find-replace": "البحث والاستبدال في النص",
+      "markdown-to-html": "تحويل Markdown إلى HTML",
+      "html-to-markdown": "تحويل HTML إلى Markdown",
+      "strip-html-tags": "إزالة وسوم HTML من النص",
+      "fancy-text-generator": "مزخرف النصوص والخطوط",
+      "encrypt-text": "تشفير النصوص محلياً",
+      "gradient-generator": "مولد التدرجات اللونية CSS",
+      "palette-generator": "مولد لوحات الألوان",
+      "css-shadow": "مولد ظلال CSS (Box Shadow)",
+      "border-radius": "مولد استدارة الحواف CSS",
+      "type-scale": "مقياس تدرج الخطوط (Type Scale)",
+      "font-pairing": "تنسيق واختيار أزواج الخطوط",
+      "font-inspector": "فاحص ملفات الخطوط",
+      "svg-optimizer": "محسّن وضغط ملفات SVG",
+      "spacing-calculator": "حاسبة المسافات والتباعد",
+      "text-shadow-generator": "مولد ظلال النصوص CSS",
+      "glassmorphism-generator": "مولد تأثير الزجاج CSS",
+      "neumorphism-generator": "مولد تصميم Neumorphism CSS",
+      "css-button-generator": "مولد أزرار CSS الجاهزة",
+      "aspect-ratio": "حاسبة نسبة العرض إلى الارتفاع",
+      "dpi-calculator": "حاسبة دقة الشاشة والطباعة DPI",
+      "file-inspector": "فاحص تفاصيل الملفات",
+      "zip-create": "ضغط الملفات في أرشيف ZIP",
+      "batch-rename": "إعادة تسمية الملفات دفعة واحدة",
+      "file-compare": "مقارنة الملفات محلياً",
+      "zip-browser": "مستعرض ومستخرج ملفات ZIP",
+      "encrypt-file": "تشفير الملفات محلياً",
+      "unit-converter": "محول الوحدات الشامل",
+      "length-converter": "محول وحدات الطول",
+      "weight-converter": "محول وحدات الوزن والكتلة",
+      "temperature-converter": "محول درجات الحرارة",
+      "speed-converter": "محول وحدات السرعة",
+      "area-converter": "محول وحدات المساحة",
+      "volume-converter": "محول وحدات الحجم والسعة",
+      "bytes-converter": "محول وحدات البيانات الرقمية",
+      "percentage-calculator": "حاسبة النسبة المئوية",
+      "ratio-calculator": "حاسبة النسبة والتناسب",
+      "compound-interest": "حاسبة الفائدة المركبة",
+      "cagr-calculator": "حاسبة معدل النمو السنوي المركب",
+      "loan-calculator": "حاسبة القروض والأقساط",
+      "emi-calculator": "حاسبة الأقساط الشهرية EMI",
+      "discount-calculator": "حاسبة الخصومات والتخفيضات",
+      "tip-calculator": "حاسبة البقشيش وتقسيم الفاتورة",
+      "time-calculator": "حاسبة الوقت والساعات",
+      "date-difference": "حاسبة الفرق بين تاريخين",
+      "timezone-converter": "محول المناطق الزمنية",
+      "scientific-calculator": "آلة حاسبة علمية",
+      "sip-calculator": "حاسبة الاستثمار الدوري SIP",
+      "vat-calculator": "حاسبة ضريبة القيمة المضافة",
+      "average-calculator": "حاسبة المتوسط الحسابي",
+      "prime-checker": "فاحص الأعداد الأولية",
+      "gcd-lcm": "حاسبة القاسم والمضاعف المشترك",
+      "quadratic-solver": "حلال المعادلات التربيعية",
+      "fraction-calculator": "حاسبة الكسور",
+      "mortgage-calculator": "حاسبة الرهن العقاري",
+      "world-clock": "الساعة العالمية",
+      "qr-generator": "مولد رموز الاستجابة السريعة QR",
+      "wifi-qr": "مولد رمز QR لشبكة Wi-Fi",
+      "vcard-qr": "مولد رمز QR لبطاقة الأعمال vCard",
+      "qr-scanner": "قارئ وماسح رموز QR",
+      "barcode-generator": "مولد الباركود",
+      "random-number": "مولد الأرقام العشوائية",
+      "random-name": "اختيار أسماء عشوائية للقرعة",
+      "roman-numerals": "محول الأرقام الرومانية",
+      "number-to-words": "تحويل الأرقام إلى كلمات",
+      "stopwatch": "ساعة إيقاف إلكترونية",
+      "timer": "مؤقت العد التنازلي",
+      "pomodoro-timer": "مؤقت بومودورو للتركيز",
+      "bmi-calculator": "حاسبة مؤشر كتلة الجسم BMI",
+      "calorie-calculator": "حاسبة السعرات الحرارية TDEE",
+      "age-calculator": "حاسبة العمر بالتفصيل",
+      "fuel-cost-calculator": "حاسبة تكلفة الوقود",
+      "electricity-cost-calculator": "حاسبة استهلاك وتكلفة الكهرباء",
+      "pace-calculator": "حاسبة سرعة الجري والمسافة",
+      "tone-generator": "مولد النغمات والترددات الصوتية",
+      "noise-generator": "مولد الضوضاء البيضاء للتركيز",
+      "metronome": "بندول الإيقاع (مترونوم)",
+      "salary-calculator": "حاسبة الراتب السنوي والشهري",
+      "roi-calculator": "حاسبة العائد على الاستثمار ROI",
+      "freelance-rate-calculator": "حاسبة تسعير العمل الحر",
+      "invoice-generator": "منشئ الفواتير الاحترافية",
+      "receipt-generator": "منشئ إيصالات الدفع",
+      "quote-generator": "منشئ عروض الأسعار",
+      "profit-margin": "حاسبة هامش الربح",
+      "markup-calculator": "حاسبة نسبة الزيادة والربح",
+      "break-even-calculator": "حاسبة نقطة التعادل",
+      "roas-calculator": "حاسبة عائد الإنفاق الإعلاني ROAS",
+      "purchase-order": "منشئ أوامر الشراء",
+      "social-image-maker": "صانع صور منصات التواصل",
+      "youtube-thumbnail-image": "مصمم صور يوتيوب المصغرة",
+      "social-character-counter": "عداد أحرف منصات التواصل",
+      "thread-splitter": "مقسم النصوص لسلاسل التغريدات",
+      "password-generator": "مولد كلمات المرور القوية",
+      "passphrase-generator": "مولد عبارات المرور السرية",
+      "video-trim": "قص وتقليم الفيديو",
+      "audio-waveform": "عارض الموجات الصوتية",
+      "audio-trimmer": "قص وتقليم الصوت",
+      "video-frames": "استخراج إطارات الفيديو كصور",
+      "video-to-gif": "تحويل الفيديو إلى GIF",
+      "extract-audio": "استخراج الصوت من الفيديو",
+      "video-crop": "قص أبعاد إطار الفيديو",
+      "video-compress": "ضغط وتصغير حجم الفيديو",
+      "screen-recorder": "مسجل شاشة الكمبيوتر",
+      "webcam-recorder": "مسجل فيديو الكاميرا",
+      "voice-recorder": "مسجل الصوت عبر المتصفح",
+      "audio-speed": "تغيير سرعة الصوت",
+      "normalize-audio": "موازن مستوى الصوت",
+      "audio-converter": "محول صيغ الملفات الصوتية",
+      "audio-joiner": "دمج الملفات الصوتية",
+      "video-converter": "محول صيغ الفيديو WebM / MP4"
+    },
+    "es": {
+      "photo-editor": "Editor de fotos",
+      "screenshot-studio": "Estudio de capturas",
+      "image-compress": "Compresor de imágenes",
+      "image-convert": "Conversor de imágenes",
+      "image-resize": "Redimensionador de imágenes",
+      "pdf-to-images": "PDF a imágenes",
+      "remove-metadata": "Eliminar metadatos de imagen",
+      "images-to-pdf": "Imágenes a PDF",
+      "image-crop": "Recortar imagen",
+      "image-rotate": "Rotar imagen",
+      "image-metadata": "Metadatos de imagen",
+      "image-pixelate": "Pixelar imagen",
+      "image-combine": "Combinar imágenes",
+      "color-extractor": "Extractor de colores",
+      "image-compare": "Comparador de imágenes",
+      "image-watermark": "Marca de agua en imagen",
+      "image-filters": "Filtros de imagen",
+      "grayscale-image": "Imagen en escala de grises",
+      "threshold-image": "Umbralización de imagen",
+      "edge-detection": "Detector de bordes de imagen",
+      "pixel-art-maker": "Creador de pixel art",
+      "blur-image": "Desenfocar imagen",
+      "hue-shift": "Ajuste de tono de imagen",
+      "rounded-corners": "Bordes redondeados de imagen",
+      "jpg-to-png": "JPG a PNG",
+      "png-to-jpg": "PNG a JPG",
+      "jpg-to-webp": "JPG a WebP",
+      "png-to-webp": "PNG a WebP",
+      "webp-to-jpg": "WebP a JPG",
+      "webp-to-png": "WebP a PNG",
+      "gif-maker": "Creador de GIF",
+      "favicon-generator": "Generador de favicon",
+      "image-to-ico": "Imagen a ICO",
+      "remove-background": "Quitar fondo de imagen",
+      "meme-generator": "Generador de memes",
+      "add-text-to-image": "Añadir texto a imagen",
+      "image-to-ascii": "Imagen a ASCII",
+      "placeholder-image": "Generador de imagen de prueba",
+      "image-to-base64": "Imagen a Base64",
+      "svg-to-png": "SVG a PNG",
+      "color-blindness-simulator": "Simulador de daltonismo",
+      "pattern-generator": "Generador de patrones",
+      "noise-texture-generator": "Generador de textura de ruido",
+      "webcam-photo": "Foto con cámara web",
+      "pdf-compress": "Comprimir PDF",
+      "pdf-merge": "Unir PDF",
+      "pdf-editor": "Editor de PDF",
+      "pdf-studio": "Estudio PDF",
+      "pdf-split": "Dividir PDF",
+      "pdf-unlock": "Desbloquear PDF",
+      "pdf-redact": "Censurar PDF",
+      "pdf-viewer": "Visor de PDF",
+      "pdf-extract": "Extraer páginas de PDF",
+      "pdf-delete-pages": "Eliminar páginas de PDF",
+      "pdf-reorder": "Reordenar páginas PDF",
+      "pdf-rotate": "Rotar páginas PDF",
+      "pdf-annotate": "Anotar en PDF",
+      "pdf-sign": "Firmar PDF",
+      "pdf-to-text": "PDF a texto",
+      "pdf-inspector": "Inspector de PDF",
+      "pdf-remove-metadata": "Eliminar metadatos de PDF",
+      "pdf-watermark": "Marca de agua en PDF",
+      "pdf-page-numbers": "Numerar páginas de PDF",
+      "pdf-compare": "Comparar archivos PDF",
+      "pdf-flatten": "Aplanar PDF",
+      "text-to-pdf": "Texto a PDF",
+      "markdown-to-pdf": "Markdown a PDF",
+      "docx-to-pdf": "DOCX a PDF",
+      "pptx-to-pdf": "PPTX a PDF",
+      "html-to-pdf": "HTML a PDF",
+      "pdf-to-html": "PDF a HTML",
+      "pdf-to-jpg": "PDF a JPG",
+      "pdf-to-png": "PDF a PNG",
+      "pdf-protect": "Proteger PDF con contraseña",
+      "pdf-booklet": "Crear folleto PDF",
+      "pdf-crop": "Recortar páginas PDF",
+      "pdf-resize": "Redimensionar PDF",
+      "json-formatter": "Formateador JSON",
+      "mock-data-generator": "Generador de datos ficticios",
+      "csv-analyzer": "Analizador y limpiador CSV",
+      "csv-sort-filter": "Ordenar y filtrar CSV",
+      "csv-to-json": "Conversor CSV a JSON",
+      "json-to-csv": "Conversor JSON a CSV",
+      "json-validator": "Validador JSON",
+      "json-viewer": "Visor JSON online",
+      "json-schema": "Generador y validador JSON Schema",
+      "json-diff": "Comparador JSON (Diff)",
+      "tsv-to-csv": "Conversor TSV a CSV",
+      "csv-delimiter-converter": "Conversor de delimitadores CSV",
+      "csv-validator": "Validador CSV",
+      "csv-formatter": "Formateador CSV",
+      "statistics-calculator": "Calculadora estadística",
+      "standard-deviation": "Desviación estándar",
+      "percentile-calculator": "Calculadora de percentiles",
+      "yaml-json": "Conversor YAML a JSON",
+      "json-minifier": "Minificador JSON",
+      "json-escape": "Escapar cadenas JSON",
+      "json-unescape": "Desescapar cadenas JSON",
+      "json-path": "Evaluador JSONPath",
+      "json-to-typescript": "JSON a TypeScript",
+      "csv-to-sql": "Conversor CSV a SQL",
+      "uuid-generator": "Generador de UUID",
+      "base64": "Codificador Base64",
+      "timestamp-converter": "Conversor de Timestamp Unix",
+      "color-tools": "Selector de colores",
+      "contrast-checker": "Comprobador de contraste",
+      "url-cleaner": "Limpiador de URL",
+      "regex-tester": "Probador de expresiones regulares",
+      "diff-checker": "Comparador de diferencias (Diff)",
+      "jwt-decoder": "Decodificador JWT",
+      "base64-decode": "Decodificador Base64",
+      "url-encoder": "Codificador de URL",
+      "html-entities": "Codificador de entidades HTML",
+      "hash-generator": "Generador de Hash",
+      "nanoid-generator": "Generador de NanoID",
+      "sql-formatter": "Formateador SQL",
+      "yaml-formatter": "Formateador YAML",
+      "xml-formatter": "Formateador XML",
+      "xml-validator": "Validador XML",
+      "cron-helper": "Generador de expresiones Cron",
+      "http-status": "Códigos de estado HTTP",
+      "mime-lookup": "Buscador de tipos MIME",
+      "user-agent": "Analizador de User-Agent",
+      "keyboard-tester": "Probador de teclado",
+      "hex-encoder": "Codificador hexadecimal",
+      "binary-converter": "Conversor binario",
+      "ascii-converter": "Conversor ASCII",
+      "unicode-converter": "Conversor Unicode",
+      "base32-encoder": "Codificador Base32",
+      "rot13": "Cifrado ROT13",
+      "morse-code": "Código Morse",
+      "url-parser": "Analizador de URL",
+      "utm-builder": "Generador de enlaces UTM",
+      "http-client": "Cliente HTTP",
+      "curl-converter": "Conversor de cURL",
+      "curl-generator": "Generador de cURL",
+      "fetch-generator": "Generador de código Fetch",
+      "git-commands": "Referencia de comandos Git",
+      "ascii-table": "Tabla ASCII",
+      "gitignore-generator": "Generador de .gitignore",
+      "semver-calculator": "Calculadora Semver",
+      "html-formatter": "Formateador HTML",
+      "css-formatter": "Formateador CSS",
+      "html-playground": "Editor interactivo HTML",
+      "javascript-playground": "Editor interactivo JavaScript",
+      "subnet-calculator": "Calculadora de subredes IP",
+      "chmod-calculator": "Calculadora Chmod",
+      "code-to-image": "Código a imagen",
+      "camel-case": "Conversor a camelCase",
+      "snake-case": "Conversor a snake_case",
+      "slug-generator": "Generador de slugs URL",
+      "clamp-generator": "Generador CSS clamp()",
+      "hex-viewer": "Visor hexadecimal online",
+      "px-to-rem": "Conversor px a rem",
+      "number-base-converter": "Conversor de bases numéricas",
+      "secret-generator": "Generador de claves secretas",
+      "file-hash": "Calcular Hash de archivo",
+      "totp-generator": "Generador TOTP 2FA",
+      "ssh-key-generator": "Generador de claves SSH",
+      "rsa-key-generator": "Generador de claves RSA",
+      "og-image-maker": "Creador de imagen Open Graph",
+      "markdown-editor": "Editor Markdown",
+      "text-cleaner": "Limpiador de texto",
+      "word-counter": "Contador de palabras",
+      "case-converter": "Conversor de mayúsculas y minúsculas",
+      "character-counter": "Contador de caracteres",
+      "remove-duplicate-lines": "Eliminar líneas duplicadas",
+      "sort-lines": "Ordenar líneas de texto",
+      "extract-urls": "Extraer URLs de texto",
+      "extract-emails": "Extraer correos de texto",
+      "lorem-ipsum": "Generador Lorem Ipsum",
+      "find-replace": "Buscar y reemplazar texto",
+      "markdown-to-html": "Markdown a HTML",
+      "html-to-markdown": "HTML a Markdown",
+      "strip-html-tags": "Eliminar etiquetas HTML",
+      "fancy-text-generator": "Generador de letras bonitas",
+      "encrypt-text": "Encriptar texto",
+      "gradient-generator": "Generador de degradados CSS",
+      "palette-generator": "Generador de paletas de color",
+      "css-shadow": "Generador de sombras CSS",
+      "border-radius": "Generador de Border Radius",
+      "type-scale": "Escala tipográfica",
+      "font-pairing": "Combinaciones de fuentes",
+      "font-inspector": "Inspector de fuentes",
+      "svg-optimizer": "Optimizador SVG",
+      "spacing-calculator": "Calculadora de espaciado",
+      "text-shadow-generator": "Generador de sombra de texto CSS",
+      "glassmorphism-generator": "Generador de Glassmorphism CSS",
+      "neumorphism-generator": "Generador de Neumorphism CSS",
+      "css-button-generator": "Generador de botones CSS",
+      "aspect-ratio": "Calculadora de relación de aspecto",
+      "dpi-calculator": "Calculadora de DPI / PPI",
+      "file-inspector": "Inspector de archivos",
+      "zip-create": "Crear archivo ZIP",
+      "batch-rename": "Renombrar archivos por lotes",
+      "file-compare": "Comparador de archivos",
+      "zip-browser": "Explorador de archivos ZIP",
+      "encrypt-file": "Encriptar archivo",
+      "unit-converter": "Conversor de unidades",
+      "length-converter": "Conversor de longitud",
+      "weight-converter": "Conversor de peso y masa",
+      "temperature-converter": "Conversor de temperatura",
+      "speed-converter": "Conversor de velocidad",
+      "area-converter": "Conversor de área",
+      "volume-converter": "Conversor de volumen",
+      "bytes-converter": "Conversor de bytes y almacenamiento",
+      "percentage-calculator": "Calculadora de porcentajes",
+      "ratio-calculator": "Calculadora de proporciones",
+      "compound-interest": "Calculadora de interés compuesto",
+      "cagr-calculator": "Calculadora CAGR",
+      "loan-calculator": "Calculadora de préstamos",
+      "emi-calculator": "Calculadora de cuotas EMI",
+      "discount-calculator": "Calculadora de descuentos",
+      "tip-calculator": "Calculadora de propinas",
+      "time-calculator": "Calculadora de tiempo",
+      "date-difference": "Calculadora de diferencia entre fechas",
+      "timezone-converter": "Conversor de zona horaria",
+      "scientific-calculator": "Calculadora científica",
+      "sip-calculator": "Calculadora SIP de inversión",
+      "vat-calculator": "Calculadora de IVA",
+      "average-calculator": "Calculadora de promedio",
+      "prime-checker": "Verificador de números primos",
+      "gcd-lcm": "Calculadora de MCD y MCM",
+      "quadratic-solver": "Solucionador de ecuaciones cuadráticas",
+      "fraction-calculator": "Calculadora de fracciones",
+      "mortgage-calculator": "Calculadora de hipoteca",
+      "world-clock": "Reloj mundial",
+      "qr-generator": "Generador de códigos QR",
+      "wifi-qr": "Generador QR para Wi-Fi",
+      "vcard-qr": "Generador QR para vCard",
+      "qr-scanner": "Lector de códigos QR",
+      "barcode-generator": "Generador de códigos de barras",
+      "random-number": "Generador de números aleatorios",
+      "random-name": "Selector de nombres aleatorios",
+      "roman-numerals": "Conversor de números romanos",
+      "number-to-words": "Convertir números a letras",
+      "stopwatch": "Cronómetro online",
+      "timer": "Temporizador online",
+      "pomodoro-timer": "Temporizador Pomodoro",
+      "bmi-calculator": "Calculadora de IMC",
+      "calorie-calculator": "Calculadora de calorías (TDEE)",
+      "age-calculator": "Calculadora de edad",
+      "fuel-cost-calculator": "Calculadora de costo de combustible",
+      "electricity-cost-calculator": "Calculadora de consumo eléctrico",
+      "pace-calculator": "Calculadora de ritmo de carrera",
+      "tone-generator": "Generador de tonos y frecuencias",
+      "noise-generator": "Generador de ruido blanco",
+      "metronome": "Metrónomo online",
+      "salary-calculator": "Calculadora de salario",
+      "roi-calculator": "Calculadora de ROI",
+      "freelance-rate-calculator": "Calculadora de tarifa freelance",
+      "invoice-generator": "Generador de facturas",
+      "receipt-generator": "Generador de recibos",
+      "quote-generator": "Generador de presupuestos",
+      "profit-margin": "Calculadora de margen de beneficio",
+      "markup-calculator": "Calculadora de margen (Markup)",
+      "break-even-calculator": "Calculadora de punto de equilibrio",
+      "roas-calculator": "Calculadora de ROAS",
+      "purchase-order": "Generador de órdenes de compra",
+      "social-image-maker": "Creador de imágenes para redes",
+      "youtube-thumbnail-image": "Creador de miniaturas YouTube",
+      "social-character-counter": "Contador para redes sociales",
+      "thread-splitter": "Divisor de hilos sociales",
+      "password-generator": "Generador de contraseñas",
+      "passphrase-generator": "Generador de frases de contraseña",
+      "video-trim": "Recortar video",
+      "audio-waveform": "Visor de forma de onda de audio",
+      "audio-trimmer": "Recortador de audio",
+      "video-frames": "Extraer fotogramas de video",
+      "video-to-gif": "Video a GIF",
+      "extract-audio": "Extraer audio de video",
+      "video-crop": "Recortar área de video",
+      "video-compress": "Comprimir video",
+      "screen-recorder": "Grabador de pantalla",
+      "webcam-recorder": "Grabador de cámara web",
+      "voice-recorder": "Grabador de voz",
+      "audio-speed": "Cambiar velocidad de audio",
+      "normalize-audio": "Normalizador de audio",
+      "audio-converter": "Conversor de audio",
+      "audio-joiner": "Unir archivos de audio",
+      "video-converter": "Conversor de video (WebM / MP4)"
+    },
+    "pt": {
+      "photo-editor": "Editor de Fotos",
+      "screenshot-studio": "Estúdio de Capturas",
+      "image-compress": "Compressor de Imagens",
+      "image-convert": "Conversor de Imagens",
+      "image-resize": "Redimensionador de Imagens",
+      "pdf-to-images": "PDF para Imagens",
+      "remove-metadata": "Remover Metadados de Imagem",
+      "images-to-pdf": "Imagens para PDF",
+      "image-crop": "Cortar Imagem",
+      "image-rotate": "Girar Imagem",
+      "image-metadata": "Metadados de Imagem",
+      "image-pixelate": "Pixelizar Imagem",
+      "image-combine": "Combinar Imagens",
+      "color-extractor": "Extrator de Cores",
+      "image-compare": "Comparador de Imagens",
+      "image-watermark": "Marca d’Água em Imagem",
+      "image-filters": "Filtros de Imagem",
+      "grayscale-image": "Imagem em Escala de Cinza",
+      "threshold-image": "Limiarização de Imagem",
+      "edge-detection": "Detecção de Bordas em Imagem",
+      "pixel-art-maker": "Criador de Pixel Art",
+      "blur-image": "Desfocar Imagem",
+      "hue-shift": "Ajuste de Matiz de Imagem",
+      "rounded-corners": "Cantos Arredondados em Imagem",
+      "jpg-to-png": "JPG para PNG",
+      "png-to-jpg": "PNG para JPG",
+      "jpg-to-webp": "JPG para WebP",
+      "png-to-webp": "PNG para WebP",
+      "webp-to-jpg": "WebP para JPG",
+      "webp-to-png": "WebP para PNG",
+      "gif-maker": "Criador de GIF",
+      "favicon-generator": "Gerador de Favicon",
+      "image-to-ico": "Imagem para ICO",
+      "remove-background": "Remover Fundo de Imagem",
+      "meme-generator": "Gerador de Memes",
+      "add-text-to-image": "Adicionar Texto à Imagem",
+      "image-to-ascii": "Imagem para ASCII",
+      "placeholder-image": "Gerador de Imagem Placeholder",
+      "image-to-base64": "Imagem para Base64",
+      "svg-to-png": "SVG para PNG",
+      "color-blindness-simulator": "Simulador de Daltonismo",
+      "pattern-generator": "Gerador de Padrões",
+      "noise-texture-generator": "Gerador de Textura com Ruído",
+      "webcam-photo": "Foto pela Webcam",
+      "pdf-compress": "Comprimir PDF",
+      "pdf-merge": "Juntar PDF",
+      "pdf-editor": "Editor de PDF",
+      "pdf-studio": "Estúdio PDF",
+      "pdf-split": "Dividir PDF",
+      "pdf-unlock": "Desbloquear PDF",
+      "pdf-redact": "Ocultar Dados em PDF",
+      "pdf-viewer": "Visualizador de PDF",
+      "pdf-extract": "Extrair Páginas de PDF",
+      "pdf-delete-pages": "Excluir Páginas de PDF",
+      "pdf-reorder": "Reordenar Páginas PDF",
+      "pdf-rotate": "Girar Páginas PDF",
+      "pdf-annotate": "Anotar em PDF",
+      "pdf-sign": "Assinar PDF",
+      "pdf-to-text": "PDF para Texto",
+      "pdf-inspector": "Inspetor de PDF",
+      "pdf-remove-metadata": "Remover Metadados de PDF",
+      "pdf-watermark": "Marca d’Água em PDF",
+      "pdf-page-numbers": "Numerar Páginas de PDF",
+      "pdf-compare": "Comparar Arquivos PDF",
+      "pdf-flatten": "Achatar PDF",
+      "text-to-pdf": "Texto para PDF",
+      "markdown-to-pdf": "Markdown para PDF",
+      "docx-to-pdf": "DOCX para PDF",
+      "pptx-to-pdf": "PPTX para PDF",
+      "html-to-pdf": "HTML para PDF",
+      "pdf-to-html": "PDF para HTML",
+      "pdf-to-jpg": "PDF para JPG",
+      "pdf-to-png": "PDF para PNG",
+      "pdf-protect": "Proteger PDF com Senha",
+      "pdf-booklet": "Criar Livreto PDF",
+      "pdf-crop": "Cortar Páginas PDF",
+      "pdf-resize": "Redimensionar PDF",
+      "json-formatter": "Formatador JSON",
+      "mock-data-generator": "Gerador de Dados Fictícios",
+      "csv-analyzer": "Analisador e Limpador CSV",
+      "csv-sort-filter": "Ordenar e Filtrar CSV",
+      "csv-to-json": "Conversor CSV para JSON",
+      "json-to-csv": "Conversor JSON para CSV",
+      "json-validator": "Validador JSON",
+      "json-viewer": "Visualizador JSON",
+      "json-schema": "Gerador e Validador JSON Schema",
+      "json-diff": "Comparador JSON (Diff)",
+      "tsv-to-csv": "Conversor TSV para CSV",
+      "csv-delimiter-converter": "Conversor de Delimitadores CSV",
+      "csv-validator": "Validador CSV",
+      "csv-formatter": "Formatador CSV",
+      "statistics-calculator": "Calculadora Estatística",
+      "standard-deviation": "Desvio Padrão",
+      "percentile-calculator": "Calculadora de Percentis",
+      "yaml-json": "Conversor YAML para JSON",
+      "json-minifier": "Minificador JSON",
+      "json-escape": "Escapar Strings JSON",
+      "json-unescape": "Desescapar Strings JSON",
+      "json-path": "Avaliador JSONPath",
+      "json-to-typescript": "JSON para TypeScript",
+      "csv-to-sql": "Conversor CSV para SQL",
+      "uuid-generator": "Gerador de UUID",
+      "base64": "Codificador Base64",
+      "timestamp-converter": "Conversor de Timestamp Unix",
+      "color-tools": "Seletor de Cores",
+      "contrast-checker": "Verificador de Contraste",
+      "url-cleaner": "Limpador de URL",
+      "regex-tester": "Testador de Regex",
+      "diff-checker": "Comparador de Texto (Diff)",
+      "jwt-decoder": "Decodificador JWT",
+      "base64-decode": "Decodificador Base64",
+      "url-encoder": "Codificador de URL",
+      "html-entities": "Codificador de Entidades HTML",
+      "hash-generator": "Gerador de Hash",
+      "nanoid-generator": "Gerador de NanoID",
+      "sql-formatter": "Formatador SQL",
+      "yaml-formatter": "Formatador YAML",
+      "xml-formatter": "Formatador XML",
+      "xml-validator": "Validador XML",
+      "cron-helper": "Gerador de Expressões Cron",
+      "http-status": "Códigos de Status HTTP",
+      "mime-lookup": "Consulta de Tipos MIME",
+      "user-agent": "Analisador de User-Agent",
+      "keyboard-tester": "Testador de Teclado",
+      "hex-encoder": "Codificador Hexadecimal",
+      "binary-converter": "Conversor Binário",
+      "ascii-converter": "Conversor ASCII",
+      "unicode-converter": "Conversor Unicode",
+      "base32-encoder": "Codificador Base32",
+      "rot13": "Cifra ROT13",
+      "morse-code": "Código Morse",
+      "url-parser": "Analisador de URL",
+      "utm-builder": "Gerador de Links UTM",
+      "http-client": "Cliente HTTP",
+      "curl-converter": "Conversor de cURL",
+      "curl-generator": "Gerador de cURL",
+      "fetch-generator": "Gerador de Código Fetch",
+      "git-commands": "Referência de Comandos Git",
+      "ascii-table": "Tabela ASCII",
+      "gitignore-generator": "Gerador de .gitignore",
+      "semver-calculator": "Calculadora Semver",
+      "html-formatter": "Formatador HTML",
+      "css-formatter": "Formatador CSS",
+      "html-playground": "Playground HTML",
+      "javascript-playground": "Playground JavaScript",
+      "subnet-calculator": "Calculadora de Sub-redes IP",
+      "chmod-calculator": "Calculadora Chmod",
+      "code-to-image": "Código para Imagem",
+      "camel-case": "Conversor para camelCase",
+      "snake-case": "Conversor para snake_case",
+      "slug-generator": "Gerador de Slug",
+      "clamp-generator": "Gerador CSS clamp()",
+      "hex-viewer": "Visualizador Hexadecimal",
+      "px-to-rem": "Conversor px para rem",
+      "number-base-converter": "Conversor de Bases Numéricas",
+      "secret-generator": "Gerador de Chaves Secretas",
+      "file-hash": "Hash de Arquivo",
+      "totp-generator": "Gerador TOTP 2FA",
+      "ssh-key-generator": "Gerador de Chaves SSH",
+      "rsa-key-generator": "Gerador de Chaves RSA",
+      "og-image-maker": "Criador de Imagem Open Graph",
+      "markdown-editor": "Editor Markdown",
+      "text-cleaner": "Limpador de Texto",
+      "word-counter": "Contador de Palavras",
+      "case-converter": "Conversor de Maiúsculas e Minúsculas",
+      "character-counter": "Contador de Caracteres",
+      "remove-duplicate-lines": "Remover Linhas Duplicadas",
+      "sort-lines": "Ordenar Linhas",
+      "extract-urls": "Extrair URLs do Texto",
+      "extract-emails": "Extrair E-mails do Texto",
+      "lorem-ipsum": "Gerador Lorem Ipsum",
+      "find-replace": "Localizar e Substituir",
+      "markdown-to-html": "Markdown para HTML",
+      "html-to-markdown": "HTML para Markdown",
+      "strip-html-tags": "Remover Tags HTML",
+      "fancy-text-generator": "Gerador de Letras Diferentes",
+      "encrypt-text": "Criptografar Texto",
+      "gradient-generator": "Gerador de Gradientes CSS",
+      "palette-generator": "Gerador de Paletas de Cores",
+      "css-shadow": "Gerador de Sombras CSS",
+      "border-radius": "Gerador de Border Radius",
+      "type-scale": "Escala Tipográfica",
+      "font-pairing": "Combinação de Fontes",
+      "font-inspector": "Inspetor de Fontes",
+      "svg-optimizer": "Otimizador SVG",
+      "spacing-calculator": "Calculadora de Espaçamento",
+      "text-shadow-generator": "Gerador de Sombra de Texto CSS",
+      "glassmorphism-generator": "Gerador de Glassmorphism CSS",
+      "neumorphism-generator": "Gerador de Neumorphism CSS",
+      "css-button-generator": "Gerador de Botões CSS",
+      "aspect-ratio": "Calculadora de Proporção de Tela",
+      "dpi-calculator": "Calculadora de DPI / PPI",
+      "file-inspector": "Inspetor de Arquivos",
+      "zip-create": "Criar Arquivo ZIP",
+      "batch-rename": "Renomear Arquivos em Lote",
+      "file-compare": "Comparador de Arquivos",
+      "zip-browser": "Navegador de Arquivos ZIP",
+      "encrypt-file": "Criptografar Arquivo",
+      "unit-converter": "Conversor de Unidades",
+      "length-converter": "Conversor de Comprimento",
+      "weight-converter": "Conversor de Peso e Massa",
+      "temperature-converter": "Conversor de Temperatura",
+      "speed-converter": "Conversor de Velocidade",
+      "area-converter": "Conversor de Área",
+      "volume-converter": "Conversor de Volume",
+      "bytes-converter": "Conversor de Bytes",
+      "percentage-calculator": "Calculadora de Porcentagem",
+      "ratio-calculator": "Calculadora de Proporção",
+      "compound-interest": "Calculadora de Juros Compostos",
+      "cagr-calculator": "Calculadora CAGR",
+      "loan-calculator": "Calculadora de Empréstimos",
+      "emi-calculator": "Calculadora EMI",
+      "discount-calculator": "Calculadora de Descontos",
+      "tip-calculator": "Calculadora de Gorjeta",
+      "time-calculator": "Calculadora de Tempo",
+      "date-difference": "Calculadora de Diferença entre Datas",
+      "timezone-converter": "Conversor de Fuso Horário",
+      "scientific-calculator": "Calculadora Científica",
+      "sip-calculator": "Calculadora SIP de Investimentos",
+      "vat-calculator": "Calculadora de Impostos / IVA",
+      "average-calculator": "Calculadora de Média",
+      "prime-checker": "Verificador de Números Primos",
+      "gcd-lcm": "Calculadora de MDC e MMC",
+      "quadratic-solver": "Solucionador de Equação Quadrática",
+      "fraction-calculator": "Calculadora de Frações",
+      "mortgage-calculator": "Calculadora de Financiamento Imobiliário",
+      "world-clock": "Relógio Mundial",
+      "qr-generator": "Gerador de QR Code",
+      "wifi-qr": "Gerador de QR Code Wi-Fi",
+      "vcard-qr": "Gerador de QR Code vCard",
+      "qr-scanner": "Leitor de QR Code",
+      "barcode-generator": "Gerador de Código de Barras",
+      "random-number": "Gerador de Números Aleatórios",
+      "random-name": "Sorteador de Nomes Aleatórios",
+      "roman-numerals": "Conversor de Números Romanos",
+      "number-to-words": "Números por Extenso",
+      "stopwatch": "Cronômetro Online",
+      "timer": "Temporizador Online",
+      "pomodoro-timer": "Timer Pomodoro",
+      "bmi-calculator": "Calculadora de IMC",
+      "calorie-calculator": "Calculadora de Calorias (TDEE)",
+      "age-calculator": "Calculadora de Idade",
+      "fuel-cost-calculator": "Calculadora de Custo de Combustível",
+      "electricity-cost-calculator": "Calculadora de Consumo de Energia",
+      "pace-calculator": "Calculadora de Ritmo de Corrida",
+      "tone-generator": "Gerador de Tons e Frequências",
+      "noise-generator": "Gerador de Ruído Branco",
+      "metronome": "Metrônomo Online",
+      "salary-calculator": "Calculadora de Salário",
+      "roi-calculator": "Calculadora de ROI",
+      "freelance-rate-calculator": "Calculadora de Valor Hora Freelancer",
+      "invoice-generator": "Gerador de Faturas",
+      "receipt-generator": "Gerador de Recibos",
+      "quote-generator": "Gerador de Orçamentos",
+      "profit-margin": "Calculadora de Margem de Lucro",
+      "markup-calculator": "Calculadora de Markup",
+      "break-even-calculator": "Calculadora de Ponto de Equilíbrio",
+      "roas-calculator": "Calculadora de ROAS",
+      "purchase-order": "Gerador de Pedido de Compra",
+      "social-image-maker": "Criador de Imagens para Redes Sociais",
+      "youtube-thumbnail-image": "Criador de Miniaturas para YouTube",
+      "social-character-counter": "Contador de Caracteres para Redes",
+      "thread-splitter": "Divisor de Threads",
+      "password-generator": "Gerador de Senhas",
+      "passphrase-generator": "Gerador de Frases-Senha",
+      "video-trim": "Cortar Vídeo",
+      "audio-waveform": "Visualizador de Onda Sonora",
+      "audio-trimmer": "Cortador de Áudio",
+      "video-frames": "Extrair Quadros de Vídeo",
+      "video-to-gif": "Vídeo para GIF",
+      "extract-audio": "Extrair Áudio de Vídeo",
+      "video-crop": "Cortar Área do Vídeo",
+      "video-compress": "Comprimir Vídeo",
+      "screen-recorder": "Gravador de Tela",
+      "webcam-recorder": "Gravador de Webcam",
+      "voice-recorder": "Gravador de Voz",
+      "audio-speed": "Alterar Velocidade de Áudio",
+      "normalize-audio": "Normalizador de Áudio",
+      "audio-converter": "Conversor de Áudio",
+      "audio-joiner": "Juntar Arquivos de Áudio",
+      "video-converter": "Conversor de Vídeo (WebM / MP4)"
     }
   }
 }

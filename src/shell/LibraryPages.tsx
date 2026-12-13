@@ -445,7 +445,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Service Scope & Free Access',
-        body: 'BrikTools provides 271 free client-side browser utilities and 24 read-only MCP tools for developer, data, security, text, design, and unit workflows without user registration or usage quotas.',
+        body: 'BrikTools provides 280 free client-side browser utilities and 24 read-only MCP tools for developer, data, security, text, design, and unit workflows without user registration or usage quotas.',
       },
       {
         title: '2. Client-Side & Stateless MCP Processing',
@@ -473,7 +473,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. 服务范围与免费使用',
-        body: 'BrikTools 免费提供 271 款浏览器本地工具与 24 个只读 MCP 工具，覆盖开发、数据、安全、文本、设计与换算场景，无需注册或订阅。',
+        body: 'BrikTools 免费提供 280 款浏览器本地工具与 24 个只读 MCP 工具，覆盖开发、数据、安全、文本、设计与换算场景，无需注册或订阅。',
       },
       {
         title: '2. 本地执行与无状态 MCP 处理',
@@ -501,7 +501,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. 提供範囲と無料利用',
-        body: 'BrikTools は登録不要で 271 種類のローカルブラウザツールと 24 種類の読み取り専用 MCP ツールを無料で提供します。',
+        body: 'BrikTools は登録不要で 280 種類のローカルブラウザツールと 24 種類の読み取り専用 MCP ツールを無料で提供します。',
       },
       {
         title: '2. クライアント処理とステートレス MCP',
@@ -529,7 +529,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Alcance y acceso gratuito',
-        body: 'BrikTools ofrece 271 utilidades locales en navegador y 24 herramientas MCP de solo lectura sin registro.',
+        body: 'BrikTools ofrece 280 utilidades locales en navegador y 24 herramientas MCP de solo lectura sin registro.',
       },
       {
         title: '2. Ejecución local y MCP sin estado',
@@ -557,7 +557,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Périmètre et gratuité',
-        body: 'BrikTools met gratuitement à disposition 271 outils locaux dans le navigateur et 24 outils MCP en lecture seule sans inscription.',
+        body: 'BrikTools met gratuitement à disposition 280 outils locaux dans le navigateur et 24 outils MCP en lecture seule sans inscription.',
       },
       {
         title: '2. Traitement local et MCP sans état',
@@ -585,7 +585,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Leistungsumfang & kostenlose Nutzung',
-        body: 'BrikTools bietet 271 lokale Browser-Tools und 24 schreibgeschützte MCP-Tools ohne Registrierung kostenfrei an.',
+        body: 'BrikTools bietet 280 lokale Browser-Tools und 24 schreibgeschützte MCP-Tools ohne Registrierung kostenfrei an.',
       },
       {
         title: '2. Lokale Verarbeitung & zustandsloses MCP',
@@ -613,7 +613,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. सेवा का दायरा और निःशुल्क उपयोग',
-        body: 'BrikTools बिना पंजीकरण के 271 क्लाइंट-साइड ब्राउज़र टूल और 24 रीड-ओनली MCP टूल निःशुल्क प्रदान करता है।',
+        body: 'BrikTools बिना पंजीकरण के 280 क्लाइंट-साइड ब्राउज़र टूल और 24 रीड-ओनली MCP टूल निःशुल्क प्रदान करता है।',
       },
       {
         title: '2. लोकल प्रोसेसिंग और स्टेटलेस MCP',
@@ -641,7 +641,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. نطاق الخدمة والاستخدام المجاني',
-        body: 'يوفر BrikTools عدد 271 أداة متصفح محلية و24 أداة MCP للقراءة فقط مجاناً ودون تسجيل.',
+        body: 'يوفر BrikTools عدد 280 أداة متصفح محلية و24 أداة MCP للقراءة فقط مجاناً ودون تسجيل.',
       },
       {
         title: '2. المعالجة المحلية وMCP عديم الحالة',
@@ -669,7 +669,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. היקף השירות ושימוש חינמי',
-        body: 'BrikTools מספק 271 כלי דפדפן מקומיים ו-24 כלי MCP לקריאה בלבד בחינם וללא הרשמה או מכסות שימוש.',
+        body: 'BrikTools מספק 280 כלי דפדפן מקומיים ו-24 כלי MCP לקריאה בלבד בחינם וללא הרשמה או מכסות שימוש.',
       },
       {
         title: '2. עיבוד מקומי בדפדפן ו-MCP ללא מצב',
@@ -697,7 +697,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Hizmet Kapsamı ve Ücretsiz Erişim',
-        body: 'BrikTools, kayıt veya kullanım kotası olmadan 271 istemci tarafı tarayıcı aracı ve 24 salt okunur MCP aracı sunar.',
+        body: 'BrikTools, kayıt veya kullanım kotası olmadan 280 istemci tarafı tarayıcı aracı ve 24 salt okunur MCP aracı sunar.',
       },
       {
         title: '2. Tarayıcı İçi Yerel ve Durumsuz MCP İşleme',
@@ -725,7 +725,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. Escopo do serviço e acesso gratuito',
-        body: 'O BrikTools disponibiliza gratuitamente 271 utilitários locais no navegador e 24 ferramentas MCP somente leitura para fluxos de desenvolvimento, dados, segurança, texto, design e conversões, sem registro nem cotas.',
+        body: 'O BrikTools disponibiliza gratuitamente 280 utilitários locais no navegador e 24 ferramentas MCP somente leitura para fluxos de desenvolvimento, dados, segurança, texto, design e conversões, sem registro nem cotas.',
       },
       {
         title: '2. Execução no cliente e MCP sem estado',
@@ -753,7 +753,7 @@ const TERMS_COPY: Record<LocaleCode, TermsCopy> = {
     sections: [
       {
         title: '1. 서비스 범위 및 무료 이용',
-        body: 'BrikTools는 회원가입이나 사용량 제한 없이 개발, 데이터, 보안, 텍스트, 디자인 및 단위 변환 작업을 위한 271개 로컬 브라우저 유틸리티와 24개 읽기 전용 MCP 도구를 무료로 제공합니다.',
+        body: 'BrikTools는 회원가입이나 사용량 제한 없이 개발, 데이터, 보안, 텍스트, 디자인 및 단위 변환 작업을 위한 280개 로컬 브라우저 유틸리티와 24개 읽기 전용 MCP 도구를 무료로 제공합니다.',
       },
       {
         title: '2. 클라이언트 로컬 실행 및 무상태 MCP',
